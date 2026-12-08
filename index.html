@@ -116,33 +116,27 @@
   .thumbs .row{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px;}
   .thumbs img{height:190px; border-radius:8px; border:1px solid var(--line);}
   footer{text-align:center; color:var(--muted); font-size:12px; margin-top:26px;}
-  /* settings */
-  .setcard{margin-bottom:18px;}
-  .setcard h2{font-size:18px; margin-bottom:4px;}
-  .setcard .note{font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.5;}
-  .sgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:12px;}
-  .sfield{background:rgba(4,10,30,.45); border:1px solid var(--line); border-radius:12px; padding:10px 12px;}
-  .sfield label{display:block; font-size:11px; color:var(--muted); margin-bottom:5px;}
-  .sfield input{
-    width:100%; font-size:16px; font-weight:700; padding:7px 9px; border-radius:8px; direction:ltr; text-align:left;
-    border:1px solid var(--line); background:rgba(255,255,255,.06); color:#fff; outline:none; font-family:inherit;
-  }
-  .sfield input:focus{border-color:var(--accent);}
-  .planbox{border:1px dashed var(--line); border-radius:12px; padding:12px; margin-bottom:10px;}
-  .planbox h3{font-size:14px; margin-bottom:8px; color:var(--gold);}
-  .planbox .ttl{width:100%; font-size:14px; font-weight:700; padding:7px 9px; border-radius:8px; margin-bottom:8px;
-    border:1px solid var(--line); background:rgba(255,255,255,.06); color:#fff; outline:none; font-family:inherit;}
-  .btnrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;}
-  .btn{
-    border:0; cursor:pointer; border-radius:12px; padding:11px 22px; font-size:15px; font-weight:800; color:#fff;
-    background:linear-gradient(135deg, var(--accent), var(--accent2)); font-family:inherit;
-  }
-  .btn.ghost{background:rgba(255,255,255,.08); border:1px solid var(--line);}
-  .toast{display:none; margin-top:12px; background:rgba(46,168,143,.16); border:1px solid rgba(46,168,143,.6); color:#b9ecdd; border-radius:12px; padding:10px 14px; font-size:13px;}
   /* best unit */
   .bestgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px;}
-  .bcard{background:rgba(4,10,30,.45); border:1px solid var(--line); border-radius:16px; padding:16px; cursor:pointer; transition:.2s;}
+  .bcard{background:rgba(4,10,30,.45); border:1px solid var(--line); border-radius:16px; padding:16px; cursor:pointer; transition:.2s; display:flex; gap:14px; align-items:center;}
   .bcard:hover{border-color:var(--gold);}
+  .bcard .btxt{flex:1; min-width:0;}
+  .bcard .bthumb{
+    width:108px; height:142px; flex:none; object-fit:contain; padding:5px; cursor:zoom-in;
+    background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:12px;
+  }
+  /* lightbox */
+  #lightbox{
+    position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center;
+    background:rgba(2,6,20,.93); padding:20px;
+  }
+  #lightbox.open{display:flex;}
+  #lightbox img{max-width:100%; max-height:100%; object-fit:contain; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,.6); background:#fff;}
+  #lbClose{
+    position:absolute; top:14px; inset-inline-end:18px; width:42px; height:42px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(255,255,255,.1); color:#fff; font-size:24px; line-height:1;
+    cursor:pointer; font-family:inherit;
+  }
   .bcard .cat{font-size:12px; color:var(--gold); font-weight:700; letter-spacing:1px;}
   .bcard .code{font-size:21px; font-weight:800; margin:6px 0 4px; direction:ltr; text-align:left;}
   .bcard .fig{font-size:13px; color:var(--muted); line-height:1.7; direction:ltr; text-align:left;}
@@ -167,7 +161,6 @@
   <div class="tabs">
     <button id="tabGen" class="on">Creation Proposal</button>
     <button id="tabBest">Best Unit of the Day</button>
-    <button id="tabSet">Payment Systems</button>
   </div>
 
   <div id="viewGen">
@@ -208,25 +201,12 @@
     </div>
   </div>
 
-  <div id="viewSet" style="display:none">
-    <div class="card setcard">
-      <h2>Payment Systems — Settings</h2>
-      <div class="note">
-        This is a local preview tool: your edits are saved only in this browser, on this device.
-        The defaults shipped with Creation Proposal remain the official source of truth for everyone —
-        official payment-system changes are published by updating Creation Proposal.
-        Fee defaults apply only where a unit has no fee recorded in the inventory.
-      </div>
-      <div id="setForms"></div>
-      <div class="btnrow">
-        <button class="btn" id="setSave">Save Settings</button>
-        <button class="btn ghost" id="setReset">Reset to Defaults</button>
-      </div>
-      <div class="toast" id="setToast"></div>
-    </div>
-  </div>
-
   <footer>Royal Developments — Sales Team Tool • Runs entirely in your browser</footer>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true">
+  <button id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="Unit layout">
 </div>
 
 <script>
@@ -272,9 +252,8 @@ function fitWidth(x, fam, bold, text, targetW){
    PAYMENT SYSTEMS — CENTRAL CONFIG (single source of truth)
    Every percentage, installment count, discount and fee default for
    NAJM and Monark lives HERE and nowhere else. The renderers below
-   only read this config. The Settings screen edits a copy of it
-   (persisted in localStorage on this device only); the defaults
-   below are the shipped, official baseline.
+   only read this config. The defaults below are the shipped,
+   official baseline.
    Row kinds: {kind:'rate', rate} -> value = round(plan price x rate)
               {kind:'rest', n}    -> the remaining balance split over n
    restMode 'formula'   : rest = round(price x (1 - sum of rates) / n)   (NAJM sheet)
@@ -327,20 +306,7 @@ const PAY_DEFAULTS = {
     ]
   }
 };
-const PAY_LS_KEY = "payCfg.v1";
-function deepMerge(base, ov){
-  if (Array.isArray(base) && Array.isArray(ov)) { ov.forEach((v, i) => { if (i < base.length) base[i] = deepMerge(base[i], v); }); return base; }
-  if (base && ov && typeof base === "object" && typeof ov === "object") { for (const k of Object.keys(ov)) base[k] = deepMerge(base[k], ov[k]); return base; }
-  return ov === undefined ? base : ov;
-}
-function loadPaySystems(){
-  try {
-    const raw = localStorage.getItem(PAY_LS_KEY);
-    if (!raw) return structuredClone(PAY_DEFAULTS);
-    return deepMerge(structuredClone(PAY_DEFAULTS), JSON.parse(raw));
-  } catch (e) { return structuredClone(PAY_DEFAULTS); }
-}
-let PAY_SYSTEMS = loadPaySystems();
+const PAY_SYSTEMS = structuredClone(PAY_DEFAULTS);
 
 const pctStr = r => { const v = Math.round(r * 10000) / 100; return (Number.isInteger(v) ? v : v.toFixed(2).replace(/0$/, "")) + "%"; };
 function feeVal(sysKey, u, key){
@@ -417,18 +383,17 @@ function ready(){
   $("#cardMonark").addEventListener("click", () => setProject("monark"));
   $("#tabGen").addEventListener("click", () => showView("gen"));
   $("#tabBest").addEventListener("click", () => showView("best"));
-  $("#tabSet").addEventListener("click", () => showView("set"));
-  $("#setSave").addEventListener("click", saveSettings);
-  $("#setReset").addEventListener("click", resetSettings);
-  renderSettings();
+  $("#lightbox").addEventListener("click", e => { if (e.target.id !== "lbImg") closeLightbox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
 }
+/* ================= lightbox (Best Unit thumbnails) ================= */
+function openLightbox(src){ if (!src) return; $("#lbImg").src = src; $("#lightbox").classList.add("open"); }
+function closeLightbox(){ $("#lightbox").classList.remove("open"); $("#lbImg").removeAttribute("src"); }
 function showView(v){
   $("#viewGen").style.display = v === "gen" ? "" : "none";
   $("#viewBest").style.display = v === "best" ? "" : "none";
-  $("#viewSet").style.display = v === "set" ? "" : "none";
   $("#tabGen").classList.toggle("on", v === "gen");
   $("#tabBest").classList.toggle("on", v === "best");
-  $("#tabSet").classList.toggle("on", v === "set");
 }
 function norm(s){ return s.toUpperCase().replace(/[\s_]+/g, "-").replace(/-+/g, "-").trim(); }
 function onType(){
@@ -932,71 +897,6 @@ function renderThumbs(pages, w, h){
   $("#thumbs").style.display = "block";
 }
 
-/* ================= Settings screen (local preview tool) ================= */
-function pctVal(r){ return Math.round(r * 10000) / 100; }
-function sField(sk, field, label, val){
-  return `<div class="sfield"><label>${label}</label><input type="number" step="any" min="0" data-sys="${sk}" data-field="${field}" value="${val}"></div>`;
-}
-function renderSettings(){
-  const wrap = $("#setForms"); wrap.innerHTML = "";
-  ["najm", "monark4", "monark2"].forEach(sk => {
-    const S = PAY_SYSTEMS[sk];
-    const div = document.createElement("div");
-    let h = `<h2 style="font-size:16px;margin:16px 0 8px">${S.label}</h2><div class="sgrid">`;
-    h += sField(sk, "maintenanceRate", "Maintenance %", pctVal(S.maintenanceRate));
-    if (S.basisRate != null) h += sField(sk, "basisRate", "Basis % (after the standard discount step)", pctVal(S.basisRate));
-    h += sField(sk, "fees.clubhouse", "Clubhouse default (EGP)", S.fees.clubhouse);
-    h += sField(sk, "fees.garage", "Garage default (EGP)", S.fees.garage);
-    h += `</div>`;
-    S.plans.forEach((p, pi) => {
-      h += `<div class="planbox"><h3>Plan ${pi + 1}</h3>`;
-      h += `<input class="ttl" data-sys="${sk}" data-plan="${pi}" data-field="title" value="${String(p.title).replace(/"/g, "&quot;")}">`;
-      h += `<div class="sgrid">`;
-      h += sField(sk, `plans.${pi}.discount`, "Price discount %", Math.round((1 - (p.priceFactor != null ? p.priceFactor : 1)) * 10000) / 100);
-      p.rows.forEach((r, ri) => {
-        if (r.kind === "rate") h += sField(sk, `plans.${pi}.rows.${ri}.ratePct`, `${r.label} %`, pctVal(r.rate));
-        else h += sField(sk, `plans.${pi}.rows.${ri}.n`, `${r.label} — number of installments`, r.n);
-      });
-      h += `</div></div>`;
-    });
-    div.innerHTML = h; wrap.appendChild(div);
-  });
-}
-function setPath(obj, path, val){
-  const parts = path.split(".");
-  let o = obj;
-  for (let i = 0; i < parts.length - 1; i++) o = o[parts[i]];
-  o[parts[parts.length - 1]] = val;
-}
-function saveSettings(){
-  const ov = structuredClone(PAY_SYSTEMS);
-  document.querySelectorAll("#setForms input").forEach(el => {
-    const sk = el.dataset.sys, f = el.dataset.field;
-    if (!sk || !f) return;
-    if (f === "title"){ ov[sk].plans[Number(el.dataset.plan)].title = el.value; return; }
-    const v = parseFloat(el.value);
-    if (isNaN(v)) return;
-    if (f === "maintenanceRate" || f === "basisRate") setPath(ov[sk], f, v / 100);
-    else if (f.endsWith(".discount")){ const pi = f.split(".")[1]; ov[sk].plans[pi].priceFactor = 1 - v / 100; }
-    else if (f.endsWith(".ratePct")){ const parts = f.split("."); ov[sk].plans[parts[1]].rows[parts[3]].rate = v / 100; }
-    else if (f.endsWith(".n")){ const parts = f.split("."); ov[sk].plans[parts[1]].rows[parts[3]].n = Math.max(1, Math.round(v)); }
-    else setPath(ov[sk], f, v);
-  });
-  try { localStorage.setItem(PAY_LS_KEY, JSON.stringify(ov)); } catch (e) {}
-  PAY_SYSTEMS = loadPaySystems();
-  const t = $("#setToast");
-  t.textContent = "Saved. The new settings apply to proposals generated in this browser, on this device only.";
-  t.style.display = "block";
-}
-function resetSettings(){
-  try { localStorage.removeItem(PAY_LS_KEY); } catch (e) {}
-  PAY_SYSTEMS = loadPaySystems();
-  renderSettings();
-  const t = $("#setToast");
-  t.textContent = "Reset done — the shipped default payment systems are active again.";
-  t.style.display = "block";
-}
-
 /* ================= Best Unit of the Day ================= */
 function hashStr(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h; }
 function buildBest(){
@@ -1020,9 +920,29 @@ function buildBest(){
       const bedsLabel = beds ? beds.replace("BR", "") + " Bedroom " : "";
       const catLabel = (pname + " — " + bedsLabel + type + (type === "Apartment" ? "s" : "")).toUpperCase();
       const card = document.createElement("div"); card.className = "bcard";
-      card.innerHTML = `<div class="cat">${catLabel}</div><div class="code">${pick.code}</div>
+      card.innerHTML = `<div class="btxt"><div class="cat">${catLabel}</div><div class="code">${pick.code}</div>
         <div class="fig">Total Area <b>${fmtNum(pick.u.total)} m²</b><br>Price <b>EGP ${fmtNum(pick.u.price)}</b></div>
-        <div class="ppm">EGP ${fmtNum(pick.ppm)} / m²</div>`;
+        <div class="ppm">EGP ${fmtNum(pick.ppm)} / m²</div></div>`;
+      const thumb = document.createElement("img");
+      thumb.className = "bthumb"; thumb.alt = pick.code + " layout"; thumb.loading = "lazy";
+      const setPinnedFallback = () => {
+        pinnedPicture(pick.u).then(({ canvas }) => {
+          const url = canvas.toDataURL("image/jpeg", 0.85);
+          thumb.src = url; thumb.dataset.full = url;
+        }).catch(() => {});
+      };
+      if (proj === "monark"){
+        thumb.src = `assets/mk/lay/${pick.code}.jpg`;
+        thumb.onerror = () => { thumb.onerror = null; thumb.src = `assets/mk/loc/${pick.code}.jpg`; thumb.dataset.full = thumb.src; };
+      } else if ((LAYOUTS_NJ.missing || []).includes(pick.code)){
+        setPinnedFallback();
+      } else {
+        thumb.src = `assets/layouts/${pick.code}.jpg`;
+        thumb.onerror = () => { thumb.onerror = null; setPinnedFallback(); };
+      }
+      thumb.dataset.full = thumb.src;
+      thumb.addEventListener("click", e => { e.stopPropagation(); openLightbox(thumb.dataset.full); });
+      card.appendChild(thumb);
       card.addEventListener("click", () => { setProject(proj); showView("gen"); inp.value = pick.code; select(pick.code); window.scrollTo({ top: 0, behavior: "smooth" }); });
       grid.appendChild(card);
     });
