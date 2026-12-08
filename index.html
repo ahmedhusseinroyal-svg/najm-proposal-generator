@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Royal Developments — Proposal Generator</title>
+<title>Royal Developments — Creation Proposal</title>
 <style>
   :root{
     --navy:#0a1e50; --navy2:#122a6b; --panel:#16295e;
@@ -37,7 +37,9 @@
   header{text-align:center; margin-bottom:8px;}
   .logo{font-size:54px; font-weight:800; letter-spacing:6px; color:#fff; line-height:1;}
   .logo .st{color:var(--gold); font-size:30px; vertical-align:top;}
-  .logo .crown{font-size:40px; vertical-align:top; margin-right:6px;}
+  .brandrow{display:flex; justify-content:flex-start; margin-bottom:16px;}
+  .brandrow img{height:44px; width:auto; display:block;}
+  .logo img.crown{height:46px; width:auto; vertical-align:top; margin-right:8px;}
   .by{color:var(--muted); letter-spacing:4px; font-size:13px; margin-top:6px;}
   .by b{color:#fff; letter-spacing:3px;}
   h1{font-size:21px; font-weight:700; margin-top:16px;}
@@ -154,15 +156,16 @@
 <div class="stars" id="stars"></div>
 <div class="wrap">
   <header>
+    <div class="brandrow"><img src="assets/r-mark.png" alt="Royal Developments"></div>
     <div class="logo" id="logoNj"><span class="st">✦</span>NAJM</div>
-    <div class="logo" id="logoMk" style="display:none"><span class="crown">👑</span>MONARK</div>
+    <div class="logo" id="logoMk" style="display:none"><img class="crown" src="assets/monark-logo.png" alt="Monark Residences">MONARK</div>
     <div class="by">BY <b>ROYAL DEVELOPMENTS</b></div>
-    <h1>Proposal Generator</h1>
+    <h1>Creation Proposal</h1>
     <div class="sub" id="projSub">Type a unit code — the full official proposal PDF is generated in seconds</div>
   </header>
 
   <div class="tabs">
-    <button id="tabGen" class="on">Proposal Generator</button>
+    <button id="tabGen" class="on">Creation Proposal</button>
     <button id="tabBest">Best Unit of the Day</button>
     <button id="tabSet">Payment Systems</button>
   </div>
@@ -200,7 +203,7 @@
       <div class="bestgrid" id="bestGrid"></div>
       <div class="note" style="font-size:12px; color:var(--muted); margin-top:14px; line-height:1.5">
         Value = lowest price per m² (price ÷ total area) among available units in each category.
-        The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in the generator.
+        The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal.
       </div>
     </div>
   </div>
@@ -210,8 +213,8 @@
       <h2>Payment Systems — Settings</h2>
       <div class="note">
         This is a local preview tool: your edits are saved only in this browser, on this device.
-        The defaults shipped in the generator code remain the official source of truth for everyone —
-        official payment-system changes are published by updating the generator code.
+        The defaults shipped with Creation Proposal remain the official source of truth for everyone —
+        official payment-system changes are published by updating Creation Proposal.
         Fee defaults apply only where a unit has no fee recorded in the inventory.
       </div>
       <div id="setForms"></div>
@@ -402,7 +405,7 @@ function setProject(p){
   $("#cardMonark").classList.toggle("active", p === "monark");
   inp.value = ""; sugg.style.display = "none"; select(null); hideDone();
   inp.placeholder = p === "najm" ? "NJ-C01-A45" : "MK-D03-B14";
-  document.title = (p === "najm" ? "NAJM" : "MONARK") + " — Proposal Generator";
+  document.title = (p === "najm" ? "NAJM" : "MONARK") + " — Creation Proposal";
 }
 
 /* ================= search UI ================= */
