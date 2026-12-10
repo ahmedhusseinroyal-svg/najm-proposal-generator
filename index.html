@@ -166,7 +166,6 @@
   .rd-card{border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.04);
     padding:18px; margin-top:16px; text-align:left;}
   .rd-h2{font-size:20px; font-weight:800; margin-top:22px; text-align:left;}
-  .rd-intro{color:var(--muted); font-size:14px; margin-top:8px; line-height:1.7; text-align:right;}
   .rd-digest{direction:rtl; text-align:right;}
   .rd-digest .rd-date{font-size:17px; font-weight:800; color:var(--gold); margin-bottom:12px;}
   .rd-ditem{border-top:1px solid var(--line); padding:13px 0;}
@@ -238,6 +237,38 @@
   .rd-bestbadge{display:inline-block; background:var(--gold); color:#231a04; font-size:11px; font-weight:800;
     border-radius:99px; padding:1px 8px; margin-left:8px; vertical-align:1px;}
 
+  /* tabs: one horizontally scrollable row, never wrapping (Ahmed, 2026-12-11) */
+  .tabs{flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; overflow-y:hidden;
+    -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:2px 2px 6px;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tabs button{flex:0 0 auto; white-space:nowrap; position:relative;}
+  .rd-tabbadge{display:inline-block; min-width:19px; height:19px; border-radius:99px;
+    background:#d63a2f; color:#fff; font-size:11.5px; font-weight:800; line-height:19px;
+    text-align:center; padding:0 5px; margin-left:7px; vertical-align:1px;}
+  /* Unit Status tab: Unit Code - Price - Project only */
+  .rd-uscard{padding:6px 18px;}
+  .rd-uswrap{border:none; background:transparent; border-radius:0;}
+  table.rd-ustable{border-collapse:collapse; width:100%; font-size:14px;}
+  table.rd-ustable th{color:var(--gold); text-align:left; padding:11px 10px;
+    border-bottom:1px solid var(--line); font-size:12px; letter-spacing:.4px; white-space:nowrap;}
+  table.rd-ustable td{padding:11px 10px; border-bottom:1px solid rgba(255,255,255,.07);
+    vertical-align:top; line-height:1.45; white-space:nowrap;}
+  table.rd-ustable tr:last-child td{border-bottom:none;}
+  .rd-uscode{font-weight:800; color:#fff;}
+  .rd-usempty{color:var(--muted); font-size:14px; padding:16px 2px;}
+
+
+  /* ================= Unit Status / Reserved / WhatsApp ================= */
+  .rs-reserved{display:inline-block; background:#d63a2f; color:#fff; border-radius:99px;
+    padding:2px 12px; font-size:12.5px; font-weight:800; margin-left:10px; vertical-align:2px;}
+  .rs-wabtn{display:inline-flex; align-items:center; gap:9px; border:none; cursor:pointer;
+    color:#fff; font-weight:800; font-size:17px; font-family:inherit;
+    background:linear-gradient(135deg,#2fce6e,#1da851); padding:13px 26px; border-radius:14px;
+    box-shadow:0 10px 24px rgba(29,168,81,.35); margin-left:12px; vertical-align:top;}
+  .rs-wabtn svg{width:22px; height:22px; fill:#fff; flex:none;}
+  .rs-wabtn:active{transform:translateY(1px);}
+  @media (max-width:560px){ .rs-wabtn{margin-left:0; margin-top:12px;} }
+
 </style>
 </head>
 <body>
@@ -266,6 +297,7 @@
     <button id="tabBest">Best Unit of the Day</button>
     <button id="tabRadar">Real Estate Radar<span class="rd-newbadge">NEW</span></button>
     <button id="tabComp">Real Estate Comparison<span class="rd-newbadge">NEW</span></button>
+    <button id="tabUnitStatus">Unit Status<span class="rd-newbadge">NEW</span></button>
   </div>
 
   <div id="viewGen">
@@ -314,7 +346,6 @@
   <div id="viewComp" style="display:none">
     <div id="rdSheetView">
       <div class="rd-h2">Project Comparison — Full Sheet</div>
-      <div class="rd-intro" dir="rtl" lang="ar">علّم على خانة Compare لحد 4 مشروعات عشان يطلعوا جنب بعض</div>
       <div class="rd-filters" id="rdFilters">
         <button type="button" data-area="all" class="on">All Areas</button>
         <button type="button" data-area="Mostakbal City">Mostakbal City</button>
@@ -331,6 +362,14 @@
     </div>
     <div id="rdDetailView" style="display:none"></div>
     <div id="rdCompareView" style="display:none"></div>
+  </div>
+
+  <div id="viewUnitStatus" style="display:none">
+    <div class="rd-h2">Unit Status</div>
+    <div class="rd-card rd-uscard">
+      <div class="rd-tablewrap rd-uswrap"><table class="rd-ustable" id="rdUnitStatusTable"></table></div>
+      <div class="rd-usempty" id="rdUnitStatusEmpty" style="display:none">No reserved units.</div>
+    </div>
   </div>
 
   <footer>Royal Developments — Sales Team Tool • Runs entirely in your browser</footer>
@@ -1082,6 +1121,7 @@ function buildBest(){
 }
 </script>
 <script src="assets/radar-data.js"></script>
+<script src="assets/units-status.js"></script>
 <script>
 /* ================= Real Estate Radar / Comparison / Notifications ================= */
 (function(){
@@ -1095,26 +1135,40 @@ function num(n){ return n == null ? "—" : Math.round(n).toLocaleString("en-US"
 function byName(name){ for (var i=0;i<D.projects.length;i++) if (D.projects[i].name===name) return D.projects[i]; return null; }
 
 /* ---------- tab integration (additive: existing showView untouched) ---------- */
-var RD_VIEWS = ["viewRadar","viewComp"];
+var RD_VIEWS = ["viewRadar","viewComp","viewUnitStatus"];
+var RD_TABS = { viewRadar: "tabRadar", viewComp: "tabComp", viewUnitStatus: "tabUnitStatus" };
 var OLD_VIEWS = ["viewGen","viewBest"];
 var OLD_TABS = ["tabGen","tabBest"];
+/* Notification tab attribution -> tab button id (per-tab badges). */
+var NOTIF_TAB_BTN = { gen: "tabGen", best: "tabBest", radar: "tabRadar",
+                      comp: "tabComp", status: "tabUnitStatus" };
 function rdShow(which){
   RD_VIEWS.forEach(function(id){ var el=q("#"+id); if(el) el.style.display = (id===which) ? "" : "none"; });
-  q("#tabRadar").classList.toggle("on", which==="viewRadar");
-  q("#tabComp").classList.toggle("on", which==="viewComp");
+  Object.keys(RD_TABS).forEach(function(view){
+    var el=q("#"+RD_TABS[view]); if(el) el.classList.toggle("on", which===view);
+  });
   if (which){
     OLD_VIEWS.forEach(function(id){ var el=q("#"+id); if(el) el.style.display="none"; });
     OLD_TABS.forEach(function(id){ var el=q("#"+id); if(el) el.classList.remove("on"); });
+    var btn = q("#"+RD_TABS[which]);
+    if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 }
-q("#tabRadar").addEventListener("click", function(){ rdShow("viewRadar"); });
-q("#tabComp").addEventListener("click", function(){ rdShow("viewComp"); });
-OLD_TABS.forEach(function(id){ var el=q("#"+id); if(el) el.addEventListener("click", function(){ rdShow(null); }); });
+q("#tabRadar").addEventListener("click", function(){ rdShow("viewRadar"); rdMarkTabRead("radar"); });
+q("#tabComp").addEventListener("click", function(){ rdShow("viewComp"); rdMarkTabRead("comp"); });
+q("#tabUnitStatus").addEventListener("click", function(){ rdShow("viewUnitStatus"); rdMarkTabRead("status"); });
+OLD_TABS.forEach(function(id){
+  var el=q("#"+id); if(!el) return;
+  el.addEventListener("click", function(){
+    rdShow(null);
+    rdMarkTabRead(id==="tabGen" ? "gen" : id==="tabBest" ? "best" : "set");
+  });
+});
 
 /* ---------- daily digest ---------- */
 function renderDigest(){
   var host = q("#rdDigest"); if(!host) return;
-  if (!D.digest.length){ host.innerHTML = '<div class="rd-date">لا يوجد موجز بعد</div>'; return; }
+  if (!D.digest.length){ host.innerHTML = '<div class="rd-date">No brief yet.</div>'; return; }
   host.innerHTML = D.digest.map(function(day){
     var items = (day.items||[]).map(function(it){
       return '<div class="rd-ditem"><div class="ds">'+esc(it.source)+'</div>'
@@ -1317,23 +1371,64 @@ function renderCompare(){
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-/* ---------- notifications (per-device read state) ---------- */
+/* ---------- notifications (per-device read state, hybrid badges) ----------
+   Central Notifications aggregates every event; each tab also carries a
+   red unread counter for its own events. Opening a tab clears that tab's
+   counter; opening the central panel marks all read and clears all. */
 var RD_LS_KEY = "rdNotifReadV1";
 function rdReadIds(){
   try { return JSON.parse(localStorage.getItem(RD_LS_KEY) || "[]"); } catch(e){ return []; }
 }
+function rdSaveRead(ids){
+  try { localStorage.setItem(RD_LS_KEY, JSON.stringify(ids)); } catch(e){}
+}
+function rdNotifTab(n){
+  if (n.tab) return n.tab;
+  if (n.target && n.target.tab) return n.target.tab;
+  return "gen";
+}
 function rdUnread(){ var read = rdReadIds();
   return D.notifications.filter(function(n){ return read.indexOf(n.id) === -1; }); }
+function rdTabBadgeEl(btnId){
+  var btn = q("#"+btnId); if (!btn) return null;
+  var badge = btn.querySelector ? btn.querySelector(".rd-tabbadge") : null;
+  if (!badge && document.createElement){
+    badge = document.createElement("span");
+    badge.className = "rd-tabbadge";
+    badge.style.display = "none";
+    btn.appendChild(badge);
+  }
+  return badge;
+}
 function renderNotifBadge(){
-  var n = rdUnread().length, badge = q("#rdNotifBadge");
-  badge.textContent = n; badge.style.display = n > 0 ? "" : "none";
+  var unread = rdUnread();
+  var badge = q("#rdNotifBadge");
+  badge.textContent = unread.length; badge.style.display = unread.length > 0 ? "" : "none";
+  var perTab = {};
+  unread.forEach(function(n){ var t = rdNotifTab(n); perTab[t] = (perTab[t] || 0) + 1; });
+  Object.keys(NOTIF_TAB_BTN).forEach(function(tab){
+    var el = rdTabBadgeEl(NOTIF_TAB_BTN[tab]); if (!el) return;
+    var n = perTab[tab] || 0;
+    el.textContent = n; el.style.display = n > 0 ? "" : "none";
+  });
+}
+function rdMarkTabRead(tab){
+  var read = rdReadIds(), changed = false;
+  D.notifications.forEach(function(n){
+    if (rdNotifTab(n) === tab && read.indexOf(n.id) === -1){ read.push(n.id); changed = true; }
+  });
+  if (changed){ rdSaveRead(read); renderNotifBadge(); }
+}
+function rdMarkAllRead(){
+  rdSaveRead(D.notifications.map(function(n){ return n.id; }));
+  renderNotifBadge();
 }
 function renderNotifPanel(){
   var unread = rdUnread().length;
   q("#rdNotifStatus").textContent = unread === 0 ? "No unread messages"
     : unread === 1 ? "1 unread message" : unread + " unread messages";
   q("#rdNotifList").innerHTML = D.notifications.map(function(n){
-    return '<div class="rd-notifitem" data-nid="'+esc(n.id)+'" dir="rtl" lang="ar">'
+    return '<div class="rd-notifitem" data-nid="'+esc(n.id)+'">'
       + '<div class="nt">'+esc(n.title)+"</div>"
       + '<div class="nb">'+esc(n.body)+"</div>"
       + '<div class="nd">'+esc(n.date)+"</div></div>";
@@ -1344,10 +1439,19 @@ function renderNotifPanel(){
       D.notifications.forEach(function(x){ if (x.id === item.getAttribute("data-nid")) n = x; });
       q("#rdNotifPanel").style.display = "none";
       if (!n || !n.target) return;
-      if (n.target.tab === "radar") rdShow("viewRadar");
+      if (n.target.tab === "radar"){ rdShow("viewRadar"); rdMarkTabRead("radar"); }
       else if (n.target.tab === "comp"){
-        rdShow("viewComp");
+        rdShow("viewComp"); rdMarkTabRead("comp");
         if (n.target.project) openDetail(n.target.project, false); else showCompPane("sheet");
+      }
+      else if (n.target.tab === "status"){ rdShow("viewUnitStatus"); rdMarkTabRead("status"); }
+      else if (n.target.tab === "gen"){
+        var tab = q("#tabGen");
+        if (tab && tab.click) tab.click();
+        if (n.target.code && typeof inp !== "undefined" && inp){
+          inp.value = n.target.code;
+          if (typeof select === "function") select(n.target.code);
+        }
       }
     });
   });
@@ -1359,9 +1463,8 @@ q("#rdNotifBtn").addEventListener("click", function(e){
   if (opening){
     renderNotifPanel();
     panel.style.display = "";
-    /* opening the list marks ALL read and zeroes the badge at once */
-    try { localStorage.setItem(RD_LS_KEY, JSON.stringify(D.notifications.map(function(n){ return n.id; }))); } catch(err){}
-    renderNotifBadge();
+    /* opening the central list marks ALL read and clears every badge */
+    rdMarkAllRead();
     q("#rdNotifStatus").textContent = "No unread messages";
   } else {
     panel.style.display = "none";
@@ -1371,12 +1474,272 @@ document.addEventListener("click", function(e){
   var panel = q("#rdNotifPanel");
   if (panel.style.display !== "none" && !panel.contains(e.target)) panel.style.display = "none";
 });
+window.RadarUI = { rdShow: rdShow, rdMarkTabRead: rdMarkTabRead,
+                   rdMarkAllRead: rdMarkAllRead, rdUnread: rdUnread,
+                   renderNotifBadge: renderNotifBadge };
 
 /* ---------- init ---------- */
 renderDigest();
 renderSheet();
 renderCmpBar();
 renderNotifBadge();
+})();
+</script>
+<script>
+/* ================= Unit Status / Reserved units / WhatsApp =================
+   Data: assets/units-status.js -> window.UNITS_STATUS = {reserved:[...], updated}
+   Final design (Ahmed, 2026-12-11): separate "Unit Status" tab showing
+   reserved units only, 3 fields (Unit Code - Price - Project), no sold or
+   added marks, no reservation-time counting displayed. A unit removed from
+   the official sheet is Reserved and proposal generation is blocked; after
+   20 days it disappears from the tab (generation stays blocked); if it
+   returns to the sheet the sync removes it here and it reopens.
+   WhatsApp button beside Download: mobile shares the PDF file directly,
+   desktop opens a WhatsApp chat with a ready English message.
+   Additive overlay only: generator/Best Unit/admin logic untouched
+   (select/generate wrapped). */
+(function(){
+"use strict";
+var RS = window.UNITS_STATUS || { reserved: [], updated: null };
+var HOLD_DAYS = 20;
+
+function q(s){ return document.querySelector(s); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function normCode(s){ return String(s || "").toUpperCase().replace(/[\s_]+/g, "-").replace(/-+/g, "-").trim(); }
+function money(n){ return n == null ? "—" : "EGP " + Math.round(n).toLocaleString("en-US"); }
+
+function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function ageDays(entry, now){
+  var r = new Date(entry.reservedDate);
+  if (isNaN(r.getTime())) return 0;
+  return Math.floor((startOfDay(now || new Date()) - startOfDay(r)) / 86400000);
+}
+/* Visible in the Unit Status tab only while Reserved (first 20 days);
+   afterwards the unit is simply not there. No status marks are shown. */
+function isVisible(entry, now){
+  return entry.status !== "sold" && ageDays(entry, now) < HOLD_DAYS;
+}
+function visibleEntries(now){
+  return (RS.reserved || []).filter(function(e){ return isVisible(e, now); })
+    .sort(function(a, b){
+      return String(b.reservedDate).localeCompare(String(a.reservedDate))
+        || String(a.code).localeCompare(String(b.code));
+    });
+}
+function findEntry(code){
+  var c = normCode(code);
+  if (!c) return null;
+  var list = RS.reserved || [];
+  for (var i = 0; i < list.length; i++)
+    if (normCode(list[i].code) === c) return list[i];
+  return null;
+}
+
+/* ---------- Unit Status tab: Unit Code - Price - Project only ---------- */
+function renderUnitStatus(){
+  var table = q("#rdUnitStatusTable"), empty = q("#rdUnitStatusEmpty");
+  if (!table) return;
+  var list = visibleEntries();
+  if (!list.length){
+    table.innerHTML = "";
+    table.style.display = "none";
+    if (empty) empty.style.display = "";
+    return;
+  }
+  table.style.display = "";
+  if (empty) empty.style.display = "none";
+  table.innerHTML = "<tr><th>Unit Code</th><th>Price</th><th>Project</th></tr>"
+    + list.map(function(e){
+        return '<tr><td class="rd-uscode">' + esc(e.code) + "</td>"
+          + "<td>" + esc(money(e.price)) + "</td>"
+          + "<td>" + esc(e.project || "—") + "</td></tr>";
+      }).join("");
+}
+
+/* ---------- Reserved lookup: "Reserved" beside the code, blocked ---------- */
+function applyBlock(entry){
+  try { current = null; currentCode = entry.code; } catch (err) {}
+  if (typeof genBtn !== "undefined" && genBtn) genBtn.disabled = true;
+  var box = q("#unitinfo"), grid = q("#ugrid");
+  if (box && grid){
+    var cells = [
+      ["Code", esc(entry.code) + '<span class="rs-reserved">Reserved</span>'],
+      ["Project", esc(entry.project || "—")],
+      ["Price", esc(money(entry.price))]
+    ];
+    grid.innerHTML = cells.map(function(c){
+      return '<div class="cell"><div class="k">' + esc(c[0]) + '</div><div class="v">'
+        + c[1] + "</div></div>";
+    }).join("");
+    box.style.display = "block";
+  }
+  var w = q("#warn");
+  if (w){
+    w.textContent = "⚠️ This unit is Reserved — proposal generation is blocked.";
+    w.style.direction = "";
+    w.style.textAlign = "";
+    w.style.display = "block";
+  }
+  var err = q("#err");
+  if (err) err.style.display = "none";
+  var done = q("#done");
+  if (done) done.style.display = "none";
+}
+function enteredEntry(){
+  if (typeof inp === "undefined" || !inp) return null;
+  return findEntry(inp.value);
+}
+
+/* Wrap select/generate (function declarations from the generator script;
+   internal callers resolve the global binding at call time). */
+if (typeof select === "function"){
+  var origSelect = select;
+  select = function(code){
+    var entry = code ? findEntry(code) : enteredEntry();
+    if (entry){ applyBlock(entry); return; }
+    return origSelect(code);
+  };
+}
+var lastOffer = null;
+function snapshotOffer(){
+  var dl = q("#dl"), done = q("#done");
+  if (!dl || !done || done.style.display === "none") return;
+  var code = (typeof currentCode !== "undefined" && currentCode)
+    || (typeof inp !== "undefined" && inp ? normCode(inp.value) : "");
+  var u = (typeof current !== "undefined") ? current : null;
+  var proj = (typeof PROJECT !== "undefined") ? PROJECT : "";
+  lastOffer = {
+    code: code,
+    project: proj === "monark" ? "Monark" : "NAJM",
+    price: u ? u.price : null,
+    area: u ? u.total : null,
+    type: u ? u.type : null,
+    beds: u ? u.beds : null,
+    delivery: proj === "monark" && u ? (u.twoYear ? "2 Years" : "4 Years") : "4 Years",
+    fname: dl.getAttribute ? (dl.getAttribute("download") || "Proposal.pdf") : "Proposal.pdf",
+    plans: paymentSummary(proj, u)
+  };
+}
+function paymentSummary(proj, u){
+  if (!u || typeof calcSystem !== "function") return [];
+  try {
+    var R = calcSystem(proj, u);
+    return R.plans.map(function(p){
+      var rows = p.rows.map(function(r){
+        return r.label + " " + money(r.value);
+      }).join(", ");
+      return p.title + ": " + rows;
+    });
+  } catch (e) { return []; }
+}
+if (typeof generate === "function"){
+  var origGenerate = generate;
+  generate = function(){
+    var entry = enteredEntry()
+      || (typeof currentCode !== "undefined" ? findEntry(currentCode) : null);
+    if (entry){ applyBlock(entry); return; }
+    var result = origGenerate();
+    if (result && typeof result.then === "function")
+      return result.then(function(){ snapshotOffer(); });
+    snapshotOffer();
+    return result;
+  };
+}
+/* Re-apply after the generator's own input handler has run (either order). */
+if (typeof inp !== "undefined" && inp && inp.addEventListener){
+  inp.addEventListener("input", function(){
+    setTimeout(function(){
+      var entry = enteredEntry();
+      if (entry) applyBlock(entry);
+    }, 0);
+  });
+}
+
+/* Hide reserved units from Best Unit cards if still in embedded data. */
+function sweepBest(){
+  var grid = q("#bestGrid");
+  if (!grid || !grid.querySelectorAll) return;
+  Array.prototype.forEach.call(grid.querySelectorAll(".bcard"), function(card){
+    var codeEl = card.querySelector ? card.querySelector(".code") : null;
+    var code = codeEl ? codeEl.textContent : "";
+    if (code && findEntry(code)) card.style.display = "none";
+  });
+}
+if (typeof MutationObserver !== "undefined"){
+  var bestGrid = q("#bestGrid");
+  if (bestGrid) new MutationObserver(sweepBest).observe(bestGrid, { childList: true });
+}
+
+/* ---------- WhatsApp button beside Download ---------- */
+var WA_ICON = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5.1 2.4 7.2L4 29l7.1-2.3c1.5.8 3.2 1.2 4.9 1.2 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.8c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.7 0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.8 8.5-8.4 8.5zm4.6-6.3c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-3.4-4-3.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9 1.1 2.1 2.4 3.4 4.1 4.5 1.6 1 2.3 1.1 3.1 1 .5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>';
+function whatsappMessage(offer){
+  var o = offer || lastOffer || {};
+  var lines = [o.project + " — Unit " + o.code];
+  if (o.type) lines.push("Type: " + o.type + (o.beds ? " (" + o.beds + ")" : ""));
+  if (o.area != null) lines.push("Area: " + o.area + " Meter");
+  if (o.price != null) lines.push("Price: " + money(o.price));
+  if (o.delivery) lines.push("Delivery: " + o.delivery);
+  if (o.plans && o.plans.length){
+    lines.push("Payment systems:");
+    o.plans.forEach(function(p){ lines.push("• " + p); });
+  }
+  lines.push("Proposal PDF attached.");
+  return lines.join("\n");
+}
+function openWhatsAppChat(message){
+  var url = "https://wa.me/?text=" + encodeURIComponent(message);
+  if (typeof window !== "undefined" && window.open) window.open(url, "_blank");
+  return url;
+}
+function shareViaWhatsApp(){
+  if (!lastOffer) snapshotOffer();
+  var message = whatsappMessage(lastOffer);
+  var dl = q("#dl");
+  var href = dl ? dl.href : "";
+  var fname = (lastOffer && lastOffer.fname) || "Proposal.pdf";
+  /* Mobile: share the PDF file itself (share sheet -> WhatsApp contact). */
+  if (href && typeof fetch === "function" && typeof navigator !== "undefined"
+      && navigator.share && typeof File !== "undefined"){
+    return fetch(href).then(function(r){ return r.blob(); }).then(function(blob){
+      var file = new File([blob], fname, { type: "application/pdf" });
+      if (navigator.canShare && !navigator.canShare({ files: [file] }))
+        throw new Error("file share unsupported");
+      return navigator.share({ files: [file], title: fname, text: message });
+    }).catch(function(err){
+      if (err && err.name === "AbortError") return; /* user cancelled */
+      openWhatsAppChat(message); /* desktop / unsupported: chat + manual attach */
+    });
+  }
+  openWhatsAppChat(message);
+  return Promise.resolve();
+}
+function injectWhatsAppButton(){
+  var done = q("#done"), dl = q("#dl");
+  if (!done || !dl || q("#waBtn")) return null;
+  var btn = document.createElement("button");
+  btn.id = "waBtn";
+  btn.type = "button";
+  btn.className = "rs-wabtn";
+  btn.innerHTML = WA_ICON + "<span>WhatsApp</span>";
+  btn.addEventListener("click", function(){ shareViaWhatsApp(); });
+  if (dl.parentNode && dl.parentNode.insertBefore)
+    dl.parentNode.insertBefore(btn, dl.nextSibling);
+  else if (done.appendChild) done.appendChild(btn);
+  return btn;
+}
+
+renderUnitStatus();
+sweepBest();
+injectWhatsAppButton();
+window.UnitsStatusUI = { findEntry: findEntry, isVisible: isVisible,
+                         visibleEntries: visibleEntries,
+                         renderUnitStatus: renderUnitStatus,
+                         applyBlock: applyBlock, HOLD_DAYS: HOLD_DAYS,
+                         whatsappMessage: whatsappMessage,
+                         shareViaWhatsApp: shareViaWhatsApp,
+                         snapshotOffer: snapshotOffer,
+                         getLastOffer: function(){ return lastOffer; } };
 })();
 </script>
 </body>
