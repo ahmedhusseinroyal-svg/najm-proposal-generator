@@ -1758,8 +1758,8 @@ function renderUnitStatus(){
   if (!table) return;
   var list = visibleEntries();
   if (!list.length){
-    table.innerHTML = "";
-    table.style.display = "none";
+    table.style.display = "";
+    table.innerHTML = "<tr><th>Unit Code</th><th>Price</th><th>Project</th></tr>";
     if (empty) empty.style.display = "";
     return;
   }
