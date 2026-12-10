@@ -168,6 +168,100 @@
   .bcard .ppm{font-size:17px; font-weight:800; color:var(--gold); margin-top:6px; direction:ltr; text-align:left;}
   .bestdate{text-align:center; color:var(--muted); font-size:14px; margin-bottom:14px;}
   @media (max-width:560px){ .projects{grid-template-columns:1fr 1fr 1fr; gap:8px;} .proj .nm{font-size:15px;} .searchrow{flex-direction:column;} .logo{font-size:42px;} }
+
+  /* ================= Real Estate Radar / Comparison / Notifications ================= */
+  .rd-newbadge{display:inline-block; background:var(--gold); color:#231a04; font-size:10px; font-weight:800;
+    border-radius:99px; padding:1px 7px; margin-left:6px; vertical-align:2px; letter-spacing:.5px;}
+  .rd-notifbar{display:flex; justify-content:flex-end; margin:14px 0 0; position:relative;}
+  .rd-notifbtn{position:relative; border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink);
+    padding:8px 16px; border-radius:99px; font-size:14px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .rd-badge{position:absolute; top:-7px; right:-7px; min-width:20px; height:20px; border-radius:99px;
+    background:#d63a2f; color:#fff; font-size:12px; font-weight:800; line-height:20px; text-align:center; padding:0 5px;}
+  .rd-notifpanel{position:absolute; top:calc(100% + 8px); right:0; width:min(420px,92vw); z-index:60;
+    background:#101f4d; border:1px solid var(--line); border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.55);
+    padding:16px; text-align:left;}
+  .rd-notifpanel h3{font-size:16px; margin-bottom:2px;}
+  .rd-notifstatus{color:var(--muted); font-size:12.5px; margin-bottom:10px;}
+  .rd-notifitem{border-top:1px solid var(--line); padding:11px 2px; cursor:pointer;}
+  .rd-notifitem:hover{background:rgba(255,255,255,.04);}
+  .rd-notifitem .nt{font-weight:700; font-size:14.5px; line-height:1.5;}
+  .rd-notifitem .nb{color:var(--muted); font-size:13.5px; line-height:1.6; margin-top:2px;}
+  .rd-notifitem .nd{color:var(--gold); font-size:12px; margin-top:5px; font-weight:700;}
+  .rd-card{border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.04);
+    padding:18px; margin-top:16px; text-align:left;}
+  .rd-h2{font-size:20px; font-weight:800; margin-top:22px; text-align:left;}
+  .rd-intro{color:var(--muted); font-size:14px; margin-top:8px; line-height:1.7; text-align:right;}
+  .rd-digest{direction:rtl; text-align:right;}
+  .rd-digest .rd-date{font-size:17px; font-weight:800; color:var(--gold); margin-bottom:12px;}
+  .rd-ditem{border-top:1px solid var(--line); padding:13px 0;}
+  .rd-ditem:first-of-type{border-top:none; padding-top:2px;}
+  .rd-ditem .ds{color:var(--gold); font-weight:800; font-size:13px;}
+  .rd-ditem .dt{font-weight:700; font-size:16px; line-height:1.6; margin-top:2px;}
+  .rd-ditem .db{color:var(--muted); font-size:14px; line-height:1.8; margin-top:4px;}
+  .rd-ditem a{color:#9fc2ff; font-size:13px; word-break:break-all;}
+  .rd-coverage{border-top:1px dashed var(--line); margin-top:12px; padding-top:11px;
+    color:var(--muted); font-size:13px; line-height:1.8;}
+  .rd-filters{display:flex; gap:8px; flex-wrap:wrap; margin:16px 0 10px;}
+  .rd-filters button{border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--ink);
+    padding:8px 16px; border-radius:99px; font-size:13.5px; font-weight:700; cursor:pointer; font-family:inherit;}
+  .rd-filters button.on{background:var(--gold); border-color:transparent; color:#231a04;}
+  .rd-search{width:100%; padding:11px 14px; border-radius:12px; border:1px solid var(--line);
+    background:rgba(255,255,255,.06); color:var(--ink); font-size:14.5px; font-family:inherit; outline:none;}
+  .rd-count{color:var(--muted); font-size:13.5px; margin:10px 0;}
+  .rd-count b{color:var(--gold);}
+  .rd-tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.03);}
+  table.rd-sheet{border-collapse:collapse; width:100%; min-width:1180px; font-size:13px;}
+  table.rd-sheet th{color:var(--gold); text-align:left; padding:11px 10px; border-bottom:1px solid var(--line);
+    font-size:12px; letter-spacing:.4px; white-space:nowrap; background:rgba(255,255,255,.04);}
+  table.rd-sheet td{padding:10px; border-bottom:1px solid rgba(255,255,255,.07); vertical-align:top; line-height:1.45;}
+  table.rd-sheet tr:hover td{background:rgba(255,255,255,.03);}
+  .rd-pname{color:#fff; font-weight:800; text-decoration:none; cursor:pointer;}
+  .rd-pname:hover{text-decoration:underline;}
+  .rd-pinlink{cursor:pointer; text-decoration:none; margin-left:5px; font-size:14px;}
+  .rd-src{color:var(--muted); font-size:12px; white-space:nowrap;}
+  .rd-cmpbar{position:sticky; bottom:14px; z-index:50; display:none; align-items:center; gap:12px;
+    background:#101f4d; border:1px solid var(--gold); border-radius:14px; padding:12px 16px; margin-top:14px;
+    box-shadow:0 18px 44px rgba(0,0,0,.5); font-size:14px;}
+  .rd-cmpbar.show{display:flex;}
+  .rd-btn{border:none; background:var(--gold); color:#231a04; font-weight:800; font-size:14px;
+    padding:9px 20px; border-radius:99px; cursor:pointer; font-family:inherit;}
+  .rd-btn.ghost{background:transparent; border:1px solid var(--line); color:var(--ink);}
+  .rd-back{color:var(--gold); font-weight:700; cursor:pointer; font-size:14px; display:inline-block; margin:16px 0 4px;}
+  .rd-detail h3{font-size:22px; font-weight:800;}
+  .rd-detail .rd-dev{color:var(--muted); margin-top:3px; font-size:14px;}
+  .rd-secttl{color:var(--gold); font-weight:800; font-size:14px; letter-spacing:.5px; margin:20px 0 8px;}
+  .rd-brief{color:var(--ink); font-size:14.5px; line-height:1.7;}
+  table.rd-units{border-collapse:collapse; width:100%; font-size:13.5px;}
+  table.rd-units th{color:var(--gold); text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:12px;}
+  table.rd-units td{padding:8px 10px; border-bottom:1px solid rgba(255,255,255,.07); line-height:1.45;}
+  .rd-kv{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px;}
+  .rd-kv .cell{border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:rgba(255,255,255,.03);}
+  .rd-kv .k{color:var(--gold); font-size:11.5px; font-weight:800; letter-spacing:.5px;}
+  .rd-kv .v{font-size:15px; font-weight:700; margin-top:3px; line-height:1.4;}
+  .rd-notes{color:var(--muted); font-size:13.5px; line-height:1.7;}
+  .rd-notes li{margin:4px 0 4px 18px;}
+  .rd-mapwrap{position:relative; overflow:hidden; border-radius:14px; border:1px solid var(--line);
+    background:#e9ebf2; cursor:zoom-in;}
+  .rd-mapwrap.zoomed{cursor:zoom-out;}
+  .rd-mapinner{position:relative; transition:transform .45s ease;}
+  .rd-mapinner img{display:block; width:100%; height:auto;}
+  .rd-mappin{position:absolute; transform:translate(-18%,-98%); font-size:20px; line-height:1;
+    pointer-events:none; filter:drop-shadow(0 2px 3px rgba(0,0,0,.45));}
+  .rd-pinlabel{position:absolute; transform:translate(-50%,-100%); margin-top:-24px; background:#101f4d; color:#fff;
+    font-size:12px; font-weight:800; padding:2px 9px; border-radius:99px; white-space:nowrap; pointer-events:none;
+    border:1px solid var(--gold);}
+  .rd-maphint{color:var(--muted); font-size:12.5px; margin-top:7px;}
+  .rd-cmpsect{border:1px solid var(--line); border-radius:14px; margin-top:12px; overflow:hidden;}
+  .rd-cmpsect .fh{color:var(--gold); font-weight:800; font-size:13px; letter-spacing:.5px;
+    padding:10px 14px 4px;}
+  .rd-cmprow{display:flex; justify-content:space-between; align-items:center; gap:14px;
+    padding:8px 14px; border-top:1px solid rgba(255,255,255,.06); font-size:14px;}
+  .rd-cmprow .pn{color:var(--muted); font-weight:700;}
+  .rd-cmprow .pv{font-weight:700; text-align:right; line-height:1.4;}
+  .rd-cmprow.best{background:rgba(232,179,75,.12); box-shadow:inset 0 0 0 1px var(--gold);}
+  .rd-bestbadge{display:inline-block; background:var(--gold); color:#231a04; font-size:11px; font-weight:800;
+    border-radius:99px; padding:1px 8px; margin-left:8px; vertical-align:1px;}
+
 </style>
 </head>
 <body>
@@ -182,9 +276,20 @@
     <div class="sub" id="projSub">Type a unit code — the full official proposal PDF is generated in seconds</div>
   </header>
 
+    <div class="rd-notifbar">
+    <button class="rd-notifbtn" id="rdNotifBtn" type="button">🔔 Notifications<span class="rd-badge" id="rdNotifBadge" style="display:none">0</span></button>
+    <div class="rd-notifpanel" id="rdNotifPanel" style="display:none">
+      <h3>Notifications</h3>
+      <div class="rd-notifstatus" id="rdNotifStatus">No unread messages</div>
+      <div id="rdNotifList"></div>
+    </div>
+  </div>
+
   <div class="tabs">
     <button id="tabGen" class="on">Creation Proposal</button>
     <button id="tabBest">Best Unit of the Day</button>
+    <button id="tabRadar">Real Estate Radar<span class="rd-newbadge">NEW</span></button>
+    <button id="tabComp">Real Estate Comparison<span class="rd-newbadge">NEW</span></button>
     <button id="tabSet">Payment Systems 🔒</button>
   </div>
 
@@ -254,6 +359,33 @@
       <div class="btnrow"><button class="btn" id="pinGo">Unlock Settings</button></div>
       <div class="err" id="pinErr">Wrong PIN — access denied.</div>
     </div>
+  </div>
+
+    <div id="viewRadar" style="display:none">
+    <div class="rd-h2">Real Estate Radar</div>
+    <div class="rd-card rd-digest" id="rdDigest"></div>
+  </div>
+
+  <div id="viewComp" style="display:none">
+    <div id="rdSheetView">
+      <div class="rd-h2">Project Comparison — Full Sheet</div>
+      <div class="rd-intro" dir="rtl" lang="ar">علّم على خانة Compare لحد 4 مشروعات عشان يطلعوا جنب بعض</div>
+      <div class="rd-filters" id="rdFilters">
+        <button type="button" data-area="all" class="on">All Areas</button>
+        <button type="button" data-area="Mostakbal City">Mostakbal City</button>
+        <button type="button" data-area="Sixth Settlement">Sixth Settlement</button>
+      </div>
+      <input class="rd-search" id="rdSearch" type="text" placeholder="Search project or developer..." autocomplete="off" spellcheck="false">
+      <div class="rd-count" id="rdCount"></div>
+      <div class="rd-tablewrap"><table class="rd-sheet" id="rdSheet"></table></div>
+      <div class="rd-cmpbar" id="rdCmpBar">
+        <span id="rdCmpInfo"></span>
+        <button class="rd-btn" id="rdCmpGo" type="button">Compare</button>
+        <button class="rd-btn ghost" id="rdCmpClear" type="button">Clear</button>
+      </div>
+    </div>
+    <div id="rdDetailView" style="display:none"></div>
+    <div id="rdCompareView" style="display:none"></div>
   </div>
 
   <footer>Royal Developments — Sales Team Tool • Runs entirely in your browser</footer>
@@ -1164,6 +1296,304 @@ function buildBest(){
     });
   });
 }
+</script>
+<script src="assets/radar-data.js"></script>
+<script>
+/* ================= Real Estate Radar / Comparison / Notifications ================= */
+(function(){
+"use strict";
+var D = window.RADAR_DATA || { digest: [], notifications: [], projects: [] };
+function q(s){ return document.querySelector(s); }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function money(n){ return n == null ? "—" : "EGP " + Math.round(n).toLocaleString("en-US"); }
+function num(n){ return n == null ? "—" : Math.round(n).toLocaleString("en-US"); }
+function byName(name){ for (var i=0;i<D.projects.length;i++) if (D.projects[i].name===name) return D.projects[i]; return null; }
+
+/* ---------- tab integration (additive: existing showView untouched) ---------- */
+var RD_VIEWS = ["viewRadar","viewComp"];
+var OLD_VIEWS = ["viewGen","viewBest","viewSet","viewPin"];
+var OLD_TABS = ["tabGen","tabBest","tabSet"];
+function rdShow(which){
+  RD_VIEWS.forEach(function(id){ var el=q("#"+id); if(el) el.style.display = (id===which) ? "" : "none"; });
+  q("#tabRadar").classList.toggle("on", which==="viewRadar");
+  q("#tabComp").classList.toggle("on", which==="viewComp");
+  if (which){
+    OLD_VIEWS.forEach(function(id){ var el=q("#"+id); if(el) el.style.display="none"; });
+    OLD_TABS.forEach(function(id){ var el=q("#"+id); if(el) el.classList.remove("on"); });
+  }
+}
+q("#tabRadar").addEventListener("click", function(){ rdShow("viewRadar"); });
+q("#tabComp").addEventListener("click", function(){ rdShow("viewComp"); });
+OLD_TABS.forEach(function(id){ var el=q("#"+id); if(el) el.addEventListener("click", function(){ rdShow(null); }); });
+
+/* ---------- daily digest ---------- */
+function renderDigest(){
+  var host = q("#rdDigest"); if(!host) return;
+  if (!D.digest.length){ host.innerHTML = '<div class="rd-date">لا يوجد موجز بعد</div>'; return; }
+  host.innerHTML = D.digest.map(function(day){
+    var items = (day.items||[]).map(function(it){
+      return '<div class="rd-ditem"><div class="ds">'+esc(it.source)+'</div>'
+        + '<div class="dt">'+esc(it.title)+'</div>'
+        + '<div class="db">'+esc(it.body)+'</div>'
+        + (it.url ? '<a href="'+esc(it.url)+'" target="_blank" rel="noopener">'+esc(it.url)+'</a>' : '')
+        + '</div>';
+    }).join("");
+    var cov = (day.coverage||[]).map(function(c){ return '<div>'+esc(c)+'</div>'; }).join("");
+    return '<div class="rd-date">'+esc(day.date)+'</div>' + items
+      + (cov ? '<div class="rd-coverage">'+cov+'</div>' : '');
+  }).join("");
+}
+
+/* ---------- comparison sheet ---------- */
+var rdArea = "all", rdQuery = "", rdSelected = [];
+function rdFiltered(){
+  return D.projects.filter(function(p){
+    if (rdArea !== "all" && p.destination !== rdArea) return false;
+    if (rdQuery){
+      var hay = (p.name + " " + p.developer).toLowerCase();
+      if (hay.indexOf(rdQuery) === -1) return false;
+    }
+    return true;
+  });
+}
+function renderSheet(){
+  var rows = rdFiltered();
+  q("#rdCount").innerHTML = "Showing <b>" + rows.length + "</b> of " + D.projects.length
+    + " projects · Select up to 4 to compare";
+  var head = "<tr><th>Compare</th><th>Project</th><th>Developer</th><th>Area (feddans)</th>"
+    + "<th>Starting Price</th><th>Price/m²</th><th>Finishing</th><th>Down</th><th>Installments</th>"
+    + "<th>Delivery</th><th>Maintenance</th><th>Cash Discount</th><th>Source/Date</th></tr>";
+  var body = rows.map(function(p){
+    var checked = rdSelected.indexOf(p.name) !== -1 ? " checked" : "";
+    return "<tr>"
+      + '<td><input type="checkbox" class="rd-cmpchk" data-name="'+esc(p.name)+'"'+checked+'></td>'
+      + '<td><a class="rd-pname" data-open="'+esc(p.name)+'">'+esc(p.name)+'</a>'
+      + '<a class="rd-pinlink" data-loc="'+esc(p.name)+'" title="Location">📌</a></td>'
+      + "<td>"+esc(p.developer)+"</td>"
+      + "<td>"+(p.area==null?"—":num(p.area))+(p.areaNote?' <span class="rd-src">'+esc(p.areaNote)+"</span>":"")+"</td>"
+      + "<td>"+money(p.start)+"</td>"
+      + "<td>"+num(p.ppm)+(p.ppmNote?' <span class="rd-src">'+esc(p.ppmNote)+"</span>":"")+"</td>"
+      + "<td>"+esc(p.finishing)+"</td>"
+      + "<td>"+esc(p.down)+"</td>"
+      + "<td>"+esc(p.inst)+"</td>"
+      + "<td>"+esc(p.delivery)+"</td>"
+      + "<td>"+esc(p.maintenance)+"</td>"
+      + "<td>"+esc(p.cash)+"</td>"
+      + '<td class="rd-src">'+esc(p.source)+"</td>"
+      + "</tr>";
+  }).join("");
+  q("#rdSheet").innerHTML = head + (body || '<tr><td colspan="13">No projects match.</td></tr>');
+  Array.prototype.forEach.call(q("#rdSheet").querySelectorAll(".rd-cmpchk"), function(chk){
+    chk.addEventListener("change", function(){
+      var name = chk.getAttribute("data-name");
+      if (chk.checked){
+        if (rdSelected.length >= 4){ chk.checked = false; return; }
+        rdSelected.push(name);
+      } else {
+        rdSelected = rdSelected.filter(function(n){ return n !== name; });
+      }
+      renderCmpBar();
+    });
+  });
+  Array.prototype.forEach.call(q("#rdSheet").querySelectorAll("[data-open]"), function(a){
+    a.addEventListener("click", function(){ openDetail(a.getAttribute("data-open"), false); });
+  });
+  Array.prototype.forEach.call(q("#rdSheet").querySelectorAll("[data-loc]"), function(a){
+    a.addEventListener("click", function(){ openDetail(a.getAttribute("data-loc"), true); });
+  });
+}
+function renderCmpBar(){
+  var bar = q("#rdCmpBar");
+  bar.classList.toggle("show", rdSelected.length > 0);
+  q("#rdCmpInfo").textContent = rdSelected.length + " selected: " + rdSelected.join(", ");
+  q("#rdCmpGo").disabled = rdSelected.length < 2;
+}
+q("#rdFilters").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-area]"); if(!btn) return;
+  rdArea = btn.getAttribute("data-area");
+  Array.prototype.forEach.call(q("#rdFilters").querySelectorAll("button"), function(b){
+    b.classList.toggle("on", b === btn);
+  });
+  renderSheet();
+});
+q("#rdSearch").addEventListener("input", function(e){
+  rdQuery = e.target.value.trim().toLowerCase(); renderSheet();
+});
+q("#rdCmpClear").addEventListener("click", function(){ rdSelected = []; renderSheet(); renderCmpBar(); });
+q("#rdCmpGo").addEventListener("click", function(){ if (rdSelected.length >= 2) renderCompare(); });
+
+function showCompPane(which){
+  q("#rdSheetView").style.display = which==="sheet" ? "" : "none";
+  q("#rdDetailView").style.display = which==="detail" ? "" : "none";
+  q("#rdCompareView").style.display = which==="compare" ? "" : "none";
+}
+
+/* ---------- project detail + location ---------- */
+function mapSrc(p){ return p.map === "sixth" ? "assets/sixth-settlement-map.jpg" : "assets/mostakbal-city-map.jpg"; }
+function openDetail(name, toLocation){
+  var p = byName(name); if(!p) return;
+  var facts = [
+    ["Destination", p.destination],
+    ["Area", p.area==null ? "—" : num(p.area)+" feddans"+(p.areaNote?" "+p.areaNote:"")],
+    ["Starting Price", money(p.start)],
+    ["Price/m²", num(p.ppm)+(p.ppmNote?" "+p.ppmNote:"")],
+    ["Finishing", p.finishing],
+    ["Down Payment", p.down],
+    ["Installments", p.inst],
+    ["Delivery", p.delivery],
+    ["Maintenance", p.maintenance],
+    ["Cash Discount", p.cash]
+  ];
+  if (p.construction) facts.push(["Construction", p.construction]);
+  var units = (p.units||[]).map(function(u){
+    return "<tr><td>"+esc(u.t)+"</td><td>"+esc(u.a)+"</td><td>"+money(u.p)+"</td><td>"+esc(u.pn||"")+"</td></tr>";
+  }).join("");
+  var notes = (p.notes||[]).map(function(n){ return "<li>"+esc(n)+"</li>"; }).join("");
+  q("#rdDetailView").innerHTML =
+    '<a class="rd-back" id="rdBackSheet">← Back to Sheet</a>'
+    + '<div class="rd-card rd-detail">'
+    + "<h3>"+esc(p.name)+"</h3>"
+    + '<div class="rd-dev">'+esc(p.developer)+" · "+esc(p.destination)+"</div>"
+    + '<div class="rd-secttl" id="rdLocAnchor">LOCATION</div>'
+    + '<div class="rd-mapwrap" id="rdMapWrap"><div class="rd-mapinner" id="rdMapInner">'
+    + '<img src="'+mapSrc(p)+'" alt="'+esc(p.destination)+' map">'
+    + '<span class="rd-pinlabel" style="left:'+p.pin.x+'%;top:'+p.pin.y+'%">'+esc(p.name)+'</span>'
+    + '<span class="rd-mappin" style="left:'+p.pin.x+'%;top:'+p.pin.y+'%">📌</span>'
+    + "</div></div>"
+    + '<div class="rd-maphint" id="rdMapHint">Tap map to zoom to pin</div>'
+    + (p.brief ? '<div class="rd-secttl">BRIEF</div><div class="rd-brief">'+esc(p.brief)+"</div>" : "")
+    + '<div class="rd-secttl">KEY FACTS</div><div class="rd-kv">'
+    + facts.map(function(f){ return '<div class="cell"><div class="k">'+esc(f[0].toUpperCase())+'</div><div class="v">'+esc(f[1])+"</div></div>"; }).join("")
+    + "</div>"
+    + (units ? '<div class="rd-secttl">UNIT TYPES — AREAS &amp; PRICES</div>'
+        + '<table class="rd-units"><tr><th>Type</th><th>Area</th><th>Price from</th><th>Note</th></tr>'+units+"</table>" : "")
+    + (p.payment ? '<div class="rd-secttl">PAYMENT SYSTEMS</div><div class="rd-brief">'+esc(p.payment)+"</div>" : "")
+    + (notes ? '<div class="rd-secttl">NOTES &amp; SOURCE CONFLICTS</div><ul class="rd-notes">'+notes+"</ul>" : "")
+    + '<div class="rd-secttl">SOURCE</div><div class="rd-notes">'+esc(p.source)+"</div>"
+    + "</div>";
+  showCompPane("detail");
+  q("#rdBackSheet").addEventListener("click", function(){ showCompPane("sheet"); });
+  var wrap = q("#rdMapWrap"), inner = q("#rdMapInner"), hint = q("#rdMapHint"), zoomed = false;
+  wrap.addEventListener("click", function(){
+    zoomed = !zoomed;
+    wrap.classList.toggle("zoomed", zoomed);
+    inner.style.transformOrigin = p.pin.x + "% " + p.pin.y + "%";
+    inner.style.transform = zoomed ? "scale(2.6)" : "";
+    hint.textContent = zoomed ? "Tap again for full map" : "Tap map to zoom to pin";
+  });
+  if (toLocation){
+    var anchor = q("#rdLocAnchor");
+    if (anchor) anchor.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ---------- side-by-side compare ---------- */
+function bestSet(projects, key){
+  var vals = projects.map(function(p){ return p[key]; }).filter(function(v){ return v != null; });
+  if (!vals.length) return {};
+  var best = vals.slice().sort()[0], out = {};
+  projects.forEach(function(p){ if (p[key] === best) out[p.name] = true; });
+  return out;
+}
+function renderCompare(){
+  var projects = rdSelected.map(byName).filter(Boolean);
+  var fields = [
+    ["Developer", function(p){ return p.developer; }, null],
+    ["Destination", function(p){ return p.destination; }, null],
+    ["Area (feddans)", function(p){ return p.area==null?"—":num(p.area)+(p.areaNote?" "+p.areaNote:""); }, null],
+    ["Starting Price", function(p){ return money(p.start); }, "start"],
+    ["Price/m²", function(p){ return num(p.ppm)+(p.ppmNote?" "+p.ppmNote:""); }, "ppm"],
+    ["Finishing", function(p){ return p.finishing; }, null],
+    ["Down Payment", function(p){ return p.down; }, "downPct"],
+    ["Installments", function(p){ return p.inst; }, null],
+    ["Delivery", function(p){ return p.delivery; }, "deliverySort"],
+    ["Maintenance", function(p){ return p.maintenance; }, null],
+    ["Cash Discount", function(p){ return p.cash; }, null],
+    ["Source/Date", function(p){ return p.source; }, null]
+  ];
+  var html = '<a class="rd-back" id="rdBackSheet2">← Back to Sheet</a>'
+    + '<div class="rd-h2">Compare — ' + projects.map(function(p){ return esc(p.name); }).join(" vs ") + "</div>"
+    + '<div class="rd-notes" style="margin-top:6px">Gold marker = best value in the row: lowest starting price, lowest price per m², lowest down payment, earliest delivery.</div>';
+  fields.forEach(function(f){
+    var best = f[2] ? bestSet(projects, f[2]) : {};
+    html += '<div class="rd-cmpsect"><div class="fh">'+esc(f[0])+"</div>"
+      + projects.map(function(p){
+          var isBest = !!best[p.name];
+          return '<div class="rd-cmprow'+(isBest?" best":"")+'"><span class="pn">'+esc(p.name)+'</span>'
+            + '<span class="pv">'+esc(f[1](p))+(isBest?'<span class="rd-bestbadge">◆ Best</span>':"")+"</span></div>";
+        }).join("")
+      + "</div>";
+  });
+  q("#rdCompareView").innerHTML = html;
+  showCompPane("compare");
+  q("#rdBackSheet2").addEventListener("click", function(){ showCompPane("sheet"); });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- notifications (per-device read state) ---------- */
+var RD_LS_KEY = "rdNotifReadV1";
+function rdReadIds(){
+  try { return JSON.parse(localStorage.getItem(RD_LS_KEY) || "[]"); } catch(e){ return []; }
+}
+function rdUnread(){ var read = rdReadIds();
+  return D.notifications.filter(function(n){ return read.indexOf(n.id) === -1; }); }
+function renderNotifBadge(){
+  var n = rdUnread().length, badge = q("#rdNotifBadge");
+  badge.textContent = n; badge.style.display = n > 0 ? "" : "none";
+}
+function renderNotifPanel(){
+  var unread = rdUnread().length;
+  q("#rdNotifStatus").textContent = unread === 0 ? "No unread messages"
+    : unread === 1 ? "1 unread message" : unread + " unread messages";
+  q("#rdNotifList").innerHTML = D.notifications.map(function(n){
+    return '<div class="rd-notifitem" data-nid="'+esc(n.id)+'" dir="rtl" lang="ar">'
+      + '<div class="nt">'+esc(n.title)+"</div>"
+      + '<div class="nb">'+esc(n.body)+"</div>"
+      + '<div class="nd">'+esc(n.date)+"</div></div>";
+  }).join("") || '<div class="rd-notifstatus">No notifications yet.</div>';
+  Array.prototype.forEach.call(q("#rdNotifList").querySelectorAll(".rd-notifitem"), function(item){
+    item.addEventListener("click", function(){
+      var n = null;
+      D.notifications.forEach(function(x){ if (x.id === item.getAttribute("data-nid")) n = x; });
+      q("#rdNotifPanel").style.display = "none";
+      if (!n || !n.target) return;
+      if (n.target.tab === "radar") rdShow("viewRadar");
+      else if (n.target.tab === "comp"){
+        rdShow("viewComp");
+        if (n.target.project) openDetail(n.target.project, false); else showCompPane("sheet");
+      }
+    });
+  });
+}
+q("#rdNotifBtn").addEventListener("click", function(e){
+  e.stopPropagation();
+  var panel = q("#rdNotifPanel");
+  var opening = panel.style.display === "none";
+  if (opening){
+    renderNotifPanel();
+    panel.style.display = "";
+    /* opening the list marks ALL read and zeroes the badge at once */
+    try { localStorage.setItem(RD_LS_KEY, JSON.stringify(D.notifications.map(function(n){ return n.id; }))); } catch(err){}
+    renderNotifBadge();
+    q("#rdNotifStatus").textContent = "No unread messages";
+  } else {
+    panel.style.display = "none";
+  }
+});
+document.addEventListener("click", function(e){
+  var panel = q("#rdNotifPanel");
+  if (panel.style.display !== "none" && !panel.contains(e.target)) panel.style.display = "none";
+});
+
+/* ---------- init ---------- */
+renderDigest();
+renderSheet();
+renderCmpBar();
+renderNotifBadge();
+})();
 </script>
 </body>
 </html>
