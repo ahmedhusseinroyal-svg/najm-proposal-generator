@@ -1494,7 +1494,7 @@ function openDetail(name, toLocation){
 function bestSet(projects, key){
   var vals = projects.map(function(p){ return p[key]; }).filter(function(v){ return v != null; });
   if (!vals.length) return {};
-  var best = vals.slice().sort()[0], out = {};
+  var best = vals.slice().sort(function(a,b){ return a<b?-1:(a>b?1:0); })[0], out = {};
   projects.forEach(function(p){ if (p[key] === best) out[p.name] = true; });
   return out;
 }
