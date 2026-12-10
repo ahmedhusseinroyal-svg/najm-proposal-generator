@@ -27,9 +27,10 @@ window.RADAR_DATA = {
  "notifications": [
   {
    "id": "2026-12-10-royal-correction",
-   "title": "تصحيح بيانات Royal — Monark وNajm",
-   "body": "خصم الكاش 50%، وأنظمة السداد فيها 10% مقدم وأقساط على 10 سنوات.",
-   "date": "الخميس 10 ديسمبر 2026",
+   "title": "Royal data correction — Monark and Najm",
+   "body": "Cash discount 50%; payment systems include 10% down with installments over 10 years.",
+   "date": "Thursday 10 December 2026",
+   "tab": "comp",
    "target": {
     "tab": "comp",
     "project": "Monark"
@@ -37,18 +38,20 @@ window.RADAR_DATA = {
   },
   {
    "id": "2026-12-10-daily-brief",
-   "title": "الموجز اليومي: استحواذات المطورين",
-   "body": "أرض من الحكومة أم الاستحواذ على شركات.. أي رهان أربح للمطورين في مصر؟ موجز النهاردة جاهز في Real Estate Radar.",
-   "date": "الخميس 10 ديسمبر 2026",
+   "title": "Daily brief: developer acquisitions",
+   "body": "Today's brief is ready in Real Estate Radar.",
+   "date": "Thursday 10 December 2026",
+   "tab": "radar",
    "target": {
     "tab": "radar"
    }
   },
   {
    "id": "2026-12-10-comparison-sheet",
-   "title": "شيت المقارنة الكامل",
-   "body": "اتضاف شيت مقارنة 58 مشروع (29 مستقبل سيتي + 29 التجمع السادس) في Real Estate Comparison، مع Compare وLocation لكل مشروع.",
-   "date": "الخميس 10 ديسمبر 2026",
+   "title": "Full comparison sheet",
+   "body": "58-project comparison sheet added in Real Estate Comparison (29 Mostakbal City + 29 Sixth Settlement), with Compare and Location for every project.",
+   "date": "Thursday 10 December 2026",
+   "tab": "comp",
    "target": {
     "tab": "comp"
    }
