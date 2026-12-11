@@ -11,11 +11,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Royal Command Center">
-<title>Royal Command Center</title>
+<meta name="apple-mobile-web-app-title" content="Hub System Sales">
+<title>Hub System Sales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!-- Identity posters preloaded: standing on a project tab previews its
+     glass identity from the poster instantly, with no video load. -->
+<link rel="preload" as="image" href="assets/najm-bg-poster.jpg">
+<link rel="preload" as="image" href="assets/monark-bg-poster.jpg">
+<link rel="preload" as="image" href="assets/capital-prime-bg-poster.jpg">
 <style>
 :root{
   --bg:#e8eef2;--bg-2:#dde6ec;--panel:#ffffff;--panel-3:#f4f7f9;
@@ -50,39 +55,35 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 ::selection{background:rgba(22,50,79,.18)}
 
-/* ---------- Time-of-day lighting: the greeting's ambience ----------
-   Morning = bright warm sunrise light, afternoon = clear neutral
-   daylight, evening = dim calm navy with the cards staying lit.
-   Three fixed light layers cross-fade slowly (2.2s) so the change
-   feels like light shifting, never a snap. The layer sits under
-   the project-identity backgrounds, so NAJM / Monark / Capital
-   Prime keep their own lighting untouched. Auto only: the phase
-   always follows the real clock. */
+/* ---------- Time-of-day lighting: Ahmed's agreed THREE steps,
+   no more — (1) morning: Good morning, lighting at its highest;
+   (2) midday: Good afternoon, the name changes and the lighting
+   drops a clear step; (3) end of day: Good evening, lighting
+   darkened to deep navy. The sun is a calm, solid circle — one
+   flat disc with a faint ring, no colour gradients washing the
+   page. Three fixed layers cross-fade (1.2s). The layer sits
+   under the project-identity backgrounds, so NAJM / Monark /
+   Capital Prime keep their own lighting untouched.
+   Auto only: the phase always follows the real clock.
+   IDENTICAL palette in both versions (Ahmed, 2026-12-11): these
+   exact shades are shared with Royal Winners — morning
+   #fbf0d7 brightest, afternoon #c9dcea a step dimmer, evening
+   #122f4d darkest. One system tied to the time: change one
+   version, change the other. */
 .daylight{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .daylight i{position:absolute;inset:0;opacity:0}
-body.day-anim .daylight i{transition:opacity 2.2s ease}
-body.day-morning .dl-morning,body.day-afternoon .dl-afternoon,body.day-evening .dl-evening{opacity:1}
-.dl-morning{background:
-  radial-gradient(640px 430px at 86% -6%,rgba(255,198,98,.55),rgba(255,198,98,0) 62%),
-  radial-gradient(920px 600px at 112% 32%,rgba(255,170,90,.26),transparent 60%),
-  radial-gradient(760px 560px at -12% 16%,rgba(255,216,152,.30),transparent 62%),
-  linear-gradient(180deg,rgba(255,228,180,.40),rgba(255,242,216,.12) 44%,rgba(255,255,255,0) 74%)}
-.dl-morning::before{content:"";position:absolute;right:9%;top:52px;width:74px;height:74px;border-radius:50%;
-  background:radial-gradient(circle,#fff7e0 0%,#ffd98a 52%,rgba(255,196,96,0) 72%);
-  box-shadow:0 0 90px 46px rgba(255,196,96,.45)}
-.dl-afternoon{background:
-  radial-gradient(720px 460px at 50% -14%,rgba(255,255,255,.80),transparent 62%),
-  radial-gradient(900px 560px at 94% 0%,rgba(150,195,235,.34),transparent 60%),
-  radial-gradient(760px 560px at -12% 22%,rgba(190,220,245,.28),transparent 62%),
-  linear-gradient(180deg,rgba(216,235,250,.46),rgba(255,255,255,.06) 56%,rgba(255,255,255,0) 80%)}
-.dl-afternoon::before{content:"";position:absolute;left:50%;top:34px;width:64px;height:64px;margin-left:-32px;border-radius:50%;
-  background:radial-gradient(circle,#ffffff 0%,#eaf4fd 54%,rgba(210,232,250,0) 74%);
-  box-shadow:0 0 80px 40px rgba(190,220,250,.5)}
-.dl-evening{background:
-  radial-gradient(540px 390px at 88% -4%,rgba(192,216,242,.30),transparent 60%),
-  radial-gradient(1020px 720px at 50% 118%,rgba(8,24,42,.55),transparent 66%),
-  linear-gradient(180deg,rgba(18,44,72,.54),rgba(13,34,58,.64) 55%,rgba(9,25,44,.74))}
-.dl-evening::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-image:
+body.day-anim .daylight i{transition:opacity 1.2s ease}
+body.day-morning .dl-morning,body.day-afternoon .dl-afternoon,body.day-night .dl-night{opacity:1}
+.dl-morning{background:#fbf0d7}
+.dl-morning::before{content:"";position:absolute;right:9%;top:54px;width:68px;height:68px;border-radius:50%;
+  background:#f5c04a;opacity:.92;
+  box-shadow:0 0 0 16px rgba(245,192,74,.16),0 0 0 34px rgba(245,192,74,.07)}
+.dl-afternoon{background:#c9dcea}
+.dl-afternoon::before{content:"";position:absolute;left:50%;top:34px;width:54px;height:54px;margin-left:-27px;border-radius:50%;
+  background:#f7d774;opacity:.9;
+  box-shadow:0 0 0 13px rgba(247,215,116,.18),0 0 0 27px rgba(247,215,116,.08)}
+.dl-night{background:#122f4d}
+.dl-night::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-image:
   radial-gradient(1.6px 1.6px at 12% 14%,rgba(255,255,255,.85),transparent 100%),
   radial-gradient(1.3px 1.3px at 24% 8%,rgba(255,255,255,.6),transparent 100%),
   radial-gradient(1.8px 1.8px at 38% 18%,rgba(255,255,255,.75),transparent 100%),
@@ -93,50 +94,71 @@ body.day-morning .dl-morning,body.day-afternoon .dl-afternoon,body.day-evening .
   radial-gradient(1.2px 1.2px at 6% 30%,rgba(255,255,255,.5),transparent 100%),
   radial-gradient(1.4px 1.4px at 45% 27%,rgba(255,255,255,.55),transparent 100%),
   radial-gradient(1.2px 1.2px at 84% 34%,rgba(255,255,255,.45),transparent 100%)}
-.dl-evening::after{content:"";position:absolute;right:10%;top:58px;width:52px;height:52px;border-radius:50%;
-  box-shadow:15px 7px 0 0 rgba(242,247,252,.92);transform:rotate(-26deg);opacity:.9}
-/* morning warms the greeting accents; afternoon stays neutral navy */
-body.day-morning .hero h1 em{color:#9a6a1f}
-body.day-morning .greet-date{color:#8a6a35}
-/* evening: dim navy room, light cards stay lit and readable */
-body.day-evening::before{color:rgba(255,255,255,.06)}
-body.day-evening .hero h1,body.day-evening .view-head h1{color:#f4f8fb}
-body.day-evening .hero h1 em{color:#e8d5a8}
-body.day-evening .greet-date{color:#b9cbdd}
-body.day-evening .greet-summary{color:#c9d8e6}
-body.day-evening .greet-summary strong{color:#fff}
-body.day-evening .view-head p{color:#b9cbdd}
-body.day-evening .view-head p strong{color:#fff}
-body.day-evening .smart-line{border-top-color:rgba(255,255,255,.20)}
-body.day-evening .smart-ar{color:#eef4f9}
-body.day-evening .smart-label{color:#e8d5a8;border-color:rgba(232,213,168,.55);background:rgba(16,42,67,.40)}
-body.day-evening .preview-pill{color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
-body.day-evening .preview-pill::before{background:#e8d5a8}
-body.day-evening .mobile-brand .brand-name{color:#f4f8fb}
-body.day-evening .mobile-brand .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);background:rgba(16,42,67,.40)}
-body.day-evening .card,body.day-evening .kpis,body.day-evening .orient-launcher,body.day-evening .society-tile{
+.dl-night::after{content:"";position:absolute;right:10%;top:56px;width:52px;height:52px;border-radius:50%;
+  box-shadow:13px 6px 0 0 rgba(242,247,252,.88);transform:rotate(-26deg);opacity:.85}
+/* phones: the calm circle sits in the clear top corner, clear of
+   the brand lockup text */
+@media (max-width:900px){
+  .dl-morning::before{right:20px;top:20px;width:46px;height:46px;
+    box-shadow:0 0 0 11px rgba(245,192,74,.16),0 0 0 22px rgba(245,192,74,.07)}
+  .dl-afternoon::before{left:auto;right:20px;top:20px;width:42px;height:42px;margin-left:0;
+    box-shadow:0 0 0 10px rgba(247,215,116,.18),0 0 0 20px rgba(247,215,116,.08)}
+  .dl-night::after{right:22px;top:22px;width:42px;height:42px}
+}
+/* morning / afternoon: accents and sidebar take the phase color */
+body.day-morning .hero h1 em{color:#9a5a14}
+body.day-morning .greet-date{color:#8a5510}
+body.day-morning .sidebar{background:rgba(255,248,232,.92)}
+body.day-afternoon .hero h1 em{color:#14507f}
+body.day-afternoon .greet-date{color:#123f63}
+body.day-afternoon .sidebar{background:rgba(232,240,247,.92)}
+body.day-morning .page-r{color:#9a5a14}
+body.day-afternoon .page-r{color:#14507f}
+/* evening: darkened navy room, light cards stay lit and readable */
+body.day-night::before{color:rgba(255,255,255,.06)}
+body.day-night .hero h1,body.day-night .view-head h1{color:#f4f8fb}
+body.day-night .hero h1 em{color:#e8d5a8}
+body.day-night .greet-date{color:#b9cbdd}
+body.day-night .greet-summary{color:#c9d8e6}
+body.day-night .greet-summary strong{color:#fff}
+body.day-night .view-head p{color:#b9cbdd}
+body.day-night .view-head p strong{color:#fff}
+body.day-night .smart-line{border-top-color:rgba(255,255,255,.20)}
+body.day-night .smart-ar{color:#eef4f9}
+body.day-night .smart-label{color:#e8d5a8;border-color:rgba(232,213,168,.55);background:rgba(16,42,67,.40)}
+body.day-night .preview-pill{color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
+body.day-night .preview-pill::before{background:#e8d5a8}
+body.day-night .notif-btn{color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
+body.day-night .notif-btn svg{color:#e8d5a8}
+body.day-night .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
+body.day-night .mobile-brand .brand-name{color:#f4f8fb}
+body.day-night .mobile-brand .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);background:rgba(16,42,67,.40)}
+body.day-night .card,body.day-night .kpis,body.day-night .orient-launcher,body.day-night .society-tile,body.day-night .app-tile{
   box-shadow:0 18px 44px rgba(4,16,30,.38)}
-body.day-evening .hero-portrait{box-shadow:0 22px 48px rgba(2,10,20,.5)}
-body.day-evening .bottom-nav{background:#0d2338;border-color:rgba(255,255,255,.28);
+body.day-night .hero-portrait{box-shadow:0 22px 48px rgba(2,10,20,.5)}
+body.day-night .bottom-nav{background:#0d2338;border-color:rgba(255,255,255,.28);
   box-shadow:0 16px 38px rgba(2,10,20,.6),0 2px 8px rgba(2,10,20,.4)}
-body.day-evening .bottom-nav button{color:#c9d8e6}
-body.day-evening .bottom-nav button.active{color:#102a43;background:#e8d5a8}
+body.day-night .bottom-nav button{color:#c9d8e6}
+body.day-night .bottom-nav button.active{color:#102a43;background:#e8d5a8}
 /* sidebar dims through a navy veil so it fades, not snaps */
 .sidebar::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
   background:linear-gradient(180deg,rgba(16,42,67,.90),rgba(9,25,44,.94))}
 body.day-anim .sidebar::after{transition:opacity 2.2s ease}
-body.day-evening .sidebar::after{opacity:1}
+body.day-night .sidebar::after{opacity:1}
 .sidebar>*{position:relative;z-index:1}
-body.day-evening .brand{border-bottom-color:rgba(255,255,255,.14)}
-body.day-evening .brand-name{color:#fff}
-body.day-evening .brand-sub{color:#b9cbdd}
-body.day-evening .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);
+body.day-night .brand{border-bottom-color:rgba(255,255,255,.14)}
+body.day-night .brand-name{color:#fff}
+body.day-night .brand-name .hub-word{color:#e8d5a8}
+body.day-night .brand-sub{color:#fff}
+body.day-night .brand-robot{color:#e8d5a8}
+body.day-night .brand-robot span{color:#102a43;background:#e8d5a8;border-color:#e8d5a8}
+body.day-night .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);
   background:linear-gradient(145deg,rgba(232,213,168,.22),rgba(232,213,168,.04))}
-body.day-evening .nav button{color:#c3d3e2}
-body.day-evening .nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
-body.day-evening .nav button.active{color:#fff;background:linear-gradient(90deg,rgba(232,213,168,.24),rgba(232,213,168,.05));
+body.day-night .nav button{color:#c3d3e2}
+body.day-night .nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+body.day-night .nav button.active{color:#fff;background:linear-gradient(90deg,rgba(232,213,168,.24),rgba(232,213,168,.05));
   box-shadow:inset 2px 0 0 #e8d5a8}
-body.day-evening .side-foot{color:#dbe7f2;border-color:rgba(255,255,255,.38)}
+body.day-night .side-foot{color:#dbe7f2;border-color:rgba(255,255,255,.38)}
 /* text and surfaces ease between phases once the page has loaded */
 body.day-anim .hero h1,body.day-anim .hero h1 em,body.day-anim .greet-date,
 body.day-anim .greet-summary,body.day-anim .greet-summary strong,
@@ -153,18 +175,40 @@ body.day-anim .card,body.day-anim .kpis{transition:box-shadow 1.6s ease}
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(221,230,236,.88));
   border-right:1px solid var(--line-soft);
 }
-.brand{display:flex;align-items:center;gap:13px;padding:2px 6px 22px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+/* Ahmed's brand lockup (2026-12-11): no small R in the corner —
+   the one Royal R is the large mark above the date, fixed at the
+   top of every tab. Here Royal Developments stands BOLD with the
+   slogan clear under it, then a small AI robot above the system
+   name Hub System Sales, set apart in Marcellus with a gold Hub
+   and a gold rule under it. */
+.brand{padding:2px 0 20px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.brand-lockup{display:flex;flex-direction:column;align-items:flex-start}
+.brand-company .brand-sub{margin-top:1px}
+.brand .brand-name{margin-top:7px}
+.brand-robot{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--navy-2)}
+.brand-robot svg{width:34px;height:34px;display:block}
+.brand-robot span{font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1;
+  color:#6e5216;border:1px solid rgba(185,151,91,.75);border-radius:999px;
+  padding:4px 7px 4px 8px;background:rgba(232,213,168,.35)}
 .monogram{
-  width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;
+  display:none;
+  width:46px;height:46px;flex:0 0 46px;place-items:center;
   font-family:"Marcellus",serif;font-size:27px;color:var(--navy-2);
   border:1px solid var(--line);border-radius:14px 14px 14px 4px;
   background:linear-gradient(145deg,rgba(22,50,79,.18),rgba(22,50,79,.03));
 }
-.brand-name{font-family:"Marcellus",serif;font-size:17px;line-height:1.25;letter-spacing:.02em}
-.brand-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
-.brand-slogan{font-family:"Marcellus",serif;font-style:italic;font-size:11.5px;line-height:1.5;color:#8a6a35;margin-top:5px}
-.mobile-brand .brand-slogan{font-size:10.5px;max-width:200px}
-body.day-evening .brand-slogan{color:#e8d5a8}
+.monogram svg{width:34px;height:33px;display:block}
+.brand-name{font-family:"Marcellus",serif;font-size:22px;line-height:1.2;letter-spacing:.01em;
+  color:var(--navy-2);white-space:nowrap;padding-bottom:9px;position:relative}
+.brand-name::after{content:"";position:absolute;left:1px;bottom:0;width:46px;height:3px;
+  border-radius:2px;background:#c49a3f}
+.brand-name .hub-word{color:#9a6b1f}
+.brand-sub{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--navy-2);white-space:nowrap;margin-top:3px}
+.brand-slogan{font-family:"Marcellus",serif;font-style:italic;font-size:13.5px;line-height:1.45;
+  color:#6e5216;margin-top:6px;max-width:196px}
+.mobile-brand .brand-slogan{font-size:12.5px;max-width:240px}
+body.day-night .brand-slogan{color:#e8d5a8}
 body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#e8d5a8}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{
@@ -201,7 +245,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#
 .notif-btn svg{width:19px;height:19px;color:var(--navy-2)}
 .notif-count{min-width:26px;height:26px;padding:0 7px;border-radius:999px;display:grid;place-items:center;background:var(--red);color:#fff;font-size:13px;font-weight:800}
 .notif-count.zero{background:rgba(16,42,67,.14);color:var(--muted)}
-/* notification badges on CRM / Facebook / WhatsApp icons:
+/* notification badges on Facebook / WhatsApp icons (not CRM):
    honest zero structure — muted 0 until a real count arrives,
    red only when the count is above zero */
 .nav-ico{position:relative;display:inline-flex;flex:0 0 auto}
@@ -218,14 +262,31 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#
 .bottom-nav .icon-badge{top:-6px;right:-10px}
 .account-icon{position:relative}
 .account-icon .icon-badge{top:-4px;right:-4px}
-.mobile-brand{display:none;align-items:center;gap:11px}
-.mobile-brand .monogram{width:40px;height:40px;flex-basis:40px;font-size:23px;border-radius:12px 12px 12px 4px}
-.mobile-brand .brand-name{font-size:16px}
+.mobile-brand{display:none;flex-direction:column;align-items:flex-start}
+.mobile-brand .brand-robot{margin-top:12px}
+.mobile-brand .brand-robot svg{width:30px;height:30px}
+.mobile-brand .brand-name{font-size:20px;margin-top:6px}
+/* Ahmed's Royal R, LARGE, above Friday / the date — he liked it
+   fixed at the top of every page and tab he enters, so it sits
+   in the main column above the views (present in all of them,
+   directly over the date on Overview), no frame or chip. Navy on
+   the light identity, champagne at night, white over the
+   NAJM / Monark / Capital Prime videos. The old second, small R
+   at the far top-left is removed (2026-12-11). */
+.page-r{width:72px;height:70px;margin:36px 0 0;color:var(--navy-2);
+  pointer-events:none;transition:color .6s ease}
+.page-r svg{width:100%;height:100%;display:block}
+body.day-night .page-r{color:#e8d5a8}
+body:is(.identity-najm,.identity-monark,.identity-capital) .page-r{
+  color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+@media (max-width:900px){
+  .page-r{width:56px;height:54px;margin-top:26px}
+}
 
 /* views */
 .view{display:none}
 .view.active{display:block}
-.hero{margin:42px 0 34px;display:flex;align-items:center;gap:38px}
+.hero{margin:20px 0 34px;display:flex;align-items:center;gap:38px}
 .hero-text{flex:1;min-width:0}
 /* Ahmed's portrait fills the empty space beside the greeting:
    name/title text cropped out of the poster, no caption */
@@ -237,7 +298,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#
 .hero h1{font-family:"Marcellus",serif;font-weight:400;margin:0;font-size:clamp(40px,5.6vw,62px);line-height:1.08}
 .hero h1 em{font-style:normal;color:var(--navy-2)}
 .hero-slogan{margin:14px 0 0;font-family:"Marcellus",serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:#8a6a35}
-body.day-evening .hero-slogan{color:#e8d5a8}
+body.day-night .hero-slogan{color:#e8d5a8}
 .greet-summary{margin:16px 0 0;font-size:17px;font-weight:600;color:var(--muted);line-height:1.55}
 .greet-summary strong{color:var(--ink);font-weight:800}
 .royal-website{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:12px 20px;border-radius:999px;
@@ -321,7 +382,7 @@ body.day-evening .hero-slogan{color:#e8d5a8}
 .view.active .win:nth-child(2) .win-ico{animation-delay:.40s}
 .view.active .win:nth-child(3) .win-ico{animation-delay:.52s}
 .kpi-num{font-variant-numeric:tabular-nums}
-.view-head{margin:30px 0 20px}
+.view-head{margin:20px 0 20px}
 .view-head h1{font-family:"Marcellus",serif;font-weight:400;margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.1}
 .view-head p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:15px}
 .view-head p strong{color:var(--ink)}
@@ -341,6 +402,52 @@ body.day-evening .hero-slogan{color:#e8d5a8}
 .action .a-ico{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(22,50,79,.28),rgba(22,50,79,.08));color:var(--navy-2)}
 .action .a-ico svg{width:20px;height:20px}
 .action small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+
+/* Tools + Outlook quick apps on Overview: Tools carries a small
+   combined picture of its four app logos; Outlook carries its own
+   notification badge (honest zero until a real count arrives) */
+.quick-apps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.app-tile{position:relative;display:flex;align-items:center;gap:16px;text-align:left;
+  padding:18px 20px;min-height:94px;border-radius:20px;border:1px solid var(--line-soft);
+  background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));
+  box-shadow:0 8px 24px rgba(16,42,67,.05);text-decoration:none;color:inherit;
+  font:inherit;cursor:pointer;transition:border-color .18s,transform .18s}
+.app-tile:hover{border-color:rgba(22,50,79,.5)}
+.app-tile:active{transform:scale(.99)}
+.app-tile-ico{position:relative;width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center}
+.app-tile-ico>svg{width:54px;height:54px;display:block}
+.tools-combo{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:62px;height:56px;
+  padding:5px;border-radius:16px;background:rgba(16,42,67,.06);border:1px solid var(--line-soft)}
+.tools-combo svg{width:100%;height:100%;display:block}
+.app-tile b{font-family:"Marcellus",serif;font-weight:400;font-size:24px;line-height:1.15;color:var(--navy-2);display:block}
+.app-tile small{color:var(--muted);font-size:13px;font-weight:700;line-height:1.4}
+.app-tile .app-open{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;border:1px solid var(--line-soft);color:var(--navy-2)}
+.app-tile .app-open svg{width:15px;height:15px}
+.app-tile .icon-badge{top:-3px;right:-3px;min-width:22px;height:22px;font-size:12px}
+.view.active .app-tile{animation:rise .55s cubic-bezier(.22,.61,.36,1) .44s both}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-app{display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 12px 18px;
+  border-radius:18px;border:1px solid var(--line-soft);background:#fff;text-decoration:none;
+  color:var(--navy-2);font-weight:800;font-size:15.5px;text-align:center;
+  transition:border-color .18s,transform .18s}
+.tool-app:hover{border-color:rgba(22,50,79,.5)}
+.tool-app:active{transform:scale(.98)}
+.tool-app svg{width:56px;height:56px;display:block}
+.tool-app small{color:var(--muted);font-size:12px;font-weight:700}
+.tool-app.wide{grid-column:1/-1;flex-direction:row;justify-content:center;padding:16px 12px}
+.tool-app.wide svg{width:44px;height:44px}
+@media (max-width:560px){
+  .quick-apps{gap:10px;margin-bottom:20px}
+  .app-tile{padding:14px 12px;gap:10px;min-height:86px;border-radius:18px}
+  .app-tile b{font-size:20px}
+  .app-tile small{font-size:11.5px}
+  .app-tile-ico{width:48px;height:48px;flex-basis:48px}
+  .app-tile-ico>svg{width:46px;height:46px}
+  .tools-combo{width:48px;height:48px;border-radius:14px}
+  .app-tile .app-open{display:none}
+}
+@media (prefers-reduced-motion:reduce){.app-tile,.tool-app{transition:none}.view.active .app-tile{animation:none}}
 
 /* cards */
 .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
@@ -914,6 +1021,7 @@ body.day-evening .hero-slogan{color:#e8d5a8}
 .map-soon{position:absolute;inset:0;display:none;place-items:center;background:var(--panel-3);z-index:8}
 .map-soon span{display:inline-flex;align-items:center;gap:11px;background:var(--navy-2);color:#fff;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:12px 22px;border-radius:999px}
 .map-soon span svg{width:22px;height:22px;flex:0 0 22px}
+.map-soon span img{width:16px;height:23px;object-fit:contain;flex:0 0 16px}
 .map-stage.coming{min-height:320px}
 .map-stage.coming .map-soon{display:grid}
 .map-stage.coming .plan-image-btn{display:none}
@@ -1077,7 +1185,7 @@ body.day-evening .hero-slogan{color:#e8d5a8}
 
 /* ---------- Working proposal result / search / best unit ---------- */
 .unit-search{position:relative}
-.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch}
+.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch}
 .unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:manipulation}
 .unit-search input{text-transform:uppercase}
 .unit-suggest button:last-child{border-bottom:0}
@@ -1116,11 +1224,53 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .pr-thumbs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid rgba(16,42,67,.14);background:#fff}
 @media (max-width:560px){.pr-thumbs{grid-template-columns:repeat(4,1fr)}}
 .best-unit-body{margin-top:6px}
-.best-unit-body .pr-head{display:flex;gap:14px;align-items:flex-start}
-.best-unit-body .pr-img{width:104px;height:86px;flex:0 0 104px;object-fit:cover;border-radius:14px;border:1px solid rgba(16,42,67,.12)}
+/* The unit-code suggestions drop down over the Best Unit card.
+   Both cards are glass (backdrop-filter) stacking contexts, so the
+   later Best Unit card painted over the open list; lifting the
+   proposal grid above it keeps every suggested unit visible. */
+#view-proposals .grid{position:relative;z-index:6}
+.best-unit-section{margin-top:14px;position:relative;z-index:1}
+.best-date{color:var(--muted);font-size:14px;font-weight:700;text-align:center;margin:-4px 0 16px}
+.best-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.best-category{border:1px solid rgba(16,42,67,.12);border-radius:16px;background:rgba(16,42,67,.035);overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s}
+.best-category:hover{border-color:rgba(22,50,79,.45)}
+.best-pick{display:flex;width:100%;gap:14px;align-items:center;text-align:left;padding:16px}
+.best-copy{flex:1;min-width:0}
+.best-cat,.best-code,.best-fig,.best-ppm{display:block}
+.best-cat{font-size:11.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#8a5a10;line-height:1.45}
+.best-code{font-size:21px;font-weight:900;color:var(--navy-2);line-height:1.15;margin:6px 0 4px;overflow-wrap:anywhere}
+.best-fig{font-size:13px;color:var(--muted);font-weight:700;line-height:1.65}
+.best-fig b{color:var(--ink)}
+.best-ppm{font-size:16px;font-weight:900;color:#8a5a10;margin-top:6px}
+.best-thumb{width:82px;height:108px;flex:0 0 82px;object-fit:contain;padding:4px;background:#fff;border:1px solid rgba(16,42,67,.12);border-radius:12px}
+/* Best Unit layout enlarge (Ahmed, 2026-12-11): standing on the
+   unit design lifts it and shows the magnifier; tapping it opens
+   the fullscreen layout viewer at original resolution. The copy
+   beside it still opens the unit in Creation Proposal. */
+.best-copy-btn{flex:1;min-width:0;text-align:left;padding:0}
+.best-thumb-btn{position:relative;flex:0 0 auto;padding:0;border-radius:12px;cursor:zoom-in;line-height:0}
+.best-thumb-btn .best-thumb{display:block;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.best-thumb-btn:hover .best-thumb,.best-thumb-btn:focus-visible .best-thumb{
+  transform:scale(1.07);border-color:rgba(22,50,79,.5);
+  box-shadow:0 14px 30px rgba(4,16,30,.35)}
+.best-zoom-badge{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(16,42,67,.88);color:#fff;
+  opacity:0;transform:scale(.8);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.best-zoom-badge svg{width:15px;height:15px}
+.best-thumb-btn:hover .best-zoom-badge,.best-thumb-btn:focus-visible .best-zoom-badge{opacity:1;transform:scale(1)}
+@media (hover:none){.best-zoom-badge{opacity:.92;transform:none}}
+@media (prefers-reduced-motion:reduce){.best-thumb-btn .best-thumb,.best-zoom-badge{transition:none}
+  .best-thumb-btn:hover .best-thumb,.best-thumb-btn:focus-visible .best-thumb{transform:none}}
+.best-actions{display:flex;gap:8px;padding:0 16px 16px}
+.best-actions .btn{flex:1;padding:11px 8px}
+.best-actions .btn.wa{flex:0 0 112px;width:auto}
+.best-note{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.6;margin:14px 0 0}
+body.identity-monark .best-cat,body.identity-monark .best-ppm{color:#0d6e52}
+@media (max-width:1020px){.best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.best-grid{grid-template-columns:1fr}.best-thumb{width:72px;height:96px;flex-basis:72px}}
 @media (max-width:560px){
-  .proposal-result .pr-head,.best-unit-body .pr-head{flex-direction:column}
-  .proposal-result .pr-img,.best-unit-body .pr-img{width:100%;height:180px;flex:none}
+  .proposal-result .pr-head{flex-direction:column}
+  .proposal-result .pr-img{width:100%;height:180px;flex:none}
   .pr-grid{grid-template-columns:1fr 1fr}
   .pr-actions{flex-direction:column}
   .pr-plans{font-size:12.5px}
@@ -1130,6 +1280,8 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .proposals-head{display:flex;align-items:center;gap:16px}
 .head-logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1d4066,#0c2442);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(16,42,67,.22);transition:background .6s ease}
 .head-logo svg{width:30px;height:30px}
+.head-logo img.logo-monark{width:32px;height:31px;object-fit:contain}
+.head-logo img.logo-capital{width:23px;height:32px;object-fit:contain}
 .head-logo .logo-monark{display:none;color:#fff}
 .head-logo .logo-capital{display:none;color:#e8d5a8}
 .head-logo .logo-najm{color:#f2d492}
@@ -1143,11 +1295,16 @@ body.identity-capital .head-logo .logo-najm{display:none}
 #pageProjectSeg button,#projectSeg button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 8px;min-height:58px}
 .seg .p-logo{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center}
 .seg .p-logo svg{width:21px;height:21px}
+.seg .p-logo.monark img{width:24px;height:23px;object-fit:contain}
+.seg .p-logo.capital img{width:17px;height:24px;object-fit:contain}
 .seg .p-logo.najm{background:linear-gradient(150deg,#1d4066,#0c2442);color:#f2d492}
 .seg .p-logo.monark{background:linear-gradient(150deg,#0d5c48,#041f19);color:#fff}
 .seg .p-logo.capital{background:linear-gradient(150deg,#343945,var(--capital-2));color:var(--champagne);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)}
 .seg .p-name{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
 .seg .p-name small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+.seg button{position:relative}
+.seg .p-badge{display:none}
+.seg .p-meta{display:block;font-size:11px;font-weight:700;color:var(--muted-2);line-height:1.35;margin-top:3px}
 .seg button[disabled]{cursor:not-allowed;opacity:.75}
 @media (max-width:560px){
   .seg{gap:7px}#pageProjectSeg button,#projectSeg button{flex-direction:column;gap:5px;padding:10px 4px;font-size:13px;text-align:center}
@@ -1171,13 +1328,13 @@ body.identity-capital .head-logo .logo-najm{display:none}
 body:is(.identity-najm,.identity-monark,.identity-capital) .identity-bg{opacity:1}
 .id-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
 .id-bg-najm{background:
-  radial-gradient(900px 520px at 88% -10%,rgba(64,110,168,.55),transparent 62%),
-  radial-gradient(760px 560px at -12% 108%,rgba(29,64,102,.65),transparent 60%),
-  linear-gradient(155deg,#16365c 0%,#0c2442 46%,#06172c 100%)}
+  radial-gradient(1100px 500px at 85% -10%,rgba(142,108,200,.35),transparent 60%),
+  radial-gradient(900px 600px at 5% 110%,rgba(232,179,75,.12),transparent 55%),
+  linear-gradient(160deg,#0a1e50 0%,#0d2563 45%,#081738 100%)}
 .id-bg-monark{background:
-  radial-gradient(900px 540px at 88% -10%,rgba(32,138,102,.50),transparent 62%),
-  radial-gradient(780px 580px at -12% 110%,rgba(13,92,72,.60),transparent 60%),
-  linear-gradient(155deg,#0d4a3a 0%,#083329 48%,#041f19 100%)}
+  radial-gradient(1100px 500px at 85% -10%,rgba(46,168,143,.30),transparent 60%),
+  radial-gradient(900px 600px at 5% 110%,rgba(197,166,101,.14),transparent 55%),
+  linear-gradient(160deg,#04302b 0%,#06544f 45%,#032723 100%)}
 .id-bg-capital{background:
   radial-gradient(900px 540px at 88% -10%,rgba(220,188,125,.34),transparent 62%),
   radial-gradient(780px 580px at -12% 110%,rgba(90,98,116,.55),transparent 60%),
@@ -1208,8 +1365,8 @@ body.identity-monark .id-video-monark{opacity:1}
   linear-gradient(100deg,rgba(18,20,26,.74) 0%,rgba(28,30,38,.48) 44%,rgba(38,36,30,.30) 100%),
   linear-gradient(180deg,rgba(18,20,26,.34),rgba(18,20,26,.05) 34%,rgba(24,22,18,.38))}
 .id-video-shade.monark{background:
-  linear-gradient(100deg,rgba(4,31,25,.74) 0%,rgba(7,48,38,.48) 44%,rgba(10,64,50,.30) 100%),
-  linear-gradient(180deg,rgba(4,31,25,.34),rgba(4,31,25,.05) 34%,rgba(4,31,25,.38))}
+  linear-gradient(100deg,rgba(3,32,26,.84) 0%,rgba(5,44,35,.68) 44%,rgba(8,56,44,.52) 100%),
+  linear-gradient(180deg,rgba(3,32,26,.46),rgba(3,32,26,.16) 34%,rgba(3,32,26,.52))}
 @media (prefers-reduced-motion:reduce){.id-video video{display:none}}
 /* Glass cards over the videos: slightly translucent with a soft
    blur, so the motion stays visible through and around them while
@@ -1223,6 +1380,38 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .map-card,
 body:is(.identity-najm,.identity-monark,.identity-capital) .filter-bar{
   background:rgba(255,255,255,.88);
   -webkit-backdrop-filter:blur(14px) saturate(1.12);backdrop-filter:blur(14px) saturate(1.12)}
+/* Inventory glass, lightened two-three steps (Ahmed, 2026-12-11):
+   the white behind the text was too heavy and hid the project
+   video. Inventory cards/filter/map now sit at roughly .58 white
+   with a softer blur — clearly more glassy than before, so the
+   NAJM / Monark video reads through them, but still a step
+   heavier than the Proposals glass (.07 white) so the dense
+   inventory text, unit rows and plan labels stay readable.
+   The inner strips and rows lighten with them, never staying
+   solid white inside a glass card. */
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-bar{
+  background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(247,250,252,.54));
+  border-color:rgba(255,255,255,.5);
+  -webkit-backdrop-filter:blur(10px) saturate(1.12);backdrop-filter:blur(10px) saturate(1.12)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .legend,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-hint{
+  background:rgba(255,255,255,.34)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .type-tabs{
+  background:rgba(255,255,255,.36)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tab:not(.active),
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .select-wrap select,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-clear,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-chip{
+  background:rgba(255,255,255,.44)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row.selected{
+  background:rgba(255,255,255,.66)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .project-switch{
+  background:rgba(255,255,255,.5)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar,
 body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill,
 body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn,
@@ -1269,6 +1458,7 @@ body.identity-capital .id-capital{opacity:1}
 .id-watermark{position:absolute;right:-110px;top:90px;width:460px;height:460px;
   opacity:0;transition:opacity .8s ease;color:#f2d492}
 .id-watermark svg{display:block;width:100%;height:100%}
+.id-watermark img{display:block;width:100%;height:100%;object-fit:contain}
 body.identity-najm .id-watermark.wm-najm{opacity:.08;animation:slow-spin 110s linear infinite}
 body.identity-monark .id-watermark.wm-monark{opacity:.07;color:#9fe3c0}
 body.identity-capital .id-watermark.wm-capital{opacity:.07;color:#e8d5a8}
@@ -1278,7 +1468,7 @@ body.identity-capital .id-watermark.wm-capital{opacity:.07;color:#e8d5a8}
 /* identity colors on the unchanged layout */
 .sidebar,.preview-pill,.notif-btn,.bottom-nav,.brand-name,.brand-sub,.monogram,.side-foot,
 .view-head h1,.view-head p,.project-switch button,.units-tag,.map-reset,.floor-tab,.type-tab,.btn,.toast,.zoom-overlay{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
-body.identity-najm,body.identity-monark{--id-accent:#eec97e;--id-muted:#b9cbdd}
+body.identity-najm{--id-accent:#8e6cc8;--id-muted:#a9b4d8}
 body.identity-monark{--id-accent:#dcbc7d;--id-muted:#b7d8c8}
 body.identity-capital{--id-accent:#e8d5a8;--id-muted:#c9cdd6}
 body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar{
@@ -1286,9 +1476,19 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar{
   border-right-color:rgba(255,255,255,.14)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .brand{border-bottom-color:rgba(255,255,255,.14)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .brand-name{color:#fff}
-body:is(.identity-najm,.identity-monark,.identity-capital) .brand-sub{color:var(--id-muted)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-name .hub-word{color:#e8d5a8}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-sub{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-robot{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-robot span{
+  color:#102a43;background:#e8d5a8;border-color:#e8d5a8}
+/* Ahmed's exact white Royal R, standing alone top-left with no
+   frame or chip, as in his reference screenshot */
 body:is(.identity-najm,.identity-monark,.identity-capital) .monogram{
-  color:var(--id-accent);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+  color:#fff;border-color:transparent;background:transparent;box-shadow:none}
+body:is(.identity-najm,.identity-monark,.identity-capital) .monogram svg{
+  width:42px;height:41px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+body:is(.identity-najm,.identity-monark,.identity-capital) .mobile-brand .monogram svg{
+  width:36px;height:35px}
 body:is(.identity-najm,.identity-monark,.identity-capital) .nav button{color:var(--id-muted)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .nav button.active{
@@ -1317,7 +1517,7 @@ body.identity-capital .bottom-nav button{color:#e3e6ec}
 body:is(.identity-najm,.identity-monark,.identity-capital) .bottom-nav button.active{
   color:#fff;background:rgba(255,255,255,.20);
   box-shadow:inset 0 0 0 1.5px var(--id-accent)}
-body.identity-najm .seg button.sel{color:#102a43;border-color:#d9b45f;background:rgba(238,201,126,.30)}
+body.identity-najm .seg button.sel{color:#fff;border-color:#8e6cc8;background:linear-gradient(180deg,rgba(142,108,200,.22),rgba(142,108,200,.05));box-shadow:0 0 0 1px #8e6cc8,0 12px 32px rgba(0,0,0,.35)}
 body.identity-monark .seg button.sel{color:#07392b;border-color:#2e9e72;background:rgba(46,158,114,.18)}
 body.identity-monark #pageCreateBtn:not([disabled]){background:linear-gradient(160deg,#0d5c48,#083329)}
 /* Capital Prime identity accents: graphite surfaces, champagne
@@ -1334,7 +1534,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .notif-count.zero{bac
 
 /* project accents inside Inventory / sheets / overlays: the white
    cards stay, their key controls take the project's colors */
-body.identity-najm .project-switch button.active{background:#102a43;color:#f2d492}
+body.identity-najm .project-switch button.active{background:rgba(142,108,200,.30);color:#fff;box-shadow:inset 0 0 0 1px #8e6cc8}
 body.identity-monark .project-switch button.active{background:#083329;color:#dcbc7d}
 body.identity-capital .project-switch button.active{background:#23272e;color:#e8d5a8}
 body.identity-monark .units-tag,body.identity-monark .map-reset,
@@ -1358,6 +1558,632 @@ body.identity-capital .zoom-overlay,body.identity-capital .layout-viewer{backgro
 body.identity-capital .map-soon{background:linear-gradient(155deg,rgba(46,50,59,.48),rgba(23,27,34,.58));
   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px solid rgba(232,213,168,.75);color:var(--champagne)}
+
+/* ---------- NAJM identity, same architecture as Monark: Ahmed's
+   NAJM project video as the background, under the navy shade,
+   keeping the old identity exactly — deep navy, purple frame,
+   white bold Segoe UI, gold star, NAJM word and LIFE FROM ABOVE
+   slogan, white Royal R alone at the top-left. No twinkling
+   stars, no watermark, no old stars over the video. No yellow
+   hover or selected wash anywhere in NAJM. ---------- */
+body.identity-najm{
+  --najm-purple:#8e6cc8;--najm-purple-2:#6d4fa3;--najm-gold:#e8b34b;
+  --najm-ink:#eef1fb;--najm-muted:#a9b4d8;--najm-line:rgba(255,255,255,.14);
+}
+body.identity-najm .id-video-najm{opacity:1}
+body.identity-najm .id-stars{opacity:0}
+body.identity-najm .id-watermark.wm-najm{opacity:0}
+body.identity-najm .id-old-stars{opacity:0}
+body.identity-najm .brand-name,body.identity-najm .mobile-brand .brand-name,
+body.identity-najm .nav button,body.identity-najm .preview-pill,
+body.identity-najm .notif-btn,body.identity-najm .side-foot{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body.identity-najm .brand-name{font-weight:800;font-size:20px}
+body.identity-najm .monogram{color:#fff;border-color:transparent;background:transparent;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800}
+body.identity-najm .brand-slogan{color:#d6dcf2;font-size:12.5px;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-style:normal;font-weight:600}
+body.identity-najm .nav button.active{
+  background:linear-gradient(90deg,rgba(142,108,200,.30),rgba(142,108,200,.06));
+  box-shadow:inset 2px 0 0 var(--najm-purple)}
+body.identity-najm .bottom-nav button.active{background:rgba(142,108,200,.34)}
+body.identity-najm #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--najm-ink)}
+body.identity-najm #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.najm-brand{display:none}
+body.identity-najm .najm-brand{display:block}
+body.identity-najm #view-proposals .head-logo,
+body.identity-najm #view-proposals .proposal-generic-head{display:none}
+.najm-logo{font-size:54px;font-weight:800;letter-spacing:6px;color:#fff;line-height:1}
+.najm-logo svg{width:30px;height:30px;color:#e8b34b;vertical-align:top;margin-right:2px}
+.najm-by{color:#a9b4d8;letter-spacing:4px;font-size:13px;margin-top:6px}
+.najm-by b{color:#fff;letter-spacing:3px}
+.najm-slogan{color:#e8b34b;letter-spacing:5px;font-size:13px;font-weight:700;margin-top:10px}
+/* soft shadow only, so the unchanged star, word and slogan stay
+   readable over the moving video */
+body.identity-najm .najm-brand{text-shadow:0 2px 18px rgba(2,6,20,.7)}
+body.identity-najm .najm-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-najm .najm-brand p{color:var(--najm-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-najm #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--najm-line);color:var(--najm-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-najm #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-najm #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(142,108,200,.65);background:rgba(142,108,200,.18)}
+body.identity-najm #view-proposals .empty{
+  color:var(--najm-muted);border-color:var(--najm-line);background:rgba(4,10,30,.35)}
+body.identity-najm .proposal-create-card>.card-head,
+body.identity-najm .proposal-project-field>label,
+body.identity-najm .proposal-create-card .flow,
+body.identity-najm #proposalSheet .proposal-project-field>label,
+body.identity-najm #proposalSheet .flow{display:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--najm-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--najm-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:19px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:2px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--najm-muted);margin-top:5px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:var(--najm-purple-2);color:#fff;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{background:#3a4670}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button[data-project="Capital Prime"]{opacity:.62}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(142,108,200,.55)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14);color:#fff;
+  outline:2px solid var(--najm-purple);outline-offset:2px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--najm-purple);color:#fff;
+  background:linear-gradient(180deg,rgba(142,108,200,.22),rgba(142,108,200,.05));
+  box-shadow:0 0 0 1px var(--najm-purple),0 12px 32px rgba(0,0,0,.35)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--najm-muted);margin-bottom:8px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--najm-line);
+  border-radius:14px;background:rgba(4,10,30,.55);color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#7f8db3}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--najm-purple);box-shadow:0 0 0 3px rgba(142,108,200,.35);outline:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--najm-purple),var(--najm-purple-2));
+  color:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#8fa0c4;box-shadow:none;cursor:not-allowed}
+body.identity-najm #pageCreateBtn{font-size:18px;padding:14px 26px}
+body.identity-najm #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--najm-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-najm #view-proposals .btn.ghost:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#101f4a;border-color:var(--najm-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#101f4a;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(142,108,200,.25)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--najm-muted)}
+body.identity-najm #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-najm #view-proposals .proposal-result{border-top-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-code,
+body.identity-najm #view-proposals .pr-price{color:#fff}
+body.identity-najm #view-proposals .pr-sub,
+body.identity-najm #view-proposals .pr-price small,
+body.identity-najm #view-proposals .pr-note{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-img{border-color:var(--najm-line);background:#fff}
+body.identity-najm #view-proposals .pr-grid div{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-grid small{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-grid b{color:#fff}
+body.identity-najm #view-proposals .pr-plans th{color:var(--najm-muted);border-bottom-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-najm #view-proposals .pr-official{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-official-head b,
+body.identity-najm #view-proposals .pr-file{color:#fff}
+body.identity-najm #view-proposals .pr-official-head span{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-najm #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--najm-purple),var(--najm-gold))}
+body.identity-najm #view-proposals .pr-thumbs img{border-color:var(--najm-line)}
+body.identity-najm #view-proposals .best-date,
+body.identity-najm #view-proposals .best-note{color:var(--najm-muted)}
+body.identity-najm #view-proposals .best-category{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .best-category:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.10);
+  box-shadow:0 0 0 1px rgba(142,108,200,.55)}
+body.identity-najm #view-proposals .best-cat,
+body.identity-najm #view-proposals .best-ppm{color:var(--najm-gold)}
+body.identity-najm #view-proposals .best-code{color:#fff}
+body.identity-najm #view-proposals .best-fig{color:var(--najm-muted)}
+body.identity-najm #view-proposals .best-fig b{color:#fff}
+body.identity-najm #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--najm-line)}
+body.identity-najm #proposalSheet{
+  background:linear-gradient(160deg,#122a6b,#081738);
+  border-color:var(--najm-line);color:var(--najm-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-najm #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-najm #proposalSheet .sheet-sub{color:var(--najm-muted)}
+body.identity-najm #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--najm-line);background:rgba(255,255,255,.05)}
+@media (max-width:560px){
+  .najm-logo{font-size:42px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:15px;letter-spacing:1px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+/* ---------- Monark identity: Ahmed's project video as the
+   background, under the emerald shade, keeping the old identity
+   exactly — same font, logo, colors, MONARK word and slogan.
+   No leaves, no watermark, no old stars over the video. The
+   proposal surfaces stay translucent dark like the old card, so
+   the video reads through them instead of stopping at white
+   glass. ---------- */
+body.identity-monark{
+  --monark-accent:#2ea88f;--monark-accent2:#0b6e5f;--monark-gold:#c5a665;
+  --monark-ink:#eef7f4;--monark-muted:#a8c8bf;--monark-line:rgba(255,255,255,.14);
+  --id-accent:#2ea88f;--id-muted:#a8c8bf;
+}
+body.identity-monark .id-video-monark{opacity:1}
+body.identity-monark .id-leaves{opacity:0}
+body.identity-monark .id-watermark.wm-monark{opacity:0}
+.id-old-stars{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+body.identity-monark .id-old-stars{opacity:0}
+.id-old-stars span{position:absolute;color:rgba(255,255,255,.5);line-height:1;
+  animation:old-twinkle 3.4s ease-in-out infinite}
+@keyframes old-twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.15)}}
+body.identity-monark .brand-slogan{color:var(--monark-gold)}
+body.identity-monark .nav button.active{
+  background:linear-gradient(90deg,rgba(46,168,143,.30),rgba(46,168,143,.06));
+  box-shadow:inset 2px 0 0 var(--monark-accent)}
+body.identity-monark .bottom-nav button.active{background:rgba(46,168,143,.34)}
+body.identity-monark #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--monark-ink)}
+body.identity-monark #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.monark-brand{display:none}
+body.identity-monark .monark-brand{display:block}
+body.identity-monark #view-proposals .head-logo,
+body.identity-monark #view-proposals .proposal-generic-head{display:none}
+.monark-logo{font-size:54px;font-weight:800;letter-spacing:6px;color:#fff;line-height:1}
+.monark-logo img{width:58px;height:56px;object-fit:contain;
+  vertical-align:-12px;margin-right:14px}
+.monark-by{color:var(--monark-muted);letter-spacing:4px;font-size:13px;margin-top:8px}
+.monark-by b{color:#fff;letter-spacing:3px}
+.monark-slogan{color:var(--monark-gold);letter-spacing:4px;font-size:13px;
+  font-weight:700;margin-top:10px;text-wrap:balance}
+/* soft shadow only, so the unchanged logo, word and slogan stay
+   readable over the moving video */
+body.identity-monark .monark-brand{text-shadow:0 2px 18px rgba(2,20,15,.7)}
+body.identity-monark .monark-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-monark .monark-brand p{color:var(--monark-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-monark .proposal-create-card>.card-head,
+body.identity-monark .proposal-project-field>label,
+body.identity-monark .proposal-create-card .flow,
+body.identity-monark #proposalSheet .proposal-project-field>label,
+body.identity-monark #proposalSheet .flow{display:none}
+body.identity-monark #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--monark-line);color:var(--monark-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-monark #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-monark #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(46,168,143,.65);background:rgba(46,168,143,.18)}
+body.identity-monark #view-proposals .empty{
+  color:var(--monark-muted);border-color:var(--monark-line);background:rgba(4,10,30,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--monark-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--monark-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:19px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:2px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--monark-muted);margin-top:5px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:var(--monark-accent2);color:#fff;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{background:#3a4670}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button[data-project="Capital Prime"]{opacity:.55}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(46,168,143,.55)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14);color:#fff;
+  outline:2px solid var(--monark-accent);outline-offset:2px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--monark-accent);color:#fff;
+  background:linear-gradient(180deg,rgba(46,168,143,.22),rgba(46,168,143,.05));
+  box-shadow:0 0 0 1px var(--monark-accent),0 12px 32px rgba(0,0,0,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--monark-muted);margin-bottom:8px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--monark-line);
+  border-radius:14px;background:rgba(4,10,30,.55);color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#7fa398}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--monark-accent);box-shadow:0 0 0 3px rgba(46,168,143,.35);outline:none}
+body.identity-monark :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--monark-accent),var(--monark-accent2));
+  color:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#8fb3a8;box-shadow:none;cursor:not-allowed}
+body.identity-monark #pageCreateBtn{font-size:18px;padding:14px 26px}
+body.identity-monark #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--monark-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-monark #view-proposals .btn.ghost:hover{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#07332e;border-color:var(--monark-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#07332e;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(46,168,143,.25)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--monark-muted)}
+body.identity-monark #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-monark #view-proposals .proposal-result{border-top-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-code,
+body.identity-monark #view-proposals .pr-price{color:#fff}
+body.identity-monark #view-proposals .pr-sub,
+body.identity-monark #view-proposals .pr-price small,
+body.identity-monark #view-proposals .pr-note{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-img{border-color:var(--monark-line);background:#fff}
+body.identity-monark #view-proposals .pr-grid div{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-grid small{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-grid b{color:#fff}
+body.identity-monark #view-proposals .pr-plans th{color:var(--monark-muted);border-bottom-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-monark #view-proposals .pr-official{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-official-head b,
+body.identity-monark #view-proposals .pr-file{color:#fff}
+body.identity-monark #view-proposals .pr-official-head span{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-monark #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--monark-accent),var(--monark-gold))}
+body.identity-monark #view-proposals .pr-thumbs img{border-color:var(--monark-line)}
+body.identity-monark #view-proposals .best-date,
+body.identity-monark #view-proposals .best-note{color:var(--monark-muted)}
+body.identity-monark #view-proposals .best-category{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .best-category:hover{
+  border-color:var(--monark-gold);background:rgba(197,166,101,.08);
+  box-shadow:0 0 0 1px rgba(197,166,101,.55)}
+body.identity-monark #view-proposals .best-cat,
+body.identity-monark #view-proposals .best-ppm{color:var(--monark-gold)}
+body.identity-monark #view-proposals .best-code{color:#fff}
+body.identity-monark #view-proposals .best-fig{color:var(--monark-muted)}
+body.identity-monark #view-proposals .best-fig b{color:#fff}
+body.identity-monark #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--monark-line)}
+body.identity-monark #proposalSheet{
+  background:linear-gradient(160deg,#06544f,#032723);
+  border-color:var(--monark-line);color:var(--monark-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-monark #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-monark #proposalSheet .sheet-sub{color:var(--monark-muted)}
+body.identity-monark #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--monark-line);background:rgba(255,255,255,.05)}
+body.identity-monark #view-proposals .flow .step{
+  color:var(--monark-ink);border-color:var(--monark-line);background:rgba(46,168,143,.14)}
+body.identity-monark #view-proposals .flow .arrow{color:var(--monark-muted)}
+@media (max-width:560px){
+  .monark-logo{font-size:42px;letter-spacing:4px}
+  .monark-logo img{width:44px;height:42px;vertical-align:-9px;margin-right:10px}
+  .monark-by{font-size:11px;letter-spacing:3px}
+  .monark-slogan{font-size:11px;letter-spacing:2.5px;line-height:1.6}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:15px;letter-spacing:1px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+/* ---------- Capital Prime identity, same architecture as Monark
+   and NAJM: Ahmed's Capital Prime project video as the
+   background, under the graphite shade, keeping its identity
+   exactly — deep graphite, champagne gold, white bold Segoe UI,
+   skyline mark, CAPITAL PRIME word. No skyline columns, no
+   watermark over the video. The proposal surfaces stay
+   translucent dark glass like Monark's and NAJM's, so the video
+   reads through them instead of stopping at white glass. ---------- */
+body.identity-capital{
+  --capital-accent:#e8d5a8;--capital-accent2:#b9975b;--capital-gold:#e8d5a8;
+  --capital-ink:#f2f0ea;--capital-muted:#c9cdd6;--capital-line:rgba(255,255,255,.14);
+  --id-accent:#e8d5a8;--id-muted:#c9cdd6;
+}
+body.identity-capital .id-video-capital{opacity:1}
+body.identity-capital .id-capital{opacity:0}
+body.identity-capital .id-watermark.wm-capital{opacity:0}
+body.identity-capital .id-old-stars{opacity:0}
+body.identity-capital .brand-slogan{color:var(--capital-gold)}
+body.identity-capital .nav button.active{
+  background:linear-gradient(90deg,rgba(232,213,168,.30),rgba(232,213,168,.06));
+  box-shadow:inset 2px 0 0 var(--capital-accent)}
+body.identity-capital .bottom-nav button.active{background:rgba(232,213,168,.34)}
+body.identity-capital #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--capital-ink)}
+body.identity-capital #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.capital-brand{display:none}
+body.identity-capital .capital-brand{display:block}
+body.identity-capital #view-proposals .head-logo,
+body.identity-capital #view-proposals .proposal-generic-head{display:none}
+/* Ahmed's extracted Capital Prime logo (mark + name + Business
+   Park, white on transparent) replaces the drawn skyline mark */
+.capital-logo img{width:min(380px,82vw);height:auto;display:block;margin:0 auto;
+  filter:drop-shadow(0 4px 22px rgba(8,10,14,.65))}
+.capital-by{color:var(--capital-muted);letter-spacing:4px;font-size:13px;margin-top:8px}
+.capital-by b{color:#fff;letter-spacing:3px}
+.capital-slogan{color:var(--capital-gold);letter-spacing:4px;font-size:13px;
+  font-weight:700;margin-top:10px;text-wrap:balance}
+/* soft shadow only, so the mark, word and line stay readable
+   over the moving video */
+body.identity-capital .capital-brand{text-shadow:0 2px 18px rgba(10,10,14,.7)}
+body.identity-capital .capital-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-capital .capital-brand p{color:var(--capital-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-capital .proposal-create-card>.card-head,
+body.identity-capital .proposal-project-field>label,
+body.identity-capital .proposal-create-card .flow,
+body.identity-capital #proposalSheet .proposal-project-field>label,
+body.identity-capital #proposalSheet .flow{display:none}
+body.identity-capital #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--capital-line);color:var(--capital-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-capital #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-capital #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(232,213,168,.65);background:rgba(232,213,168,.18)}
+body.identity-capital #view-proposals .empty{
+  color:var(--capital-muted);border-color:var(--capital-line);background:rgba(10,10,16,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--capital-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--capital-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:19px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:2px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--capital-muted);margin-top:5px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:var(--capital-accent2);color:#14171c;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{
+  background:linear-gradient(135deg,var(--capital-gold),var(--capital-accent2));color:#14171c}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--capital-accent);background:rgba(232,213,168,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(232,213,168,.55)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--capital-accent);background:rgba(232,213,168,.14);color:#fff;
+  outline:2px solid var(--capital-accent);outline-offset:2px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--capital-accent);color:#fff;
+  background:linear-gradient(180deg,rgba(232,213,168,.22),rgba(232,213,168,.05));
+  box-shadow:0 0 0 1px var(--capital-accent),0 12px 32px rgba(0,0,0,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--capital-muted);margin-bottom:8px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--capital-line);
+  border-radius:14px;background:rgba(10,10,16,.55);color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#9aa1ad}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--capital-accent);box-shadow:0 0 0 3px rgba(232,213,168,.35);outline:none}
+body.identity-capital :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--capital-gold),var(--capital-accent2));
+  color:#14171c;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#a8adb8;box-shadow:none;cursor:not-allowed}
+body.identity-capital #pageCreateBtn{font-size:18px;padding:14px 26px}
+body.identity-capital #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--capital-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-capital #view-proposals .btn.ghost:hover{
+  border-color:var(--capital-accent);background:rgba(232,213,168,.14)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#1d2129;border-color:var(--capital-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#1d2129;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(232,213,168,.25)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--capital-muted)}
+body.identity-capital #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-capital #view-proposals .proposal-result{border-top-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-code,
+body.identity-capital #view-proposals .pr-price{color:#fff}
+body.identity-capital #view-proposals .pr-sub,
+body.identity-capital #view-proposals .pr-price small,
+body.identity-capital #view-proposals .pr-note{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-img{border-color:var(--capital-line);background:#fff}
+body.identity-capital #view-proposals .pr-grid div{
+  background:rgba(10,10,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-grid small{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-grid b{color:#fff}
+body.identity-capital #view-proposals .pr-plans th{color:var(--capital-muted);border-bottom-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-capital #view-proposals .pr-official{
+  background:rgba(10,10,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-official-head b,
+body.identity-capital #view-proposals .pr-file{color:#fff}
+body.identity-capital #view-proposals .pr-official-head span{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-capital #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--capital-accent2),var(--capital-gold))}
+body.identity-capital #view-proposals .pr-thumbs img{border-color:var(--capital-line)}
+body.identity-capital #view-proposals .best-date,
+body.identity-capital #view-proposals .best-note{color:var(--capital-muted)}
+body.identity-capital #view-proposals .best-category{
+  background:rgba(10,10,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .best-category:hover{
+  border-color:var(--capital-gold);background:rgba(232,213,168,.08);
+  box-shadow:0 0 0 1px rgba(232,213,168,.55)}
+body.identity-capital #view-proposals .best-cat,
+body.identity-capital #view-proposals .best-ppm{color:var(--capital-gold)}
+body.identity-capital #view-proposals .best-code{color:#fff}
+body.identity-capital #view-proposals .best-fig{color:var(--capital-muted)}
+body.identity-capital #view-proposals .best-fig b{color:#fff}
+body.identity-capital #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--capital-line)}
+body.identity-capital #proposalSheet{
+  background:linear-gradient(160deg,#2e323b,#14171c);
+  border-color:var(--capital-line);color:var(--capital-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-capital #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-capital #proposalSheet .sheet-sub{color:var(--capital-muted)}
+body.identity-capital #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--capital-line);background:rgba(255,255,255,.05)}
+body.identity-capital #view-proposals .flow .step{
+  color:var(--capital-ink);border-color:var(--capital-line);background:rgba(232,213,168,.14)}
+body.identity-capital #view-proposals .flow .arrow{color:var(--capital-muted)}
+@media (max-width:560px){
+  .capital-logo img{width:min(300px,82vw)}
+  .capital-by{font-size:11px;letter-spacing:3px}
+  .capital-slogan{font-size:11px;letter-spacing:2.5px;line-height:1.6}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:15px;letter-spacing:1px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+/* ---------- Tab-hover smoothness (Ahmed, 2026-12-11): standing on a
+   project tab felt like the system froze. The preview was loading and
+   playing that project's fullscreen video while every glass card
+   re-blurred it at 14px + saturate, three fullscreen identity layers
+   stayed composited, and the cards ran their rise animation over the
+   moving video. Preview is poster-only now (see previewIdentity), the
+   inactive identity layers leave the compositor entirely, the glass
+   blur is trimmed (same translucency — the video reads through
+   clearer, as Ahmed asked), and glass surfaces no longer animate
+   transform over the video. Look unchanged; the switch is instant. */
+.identity-bg,.id-bg,.id-video,.id-stars,.id-leaves,.id-capital,.id-watermark{
+  visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+body:is(.identity-najm,.identity-monark,.identity-capital) .identity-bg,
+body.identity-najm :is(.id-bg-najm,.id-video-najm,.id-stars,.wm-najm),
+body.identity-monark :is(.id-bg-monark,.id-video-monark,.id-leaves,.wm-monark),
+body.identity-capital :is(.id-bg-capital,.id-video-capital,.id-capital,.wm-capital){
+  visibility:visible;transition:opacity .35s ease}
+body:is(.identity-najm,.identity-monark,.identity-capital) .card,
+body:is(.identity-najm,.identity-monark,.identity-capital) .map-card,
+body:is(.identity-najm,.identity-monark,.identity-capital) .filter-bar{
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-bar{
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar,
+body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill,
+body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn,
+body:is(.identity-najm,.identity-monark,.identity-capital) .project-switch{
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .view.active :is(.grid .card,.grid-even .card,.overview-lower .card,.map-layout,.project-switch,.filter-bar,.app-tile){
+  animation:none}
+.sidebar,.preview-pill,.notif-btn,.bottom-nav,.brand-name,.brand-sub,.monogram,.side-foot,
+.view-head h1,.view-head p,.project-switch button,.units-tag,.map-reset,.floor-tab,.type-tab,.btn,.toast,.zoom-overlay{transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+/* decorative layers that are switched off in the current identity
+   (NAJM stars, Monark leaves) stop animating instead of running unseen */
+.id-stars .star,.id-leaves .leaf,.id-leaves .id-glow,.id-old-stars span,
+.id-capital .id-glow{animation-play-state:paused}
+body.identity-capital .id-capital .id-glow{animation-play-state:running}
+/* THE freeze (Ahmed, 2026-12-11): Capital Prime's stacked logo made
+   its brand header ~213px taller than NAJM's/Monark's. Standing on
+   the Capital Prime tab switched identity, the header grew, the tabs
+   jumped out from under the pointer, mouseleave reverted the
+   identity, the header shrank, the tabs jumped back — an endless
+   flicker loop that felt like a hung system, and a click's mouseup
+   landed off the button so Capital Prime could never be selected.
+   The header now reserves one fixed height in all three identities
+   (brands centred in it) and the Capital logo sits at a size that
+   fits that height, so switching identity never moves the tabs. */
+.capital-logo img{width:min(260px,72vw)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .proposals-head{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:302px}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .proposals-head>:is(.najm-brand,.monark-brand,.capital-brand){
+  width:100%;text-align:center}
+@media (max-width:560px){
+  .capital-logo img{width:min(200px,62vw)}
+  body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .proposals-head{
+    min-height:260px}
+}
 
 /* forms / sheets */
 .field label{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
@@ -1408,7 +2234,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .wins{padding:24px 22px;margin-bottom:20px}
   .kpis{margin-bottom:20px}
   .actions{grid-template-columns:1fr 1fr}
-  .hero{margin:30px 0 26px;gap:20px}
+  .hero{margin:16px 0 26px;gap:20px}
   .hero-portrait{width:132px;padding:5px;border-radius:22px}
   .hero-portrait img{border-radius:17px}
   .mobile-brand{display:flex}
@@ -1475,16 +2301,104 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 </style>
 </head>
 <body>
-<div class="daylight" aria-hidden="true"><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-evening"></i></div>
+<!-- official app logos (Tools + Outlook), drawn once and reused -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Royal R monogram, traced from Ahmed's reference screenshot:
+     the white letter at the top-left of the Monark page -->
+<symbol id="royal-r" viewBox="0 0 72 70">
+  <path fill="currentColor" d="M0 6 16 13v57H0zM28 20l16 8v42H28zM16 0h41a15 15 0 0 1 15 15v7c0 6-6 10-15 11l15 7v30c-8 0-15-5-15-13V13H16z"/>
+</symbol>
+<!-- small AI robot above Hub System Sales (Ahmed, 2026-12-11) -->
+<symbol id="ai-robot" viewBox="0 0 48 48">
+  <path d="M24 6v6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="24" cy="4.4" r="2.7" fill="#c49a3f"/>
+  <rect x="5.5" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/>
+  <rect x="38" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/>
+  <rect x="11" y="12" width="26" height="26" rx="8.5" fill="none" stroke="currentColor" stroke-width="2.8"/>
+  <circle cx="19" cy="24" r="2.5" fill="currentColor"/>
+  <circle cx="29" cy="24" r="2.5" fill="currentColor"/>
+  <path d="M19 31c1.7 1.9 8.3 1.9 10 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="15.6" cy="28.6" r="1.5" fill="#c49a3f"/>
+  <circle cx="32.4" cy="28.6" r="1.5" fill="#c49a3f"/>
+</symbol>
+<clipPath id="logoMapsClip"><path d="M24 45.2c-.7 0-1.3-.3-1.8-.9C17.7 38.7 8.8 29 8.8 19.6a15.2 15.2 0 1 1 30.4 0c0 9.4-8.9 19.1-13.4 24.7-.5.6-1.1.9-1.8.9z"/></clipPath>
+<symbol id="logo-google-maps" viewBox="0 0 48 48">
+  <g clip-path="url(#logoMapsClip)">
+    <rect x="0" y="0" width="48" height="48" fill="#34A853"/>
+    <polygon points="24,19.6 41,2 41,25" fill="#EA4335"/>
+    <polygon points="6,26 42,36.5 42,43.5 6,33" fill="#FBBC04"/>
+    <polygon points="14,48 42,36.5 42,48" fill="#4285F4"/>
+  </g>
+  <circle cx="24" cy="19.6" r="6.2" fill="#fff"/>
+</symbol>
+<clipPath id="logoEarthClip"><circle cx="24" cy="24" r="20"/></clipPath>
+<symbol id="logo-google-earth" viewBox="0 0 48 48">
+  <circle cx="24" cy="24" r="20" fill="#2E7DE1"/>
+  <g clip-path="url(#logoEarthClip)">
+    <path d="M5 19c3.5-6.5 11.5-9.5 17-7.5 3 1.1 2.2 5-1 7.2-3 2-6.8 1.2-9 4C9.8 25.5 3.6 25 5 19z" fill="#34A853"/>
+    <path d="M29.5 30.5c5-2.2 11.5-.2 12.6 3.8 1.1 4.6-4.8 9.4-10 8.4-5-.9-7.4-9.6-2.6-12.2z" fill="#34A853"/>
+    <path d="M33 12c3.5-1 8 .5 9.5 3.5 1.3 2.6-1 5.5-4 5.3-3.6-.2-8.5-6.6-5.5-8.8z" fill="#1E9E8A"/>
+    <g fill="none" stroke="#fff" stroke-width="1.5" opacity=".5">
+      <ellipse cx="24" cy="24" rx="9" ry="20"/>
+      <ellipse cx="24" cy="24" rx="17" ry="20"/>
+      <path d="M4 16.5h40M4 31.5h40"/>
+    </g>
+    <circle cx="16" cy="14" r="7" fill="#fff" opacity=".16"/>
+  </g>
+</symbol>
+<symbol id="logo-zoom" viewBox="0 0 48 48">
+  <rect x="5" y="5" width="38" height="38" rx="10" fill="#2D8CFF"/>
+  <rect x="11.5" y="17.5" width="16.5" height="13" rx="3.5" fill="#fff"/>
+  <polygon points="28.5,21.5 37,15.8 37,32.2 28.5,26.5" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+</symbol>
+<clipPath id="logoMeetClip"><path d="M13 13h13.5a3.5 3.5 0 0 1 3.5 3.5v3l10-6.2a1.8 1.8 0 0 1 2.8 1.5v18.4a1.8 1.8 0 0 1-2.8 1.5L30 28.5v3a3.5 3.5 0 0 1-3.5 3.5H13a3.5 3.5 0 0 1-3.5-3.5v-15A3.5 3.5 0 0 1 13 13z"/></clipPath>
+<symbol id="logo-google-meet" viewBox="0 0 48 48">
+  <g clip-path="url(#logoMeetClip)">
+    <rect x="0" y="0" width="48" height="48" fill="#34A853"/>
+    <rect x="0" y="0" width="21" height="14.5" fill="#FBBC04"/>
+    <rect x="0" y="14.5" width="14.5" height="15" fill="#4285F4"/>
+    <rect x="0" y="29.5" width="21" height="18.5" fill="#EA4335"/>
+    <polygon points="29,19 45,10.5 45,37.5 29,29" fill="#0B8043"/>
+  </g>
+</symbol>
+<symbol id="logo-wikimapia" viewBox="0 0 48 48">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#5a9e2f"/>
+  <path d="M4 16.5 17 12.5v23L4 40z" fill="#7ab648"/>
+  <path d="M31 12.5 44 16.5V40L31 35.5z" fill="#4c8a26"/>
+  <path d="M11 17.5l3.6 13 4.6-9.4 4.6 9.4 3.6-13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" transform="translate(4.8 1.5)"/>
+</symbol>
+<linearGradient id="logoOutlookGrad" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#35A6E8"/><stop offset="1" stop-color="#0F6CBD"/>
+</linearGradient>
+<symbol id="logo-outlook" viewBox="0 0 48 48">
+  <rect x="5" y="9" width="38" height="30" rx="5" fill="url(#logoOutlookGrad)"/>
+  <polygon points="19,9.5 42.5,9.5 30.8,23" fill="#fff" opacity=".30"/>
+  <path d="M19.5 36 30.8 25.8 42 36" fill="none" stroke="#fff" stroke-width="1.8" opacity=".75"/>
+  <path d="M10 9h9v30h-9a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#0A4E9E"/>
+  <text x="12" y="31.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700" fill="#fff">O</text>
+</symbol>
+</defs></svg>
+<div class="daylight" aria-hidden="true"><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-night"></i></div>
 <div class="identity-bg" aria-hidden="true">
   <div class="id-bg id-bg-najm"></div>
   <div class="id-video id-video-najm">
-    <video id="najmBgVideo" muted loop playsinline preload="none" poster="assets/najm-bg-poster.jpg" tabindex="-1"><source src="assets/najm-bg-light.mp4" type="video/mp4"></video>
+    <!-- NAJM video in FULL: Ahmed's original clip runs 45.2s and the
+       astronaut animation is in its second half — the old
+       najm-bg-light.mp4 was trimmed to the first 15s, so it never
+       finished. najm-bg-full.mp4 is the whole clip (faststart, so
+       it streams and plays through to the final frame, then loops). -->
+    <video id="najmBgVideo" muted loop playsinline preload="none" poster="assets/najm-bg-poster.jpg" tabindex="-1"><source src="assets/najm-bg-full.mp4" type="video/mp4"></video>
     <div class="id-video-shade"></div>
   </div>
   <div class="id-bg id-bg-monark"></div>
   <div class="id-video id-video-monark">
-    <video id="monarkBgVideo" muted loop playsinline preload="none" poster="assets/monark-bg-poster.jpg" tabindex="-1"><source src="assets/monark-bg-light.mp4" type="video/mp4"></video>
+    <!-- Monark video in FULL, same fix as NAJM: Ahmed's original
+       clip runs 31.4s and its second half (the apartment buildings
+       scene) was cut off by the old monark-bg-light.mp4, trimmed
+       to the first 15s, so it never finished — in Proposals and
+       in Inventory alike. monark-bg-full.mp4 is the whole clip
+       (faststart, plays through to the final frame, then loops). -->
+    <video id="monarkBgVideo" muted loop playsinline preload="none" poster="assets/monark-bg-poster.jpg" tabindex="-1"><source src="assets/monark-bg-full.mp4" type="video/mp4"></video>
     <div class="id-video-shade monark"></div>
   </div>
   <div class="id-bg id-bg-capital"></div>
@@ -1493,29 +2407,34 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
     <div class="id-video-shade capital"></div>
   </div>
   <div class="id-stars" id="identityStars"></div>
+  <div class="id-old-stars"><span style="left:6%;top:12%;font-size:10px;animation-delay:0.00s">✦</span><span style="left:14%;top:64%;font-size:15px;animation-delay:0.37s">✦</span><span style="left:22%;top:30%;font-size:20px;animation-delay:0.74s">✦</span><span style="left:33%;top:80%;font-size:25px;animation-delay:1.11s">✦</span><span style="left:47%;top:10%;font-size:10px;animation-delay:1.48s">✦</span><span style="left:58%;top:70%;font-size:15px;animation-delay:1.85s">✦</span><span style="left:66%;top:22%;font-size:20px;animation-delay:2.22s">✦</span><span style="left:74%;top:55%;font-size:25px;animation-delay:2.59s">✦</span><span style="left:83%;top:14%;font-size:10px;animation-delay:2.96s">✦</span><span style="left:90%;top:66%;font-size:15px;animation-delay:3.33s">✦</span><span style="left:95%;top:36%;font-size:20px;animation-delay:3.70s">✦</span><span style="left:40%;top:44%;font-size:25px;animation-delay:4.07s">✦</span><span style="left:12%;top:88%;font-size:10px;animation-delay:4.44s">✦</span><span style="left:70%;top:90%;font-size:15px;animation-delay:4.81s">✦</span><span style="left:28%;top:8%;font-size:20px;animation-delay:5.18s">✦</span></div>
   <div class="id-capital"><span class="id-glow ca"></span><span class="id-glow cb"></span></div>
   <div class="id-leaves"><span class="id-glow ga"></span><span class="id-glow gb"></span><span class="leaf l1"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l2"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l3"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l4"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span></div>
   <div class="id-watermark wm-najm"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></div>
   <div class="id-watermark wm-monark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg></div>
-  <div class="id-watermark wm-capital"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 2l3.5 3.5L32 9l-3.5-3.5z" fill="currentColor" stroke="none"/><path d="M8 54V36l10-8v26"/><path d="M23 54V24l9-10 9 10v30"/><path d="M46 54V28l10 8v18"/><path d="M5 58h54"/><circle cx="32" cy="33" r="2" fill="currentColor" stroke="none"/><circle cx="32" cy="43" r="2" fill="currentColor" stroke="none"/></svg></div>
+  <div class="id-watermark wm-capital"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></div>
 </div>
 <div class="shell">
   <aside class="sidebar" aria-label="System sections">
     <div class="brand">
-      <div class="monogram" aria-hidden="true">R</div>
-      <div><div class="brand-name">Royal Command<br>Center</div><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+      <div class="brand-lockup">
+        <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+        <div class="brand-robot" aria-hidden="true"><svg aria-hidden="true"><use href="#ai-robot"/></svg><span>AI</span></div>
+        <div class="brand-name"><span class="hub-word">Hub</span> System Sales</div>
+      </div>
     </div>
     <nav class="nav" id="sideNav"></nav>
-    <div class="side-foot">Royal Command Center<br>Royal Developments</div>
+    <div class="side-foot">Hub System Sales<br>Royal Developments</div>
   </aside>
 
   <main id="top">
     <div class="topbar">
       <div class="mobile-brand">
-        <div class="monogram" aria-hidden="true">R</div>
-        <div><div class="brand-name">Royal Command Center</div><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+        <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+        <div class="brand-robot" aria-hidden="true"><svg aria-hidden="true"><use href="#ai-robot"/></svg><span>AI</span></div>
+        <div class="brand-name"><span class="hub-word">Hub</span> System Sales</div>
       </div>
-      <span class="preview-pill">Royal Command Center</span>
+      <span class="preview-pill">Hub System Sales</span>
       <span class="spacer"></span>
       <button class="notif-btn" id="notifBtn" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
@@ -1526,6 +2445,10 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
       </button>
     </div>
 
+    <!-- Ahmed's large Royal R above Friday / the date, fixed at
+         the top of every tab (it lives outside the views) -->
+    <div class="page-r" aria-hidden="true"><svg aria-hidden="true"><use href="#royal-r"/></svg></div>
+
     <!-- ============ OVERVIEW ============ -->
     <section class="view active" id="view-overview" aria-label="Overview">
       <div class="hero">
@@ -1533,7 +2456,6 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
           <p class="greet-date" id="greetDate">Friday, 11 December 2026</p>
           <h1><span id="greeting">Good morning</span>, <em>Ahmed</em></h1>
           <p class="hero-slogan">Building experiences... Inspiring futures</p>
-          <p class="greet-summary"><strong>287 units available</strong> · No reservations pending · <strong>Market brief is ready</strong></p>
           <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
             Royal Website
@@ -1587,6 +2509,19 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
       </section>
 
 
+      <section class="quick-apps" aria-label="Tools and Outlook">
+        <button class="app-tile" type="button" data-open="toolsSheet" aria-haspopup="dialog" aria-label="Open Tools: Google Maps, Google Earth, Wikimapia, Zoom and Google Meet">
+          <span class="app-tile-ico"><span class="tools-combo" aria-hidden="true"><svg><use href="#logo-google-maps"/></svg><svg><use href="#logo-google-earth"/></svg><svg><use href="#logo-wikimapia"/></svg><svg><use href="#logo-zoom"/></svg><svg><use href="#logo-google-meet"/></svg></span></span>
+          <span><b>Tools</b><small>Maps &middot; Earth &middot; Wikimapia &middot; Zoom &middot; Meet</small></span>
+          <span class="app-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+        </button>
+        <a class="app-tile" id="outlookTile" href="https://outlook.office.com/" target="_blank" rel="noopener noreferrer" data-badge-aria="Outlook" aria-label="Open Outlook, 0 notifications">
+          <span class="app-tile-ico"><svg aria-hidden="true"><use href="#logo-outlook"/></svg><span class="icon-badge" data-icon-badge="outlook" aria-hidden="true">0</span></span>
+          <span><b>Outlook</b><small>Email &amp; calendar</small></span>
+          <span class="app-open" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+        </a>
+      </section>
+
       <div class="overview-lower">
         <section class="card" aria-label="What changed today">
           <div class="card-head"><h2>What changed today</h2></div>
@@ -1609,19 +2544,40 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
       <div class="view-head proposals-head">
         <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
           <svg class="logo-najm" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg>
-          <svg class="logo-monark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg>
-          <svg class="logo-capital" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 2l3.5 3.5L32 9l-3.5-3.5z" fill="currentColor" stroke="none"/><path d="M8 54V36l10-8v26"/><path d="M23 54V24l9-10 9 10v30"/><path d="M46 54V28l10 8v18"/><path d="M5 58h54"/><circle cx="32" cy="33" r="2" fill="currentColor" stroke="none"/><circle cx="32" cy="43" r="2" fill="currentColor" stroke="none"/></svg>
+          <img class="logo-monark" src="assets/monark-logo.png" alt="" aria-hidden="true">
+          <img class="logo-capital" src="assets/capital-prime-mark.png" alt="" aria-hidden="true">
         </span>
-        <div><h1>Proposals</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
+        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
+        <div class="najm-brand" aria-hidden="true">
+          <div class="najm-logo"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/></svg>NAJM</div>
+          <div class="najm-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="najm-slogan">LIFE FROM ABOVE</div>
+          <h1>Creation Proposal</h1>
+          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+        </div>
+        <div class="monark-brand">
+          <div class="monark-logo"><img src="assets/monark-logo.png" alt="" aria-hidden="true">MONARK</div>
+          <div class="monark-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="monark-slogan">FIND HOME WITHIN THE COMMUNITY</div>
+          <h1>Creation Proposal</h1>
+          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+        </div>
+        <div class="capital-brand">
+          <div class="capital-logo"><img src="assets/capital-prime-logo.png" alt="Capital Prime Business Park"></div>
+          <div class="capital-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="capital-slogan">NEW ADMINISTRATIVE CAPITAL</div>
+          <h1>Creation Proposal</h1>
+          <p>Capital Prime &mdash; Coming Soon</p>
+        </div>
       </div>
       <div class="grid">
-        <section class="card" aria-label="Create Proposal">
-          <div class="card-head"><h2>Create Proposal</h2></div>
-          <div class="field"><label>Project</label>
+        <section class="card proposal-create-card" aria-label="Creation Proposal">
+          <div class="card-head"><h2>Creation Proposal</h2></div>
+          <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="pageProjectSeg" role="group" aria-label="Project">
-              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM</span></button>
-              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-logo monark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg></span><span class="p-name">Monark</span></button>
-              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-logo capital" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 2l3.5 3.5L32 9l-3.5-3.5z" fill="currentColor" stroke="none"/><path d="M8 54V36l10-8v26"/><path d="M23 54V24l9-10 9 10v30"/><path d="M46 54V28l10 8v18"/><path d="M5 58h54"/><circle cx="32" cy="33" r="2" fill="currentColor" stroke="none"/><circle cx="32" cy="43" r="2" fill="currentColor" stroke="none"/></svg></span><span class="p-name">Capital Prime<small>Coming Soon</small></span></button>
+              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
+              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
             </div>
           </div>
           <div class="field"><label for="pageUnitCode">Unit Code</label>
@@ -1636,28 +2592,31 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
             <span class="step">Download</span><span class="arrow">&middot;</span>
             <span class="step">WhatsApp</span>
           </div>
-          <button class="btn" id="pageCreateBtn" type="button" style="width:100%;padding:14px;font-size:15px">Create Proposal</button>
+          <button class="btn" id="pageCreateBtn" type="button" style="width:100%">Generate Proposal &darr;</button>
           <p class="proposal-error" id="proposalError" role="alert" hidden></p>
           <div class="proposal-result" id="proposalResult" aria-live="polite" hidden></div>
         </section>
 
         <div class="col">
-          <section class="card" aria-label="Best Unit of the Day">
-            <div class="card-head"><h2>Best Unit of the Day</h2></div>
-            <div class="best-unit-body" id="bestUnitBody"></div>
-            <div class="pr-actions">
-              <button class="btn" id="bestCreateBtn" type="button">Create Proposal</button>
-              <button class="btn wa" id="bestWaBtn" type="button">WhatsApp</button>
-            </div>
-            <button class="btn ghost" id="pickLivePlanBtn" style="width:100%;padding:13px;margin-top:10px">Pick from Live Plan</button>
-          </section>
-
           <section class="card" aria-label="Unit Status">
             <div class="card-head"><h2>Unit Status</h2><span class="tag">Reserved</span></div>
             <div class="empty"><span class="dot-ok" aria-hidden="true"></span>No reserved units.</div>
+            <button class="btn ghost" id="pickLivePlanBtn" style="width:100%;padding:13px;margin-top:14px">Pick from Live Plan</button>
           </section>
         </div>
       </div>
+
+      <section class="card best-unit-section" aria-label="Best Unit of the Day">
+        <div class="card-head"><h2>Best Unit of the Day</h2></div>
+        <p class="best-date" id="bestDate"></p>
+        <!-- Units baked into the page itself (NAJM, the opening
+             project) so Best Unit is never an empty card; the
+             script re-renders this with the day's rotation and
+             the selected project's units on load, on every entry
+             to Proposals, and on every project switch. -->
+        <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 Meter</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 Meter</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 Meter</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 Meter</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 Meter</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 Meter + 57 Meter Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926 / Meter</span></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2">WhatsApp</button></div></article></div></div>
+        <p class="best-note">Value = lowest price per Meter among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
+      </section>
     </section>
 
     <!-- ============ INVENTORY / LIVE MASTER PLAN ============ -->
@@ -1738,7 +2697,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
                 <span class="pin-ring"></span>
               </div>
             </div>
-            <div class="map-soon"><span><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 2l3.5 3.5L32 9l-3.5-3.5z" fill="currentColor" stroke="none"/><path d="M8 54V36l10-8v26"/><path d="M23 54V24l9-10 9 10v30"/><path d="M46 54V28l10 8v18"/><path d="M5 58h54"/><circle cx="32" cy="33" r="2" fill="currentColor" stroke="none"/><circle cx="32" cy="43" r="2" fill="currentColor" stroke="none"/></svg>Coming Soon</span></div>
+            <div class="map-soon"><span><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true">Coming Soon</span></div>
           </div>
           <div class="building-tabs" id="buildingTabs" aria-label="Buildings"></div>
           <div class="legend" aria-label="Unit status legend">
@@ -2560,7 +3519,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
             <button class="btn ghost" data-setting="Notifications">Open</button>
           </div>
           <div class="row">
-            <div class="r-body"><div class="r-name">Royal Command Center</div><div class="r-sub">Ahmed&rsquo;s full system</div></div>
+            <div class="r-body"><div class="r-name">Hub System Sales</div><div class="r-sub">Ahmed&rsquo;s full system</div></div>
           </div>
           <div class="row">
             <div class="r-body"><div class="r-name">Royal Winners</div><div class="r-sub">Team version &middot; Orientation + Meeting upload only &middot; No editing &middot; Entries go to the sheet for Ahmed &middot; Profile photo, Facebook and WhatsApp are icon only so each sales adds his own account</div></div>
@@ -2590,6 +3549,19 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 <nav class="bottom-nav" id="bottomNav" aria-label="System sections"></nav>
 <div class="overlay" id="overlay"></div>
 
+<section class="sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle" hidden>
+  <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="toolsTitle">Tools</h3>
+  <p class="sheet-sub">Your location and meeting apps.</p>
+  <div class="tools-grid">
+    <a class="tool-app" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#logo-google-maps"/></svg>Google Maps<small>Locations &amp; directions</small></a>
+    <a class="tool-app" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#logo-google-earth"/></svg>Google Earth<small>Explore the world</small></a>
+    <a class="tool-app wide" href="https://wikimapia.org/#lang=en&amp;lat=30.077100&amp;lon=31.285900&amp;z=12&amp;m=w" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#logo-wikimapia"/></svg><span>Wikimapia<small style="display:block">Places &amp; landmarks map</small></span></a>
+    <a class="tool-app" href="https://zoom.us/join" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#logo-zoom"/></svg>Zoom<small>Join a meeting</small></a>
+    <a class="tool-app" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#logo-google-meet"/></svg>Google Meet<small>Video meetings</small></a>
+  </div>
+</section>
+
 <section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden>
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="notifTitle">Notifications</h3>
@@ -2602,13 +3574,13 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
 <section class="sheet" id="proposalSheet" role="dialog" aria-modal="true" aria-labelledby="proposalTitle" hidden>
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <h3 id="proposalTitle">Create Proposal</h3>
-  <p class="sheet-sub">Pick a project, enter the unit code.</p>
-  <div class="field"><label>Project</label>
+  <h3 id="proposalTitle">Creation Proposal</h3>
+  <p class="sheet-sub">Type a unit code &mdash; the full official proposal PDF is generated in seconds.</p>
+  <div class="field proposal-project-field"><label>Project</label>
     <div class="seg" id="projectSeg" role="group" aria-label="Project">
-      <button type="button" data-project="NAJM" class="sel"><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM</span></button>
-      <button type="button" data-project="Monark"><span class="p-logo monark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg></span><span class="p-name">Monark</span></button>
-      <button type="button" disabled aria-disabled="true"><span class="p-logo capital" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 2l3.5 3.5L32 9l-3.5-3.5z" fill="currentColor" stroke="none"/><path d="M8 54V36l10-8v26"/><path d="M23 54V24l9-10 9 10v30"/><path d="M46 54V28l10 8v18"/><path d="M5 58h54"/><circle cx="32" cy="33" r="2" fill="currentColor" stroke="none"/><circle cx="32" cy="43" r="2" fill="currentColor" stroke="none"/></svg></span><span class="p-name">Capital Prime<small>Coming Soon</small></span></button>
+      <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
+      <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+      <button type="button" disabled aria-disabled="true"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
     </div>
   </div>
   <div class="field"><label for="unitCode">Unit Code</label>
@@ -2623,7 +3595,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
     <span class="step">Download</span><span class="arrow">·</span>
     <span class="step">WhatsApp</span>
   </div>
-  <button class="btn full" id="createProposalBtn">Create Proposal</button>
+  <button class="btn full" id="createProposalBtn">Generate Proposal &darr;</button>
 </section>
 
 <section class="sheet" id="compareSheet" role="dialog" aria-modal="true" aria-labelledby="compareTitle" hidden>
@@ -2731,7 +3703,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
     {id:'inventory',label:'Inventory'},{id:'market',label:'Radar &amp; Compare'},
-    {id:'crm',label:'CRM',badge:'crm'},{id:'society-ads',label:'Society Ads',badge:'facebook'},{id:'whatsapp-groups',label:'WhatsApp Groups',badge:'whatsapp'},{id:'team',label:'Team'},{id:'settings',label:'Settings'}
+    {id:'crm',label:'CRM'},{id:'society-ads',label:'Society Ads',badge:'facebook'},{id:'whatsapp-groups',label:'WhatsApp Groups',badge:'whatsapp'},{id:'team',label:'Team'},{id:'settings',label:'Settings'}
   ];
   function $(id){return document.getElementById(id);}
   var toastEl=$('toast'), toastTimer=null;
@@ -2755,15 +3727,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       b.classList.toggle('active',on);
       if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
-    /* opening CRM / Society Ads (Facebook) / WhatsApp Groups reads
-       its messages, so that icon's badge clears back to zero */
-    var badgeKey={'crm':'crm','society-ads':'facebook','whatsapp-groups':'whatsapp'}[navId];
+    /* opening Society Ads (Facebook) / WhatsApp Groups reads
+       its messages, so that icon's badge clears back to zero.
+       CRM carries no notification badge (Ahmed, 2026-12-11). */
+    var badgeKey={'society-ads':'facebook','whatsapp-groups':'whatsapp'}[navId];
     if(badgeKey&&typeof ICON_BADGES!=='undefined'&&ICON_BADGES&&ICON_BADGES[badgeKey]>0){
       ICON_BADGES[badgeKey]=0;
       if(typeof renderIconBadges==='function')renderIconBadges();
     }
     if(typeof updateIdentity==='function')updateIdentity();
-    window.scrollTo({top:0,behavior:'smooth'});
+    /* Best Unit of the Day re-renders on every entry to Proposals,
+       so the units are always there for the selected project —
+       never an empty card (Ahmed, 2026-12-11). */
+    if(id==='proposals'&&window.__bestUnitRefresh)window.__bestUnitRefresh();
+    window.scrollTo(0,0); /* instant: a smooth scroll here fought the section switch and felt like a freeze */
   }
   function buildNav(container,bottom){
     SECTIONS.forEach(function(sec){
@@ -2779,11 +3756,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     });
   }
   buildNav($('sideNav')); buildNav($('bottomNav'),true);
-  /* CRM / Facebook / WhatsApp notification badges: structure is
+  /* Facebook / WhatsApp notification badges: structure is
      live, counts start at an honest zero — no invented alerts.
-     A real source updates them through __setIconBadge. */
-  var ICON_BADGES={crm:0,facebook:0,whatsapp:0};
-  var BADGE_LABELS={crm:'CRM',facebook:'Society Ads',whatsapp:'WhatsApp Groups'};
+     A real source updates them through __setIconBadge.
+     CRM has no badge: a message arrived and never showed on it,
+     so Ahmed had the CRM notifications removed (2026-12-11). */
+  var ICON_BADGES={facebook:0,whatsapp:0,outlook:0};
+  var BADGE_LABELS={facebook:'Society Ads',whatsapp:'WhatsApp Groups',outlook:'Outlook'};
   function renderIconBadges(){
     document.querySelectorAll('[data-icon-badge]').forEach(function(el){
       var n=ICON_BADGES[el.getAttribute('data-icon-badge')]||0;
@@ -2796,6 +3775,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         var n=ICON_BADGES[sec.badge]||0;
         b.setAttribute('aria-label',sec.label.replace(/&amp;/g,'&')+', '+n+' notification'+(n===1?'':'s'));
       }
+    });
+    /* the Outlook tile on Overview carries its badge count too */
+    document.querySelectorAll('[data-badge-aria]').forEach(function(b){
+      var n=ICON_BADGES[b.getAttribute('data-badge-aria').toLowerCase()]||0;
+      b.setAttribute('aria-label','Open '+b.getAttribute('data-badge-aria')+', '+n+' notification'+(n===1?'':'s'));
     });
     /* the Facebook / WhatsApp account icons carry the same counts */
     document.querySelectorAll('[data-account]').forEach(function(b){
@@ -2811,8 +3795,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     ICON_BADGES[key]=Math.max(0,parseInt(count,10)||0);
     renderIconBadges();
   };
-  window.__iconBadges=function(){return {crm:ICON_BADGES.crm,facebook:ICON_BADGES.facebook,whatsapp:ICON_BADGES.whatsapp};};
+  window.__iconBadges=function(){return {facebook:ICON_BADGES.facebook,whatsapp:ICON_BADGES.whatsapp,outlook:ICON_BADGES.outlook};};
   renderIconBadges();
+  var outlookTile=$('outlookTile');
+  if(outlookTile)outlookTile.addEventListener('click',function(){
+    if(ICON_BADGES.outlook>0){ICON_BADGES.outlook=0;renderIconBadges();}
+  });
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click',function(){goView(b.getAttribute('data-goto'));});
   });
@@ -2859,6 +3847,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      (Overview, Radar & Compare, Team, Settings) return to the light-gray +
      faint navy R identity. Colors/background/logo only. */
   var selectedProject='NAJM', identityProject='NAJM';
+  /* Standing on a project tab previews its glass identity from the
+     POSTER only — the video loads and plays only on an actual click
+     (selectProject). Loading/decoding a fullscreen clip on hover,
+     while every glass card re-blurred it, is what made the system
+     feel frozen (Ahmed, 2026-12-11). */
+  var identityPreviewOnly=false, appliedIdentityProject=undefined, previewTimer=null;
   function updateIdentity(){
     var project=null;
     if(openSheetEl&&openSheetEl.id==='proposalSheet'){
@@ -2875,38 +3869,83 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         :state.project==='monark'?'Monark'
         :state.project==='capital'?'Capital Prime':null;
     }
-    document.body.classList.toggle('identity-najm',project==='NAJM');
-    document.body.classList.toggle('identity-monark',project==='Monark');
-    document.body.classList.toggle('identity-capital',project==='Capital Prime');
+    if(project!==appliedIdentityProject){
+      appliedIdentityProject=project;
+      document.body.classList.toggle('identity-najm',project==='NAJM');
+      document.body.classList.toggle('identity-monark',project==='Monark');
+      document.body.classList.toggle('identity-capital',project==='Capital Prime');
+    }
+    /* A hover/focus preview of a non-selected project shows its
+       poster and glass, and pauses the selected project's video —
+       it never loads the previewed clip. Leaving the tab (or
+       clicking it) ends the preview and the real video runs. */
+    var previewing=identityPreviewOnly&&!!project&&project!==selectedProject
+      &&$('view-proposals').classList.contains('active')&&!openSheetEl;
+    var videoProject=previewing?null:project;
     /* each identity video plays only inside its own project's
        contexts (Proposals, Inventory, the proposal sheet) and
        pauses everywhere else, so it never runs unseen */
-    syncIdentityVideo('najmBgVideo',project==='NAJM');
-    syncIdentityVideo('capitalBgVideo',project==='Capital Prime');
-    syncIdentityVideo('monarkBgVideo',project==='Monark');
+    syncIdentityVideo('najmBgVideo',videoProject==='NAJM');
+    syncIdentityVideo('capitalBgVideo',videoProject==='Capital Prime');
+    syncIdentityVideo('monarkBgVideo',videoProject==='Monark');
   }
   function syncIdentityVideo(id,active){
     var video=$(id);
     if(!video)return;
     video.muted=true;
+    /* remember the wanted state: if play() is refused while the
+       clip is still loading (common on mobile when entering
+       Inventory), the canplay retry below starts it as soon as
+       enough of the full clip has streamed in, instead of leaving
+       the poster frozen and the ending never reached */
+    video.dataset.identityActive=active?'1':'0';
     if(active
         &&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      /* Only the active project's light video loads (preload auto);
-         the other stays preload none so the two never compete for
+      /* Only the active project's video loads (preload auto);
+         the other stays preload none so they never compete for
          bandwidth. The poster frame shows instantly meanwhile. */
       if(video.preload!=='auto'){
         video.preload='auto';
         if(video.readyState===0)video.load();
       }
-      var playPromise=video.play();
-      if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+      if(video.paused){
+        var playPromise=video.play();
+        if(playPromise&&playPromise.catch)playPromise.catch(function(){});
+      }
     }else{
-      video.pause();
-      video.preload='none';
+      /* Pause only — never drop preload back to 'none': on mobile
+         browsers that unloads the clip and resets it to 0, so the
+         NAJM video kept restarting and never reached its ending.
+         Paused, it resumes where it stopped and plays through. */
+      if(!video.paused)video.pause();
     }
   }
-  function previewIdentity(name){identityProject=name;updateIdentity();}
+  ['najmBgVideo','monarkBgVideo','capitalBgVideo'].forEach(function(id){
+    var video=$(id);
+    if(!video)return;
+    video.addEventListener('canplay',function(){
+      if(video.dataset.identityActive==='1'&&video.paused
+          &&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        var p=video.play();
+        if(p&&p.catch)p.catch(function(){});
+      }
+    });
+  });
+  function previewIdentity(name){
+    identityProject=name;
+    identityPreviewOnly=(name!==selectedProject);
+    updateIdentity();
+  }
+  /* a short intent delay: sweeping the pointer across the tabs no
+     longer thrashes the whole identity back and forth */
+  function schedulePreview(name){
+    clearTimeout(previewTimer);
+    previewTimer=setTimeout(function(){previewTimer=null;previewIdentity(name);},70);
+  }
+  function cancelPreview(){clearTimeout(previewTimer);previewTimer=null;}
   function selectProject(name){
+    cancelPreview();
+    identityPreviewOnly=false; /* a real click: this project's video loads and plays */
     var changed=selectedProject!==name;
     selectedProject=name; identityProject=name;
     document.querySelectorAll('#projectSeg button,#pageProjectSeg button').forEach(function(b){
@@ -2924,8 +3963,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('pageUnitCode').disabled=capital;
     $('unitCode').disabled=capital;
     $('pageCreateBtn').disabled=capital;
-    $('bestCreateBtn').disabled=capital;
-    $('bestWaBtn').disabled=capital;
     if(changed){
       $('pageUnitCode').value='';
       $('unitCode').value='';
@@ -2944,16 +3981,18 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       selectProject(b.getAttribute('data-project'));
     });
   });
+  /* Poster-only preview is cheap enough for every pointer: on touch
+     the tap's click cancels the pending preview and selects directly. */
   document.querySelectorAll('#pageProjectSeg button').forEach(function(b){
     var name=b.getAttribute('data-project');
-    b.addEventListener('mouseenter',function(){previewIdentity(name);});
+    b.addEventListener('mouseenter',function(){schedulePreview(name);});
     b.addEventListener('focus',function(){previewIdentity(name);});
   });
   var pageSeg=$('pageProjectSeg');
   if(pageSeg){
-    pageSeg.addEventListener('mouseleave',function(){previewIdentity(selectedProject);});
+    pageSeg.addEventListener('mouseleave',function(){cancelPreview();previewIdentity(selectedProject);});
     pageSeg.addEventListener('focusout',function(e){
-      if(!pageSeg.contains(e.relatedTarget))previewIdentity(selectedProject);
+      if(!pageSeg.contains(e.relatedTarget)){cancelPreview();previewIdentity(selectedProject);}
     });
   }
   /* NAJM starfield: gently twinkling stars, a few gold sparkles */
@@ -3509,9 +4548,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
   var bubbleCode=null,bubbleView='feature',suppressBubbleClickUntil=0;
-  function featureImage(sel){
+  function featureImage(sel,project){
     if(!sel)return null;
-    if(state.project==='monark'){
+    project=project||state.project;
+    if(project==='monark'){
       if(sel.typeKey==='Quattro')return {src:MONARK_TYPE_Q_SRC,label:'Building',aspect:16/9,
         alt:'Monark Type Q building',title:'Type Q Building'};
       if(sel.typeKey==='Townhouse')return {src:MONARK_TOWNHOUSE_SRC,label:'Building',aspect:16/9,
@@ -3528,7 +4568,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         alt:'Monark Type A building',title:'Type A Building'};
       return null;
     }
-    if(state.project!=='najm')return null;
+    if(project!=='najm')return null;
     if(sel.typeKey==='Star House')return {src:STAR_TERRACE_SRC,label:'Terrace',aspect:1,
       alt:'NAJM Star Houses terrace with jacuzzi',title:'Star House Terrace'};
     if(sel.code.indexOf('NJ-A09-')===0)return {src:TYPE_A_BUILDING_SRC,label:'Building',aspect:1,
@@ -3930,16 +4970,19 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
     if(layoutViewer.classList.contains('open'))lvFit();
   }
-  function openLayoutViewer(){
-    var sel=selectedUnit();
-    if(!sel||(NO_LAYOUT[sel.code]&&!featureImage(sel)))return;
+  function openLayoutViewer(sel,project,returnFocus,openOnLayout){
+    sel=sel||selectedUnit();
+    if(!sel||(NO_LAYOUT[sel.code]&&!featureImage(sel,project)))return;
     lv.code=sel.code;
-    lv.feature=featureImage(sel);
+    lv.feature=featureImage(sel,project);
     lv.hasLayout=!NO_LAYOUT[sel.code];
+    lv.returnFocus=returnFocus||null;
     layoutViewer.hidden=false;
     document.body.style.overflow='hidden';
-    /* open on the image the bubble is showing */
-    setLayoutView(lv.feature?(lv.hasLayout?bubbleView:'feature'):'layout');
+    /* open on the image the bubble is showing; from Best Unit the
+       design itself opens first, Building/Terrace one tap away */
+    setLayoutView(openOnLayout&&lv.hasLayout?'layout'
+      :lv.feature?(lv.hasLayout?bubbleView:'feature'):'layout');
     requestAnimationFrame(function(){
       layoutViewer.classList.add('open');
       lvFit();
@@ -3953,7 +4996,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     lv.code=null;lv.feature=null;lv.hasLayout=true;lv.token++;
     syncLayoutGallery();
     layoutImage.removeAttribute('src');
-    $('pinBubbleImgBtn').focus({preventScroll:true});
+    var back=lv.returnFocus;lv.returnFocus=null;
+    (back&&document.contains(back)?back:$('pinBubbleImgBtn'))
+      .focus({preventScroll:true});
   }
   $('pinBubbleImgBtn').addEventListener('click',function(e){
     e.stopPropagation();
@@ -4983,46 +6028,117 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     });
     if(!inside)hideSuggest();
   });
-  /* --- Best Unit of the Day: lowest real price per Meter in the
-         selected project, ready to create / send --- */
-  function bestUnitHit(){
-    var pool=ALL_UNITS.filter(function(h){return h.project===selectedProject;});
-    pool.sort(function(a,b){
-      return (a.unit.price/a.unit.area)-(b.unit.price/b.unit.area);
-    });
-    return pool[0]||null;
+  /* --- Best Unit of the Day, restored from the old Creation
+         Proposal: one card for every type category in the selected
+         project (apartments split by bedrooms), ranked by the
+         lowest real price per Meter, with the daily pick rotating
+         among each category's top 3 best-value units. --- */
+  function bestHash(s){
+    var h=5381;
+    for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
+    return h;
   }
+  function bestCategoryKey(u){
+    return u.typeKey+'|'+(u.typeKey==='Apartment'?(u.bedroom||''):'');
+  }
+  function bestCategoryLabel(key){
+    var parts=key.split('|'),type=parts[0],beds=parts[1];
+    var bedsLabel=beds?beds+' Bedroom ':'';
+    return selectedProject+' — '+bedsLabel+type+(type==='Apartment'?'s':'');
+  }
+  function bestCategoryOrder(key){
+    var order={'Apartment|1':1,'Apartment|2':2,'Apartment|3':3,'Apartment|3+':4,
+      'Star House|':5,'Loft Garden|':6,'Quattro|':7,'Townhouse|':8,'Spin Villa|':9};
+    return order[key]||99;
+  }
+  function bestUnitCategories(){
+    var cats={};
+    ALL_UNITS.forEach(function(hit){
+      if(hit.project!==selectedProject||!hit.unit.area||!hit.unit.price)return;
+      var key=bestCategoryKey(hit.unit);
+      (cats[key]=cats[key]||[]).push(hit);
+    });
+    var now=new Date();
+    var dstr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')
+      +'-'+String(now.getDate()).padStart(2,'0');
+    return Object.keys(cats).sort(function(a,b){
+      return bestCategoryOrder(a)-bestCategoryOrder(b)||a.localeCompare(b);
+    }).map(function(key){
+      var list=cats[key].slice().sort(function(a,b){
+        return (a.unit.price/a.unit.area)-(b.unit.price/b.unit.area)
+          ||a.unit.price-b.unit.price
+          ||a.unit.code.localeCompare(b.unit.code);
+      });
+      var top=list.slice(0,3);
+      return {key:key,label:bestCategoryLabel(key),
+        hit:top[bestHash(dstr+'|'+selectedProject+'|'+key)%top.length]};
+    });
+  }
+  function openBestUnit(code,whatsapp){
+    $('pageUnitCode').value=code;
+    $('unitCode').value=code;
+    createProposal(code);
+    if(whatsapp)shareProposalWhatsApp();
+  }
+  var bestRenderedKey=null;
   function refreshBestUnit(){
-    var hit=bestUnitHit();
-    if(!hit){
+    var now=new Date();
+    var renderKey=selectedProject+'|'+now.toDateString();
+    if(renderKey===bestRenderedKey&&$('bestUnitBody').firstChild)return;
+    bestRenderedKey=renderKey;
+    $('bestDate').textContent='Best value units for '
+      +now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var categories=bestUnitCategories();
+    if(!categories.length){
       /* Capital Prime: Coming Soon, empty — never another
-         project's best unit left showing inside it */
+         project's best units left showing inside it */
       $('bestUnitBody').innerHTML=
         '<div class="empty"><span class="dot-ok" aria-hidden="true"></span>'
         +'Capital Prime — Coming Soon. No units yet.</div>';
       return;
     }
-    var u=hit.unit;
-    $('bestUnitBody').innerHTML=
-      '<div class="pr-head">'
-      +(NO_LAYOUT[u.code]?'':'<img class="pr-img" src="'+layoutPath(u.code)+'" alt="Layout of unit '+u.code+'" onerror="this.style.display=\'none\'">')
-      +'<div><div class="pr-code">'+u.code+'</div>'
-      +'<div class="pr-sub">'+hit.project+' &middot; '+escHtml(u.type)+' &middot; '
-      +unitAreaText(u)+' &middot; '+floorText(u,hit.project)+'</div>'
-      +'<div class="pr-price">EGP '+fmt(u.price)+'</div>'
-      +'<div class="pr-sub">Best value today: EGP '+fmt(Math.round(u.price/u.area))+' / Meter &middot; Delivery '+u.delivery+'</div>'
-      +'</div></div>';
+    $('bestUnitBody').innerHTML='<div class="best-grid">'+categories.map(function(cat){
+      var hit=cat.hit,u=hit.unit;
+      return '<article class="best-category">'
+        +'<div class="best-pick">'
+        +'<button class="best-copy-btn" type="button" data-best-code="'+u.code
+        +'" aria-label="Open '+u.code+' in Creation Proposal">'
+        +'<span class="best-copy"><span class="best-cat">'+escHtml(cat.label)+'</span>'
+        +'<span class="best-code">'+u.code+'</span>'
+        +'<span class="best-fig">Area <b>'+unitAreaText(u)+'</b><br>Price <b>EGP '
+        +fmt(u.price)+'</b></span>'
+        +'<span class="best-ppm">EGP '+fmt(Math.round(u.price/u.area))+' / Meter</span></span>'
+        +'</button>'
+        +(NO_LAYOUT[u.code]?'':'<button class="best-thumb-btn" type="button" data-best-layout="'
+          +u.code+'" aria-label="Enlarge the layout of unit '+u.code+'">'
+          +'<img class="best-thumb" src="\' + layoutPath(u.code) + \'" alt="Layout of unit '+u.code+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+          +'<span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>'
+          +'</button>')
+        +'</div>'
+        +'<div class="best-actions">'
+        +'<button class="btn" type="button" data-best-code="'+u.code+'">Generate Proposal</button>'
+        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'">WhatsApp</button>'
+        +'</div></article>';
+    }).join('')+'</div>';
+    $('bestUnitBody').querySelectorAll('[data-best-code]').forEach(function(b){
+      b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-code'),false);});
+    });
+    $('bestUnitBody').querySelectorAll('[data-best-wa]').forEach(function(b){
+      b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-wa'),true);});
+    });
+    /* standing on the unit design and tapping it enlarges the
+       layout fullscreen (original resolution, pinch / double-tap
+       zoom) instead of opening the proposal */
+    $('bestUnitBody').querySelectorAll('[data-best-layout]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var code=b.getAttribute('data-best-layout');
+        var hit=ALL_UNITS.filter(function(h){return h.unit.code===code;})[0];
+        if(hit)openLayoutViewer(hit.unit,hit.projectKey,b,true);
+      });
+    });
   }
   window.__bestUnitRefresh=refreshBestUnit;
   refreshBestUnit();
-  $('bestCreateBtn').addEventListener('click',function(){
-    var hit=bestUnitHit(); if(hit)createProposal(hit.unit.code);
-  });
-  $('bestWaBtn').addEventListener('click',function(){
-    var hit=bestUnitHit(); if(!hit)return;
-    createProposal(hit.unit.code);
-    shareProposalWhatsApp();
-  });
 
   $('mapCreateBtn').addEventListener('click',function(){
     var u=selectedUnit(); if(!u)return;
@@ -5074,29 +6190,51 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     else if(e.key==='Escape'&&state.mapFocus!=='overview')resetMapZoom();
   });
 
-  /* personal opening: greeting and lighting ambience follow the
-     clock together — warm bright morning, clear afternoon, dim
-     calm navy evening — and keep updating while the page is open.
-     Auto only: always the real time. */
-  function phaseForHour(h){return h<12?'morning':(h<17?'afternoon':'evening');}
+  /* personal opening: Ahmed's agreed THREE steps — greeting word
+     and background lighting follow the clock together: morning
+     (5-12) Good morning with the lighting at its highest, midday
+     (12-18) Good afternoon with the lighting a clear step lower,
+     end of day (18-5) Good evening with the lighting darkened.
+     Keeps updating while the page is open, including the moment
+     the tab/phone comes back to the front, so the word is never
+     stale. Auto only: always the real time. */
+  function phaseForHour(h){
+    if(h>=5&&h<12)return 'morning';
+    if(h>=12&&h<18)return 'afternoon';
+    return 'night';
+  }
+  var GREETINGS={morning:'Good morning',afternoon:'Good afternoon',
+    night:'Good evening'};
   function applyDayPhase(phase){
-    document.body.classList.remove('day-morning','day-afternoon','day-evening');
+    if(document.body.classList.contains('day-'+phase))return; /* already lit for this phase */
+    document.body.classList.remove('day-morning','day-afternoon','day-night');
     document.body.classList.add('day-'+phase);
-    $('greeting').textContent=phase==='morning'?'Good morning'
-      :(phase==='afternoon'?'Good afternoon':'Good evening');
+    $('greeting').textContent=GREETINGS[phase];
   }
   function refreshDayPhase(){
     var now=new Date();
-    $('greetDate').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    $('greetDate').textContent=
+      now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})
+      +' \u00B7 '+now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     applyDayPhase(phaseForHour(now.getHours()));
   }
   refreshDayPhase();
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden){
+      refreshDayPhase();
+      /* coming back to the page resumes the project video where
+         it stopped, so it still plays through to its ending */
+      if(typeof updateIdentity==='function')updateIdentity();
+    }
+  });
+  window.addEventListener('focus',refreshDayPhase);
+  window.addEventListener('pageshow',refreshDayPhase);
   /* enable the slow light cross-fade only after first paint, so the
      page opens already lit for the current time of day */
   requestAnimationFrame(function(){
     requestAnimationFrame(function(){document.body.classList.add('day-anim');});
   });
-  setInterval(refreshDayPhase,30000);
+  setInterval(refreshDayPhase,10000);
   /* attendance clock: the real current time, ticking */
   function setAttendanceClock(){
     var t=new Date(),s=t.getSeconds(),m=t.getMinutes(),h=t.getHours()%12;
@@ -5481,7 +6619,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           lines.push('BT /F1 9.5 Tf 251 '+y+' Td ('+pdfEscape(r[1].slice(0,26))+') Tj 150 0 Td ('+pdfEscape(r[2])+') Tj 118 0 Td ('+pdfEscape(r[3]?('EGP '+Number(r[3]).toLocaleString('en-US')):'-')+') Tj 105 0 Td ('+pdfEscape((r[5]||'-')+' / '+(r[6]||'-'))+') Tj 118 0 Td ('+pdfEscape(r[7]||'-')+') Tj ET');
           y-=15;
         });
-        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Royal Command Center - Comparison Sheet) Tj ET');
+        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Hub System Sales - Comparison Sheet) Tj ET');
         var stream=lines.join('\n');
         var contentId=addObj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
         pageIds.push(addObj('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 842 595] /Contents '+contentId+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+fontBoldId+' 0 R >> >> >>'));
@@ -5833,7 +6971,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           }).join(' ')+' ET');
           y-=15;
         });
-        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Royal Command Center - Orientation 12-2026) Tj ET');
+        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Hub System Sales - Orientation 12-2026) Tj ET');
         var stream=lines.join('\n');
         var contentId=addObj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
         pageIds.push(addObj('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 842 595] /Contents '+contentId+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+fontBoldId+' 0 R >> >> >>'));

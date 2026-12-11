@@ -11,11 +11,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Royal Winners">
-<title>Royal Winners</title>
+<meta name="apple-mobile-web-app-title" content="Hub System Sales">
+<title>Hub System Sales</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Marcellus&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@500;600&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#e8eef2;--bg-2:#dde6ec;--panel:#ffffff;--panel-3:#f4f7f9;
@@ -47,29 +47,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 ::selection{background:rgba(22,50,79,.18)}
 
-/* time-of-day lighting, auto from the real clock — same as Royal Command Center */
+/* ---------- Time-of-day lighting: Ahmed's agreed THREE steps,
+   no more — (1) morning: Good morning, lighting at its highest;
+   (2) midday: Good afternoon, the name changes and the lighting
+   drops a clear step; (3) end of day: Good evening, lighting
+   darkened to deep navy. The sun is a calm, solid circle — one
+   flat disc with a faint ring, no colour gradients washing the
+   page. Three fixed layers cross-fade (1.2s). The layer sits
+   under the project-identity backgrounds, so NAJM / Monark /
+   Capital Prime keep their own lighting untouched.
+   Auto only: the phase always follows the real clock.
+   IDENTICAL palette in both versions (Ahmed, 2026-12-11): these
+   exact shades are shared with Royal Command Center — morning
+   #fbf0d7 brightest, afternoon #c9dcea a step dimmer, evening
+   #122f4d darkest. Change one version, change the other. */
 .daylight{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .daylight i{position:absolute;inset:0;opacity:0}
-body.day-anim .daylight i{transition:opacity 2.2s ease}
+body.day-anim .daylight i{transition:opacity 1.2s ease}
 body.day-morning .dl-morning,body.day-afternoon .dl-afternoon,body.day-evening .dl-evening{opacity:1}
-.dl-morning{background:
-  radial-gradient(640px 430px at 86% -6%,rgba(255,198,98,.55),rgba(255,198,98,0) 62%),
-  radial-gradient(920px 600px at 112% 32%,rgba(255,170,90,.26),transparent 60%),
-  linear-gradient(180deg,rgba(255,228,180,.40),rgba(255,242,216,.12) 44%,rgba(255,255,255,0) 74%)}
-.dl-morning::before{content:"";position:absolute;right:9%;top:52px;width:74px;height:74px;border-radius:50%;
-  background:radial-gradient(circle,#fff7e0 0%,#ffd98a 52%,rgba(255,196,96,0) 72%);
-  box-shadow:0 0 90px 46px rgba(255,196,96,.45)}
-.dl-afternoon{background:
-  radial-gradient(720px 460px at 50% -14%,rgba(255,255,255,.80),transparent 62%),
-  radial-gradient(900px 560px at 94% 0%,rgba(150,195,235,.34),transparent 60%),
-  linear-gradient(180deg,rgba(216,235,250,.46),rgba(255,255,255,.06) 56%,rgba(255,255,255,0) 80%)}
-.dl-afternoon::before{content:"";position:absolute;left:50%;top:34px;width:64px;height:64px;margin-left:-32px;border-radius:50%;
-  background:radial-gradient(circle,#ffffff 0%,#eaf4fd 54%,rgba(210,232,250,0) 74%);
-  box-shadow:0 0 80px 40px rgba(190,220,250,.5)}
-.dl-evening{background:
-  radial-gradient(540px 390px at 88% -4%,rgba(192,216,242,.30),transparent 60%),
-  radial-gradient(1020px 720px at 50% 118%,rgba(8,24,42,.55),transparent 66%),
-  linear-gradient(180deg,rgba(18,44,72,.54),rgba(13,34,58,.64) 55%,rgba(9,25,44,.74))}
+.dl-morning{background:#fbf0d7}
+.dl-morning::before{content:"";position:absolute;right:9%;top:54px;width:68px;height:68px;border-radius:50%;
+  background:#f5c04a;opacity:.92;
+  box-shadow:0 0 0 16px rgba(245,192,74,.16),0 0 0 34px rgba(245,192,74,.07)}
+.dl-afternoon{background:#c9dcea}
+.dl-afternoon::before{content:"";position:absolute;left:50%;top:34px;width:54px;height:54px;margin-left:-27px;border-radius:50%;
+  background:#f7d774;opacity:.9;
+  box-shadow:0 0 0 13px rgba(247,215,116,.18),0 0 0 27px rgba(247,215,116,.08)}
+.dl-evening{background:#122f4d}
 .dl-evening::before{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-image:
   radial-gradient(1.6px 1.6px at 12% 14%,rgba(255,255,255,.85),transparent 100%),
   radial-gradient(1.3px 1.3px at 24% 8%,rgba(255,255,255,.6),transparent 100%),
@@ -81,10 +85,24 @@ body.day-morning .dl-morning,body.day-afternoon .dl-afternoon,body.day-evening .
   radial-gradient(1.2px 1.2px at 6% 30%,rgba(255,255,255,.5),transparent 100%),
   radial-gradient(1.4px 1.4px at 45% 27%,rgba(255,255,255,.55),transparent 100%),
   radial-gradient(1.2px 1.2px at 84% 34%,rgba(255,255,255,.45),transparent 100%)}
-.dl-evening::after{content:"";position:absolute;right:10%;top:58px;width:52px;height:52px;border-radius:50%;
-  box-shadow:15px 7px 0 0 rgba(242,247,252,.92);transform:rotate(-26deg);opacity:.9}
-body.day-morning .hero h1 em{color:#9a6a1f}
-body.day-morning .greet-date{color:#8a6a35}
+.dl-evening::after{content:"";position:absolute;right:10%;top:56px;width:52px;height:52px;border-radius:50%;
+  box-shadow:13px 6px 0 0 rgba(242,247,252,.88);transform:rotate(-26deg);opacity:.85}
+/* phones: the calm circle sits in the clear top corner, clear of
+   the brand lockup text */
+@media (max-width:900px){
+  .dl-morning::before{right:20px;top:20px;width:46px;height:46px;
+    box-shadow:0 0 0 11px rgba(245,192,74,.16),0 0 0 22px rgba(245,192,74,.07)}
+  .dl-afternoon::before{left:auto;right:20px;top:20px;width:42px;height:42px;margin-left:0;
+    box-shadow:0 0 0 10px rgba(247,215,116,.18),0 0 0 20px rgba(247,215,116,.08)}
+  .dl-evening::after{right:22px;top:22px;width:42px;height:42px}
+}
+/* morning / afternoon: accents and sidebar take the phase color */
+body.day-morning .hero h1 em{color:#9a5a14}
+body.day-morning .greet-date{color:#8a5510}
+body.day-morning .sidebar{background:rgba(255,248,232,.92)}
+body.day-afternoon .hero h1 em{color:#14507f}
+body.day-afternoon .greet-date{color:#123f63}
+body.day-afternoon .sidebar{background:rgba(232,240,247,.92)}
 body.day-evening::before{color:rgba(255,255,255,.06)}
 body.day-evening .hero h1,body.day-evening .view-head h1{color:#f4f8fb}
 body.day-evening .hero h1 em{color:#e8d5a8}
@@ -94,7 +112,6 @@ body.day-evening .view-head p{color:#b9cbdd}
 body.day-evening .preview-pill{color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
 body.day-evening .preview-pill::before{background:#e8d5a8}
 body.day-evening .mobile-brand .brand-name{color:#f4f8fb}
-body.day-evening .mobile-brand .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);background:rgba(16,42,67,.40)}
 body.day-evening .card,body.day-evening .launcher{box-shadow:0 18px 44px rgba(4,16,30,.38)}
 body.day-evening .bottom-nav{background:#0d2338;border-color:rgba(255,255,255,.28);
   box-shadow:0 16px 38px rgba(2,10,20,.6),0 2px 8px rgba(2,10,20,.4)}
@@ -107,9 +124,10 @@ body.day-evening .sidebar::after{opacity:1}
 .sidebar>*{position:relative;z-index:1}
 body.day-evening .brand{border-bottom-color:rgba(255,255,255,.14)}
 body.day-evening .brand-name{color:#fff}
-body.day-evening .brand-sub{color:#b9cbdd}
-body.day-evening .monogram{color:#e8d5a8;border-color:rgba(232,213,168,.55);
-  background:linear-gradient(145deg,rgba(232,213,168,.22),rgba(232,213,168,.04))}
+body.day-evening .brand-name .hub-word{color:#e8d5a8}
+body.day-evening .brand-sub{color:#fff}
+body.day-evening .brand-robot{color:#e8d5a8}
+body.day-evening .brand-robot span{color:#102a43;background:#e8d5a8;border-color:#e8d5a8}
 body.day-evening .nav button{color:#c3d3e2}
 body.day-evening .nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
 body.day-evening .nav button.active{color:#fff;background:linear-gradient(90deg,rgba(232,213,168,.24),rgba(232,213,168,.05));
@@ -123,21 +141,37 @@ body.day-anim .view-head h1,body.day-anim .view-head p,body.day-anim .brand-name
 .shell{display:flex;min-height:100vh;position:relative;z-index:1}
 .sidebar{
   width:238px;flex:0 0 238px;position:sticky;top:0;height:100vh;
-  padding:28px 20px 22px;display:flex;flex-direction:column;gap:8px;
+  padding:28px 16px 22px;display:flex;flex-direction:column;gap:8px;
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(221,230,236,.88));
   border-right:1px solid var(--line-soft);
 }
-.brand{display:flex;align-items:center;gap:13px;padding:2px 6px 22px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
-.monogram{
-  width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;
-  font-family:"Marcellus",serif;font-size:27px;color:var(--navy-2);
-  border:1px solid var(--line);border-radius:14px 14px 14px 4px;
-  background:linear-gradient(145deg,rgba(22,50,79,.18),rgba(22,50,79,.03));
-}
-.brand-name{font-family:"Marcellus",serif;font-size:17px;line-height:1.25;letter-spacing:.02em}
-.brand-sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);margin-top:3px}
-.brand-slogan{font-family:"Marcellus",serif;font-size:12.5px;line-height:1.35;color:var(--gold);margin-top:5px}
+/* Brand lockup — copied exactly from Ahmed's own version
+   (sales-command-center-preview, 2026-12-11): ROYAL DEVELOPMENTS
+   bold caps, the slogan in italic Marcellus under it, a small AI
+   robot with an AI pill, then Hub System Sales in Marcellus with
+   a gold Hub and a gold rule under it. The one large Royal R
+   stays above the date / heading on every tab (.tab-r). */
+.brand{padding:2px 4px 20px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.brand-lockup{display:flex;flex-direction:column;align-items:flex-start}
+.brand-company .brand-sub{margin-top:1px}
+.brand .brand-name{margin-top:7px}
+.brand-robot{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--navy-2)}
+.brand-robot svg{width:34px;height:34px;display:block}
+.brand-robot span{font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1;
+  color:#6e5216;border:1px solid rgba(185,151,91,.75);border-radius:999px;
+  padding:4px 7px 4px 8px;background:rgba(232,213,168,.35)}
+.brand-name{font-family:"Marcellus",serif;font-size:22px;line-height:1.2;letter-spacing:.01em;
+  color:var(--navy-2);white-space:nowrap;padding-bottom:9px;position:relative}
+.brand-name::after{content:"";position:absolute;left:1px;bottom:0;width:46px;height:3px;
+  border-radius:2px;background:#c49a3f}
+.brand-name .hub-word{color:#9a6b1f}
+.brand-sub{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--navy-2);white-space:nowrap;margin-top:3px}
+.brand-slogan{font-family:"Marcellus",serif;font-style:italic;font-size:13.5px;line-height:1.45;
+  color:#6e5216;margin-top:6px;max-width:196px}
+.mobile-brand .brand-slogan{font-size:12.5px;max-width:240px}
 body.day-evening .brand-slogan{color:#e8d5a8}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#e8d5a8}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{
   display:flex;align-items:center;gap:12px;text-align:left;width:100%;
@@ -176,9 +210,10 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
   border:1px solid rgba(16,42,67,.07);font-weight:600;font-size:14.5px;line-height:1.5}
 .notif-list .f-tag{display:block;margin-bottom:3px}
 .notif-list li.unread{background:rgba(214,69,65,.07);border-color:rgba(214,69,65,.28)}
-.mobile-brand{display:none;align-items:center;gap:11px}
-.mobile-brand .monogram{width:40px;height:40px;flex-basis:40px;font-size:23px;border-radius:12px 12px 12px 4px}
-.mobile-brand .brand-name{font-size:16px}
+.mobile-brand{display:none;flex-direction:column;align-items:flex-start}
+.mobile-brand .brand-robot{margin-top:12px}
+.mobile-brand .brand-robot svg{width:30px;height:30px}
+.mobile-brand .brand-name{font-size:20px;margin-top:6px}
 
 .view{display:none}
 .view.active{display:block;animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
@@ -236,7 +271,9 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
   transition:border-color .18s,background .18s}
 .winners-photo:hover{border-color:var(--gold-soft);background:rgba(255,255,255,.12)}
 .winners-photo:focus-within{outline:2px solid var(--gold-soft);outline-offset:3px}
-.winners-photo input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.winners-photo input{position:absolute;inset:0;width:100%;height:100%;margin:0;
+  background:transparent;border:0;color:transparent;font-size:0;cursor:pointer}
+.winners-photo input::file-selector-button{display:none}
 .winners-photo>svg{width:46px;height:46px}
 .winners-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
 .winners-photo.has-photo{border-style:solid;border-color:var(--gold-soft)}
@@ -287,6 +324,47 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
 .bottom-nav .nav-notif-badge{right:4px;top:4px;transform:none;min-width:20px;height:20px;
   font-size:11px;border:2px solid #fff}
 body.day-evening .bottom-nav .nav-notif-badge{border-color:#0d2338}
+
+/* Tools + Outlook quick row in Overview (official logos) */
+.quick-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.quick-tile{position:relative;display:flex;align-items:center;gap:15px;text-align:left;min-height:82px;
+  padding:13px 18px;border-radius:18px;color:#fff;text-decoration:none;
+  background:rgba(255,255,255,.08);border:1px solid rgba(232,213,168,.45);
+  transition:background .18s,border-color .18s,transform .15s}
+.quick-tile:hover{background:rgba(255,255,255,.14);border-color:var(--gold-soft)}
+.quick-tile:active{transform:scale(.99)}
+.quick-tile .q-logo{width:56px;height:56px;flex:0 0 56px;border-radius:15px;background:#fff;
+  display:grid;place-items:center;overflow:hidden;box-shadow:0 8px 18px rgba(2,10,20,.35)}
+.quick-tile .q-logo>img{width:100%;height:100%;object-fit:contain;display:block}
+.tools-combined{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;
+  width:100%;height:100%;padding:5px;background:#fff}
+.tools-combined img{width:100%;height:100%;object-fit:contain;display:block;min-width:0;min-height:0}
+.quick-tile .q-logo{position:relative}
+.tools-badge{position:absolute;right:2px;bottom:2px;width:23px;height:23px;border-radius:50%;
+  background:#fff;border:2px solid #fff;box-shadow:0 3px 8px rgba(2,10,20,.35);overflow:hidden}
+.tools-badge img{width:100%;height:100%;object-fit:contain;display:block}
+.quick-tile b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:22px;line-height:1.15}
+.quick-tile small{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:#c9d8e6;line-height:1.4}
+.quick-tile .q-arrow{margin-left:auto;color:var(--gold-soft);flex:0 0 auto}
+.quick-tile .q-arrow svg{width:20px;height:20px;display:block}
+@media (max-width:560px){
+  .quick-row{gap:10px}
+  .quick-tile{gap:11px;padding:11px 12px;min-height:76px}
+  .quick-tile .q-logo{width:48px;height:48px;flex-basis:48px;border-radius:13px}
+  .quick-tile b{font-size:19px}
+  .quick-tile small{display:none}
+  .quick-tile .q-arrow{display:none}
+}
+/* Tools sheet: the five apps, each with its official logo */
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-link{display:flex;flex-direction:column;align-items:center;gap:11px;padding:22px 10px 18px;
+  border-radius:18px;background:#fff;border:1px solid var(--line-soft);text-decoration:none;
+  color:var(--navy-2);font-weight:800;font-size:16px;transition:border-color .18s,transform .15s}
+.tool-link:hover{border-color:rgba(22,50,79,.5)}
+.tool-link:active{transform:scale(.98)}
+.tool-link img{width:66px;height:66px;object-fit:contain;display:block;border-radius:16px}
+.tool-link.wide{grid-column:1/-1;flex-direction:row;justify-content:center;padding:16px 10px}
+.tool-link.wide img{width:52px;height:52px}
 
 /* launchers */
 .launchers{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
@@ -415,103 +493,23 @@ body.day-evening .home-note{color:#c9d8e6}
   opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* proposals + radar — core sections, mirrored from Royal Command Center */
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .card-head h2{font-family:"Marcellus",serif;font-weight:400;font-size:23px;margin:0}
 .card-head .spacer{flex:1}
 .grid-even{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.proposals-head{display:flex;align-items:center;gap:16px}
-.head-logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(150deg,#1d4066,#0c2442);border:1px solid rgba(255,255,255,.35);
-  box-shadow:0 8px 20px rgba(16,42,67,.22);transition:background .6s ease}
-.head-logo svg{width:30px;height:30px}
-.head-logo .logo-monark,.head-logo .logo-capital{display:none}
-.head-logo .logo-najm{color:#f2d492}
-.head-logo .logo-monark{color:#fff}
-.head-logo .logo-capital{color:#e8d5a8}
-#view-proposals[data-project="Monark"] .head-logo{background:linear-gradient(150deg,#0d5c48,#041f19)}
-#view-proposals[data-project="Monark"] .logo-monark{display:block}
-#view-proposals[data-project="Monark"] .logo-najm{display:none}
-#view-proposals[data-project="Capital Prime"] .head-logo{background:linear-gradient(150deg,#343945,#171b21);border-color:rgba(232,213,168,.55)}
-#view-proposals[data-project="Capital Prime"] .logo-capital{display:block}
-#view-proposals[data-project="Capital Prime"] .logo-najm{display:none}
-.proposal-card{transition:background .6s ease,border-color .6s ease}
-#view-proposals[data-project="NAJM"] .proposal-card{background:
-  radial-gradient(1.6px 1.6px at 12% 16%,rgba(242,212,146,.8),transparent 100%),
-  radial-gradient(1.3px 1.3px at 84% 12%,rgba(242,212,146,.65),transparent 100%),
-  radial-gradient(1.4px 1.4px at 66% 30%,rgba(255,255,255,.7),transparent 100%),
-  linear-gradient(160deg,#16324f,#0c2442);color:#fff;border-color:rgba(242,212,146,.4)}
-#view-proposals[data-project="Monark"] .proposal-card{background:linear-gradient(160deg,#0d5c48,#041f19);color:#fff;border-color:rgba(159,227,192,.4)}
-#view-proposals[data-project="Capital Prime"] .proposal-card{background:linear-gradient(160deg,#343945,#171b21);color:#fff;border-color:rgba(232,213,168,.45)}
-.proposal-card .field label{color:#c9d8e6}
-#view-proposals[data-project="Monark"] .proposal-card .field label{color:#b7d8c8}
-.proposal-card .field input{background:rgba(255,255,255,.96)}
-.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.seg button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 8px;min-height:58px;
-  border-radius:13px;border:1px solid rgba(255,255,255,.35);font-weight:800;font-size:15px;color:#eaf2f8;
-  background:rgba(255,255,255,.08);transition:background .18s,border-color .18s}
-.seg button.sel{color:#102a43;border-color:#d9b45f;background:rgba(238,201,126,.92)}
-#view-proposals[data-project="Monark"] .seg button.sel{color:#07392b;border-color:#2e9e72;background:rgba(159,227,192,.92)}
-.seg .p-logo{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center}
-.seg .p-logo svg{width:21px;height:21px}
-.seg .p-logo.najm{background:linear-gradient(150deg,#1d4066,#0c2442);color:#f2d492}
-.seg .p-logo.monark{background:linear-gradient(150deg,#0d5c48,#041f19);color:#fff}
-.seg .p-logo.capital{background:linear-gradient(150deg,#343945,#171b21);color:#e8d5a8;box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)}
-.seg .p-name{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:left}
-.seg .p-name small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.flow{display:flex;align-items:center;gap:8px;margin:18px 0;flex-wrap:wrap}
-.flow .step{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.10)}
-.flow .arrow{color:#e8d5a8;font-weight:800}
-#createProposalBtn{width:100%}
-#view-proposals[data-project="Monark"] #createProposalBtn{background:linear-gradient(160deg,#147a54,#083329)}
-#view-proposals[data-project="Capital Prime"] #createProposalBtn{background:linear-gradient(160deg,#4a515e,#171b21)}
-.proposal-result{display:none;margin-top:18px;padding:18px;border-radius:16px;
-  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.35)}
-.proposal-result.show{display:block;animation:rise .45s cubic-bezier(.22,.61,.36,1) both}
-.proposal-result h3{margin:0 0 4px;font-family:"Marcellus",serif;font-weight:400;font-size:21px}
-.proposal-result p{margin:0;font-size:14px;font-weight:600;color:#dbe7f2;line-height:1.55}
-.proposal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.proposal-actions .btn{flex:1;padding:13px 18px;font-size:15px}
-.proposal-pdf-status{margin-top:16px;font-size:13.5px;font-weight:800;color:#e8d5a8;line-height:1.5}
-#view-proposals[data-project="Monark"] .proposal-pdf-status{color:#9fe3c0}
-.proposal-pdf-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:8px}
-.proposal-pdf-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8d5a8,#f2d492);transition:width .25s ease}
-#view-proposals[data-project="Monark"] .proposal-pdf-bar i{background:linear-gradient(90deg,#2e9e72,#9fe3c0)}
-.proposal-pdf-name{margin-top:12px;font-size:12.5px;font-weight:700;color:#c9d8e6;word-break:break-word;line-height:1.5}
-.proposal-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin-top:14px}
-.proposal-thumbs:empty{display:none}
-.proposal-thumbs figure{margin:0}
-.proposal-thumbs img{width:100%;height:auto;display:block;border-radius:8px;border:1px solid rgba(255,255,255,.35);background:#fff}
-.proposal-thumbs figcaption{margin-top:4px;text-align:center;font-size:10.5px;font-weight:800;color:#c9d8e6}
-
-/* proposals: best unit, unit search suggestions, result plans */
-.best{display:flex;gap:16px;align-items:center}
-.best-star{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(150deg,#1d4066,#0c2442);color:#f2d492;border:1px solid rgba(242,212,146,.5)}
-.best-star svg{width:30px;height:30px}
-.best p{margin:0;font-size:15px;font-weight:600;color:var(--muted);line-height:1.6}
-.best p strong{color:var(--navy-2);font-size:17px}
-.unit-field{position:relative}
-.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);bottom:auto;transform:none;z-index:30;
-  max-height:min(320px,46vh);overflow-y:auto;border-radius:14px;background:#fff;
-  border:1px solid var(--line);box-shadow:0 14px 34px rgba(2,10,20,.25)}
-.unit-suggest[hidden]{display:none}
-.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;width:100%;
-  min-height:52px;text-align:left;padding:10px 14px;border-bottom:1px solid rgba(16,42,67,.07);color:var(--ink)}
-.unit-suggest button:last-child{border-bottom:0}
-.unit-suggest button:hover{background:rgba(16,42,67,.05)}
-.unit-suggest b{color:var(--navy-2);font-size:14.5px}
-.unit-suggest span{color:var(--muted);font-size:13px;font-weight:700}
-.proposal-price{font-family:"Marcellus",serif;font-size:30px;color:#f2d492;margin:8px 0 4px}
-#view-proposals[data-project="Monark"] .proposal-price{color:#9fe3c0}
-.plan-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  padding:11px 0;border-top:1px solid rgba(255,255,255,.18)}
-.plan-row b{font-size:15px}
-.plan-row small{display:block;color:#c9d8e6;font-weight:600;font-size:12.5px;margin-top:2px}
-.plan-nums{display:flex;flex-direction:column;gap:2px;text-align:right;font-size:13.5px;font-weight:600;color:#dbe7f2}
-.plan-nums b{color:#fff;font-size:14px}
-@media (max-width:560px){.plan-nums{text-align:left}}
+/* ===== NAJM identity (Ahmed, 2026-12-11): the same architecture as
+   Monark, with NAJM's own picture — the NAJM project video runs as
+   the background (full page identity-bg, showing through this panel)
+   under the deep navy / purple + gold glows, Archivo, the gold NAJM
+   star logo beside the NAJM word, the LIFE FROM ABOVE slogan, the
+   white Royal R at the panel's top-left, and the twinkling ✦ stars.
+   Capital Prime keeps charcoal/champagne. */
+.tab-r{display:block;width:54px;height:auto;margin:26px 0 0;
+  user-select:none;pointer-events:none}
+.tab-r + .hero,.tab-r + .view-head{margin-top:18px}
+body.day-evening .tab-r,
+body:is(.identity-najm,.identity-monark,.identity-capital) .tab-r{
+  filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(2,10,20,.55))}
 .brief-ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;font-size:19px;
   font-weight:600;line-height:1.75;padding:16px;border-radius:14px;
   background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);margin:0}
@@ -696,7 +694,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill{color:#
 body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn{color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
 body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn svg{color:#e8d5a8}
 body:is(.identity-najm,.identity-monark,.identity-capital) .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
-body:is(.identity-najm,.identity-monark,.identity-capital) .mobile-brand .brand-name{color:#f4f8fb}
+body:is(.identity-najm,.identity-monark,.identity-capital) .mobile-brand .brand-name,
+body:is(.identity-najm,.identity-monark,.identity-capital) .mobile-brand .brand-sub{color:#f4f8fb}
+body:is(.identity-najm,.identity-monark,.identity-capital) .mobile-brand .brand-slogan{color:#e8d5a8}
+body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 
 /* ---------- Live Master Plan ---------- */
 .project-switch{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid var(--line-soft);box-shadow:0 6px 18px rgba(16,42,67,.05);max-width:100%;margin-bottom:16px}
@@ -993,7 +994,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .sidebar{display:none}
   main{padding:20px 16px 190px}
   .mobile-brand{display:flex}
-  .mobile-brand .brand-slogan{font-size:11px;margin-top:2px;white-space:nowrap}
+  .mobile-brand .brand-slogan{font-size:12.5px}
   .hero{margin:26px 0 18px}
   .profile{padding:26px 22px}
   .profile-in{gap:20px}
@@ -1007,15 +1008,26 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .receipt-list{grid-template-columns:1fr}
   .grid-even{grid-template-columns:1fr}
   .inv-rows{grid-template-columns:1fr}
-  .seg{gap:7px}
-  .seg button{flex-direction:column;gap:5px;padding:8px 4px;font-size:13px;text-align:center;min-height:72px}
-  #view-proposals .flow{display:none}
-  #createProposalBtn{margin-top:16px;min-height:56px}
+  .najm-panel{padding:24px 16px 26px;border-radius:22px}
+  .najm-r{left:18px;top:16px;width:42px}
+  .tab-r{width:42px;margin-top:20px}
+  .najm-head{margin-top:34px}
+  .najm-by{font-size:11px;letter-spacing:.27em;text-indent:.27em;white-space:nowrap}
+  .najm-slogan{font-size:12.5px;letter-spacing:.3em;text-indent:.3em;white-space:nowrap;margin-top:13px}
+  .monark-slogan{font-size:8.5px;letter-spacing:.07em;text-indent:.07em;white-space:nowrap;margin-top:13px}
+  .mode-pills{gap:8px;margin:22px 0 26px}
+  .mode-pills button{padding:12px 18px;font-size:14.5px}
+  .seg{gap:8px}
+  .seg button{padding:18px 4px 13px;min-height:78px;border-radius:13px}
+  .seg .p-badge{left:8px;font-size:10px;padding:2px 8px}
+  .seg .p-name{font-size:13.5px;letter-spacing:.06em;text-indent:.06em}
+  .seg .p-sub{font-size:10.5px}
+  .unit-panel{padding:18px 14px}
+  .code-row{flex-direction:column}
+  #createProposalBtn{width:100%;min-height:58px}
   .unit-suggest{top:calc(100% + 8px);bottom:auto;transform:none}
   .proposal-result{scroll-margin-bottom:190px}
-  .seg .p-name{align-items:center;text-align:center}
-  .seg .p-logo{width:30px;height:30px;flex-basis:30px}
-  .seg .p-logo svg{width:17px;height:17px}
+  #pickLivePlanBtn{margin-left:0;width:100%}
   .bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:10px;right:10px;
     bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;
     background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;
@@ -1029,6 +1041,1012 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
     transform:translate(-50%,16px)}
   .sheet.show{transform:translate(-50%,0)}
 }
+
+/* Proposals copied exactly from the manager version (Royal Command
+   Center): base layout for the section, then its identity CSS. */
+#view-proposals .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
+#view-proposals .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+#view-proposals .card{background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;box-shadow:0 12px 32px rgba(16,42,67,.07)}
+#view-proposals .view-head{margin:30px 0 20px}
+#view-proposals .proposal-generic-head h1{font-family:"Marcellus",serif;font-weight:400;margin:0;font-size:clamp(32px,4.4vw,46px);line-height:1.1}
+#view-proposals .proposal-generic-head p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:15px}
+#view-proposals .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+#view-proposals .seg button{padding:13px;border-radius:13px;border:1px solid var(--line-soft);font-weight:800;font-size:15px;color:var(--muted);background:rgba(16,42,67,.045)}
+#view-proposals .seg button.sel{color:var(--navy-2);border-color:rgba(22,50,79,.6);background:rgba(22,50,79,.12)}
+#view-proposals .field{display:flex;flex-direction:column;gap:7px;min-width:0}
+#view-proposals .field label{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#view-proposals .field input{width:100%;padding:14px 16px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:16px;letter-spacing:.04em}
+#view-proposals .field input::placeholder{color:var(--muted-2);font-weight:600}
+#view-proposals .flow{display:flex;align-items:center;gap:8px;margin:18px 0;flex-wrap:wrap}
+#view-proposals .flow .step{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--navy-2);background:rgba(22,50,79,.07)}
+#view-proposals .flow .arrow{color:var(--muted-2);font-weight:800}
+#view-proposals .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:13px;font-weight:800;font-size:14px;white-space:nowrap;background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;transition:filter .18s,transform .18s}
+#view-proposals .btn:hover{filter:brightness(1.07)}
+#view-proposals .btn:active{transform:scale(.98)}
+#view-proposals .btn.ghost{background:transparent;color:var(--navy-2);border:1px solid var(--line)}
+#view-proposals .btn[disabled]{background:rgba(16,42,67,.10);color:var(--muted-2);cursor:not-allowed}
+#view-proposals .btn.wa{background:var(--wa);width:54px;padding:11px 0}
+#view-proposals .empty{text-align:center;padding:22px 14px;border:1px dashed rgba(16,42,67,.16);border-radius:14px;color:var(--muted);font-weight:700;font-size:15px}
+#view-proposals .dot-ok{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
+/* ---------- Working proposal result / search / best unit ---------- */
+.unit-search{position:relative}
+.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch}
+.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:manipulation}
+.unit-search input{text-transform:uppercase}
+.unit-suggest button:last-child{border-bottom:0}
+.unit-suggest button:hover,.unit-suggest button:focus{background:#eef4f8}
+.unit-suggest b{color:var(--navy-2);font-size:14.5px}
+.unit-suggest span{color:var(--muted);font-size:12.5px;font-weight:700;text-align:right}
+.proposal-error{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#fdecec;color:#8c2b2b;font-weight:800;font-size:13.5px;line-height:1.5}
+.proposal-result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line-soft)}
+.proposal-result .pr-head{display:flex;gap:14px;align-items:flex-start}
+.proposal-result .pr-img{width:112px;height:92px;flex:0 0 112px;object-fit:cover;border-radius:14px;border:1px solid rgba(16,42,67,.12);background:#eef4f8}
+.proposal-result .pr-code{font-size:20px;font-weight:900;color:var(--navy-2);line-height:1.15;overflow-wrap:anywhere}
+.proposal-result .pr-sub{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55;margin-top:4px}
+.proposal-result .pr-price{font-size:19px;font-weight:900;color:var(--navy-2);margin-top:6px}
+.proposal-result .pr-price small{color:var(--muted);font-size:12px}
+.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.pr-grid div{background:#f7fafb;border:1px solid rgba(16,42,67,.08);border-radius:12px;padding:10px}
+.pr-grid small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.pr-grid b{color:var(--navy-2);font-size:14px}
+.pr-plans{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px}
+.pr-plans th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+.pr-plans td{padding:9px 6px;border-bottom:1px solid rgba(16,42,67,.07);color:var(--navy-2);font-weight:700;vertical-align:top}
+.pr-plans td:last-child,.pr-plans th:last-child{text-align:right;white-space:nowrap}
+.pr-actions{display:flex;gap:10px;margin-top:16px}
+.pr-actions .btn{flex:1;padding:14px 10px}
+.pr-actions .btn.wa{flex:1;width:auto}
+.pr-note{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.55;margin:12px 0 0}
+.pr-official{margin-top:16px;padding:14px;border:1px solid rgba(16,42,67,.10);border-radius:14px;background:#f7fafb}
+.pr-official-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pr-official-head b{color:var(--navy-2);font-size:14.5px}
+.pr-official-head span{color:var(--muted);font-size:12.5px;font-weight:800}
+.pr-progress{height:8px;border-radius:99px;background:rgba(16,42,67,.10);margin-top:11px;overflow:hidden}
+.pr-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy-soft),var(--navy-2));transition:width .35s ease}
+body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#083329)}
+.pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
+.pr-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px}
+.pr-thumbs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid rgba(16,42,67,.14);background:#fff}
+@media (max-width:560px){.pr-thumbs{grid-template-columns:repeat(4,1fr)}}
+.best-unit-body{margin-top:6px}
+/* The unit-code suggestions drop down over the Best Unit card.
+   Both cards are glass (backdrop-filter) stacking contexts, so the
+   later Best Unit card painted over the open list; lifting the
+   proposal grid above it keeps every suggested unit visible. */
+#view-proposals .grid{position:relative;z-index:6}
+.best-unit-section{margin-top:14px;position:relative;z-index:1}
+.best-date{color:var(--muted);font-size:14px;font-weight:700;text-align:center;margin:-4px 0 16px}
+.best-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.best-category{border:1px solid rgba(16,42,67,.12);border-radius:16px;background:rgba(16,42,67,.035);overflow:hidden;transition:border-color .2s,background .2s,box-shadow .2s}
+.best-category:hover{border-color:rgba(22,50,79,.45)}
+.best-pick{display:flex;width:100%;gap:14px;align-items:center;text-align:left;padding:16px}
+.best-copy{flex:1;min-width:0}
+.best-cat,.best-code,.best-fig,.best-ppm{display:block}
+.best-cat{font-size:11.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#8a5a10;line-height:1.45}
+.best-code{font-size:21px;font-weight:900;color:var(--navy-2);line-height:1.15;margin:6px 0 4px;overflow-wrap:anywhere}
+.best-fig{font-size:13px;color:var(--muted);font-weight:700;line-height:1.65}
+.best-fig b{color:var(--ink)}
+.best-ppm{font-size:16px;font-weight:900;color:#8a5a10;margin-top:6px}
+.best-thumb{width:82px;height:108px;flex:0 0 82px;object-fit:contain;padding:4px;background:#fff;border:1px solid rgba(16,42,67,.12);border-radius:12px}
+.best-actions{display:flex;gap:8px;padding:0 16px 16px}
+.best-actions .btn{flex:1;padding:11px 8px}
+.best-actions .btn.wa{flex:0 0 112px;width:auto}
+.best-note{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.6;margin:14px 0 0}
+body.identity-monark .best-cat,body.identity-monark .best-ppm{color:#0d6e52}
+@media (max-width:1020px){.best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.best-grid{grid-template-columns:1fr}.best-thumb{width:72px;height:96px;flex-basis:72px}}
+@media (max-width:560px){
+  .proposal-result .pr-head{flex-direction:column}
+  .proposal-result .pr-img{width:100%;height:180px;flex:none}
+  .pr-grid{grid-template-columns:1fr 1fr}
+  .pr-actions{flex-direction:column}
+  .pr-plans{font-size:12.5px}
+}
+
+/* proposal project logos */
+.proposals-head{display:flex;align-items:center;gap:16px}
+.head-logo{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#1d4066,#0c2442);border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 20px rgba(16,42,67,.22);transition:background .6s ease}
+.head-logo svg{width:30px;height:30px}
+.head-logo img.logo-monark{width:32px;height:31px;object-fit:contain}
+.head-logo img.logo-capital{width:25px;height:40px;object-fit:contain}
+.head-logo .logo-monark{display:none;color:#fff}
+.head-logo .logo-capital{display:none;color:#e8d5a8}
+.head-logo .logo-najm{color:#f2d492}
+body.identity-monark .head-logo{background:linear-gradient(150deg,#0d5c48,#041f19)}
+body.identity-monark .head-logo .logo-monark{display:block}
+body.identity-monark .head-logo .logo-najm{display:none}
+body.identity-capital .head-logo{background:linear-gradient(150deg,#343945,var(--capital-2));border-color:rgba(232,213,168,.55);box-shadow:0 8px 22px rgba(20,23,28,.45)}
+body.identity-capital .head-logo .logo-capital{display:block}
+body.identity-capital .head-logo .logo-najm{display:none}
+#pageProjectSeg,#projectSeg{grid-template-columns:1fr 1fr 1fr}
+#pageProjectSeg button,#projectSeg button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 8px;min-height:58px}
+.seg .p-logo{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center}
+.seg .p-logo svg{width:21px;height:21px}
+.seg .p-logo.monark img{width:24px;height:23px;object-fit:contain}
+.seg .p-logo.capital img{width:19px;height:30px;object-fit:contain}
+.seg .p-logo.najm{background:linear-gradient(150deg,#1d4066,#0c2442);color:#f2d492}
+.seg .p-logo.monark{background:linear-gradient(150deg,#0d5c48,#041f19);color:#fff}
+.seg .p-logo.capital{background:linear-gradient(150deg,#343945,var(--capital-2));color:var(--champagne);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)}
+.seg .p-name{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.seg .p-name small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2)}
+.seg button{position:relative}
+.seg .p-badge{display:none}
+.seg .p-meta{display:block;font-size:11px;font-weight:700;color:var(--muted-2);line-height:1.35;margin-top:3px}
+.seg button[disabled]{cursor:not-allowed;opacity:.75}
+@media (max-width:560px){
+  .seg{gap:7px}#pageProjectSeg button,#projectSeg button{flex-direction:column;gap:5px;padding:10px 4px;font-size:13px;text-align:center}
+  .seg .p-name{align-items:center}
+  .seg .p-logo{width:30px;height:30px;flex-basis:30px}.seg .p-logo svg{width:17px;height:17px}
+  .building-point{width:26px;height:26px;min-height:26px;font-size:11.5px}
+  .filter-bar{padding:14px 16px;gap:12px 14px}
+  .filter-group{flex:1 1 138px}.filter-group .select-wrap{min-width:0}
+  .filter-group.type-group{flex-basis:100%}
+  .type-tab{flex:1 1 30%;padding:10px 8px;font-size:13.5px}
+}
+
+
+/* ---------- Project identity, system-wide: colors/background/logo
+   only, layout unchanged. NAJM = Ahmed's project video under a light
+   navy shade + softened stars + gold star; Capital Prime = its
+   project video under a light graphite shade + champagne mark;
+   Monark = emerald + logo + calm drift until its video arrives.
+   Neutral sections keep the light-gray + faint R identity. */
+.identity-bg{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;overflow:hidden;transition:opacity .7s ease}
+body:is(.identity-najm,.identity-monark,.identity-capital) .identity-bg{opacity:1}
+.id-bg{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.id-bg-najm{background:
+  radial-gradient(1100px 500px at 85% -10%,rgba(142,108,200,.35),transparent 60%),
+  radial-gradient(900px 600px at 5% 110%,rgba(232,179,75,.12),transparent 55%),
+  linear-gradient(160deg,#0a1e50 0%,#0d2563 45%,#081738 100%)}
+.id-bg-monark{background:
+  radial-gradient(1100px 500px at 85% -10%,rgba(46,168,143,.30),transparent 60%),
+  radial-gradient(900px 600px at 5% 110%,rgba(197,166,101,.14),transparent 55%),
+  linear-gradient(160deg,#04302b 0%,#06544f 45%,#032723 100%)}
+.id-bg-capital{background:
+  radial-gradient(900px 540px at 88% -10%,rgba(220,188,125,.34),transparent 62%),
+  radial-gradient(780px 580px at -12% 110%,rgba(90,98,116,.55),transparent 60%),
+  linear-gradient(155deg,#2e323b 0%,#1d2129 48%,#11141a 100%)}
+body.identity-najm .id-bg-najm{opacity:1}
+body.identity-monark .id-bg-monark{opacity:1}
+body.identity-capital .id-bg-capital{opacity:1}
+/* Identity videos: Ahmed's clips fill the background rectangle
+   behind the unchanged cards, in Proposals, Inventory and every
+   other context of their project. Poster frames show instantly
+   (and stand in for reduced-motion). Shades stay light — darker
+   only behind the sidebar and headings — so the moving video
+   reads clearly, as Ahmed asked to judge for himself. */
+.id-video{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.id-video-najm{background:url("assets/najm-bg-poster.jpg") center/cover no-repeat}
+.id-video-capital{background:url("assets/capital-prime-bg-poster.jpg") center/cover no-repeat}
+.id-video-monark{background:url("assets/monark-bg-poster.jpg") center/cover no-repeat}
+body.identity-najm .id-video-najm{opacity:1}
+body.identity-capital .id-video-capital{opacity:1}
+body.identity-monark .id-video-monark{opacity:1}
+.id-video video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center}
+.id-video-shade{position:absolute;inset:0;background:
+  linear-gradient(100deg,rgba(6,23,44,.72) 0%,rgba(8,30,56,.46) 44%,rgba(10,36,66,.28) 100%),
+  linear-gradient(180deg,rgba(6,23,44,.32),rgba(6,23,44,.04) 34%,rgba(6,23,44,.36))}
+/* Capital Prime tint: deep graphite warmed with champagne */
+.id-video-shade.capital{background:
+  linear-gradient(100deg,rgba(18,20,26,.74) 0%,rgba(28,30,38,.48) 44%,rgba(38,36,30,.30) 100%),
+  linear-gradient(180deg,rgba(18,20,26,.34),rgba(18,20,26,.05) 34%,rgba(24,22,18,.38))}
+.id-video-shade.monark{background:
+  linear-gradient(100deg,rgba(3,32,26,.84) 0%,rgba(5,44,35,.68) 44%,rgba(8,56,44,.52) 100%),
+  linear-gradient(180deg,rgba(3,32,26,.46),rgba(3,32,26,.16) 34%,rgba(3,32,26,.52))}
+@media (prefers-reduced-motion:reduce){.id-video video{display:none}}
+/* Glass cards over the videos: slightly translucent with a soft
+   blur, so the motion stays visible through and around them while
+   the dark text keeps its contrast. Layout and sizes unchanged. */
+body:is(.identity-najm,.identity-monark,.identity-capital) .card{
+  background:linear-gradient(165deg,rgba(255,255,255,.87),rgba(247,250,252,.80));
+  border-color:rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);
+  box-shadow:0 16px 40px rgba(4,16,30,.28)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .map-card,
+body:is(.identity-najm,.identity-monark,.identity-capital) .filter-bar{
+  background:rgba(255,255,255,.88);
+  -webkit-backdrop-filter:blur(14px) saturate(1.12);backdrop-filter:blur(14px) saturate(1.12)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar,
+body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill,
+body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn,
+body:is(.identity-najm,.identity-monark,.identity-capital) .project-switch{
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .view-head h1,
+body:is(.identity-najm,.identity-monark,.identity-capital) .view-head p{
+  text-shadow:0 2px 16px rgba(2,10,20,.55)}
+.id-stars,.id-leaves,.id-capital{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+body.identity-najm .id-stars{opacity:.5}
+body.identity-monark .id-leaves{opacity:1}
+/* Capital Prime: faint skyline columns + champagne glow, calm drift */
+.id-capital{background:repeating-linear-gradient(90deg,rgba(232,213,168,.055) 0 1px,transparent 1px 76px)}
+body.identity-capital .id-capital{opacity:1}
+.id-capital .id-glow.ca{width:480px;height:480px;right:-140px;top:-200px;
+  background:radial-gradient(circle,rgba(232,213,168,.26),transparent 66%);
+  animation:drift-a 17s ease-in-out infinite alternate}
+.id-capital .id-glow.cb{width:520px;height:520px;left:-220px;bottom:-310px;
+  background:radial-gradient(circle,rgba(148,163,190,.22),transparent 66%);
+  animation:drift-b 20s ease-in-out infinite alternate}
+.id-stars .star{position:absolute;border-radius:50%;background:#fff;opacity:.25;
+  animation:twinkle var(--tw-dur,3.4s) ease-in-out var(--tw-delay,0s) infinite}
+.id-stars .star.gold{background:#f2d492}
+.id-stars .star.spark{border-radius:0;background:#f2d492;
+  clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes twinkle{0%,100%{opacity:.18;transform:scale(.75)}50%{opacity:.95;transform:scale(1.25)}}
+.id-glow{position:absolute;border-radius:50%;filter:blur(6px)}
+.id-glow.ga{width:460px;height:460px;right:-130px;top:-190px;
+  background:radial-gradient(circle,rgba(127,214,174,.30),transparent 66%);
+  animation:drift-a 15s ease-in-out infinite alternate}
+.id-glow.gb{width:520px;height:520px;left:-210px;bottom:-300px;
+  background:radial-gradient(circle,rgba(220,188,125,.20),transparent 66%);
+  animation:drift-b 18s ease-in-out infinite alternate}
+@keyframes drift-a{from{transform:translate(0,0)}to{transform:translate(-70px,56px)}}
+@keyframes drift-b{from{transform:translate(0,0)}to{transform:translate(84px,-48px)}}
+.id-leaves .leaf{position:absolute;color:rgba(159,227,192,.13);
+  animation:leaf-drift 13s ease-in-out infinite alternate}
+.id-leaves .leaf svg{display:block;width:100%;height:100%}
+.id-leaves .l1{width:120px;height:120px;right:6%;top:9%;transform:rotate(24deg)}
+.id-leaves .l2{width:74px;height:74px;right:24%;bottom:12%;transform:rotate(-32deg);animation-delay:-4s}
+.id-leaves .l3{width:150px;height:150px;left:-34px;bottom:4%;transform:rotate(58deg);animation-delay:-8s}
+.id-leaves .l4{width:56px;height:56px;left:38%;top:5%;transform:rotate(-14deg);animation-delay:-2s}
+@keyframes leaf-drift{from{margin-top:0}to{margin-top:-22px}}
+.id-watermark{position:absolute;right:-110px;top:90px;width:460px;height:460px;
+  opacity:0;transition:opacity .8s ease;color:#f2d492}
+.id-watermark svg{display:block;width:100%;height:100%}
+.id-watermark img{display:block;width:100%;height:100%;object-fit:contain}
+body.identity-najm .id-watermark.wm-najm{opacity:.08;animation:slow-spin 110s linear infinite}
+body.identity-monark .id-watermark.wm-monark{opacity:.07;color:#9fe3c0}
+body.identity-capital .id-watermark.wm-capital{opacity:.07;color:#e8d5a8}
+@keyframes slow-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (max-width:900px){.id-watermark{width:280px;height:280px;right:-160px;top:140px}}
+
+/* identity colors on the unchanged layout */
+.sidebar,.preview-pill,.notif-btn,.bottom-nav,.brand-name,.brand-sub,.brand-robot,.side-foot,
+.view-head h1,.view-head p,.project-switch button,.units-tag,.map-reset,.floor-tab,.type-tab,.btn,.toast,.zoom-overlay{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+body.identity-najm{--id-accent:#8e6cc8;--id-muted:#a9b4d8}
+body.identity-monark{--id-accent:#dcbc7d;--id-muted:#b7d8c8}
+body.identity-capital{--id-accent:#e8d5a8;--id-muted:#c9cdd6}
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border-right-color:rgba(255,255,255,.14)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand{border-bottom-color:rgba(255,255,255,.14)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-name{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-name .hub-word{color:#e8d5a8}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-sub{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-robot{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .brand-robot span{
+  color:#102a43;background:#e8d5a8;border-color:#e8d5a8}
+body:is(.identity-najm,.identity-monark,.identity-capital) .nav button{color:var(--id-muted)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .nav button:hover{color:#fff;background:rgba(255,255,255,.08)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .nav button.active{
+  color:#fff;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  box-shadow:inset 2px 0 0 var(--id-accent)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .side-foot{color:#fff;border-color:rgba(255,255,255,.4)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill{
+  color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .preview-pill::before{background:var(--id-accent)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn{
+  color:#fff;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.10)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .notif-btn svg{color:var(--id-accent)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .view-head h1{color:#fff}
+body:is(.identity-najm,.identity-monark,.identity-capital) .view-head p{color:var(--id-muted)}
+body:is(.identity-najm,.identity-monark,.identity-capital) .view-head p strong{color:#fff}
+/* mobile bottom nav stays fully opaque in every identity, so the
+   icons and labels never wash out over the project videos */
+body:is(.identity-najm,.identity-monark,.identity-capital) .bottom-nav{
+  background:#081824;border-color:rgba(255,255,255,.30);
+  box-shadow:0 16px 38px rgba(2,10,20,.55),0 2px 8px rgba(2,10,20,.4)}
+body.identity-monark .bottom-nav{background:#062019}
+body.identity-capital .bottom-nav{background:#14161c}
+body.identity-najm .bottom-nav button{color:#d7e5f2}
+body.identity-monark .bottom-nav button{color:#cfe8da}
+body.identity-capital .bottom-nav button{color:#e3e6ec}
+body:is(.identity-najm,.identity-monark,.identity-capital) .bottom-nav button.active{
+  color:#fff;background:rgba(255,255,255,.20);
+  box-shadow:inset 0 0 0 1.5px var(--id-accent)}
+body.identity-najm .seg button.sel{color:#fff;border-color:#8e6cc8;background:linear-gradient(180deg,rgba(142,108,200,.22),rgba(142,108,200,.05));box-shadow:0 0 0 1px #8e6cc8,0 12px 32px rgba(0,0,0,.35)}
+body.identity-monark .seg button.sel{color:#07392b;border-color:#2e9e72;background:rgba(46,158,114,.18)}
+body.identity-monark #createProposalBtn:not([disabled]){background:linear-gradient(160deg,#0d5c48,#083329)}
+/* Capital Prime identity accents: graphite surfaces, champagne
+   highlights — on its selector card, create button and badges */
+body.identity-capital .seg button[data-project="Capital Prime"],
+body.identity-capital .seg button:has(.p-logo.capital){
+  color:var(--capital);border-color:var(--champagne-deep);background:rgba(232,213,168,.30)}
+body.identity-capital #createProposalBtn:not([disabled]){background:linear-gradient(160deg,#343945,var(--capital-2));color:var(--champagne)}
+body.identity-capital .units-tag,body.identity-capital .map-reset{color:var(--champagne)}
+body.identity-capital .project-switch button.active{box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)}
+body.identity-najm .best-star{color:#a97c1f}
+body.identity-monark .best-star{color:#147a54}
+body:is(.identity-najm,.identity-monark,.identity-capital) .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
+
+/* project accents inside Inventory / sheets / overlays: the white
+   cards stay, their key controls take the project's colors */
+body.identity-najm .project-switch button.active{background:rgba(142,108,200,.30);color:#fff;box-shadow:inset 0 0 0 1px #8e6cc8}
+body.identity-monark .project-switch button.active{background:#083329;color:#dcbc7d}
+body.identity-capital .project-switch button.active{background:#23272e;color:#e8d5a8}
+body.identity-monark .units-tag,body.identity-monark .map-reset,
+body.identity-monark .floor-tab.active,body.identity-monark .type-tab.active,
+body.identity-monark .building-point.selected,body.identity-monark .pin-label,
+body.identity-monark .pin-bubble-code{background:#083329}
+body.identity-capital .units-tag,body.identity-capital .map-reset,
+body.identity-capital .floor-tab.active,body.identity-capital .type-tab.active,
+body.identity-capital .building-point.selected,body.identity-capital .pin-label,
+body.identity-capital .pin-bubble-code{background:#23272e}
+body.identity-monark .btn:not(.wa):not(.ghost):not([disabled]){background:linear-gradient(160deg,#0d5c48,#083329)}
+body.identity-capital .btn:not(.wa):not(.ghost):not([disabled]){background:linear-gradient(160deg,#343945,#1d2129)}
+body.identity-monark .btn.ghost{color:#0d5c48;border-color:rgba(13,92,72,.38)}
+body.identity-capital .btn.ghost{color:#8a6d35;border-color:rgba(185,151,91,.55)}
+body.identity-monark .toast{background:#083329}
+body.identity-capital .toast{background:var(--capital);color:var(--champagne)}
+body.identity-monark .zoom-overlay,body.identity-monark .layout-viewer{background:#041f19}
+body.identity-capital .zoom-overlay,body.identity-capital .layout-viewer{background:#14171c}
+/* Capital Prime Coming Soon panel: translucent graphite so its
+   video keeps moving visibly behind the champagne badge */
+body.identity-capital .map-soon{background:linear-gradient(155deg,rgba(46,50,59,.48),rgba(23,27,34,.58));
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px solid rgba(232,213,168,.75);color:var(--champagne)}
+
+/* ---------- NAJM identity, same architecture as Monark: Ahmed's
+   NAJM project video as the background, under the navy shade,
+   keeping the old identity exactly — deep navy, purple frame,
+   white bold Segoe UI, gold star, NAJM word and LIFE FROM ABOVE
+   slogan, white Royal R alone at the top-left. No twinkling
+   stars, no watermark, no old stars over the video. No yellow
+   hover or selected wash anywhere in NAJM. ---------- */
+body.identity-najm{
+  --najm-purple:#8e6cc8;--najm-purple-2:#6d4fa3;--najm-gold:#e8b34b;
+  --najm-ink:#eef1fb;--najm-muted:#a9b4d8;--najm-line:rgba(255,255,255,.14);
+}
+body.identity-najm .id-video-najm{opacity:1}
+body.identity-najm .id-stars{opacity:0}
+body.identity-najm .id-watermark.wm-najm{opacity:0}
+body.identity-najm .id-old-stars{opacity:0}
+body.identity-najm .nav button,body.identity-najm .preview-pill,
+body.identity-najm .notif-btn,body.identity-najm .side-foot{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body.identity-najm .brand-name,body.identity-najm .mobile-brand .brand-name{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body.identity-najm .brand-name{font-weight:800;font-size:20px}
+body.identity-najm .brand-slogan{color:#d6dcf2;font-size:12.5px;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-style:normal;font-weight:600}
+body.identity-najm .nav button.active{
+  background:linear-gradient(90deg,rgba(142,108,200,.30),rgba(142,108,200,.06));
+  box-shadow:inset 2px 0 0 var(--najm-purple)}
+body.identity-najm .bottom-nav button.active{background:rgba(142,108,200,.34)}
+body.identity-najm #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--najm-ink)}
+body.identity-najm #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.najm-brand{display:none}
+body.identity-najm .najm-brand{display:block}
+body.identity-najm #view-proposals .head-logo,
+body.identity-najm #view-proposals .proposal-generic-head{display:none}
+.najm-logo{font-size:54px;font-weight:800;letter-spacing:6px;color:#fff;line-height:1}
+.najm-logo svg{width:30px;height:30px;color:#e8b34b;vertical-align:top;margin-right:2px}
+.najm-by{color:#a9b4d8;letter-spacing:4px;font-size:13px;margin-top:6px}
+.najm-by b{color:#fff;letter-spacing:3px}
+.najm-slogan{color:#e8b34b;letter-spacing:5px;font-size:13px;font-weight:700;margin-top:10px}
+/* soft shadow only, so the unchanged star, word and slogan stay
+   readable over the moving video */
+body.identity-najm .najm-brand{text-shadow:0 2px 18px rgba(2,6,20,.7)}
+body.identity-najm .najm-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-najm .najm-brand p{color:var(--najm-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-najm #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--najm-line);color:var(--najm-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-najm #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-najm #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(142,108,200,.65);background:rgba(142,108,200,.18)}
+body.identity-najm #view-proposals .empty{
+  color:var(--najm-muted);border-color:var(--najm-line);background:rgba(4,10,30,.35)}
+body.identity-najm .proposal-create-card>.card-head,
+body.identity-najm .proposal-project-field>label,
+body.identity-najm .proposal-create-card .flow,
+body.identity-najm #proposalSheet .proposal-project-field>label,
+body.identity-najm #proposalSheet .flow{display:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--najm-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--najm-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:19px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:2px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--najm-muted);margin-top:5px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:var(--najm-purple-2);color:#fff;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{background:#3a4670}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button[data-project="Capital Prime"]{opacity:.62}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(142,108,200,.55)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14);color:#fff;
+  outline:2px solid var(--najm-purple);outline-offset:2px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--najm-purple);color:#fff;
+  background:linear-gradient(180deg,rgba(142,108,200,.22),rgba(142,108,200,.05));
+  box-shadow:0 0 0 1px var(--najm-purple),0 12px 32px rgba(0,0,0,.35)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--najm-muted);margin-bottom:8px}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--najm-line);
+  border-radius:14px;background:rgba(4,10,30,.55);color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#7f8db3}
+body.identity-najm :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--najm-purple);box-shadow:0 0 0 3px rgba(142,108,200,.35);outline:none}
+body.identity-najm :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--najm-purple),var(--najm-purple-2));
+  color:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#8fa0c4;box-shadow:none;cursor:not-allowed}
+body.identity-najm #createProposalBtn{font-size:18px;padding:14px 26px}
+body.identity-najm #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--najm-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-najm #view-proposals .btn.ghost:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.14)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#101f4a;border-color:var(--najm-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#101f4a;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(142,108,200,.25)}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-najm :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--najm-muted)}
+body.identity-najm #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-najm #view-proposals .proposal-result{border-top-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-code,
+body.identity-najm #view-proposals .pr-price{color:#fff}
+body.identity-najm #view-proposals .pr-sub,
+body.identity-najm #view-proposals .pr-price small,
+body.identity-najm #view-proposals .pr-note{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-img{border-color:var(--najm-line);background:#fff}
+body.identity-najm #view-proposals .pr-grid div{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-grid small{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-grid b{color:#fff}
+body.identity-najm #view-proposals .pr-plans th{color:var(--najm-muted);border-bottom-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-najm #view-proposals .pr-official{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .pr-official-head b,
+body.identity-najm #view-proposals .pr-file{color:#fff}
+body.identity-najm #view-proposals .pr-official-head span{color:var(--najm-muted)}
+body.identity-najm #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-najm #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--najm-purple),var(--najm-gold))}
+body.identity-najm #view-proposals .pr-thumbs img{border-color:var(--najm-line)}
+body.identity-najm #view-proposals .best-date,
+body.identity-najm #view-proposals .best-note{color:var(--najm-muted)}
+body.identity-najm #view-proposals .best-category{
+  background:rgba(4,10,30,.45);border-color:var(--najm-line)}
+body.identity-najm #view-proposals .best-category:hover{
+  border-color:var(--najm-purple);background:rgba(142,108,200,.10);
+  box-shadow:0 0 0 1px rgba(142,108,200,.55)}
+body.identity-najm #view-proposals .best-cat,
+body.identity-najm #view-proposals .best-ppm{color:var(--najm-gold)}
+body.identity-najm #view-proposals .best-code{color:#fff}
+body.identity-najm #view-proposals .best-fig{color:var(--najm-muted)}
+body.identity-najm #view-proposals .best-fig b{color:#fff}
+body.identity-najm #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--najm-line)}
+body.identity-najm #proposalSheet{
+  background:linear-gradient(160deg,#122a6b,#081738);
+  border-color:var(--najm-line);color:var(--najm-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-najm #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-najm #proposalSheet .sheet-sub{color:var(--najm-muted)}
+body.identity-najm #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--najm-line);background:rgba(255,255,255,.05)}
+@media (max-width:560px){
+  .najm-logo{font-size:42px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:15px;letter-spacing:1px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-najm :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+/* ---------- Monark identity: Ahmed's project video as the
+   background, under the emerald shade, keeping the old identity
+   exactly — same font, logo, colors, MONARK word and slogan.
+   No leaves, no watermark, no old stars over the video. The
+   proposal surfaces stay translucent dark like the old card, so
+   the video reads through them instead of stopping at white
+   glass. ---------- */
+body.identity-monark{
+  --monark-accent:#2ea88f;--monark-accent2:#0b6e5f;--monark-gold:#c5a665;
+  --monark-ink:#eef7f4;--monark-muted:#a8c8bf;--monark-line:rgba(255,255,255,.14);
+  --id-accent:#2ea88f;--id-muted:#a8c8bf;
+}
+body.identity-monark .id-video-monark{opacity:1}
+body.identity-monark .id-leaves{opacity:0}
+body.identity-monark .id-watermark.wm-monark{opacity:0}
+.id-old-stars{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+body.identity-monark .id-old-stars{opacity:0}
+.id-old-stars span{position:absolute;color:rgba(255,255,255,.5);line-height:1;
+  animation:old-twinkle 3.4s ease-in-out infinite}
+@keyframes old-twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.15)}}
+body.identity-monark .brand-slogan{color:var(--monark-gold)}
+body.identity-monark .nav button.active{
+  background:linear-gradient(90deg,rgba(46,168,143,.30),rgba(46,168,143,.06));
+  box-shadow:inset 2px 0 0 var(--monark-accent)}
+body.identity-monark .bottom-nav button.active{background:rgba(46,168,143,.34)}
+body.identity-monark #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--monark-ink)}
+body.identity-monark #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.monark-brand{display:none}
+body.identity-monark .monark-brand{display:block}
+body.identity-monark #view-proposals .head-logo,
+body.identity-monark #view-proposals .proposal-generic-head{display:none}
+.monark-logo{font-size:54px;font-weight:800;letter-spacing:6px;color:#fff;line-height:1}
+.monark-logo img{width:58px;height:56px;object-fit:contain;
+  vertical-align:-12px;margin-right:14px}
+.monark-by{color:var(--monark-muted);letter-spacing:4px;font-size:13px;margin-top:8px}
+.monark-by b{color:#fff;letter-spacing:3px}
+.monark-slogan{color:var(--monark-gold);letter-spacing:4px;font-size:13px;
+  font-weight:700;margin-top:10px;text-wrap:balance}
+/* soft shadow only, so the unchanged logo, word and slogan stay
+   readable over the moving video */
+body.identity-monark .monark-brand{text-shadow:0 2px 18px rgba(2,20,15,.7)}
+body.identity-monark .monark-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-monark .monark-brand p{color:var(--monark-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-monark .proposal-create-card>.card-head,
+body.identity-monark .proposal-project-field>label,
+body.identity-monark .proposal-create-card .flow,
+body.identity-monark #proposalSheet .proposal-project-field>label,
+body.identity-monark #proposalSheet .flow{display:none}
+body.identity-monark #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--monark-line);color:var(--monark-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-monark #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-monark #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(46,168,143,.65);background:rgba(46,168,143,.18)}
+body.identity-monark #view-proposals .empty{
+  color:var(--monark-muted);border-color:var(--monark-line);background:rgba(4,10,30,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--monark-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--monark-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:19px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:2px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--monark-muted);margin-top:5px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:var(--monark-accent2);color:#fff;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{background:#3a4670}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button[data-project="Capital Prime"]{opacity:.55}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(46,168,143,.55)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14);color:#fff;
+  outline:2px solid var(--monark-accent);outline-offset:2px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--monark-accent);color:#fff;
+  background:linear-gradient(180deg,rgba(46,168,143,.22),rgba(46,168,143,.05));
+  box-shadow:0 0 0 1px var(--monark-accent),0 12px 32px rgba(0,0,0,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--monark-muted);margin-bottom:8px}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--monark-line);
+  border-radius:14px;background:rgba(4,10,30,.55);color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#7fa398}
+body.identity-monark :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--monark-accent);box-shadow:0 0 0 3px rgba(46,168,143,.35);outline:none}
+body.identity-monark :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--monark-accent),var(--monark-accent2));
+  color:#fff;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#8fb3a8;box-shadow:none;cursor:not-allowed}
+body.identity-monark #createProposalBtn{font-size:18px;padding:14px 26px}
+body.identity-monark #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--monark-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-monark #view-proposals .btn.ghost:hover{
+  border-color:var(--monark-accent);background:rgba(46,168,143,.14)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#07332e;border-color:var(--monark-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#07332e;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(46,168,143,.25)}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-monark :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--monark-muted)}
+body.identity-monark #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-monark #view-proposals .proposal-result{border-top-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-code,
+body.identity-monark #view-proposals .pr-price{color:#fff}
+body.identity-monark #view-proposals .pr-sub,
+body.identity-monark #view-proposals .pr-price small,
+body.identity-monark #view-proposals .pr-note{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-img{border-color:var(--monark-line);background:#fff}
+body.identity-monark #view-proposals .pr-grid div{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-grid small{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-grid b{color:#fff}
+body.identity-monark #view-proposals .pr-plans th{color:var(--monark-muted);border-bottom-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-monark #view-proposals .pr-official{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .pr-official-head b,
+body.identity-monark #view-proposals .pr-file{color:#fff}
+body.identity-monark #view-proposals .pr-official-head span{color:var(--monark-muted)}
+body.identity-monark #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-monark #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--monark-accent),var(--monark-gold))}
+body.identity-monark #view-proposals .pr-thumbs img{border-color:var(--monark-line)}
+body.identity-monark #view-proposals .best-date,
+body.identity-monark #view-proposals .best-note{color:var(--monark-muted)}
+body.identity-monark #view-proposals .best-category{
+  background:rgba(4,10,30,.45);border-color:var(--monark-line)}
+body.identity-monark #view-proposals .best-category:hover{
+  border-color:var(--monark-gold);background:rgba(197,166,101,.08);
+  box-shadow:0 0 0 1px rgba(197,166,101,.55)}
+body.identity-monark #view-proposals .best-cat,
+body.identity-monark #view-proposals .best-ppm{color:var(--monark-gold)}
+body.identity-monark #view-proposals .best-code{color:#fff}
+body.identity-monark #view-proposals .best-fig{color:var(--monark-muted)}
+body.identity-monark #view-proposals .best-fig b{color:#fff}
+body.identity-monark #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--monark-line)}
+body.identity-monark #proposalSheet{
+  background:linear-gradient(160deg,#06544f,#032723);
+  border-color:var(--monark-line);color:var(--monark-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-monark #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-monark #proposalSheet .sheet-sub{color:var(--monark-muted)}
+body.identity-monark #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--monark-line);background:rgba(255,255,255,.05)}
+body.identity-monark #view-proposals .flow .step{
+  color:var(--monark-ink);border-color:var(--monark-line);background:rgba(46,168,143,.14)}
+body.identity-monark #view-proposals .flow .arrow{color:var(--monark-muted)}
+@media (max-width:560px){
+  .monark-logo{font-size:42px;letter-spacing:4px}
+  .monark-logo img{width:44px;height:42px;vertical-align:-9px;margin-right:10px}
+  .monark-by{font-size:11px;letter-spacing:3px}
+  .monark-slogan{font-size:11px;letter-spacing:2.5px;line-height:1.6}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:15px;letter-spacing:1px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-monark :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+
+/* ---------- Capital Prime identity, same architecture as Monark
+   and NAJM (Ahmed, 2026-12-11): its project video as the
+   background under the graphite shade, and the proposal surfaces
+   glassy — translucent dark cards and project tabs with a soft
+   blur, so the video reads through them instead of stopping at
+   white glass. Graphite + champagne throughout. ---------- */
+body.identity-capital{
+  --capital-accent:#dcbc7d;--capital-accent2:#b9975b;
+  --capital-ink:#f2f0ea;--capital-muted:#c9cdd6;--capital-line:rgba(255,255,255,.14);
+}
+body.identity-capital .id-video-capital{opacity:1}
+body.identity-capital .id-capital{opacity:0}
+body.identity-capital .id-watermark.wm-capital{opacity:0}
+body.identity-capital .brand-slogan{color:var(--champagne)}
+body.identity-capital .nav button.active{
+  background:linear-gradient(90deg,rgba(220,188,125,.30),rgba(220,188,125,.06));
+  box-shadow:inset 2px 0 0 var(--capital-accent)}
+body.identity-capital .bottom-nav button.active{background:rgba(220,188,125,.34)}
+body.identity-capital #view-proposals{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--capital-ink)}
+body.identity-capital #view-proposals .proposals-head{
+  display:block;text-align:center;margin:26px auto 22px}
+.capital-brand{display:none}
+body.identity-capital .capital-brand{display:block}
+body.identity-capital #view-proposals .head-logo,
+body.identity-capital #view-proposals .proposal-generic-head{display:none}
+/* Capital Prime logo extracted from Ahmed's photo (2026-12-11):
+   the real mark + CAPITAL PRIME / Business Park, white on
+   transparent, so it sits on the project video like Monark's.
+   Same lockup height as NAJM's and Monark's wordmarks (56px):
+   the stacked 330px-wide image stood 238px tall, so hovering the
+   Capital Prime tab pushed the tabs down out from under the
+   pointer, mouseleave reverted the identity, the tabs jumped
+   back under the pointer and re-triggered the hover — an endless
+   flicker loop that froze the system and made the tab unclickable. */
+.capital-logo{display:flex;align-items:center;justify-content:center;
+  gap:14px;height:56px}
+.capital-logo img{height:56px;width:auto;display:block;
+  filter:drop-shadow(0 4px 22px rgba(8,10,14,.65))}
+.capital-word{display:block;text-align:left}
+.capital-name{display:block;font-size:36px;font-weight:800;
+  letter-spacing:2px;line-height:1;color:#fff;white-space:nowrap}
+.capital-sub{display:block;font-size:12px;font-weight:700;
+  letter-spacing:3px;line-height:1.2;color:var(--champagne);margin-top:3px}
+.capital-by{color:var(--capital-muted);letter-spacing:4px;font-size:13px;margin-top:8px}
+.capital-by b{color:#fff;letter-spacing:3px}
+.capital-slogan{color:var(--champagne);letter-spacing:4px;font-size:13px;
+  font-weight:700;margin-top:10px;text-wrap:balance}
+/* soft shadow only, so the mark, word and location stay readable
+   over the moving video */
+body.identity-capital .capital-brand{text-shadow:0 2px 18px rgba(8,10,14,.7)}
+body.identity-capital .capital-brand h1{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:21px;font-weight:700;
+  color:#fff;margin-top:16px}
+body.identity-capital .capital-brand p{color:var(--capital-muted);font-size:14px;
+  font-weight:600;margin-top:4px}
+body.identity-capital .proposal-create-card>.card-head,
+body.identity-capital .proposal-project-field>label,
+body.identity-capital .proposal-create-card .flow,
+body.identity-capital #proposalSheet .proposal-project-field>label,
+body.identity-capital #proposalSheet .flow{display:none}
+body.identity-capital #view-proposals .card{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+  border-color:var(--capital-line);color:var(--capital-ink);
+  box-shadow:0 18px 44px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+body.identity-capital #view-proposals .card-head h2{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-capital #view-proposals .card-head .tag{
+  color:#fff;border-color:rgba(220,188,125,.65);background:rgba(220,188,125,.18)}
+body.identity-capital #view-proposals .empty{
+  color:var(--capital-muted);border-color:var(--capital-line);background:rgba(10,12,16,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button{
+  min-height:92px;flex-direction:column;justify-content:center;gap:0;
+  padding:16px 12px;border:1px solid var(--capital-line);border-radius:16px;
+  background:rgba(255,255,255,.04);color:var(--capital-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:border-color .2s,background .2s,box-shadow .2s}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-logo{display:none}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-name{
+  align-items:center;text-align:center;font-size:17px;font-weight:800;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  letter-spacing:1.5px;line-height:1.2;text-transform:uppercase;color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-meta{
+  font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  color:var(--capital-muted);margin-top:5px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge{
+  display:block;position:absolute;top:-10px;left:12px;
+  background:#8a6d35;color:#fff;font-size:11px;font-weight:700;
+  line-height:1.45;padding:2px 10px;border-radius:99px;letter-spacing:0}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge.soon{background:#3a3f4a}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button:hover{
+  border-color:var(--capital-accent);background:rgba(220,188,125,.14);color:#fff;
+  box-shadow:0 0 0 1px rgba(220,188,125,.55)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button:focus-visible{
+  border-color:var(--capital-accent);background:rgba(220,188,125,.14);color:#fff;
+  outline:2px solid var(--capital-accent);outline-offset:2px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .seg button.sel{
+  border-color:var(--capital-accent);color:#fff;
+  background:linear-gradient(180deg,rgba(220,188,125,.22),rgba(220,188,125,.05));
+  box-shadow:0 0 0 1px var(--capital-accent),0 12px 32px rgba(0,0,0,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field label{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:14px;font-weight:600;
+  letter-spacing:0;text-transform:none;color:var(--capital-muted);margin-bottom:8px}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:22px;font-weight:700;
+  letter-spacing:1px;padding:14px 16px;border:1px solid var(--capital-line);
+  border-radius:14px;background:rgba(10,12,16,.55);color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input::placeholder{color:#9aa3b2}
+body.identity-capital :is(#view-proposals,#proposalSheet) .field input:focus{
+  border-color:var(--capital-accent);box-shadow:0 0 0 3px rgba(220,188,125,.35);outline:none}
+body.identity-capital :is(#view-proposals,#proposalSheet) .btn:not(.wa):not(.ghost):not([disabled]){
+  background:linear-gradient(135deg,var(--capital-accent),var(--capital-accent2));
+  color:#1d2129;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;
+  box-shadow:0 10px 24px rgba(0,0,0,.35)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .btn[disabled]{
+  background:rgba(255,255,255,.10);color:#a7adb8;box-shadow:none;cursor:not-allowed}
+body.identity-capital #createProposalBtn{font-size:18px;padding:14px 26px}
+body.identity-capital #view-proposals .btn.ghost{
+  color:#fff;border-color:var(--capital-line);background:rgba(255,255,255,.05);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700}
+body.identity-capital #view-proposals .btn.ghost:hover{
+  border-color:var(--capital-accent);background:rgba(220,188,125,.14)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest{
+  background:#23272e;border-color:var(--capital-line);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button{
+  background:#23272e;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button:hover,
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest button:focus{background:rgba(220,188,125,.25)}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest b{color:#fff}
+body.identity-capital :is(#view-proposals,#proposalSheet) .unit-suggest span{color:var(--capital-muted)}
+body.identity-capital #view-proposals .proposal-error{
+  background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);color:#ffb3b3}
+body.identity-capital #view-proposals .proposal-result{border-top-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-code,
+body.identity-capital #view-proposals .pr-price{color:#fff}
+body.identity-capital #view-proposals .pr-sub,
+body.identity-capital #view-proposals .pr-price small,
+body.identity-capital #view-proposals .pr-note{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-img{border-color:var(--capital-line);background:#fff}
+body.identity-capital #view-proposals .pr-grid div{
+  background:rgba(10,12,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-grid small{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-grid b{color:#fff}
+body.identity-capital #view-proposals .pr-plans th{color:var(--capital-muted);border-bottom-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-plans td{color:#fff;border-bottom-color:rgba(255,255,255,.08)}
+body.identity-capital #view-proposals .pr-official{
+  background:rgba(10,12,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .pr-official-head b,
+body.identity-capital #view-proposals .pr-file{color:#fff}
+body.identity-capital #view-proposals .pr-official-head span{color:var(--capital-muted)}
+body.identity-capital #view-proposals .pr-progress{background:rgba(255,255,255,.12)}
+body.identity-capital #view-proposals .pr-progress i{background:linear-gradient(90deg,var(--capital-accent),var(--capital-accent2))}
+body.identity-capital #view-proposals .pr-thumbs img{border-color:var(--capital-line)}
+body.identity-capital #view-proposals .best-date,
+body.identity-capital #view-proposals .best-note{color:var(--capital-muted)}
+body.identity-capital #view-proposals .best-category{
+  background:rgba(10,12,16,.45);border-color:var(--capital-line)}
+body.identity-capital #view-proposals .best-category:hover{
+  border-color:var(--capital-accent);background:rgba(220,188,125,.10);
+  box-shadow:0 0 0 1px rgba(220,188,125,.55)}
+body.identity-capital #view-proposals .best-cat,
+body.identity-capital #view-proposals .best-ppm{color:var(--champagne)}
+body.identity-capital #view-proposals .best-code{color:#fff}
+body.identity-capital #view-proposals .best-fig{color:var(--capital-muted)}
+body.identity-capital #view-proposals .best-fig b{color:#fff}
+body.identity-capital #view-proposals .best-thumb{
+  background:rgba(255,255,255,.07);border-color:var(--capital-line)}
+body.identity-capital #proposalSheet{
+  background:linear-gradient(160deg,#343945,#14171c);
+  border-color:var(--capital-line);color:var(--capital-ink);
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;
+  box-shadow:0 30px 70px rgba(0,0,0,.55)}
+body.identity-capital #proposalSheet h3{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:800;color:#fff}
+body.identity-capital #proposalSheet .sheet-sub{color:var(--capital-muted)}
+body.identity-capital #proposalSheet .sheet-close{
+  color:#fff;border-color:var(--capital-line);background:rgba(255,255,255,.05)}
+body.identity-capital #view-proposals .flow .step{
+  color:var(--capital-ink);border-color:var(--capital-line);background:rgba(220,188,125,.14)}
+body.identity-capital #view-proposals .flow .arrow{color:var(--capital-muted)}
+@media (max-width:560px){
+  .capital-logo{height:44px;gap:10px}
+  .capital-logo img{height:44px}
+  .capital-name{font-size:26px;letter-spacing:1px}
+  .capital-sub{font-size:10px;letter-spacing:2px}
+  .capital-by{font-size:11px;letter-spacing:3px}
+  .capital-slogan{font-size:11px;letter-spacing:2.5px;line-height:1.6}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg{gap:8px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg button{
+    min-height:88px;padding:14px 6px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-name{
+    font-size:13.5px;letter-spacing:.5px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-meta{font-size:10.5px}
+  body.identity-capital :is(#view-proposals,#proposalSheet) .seg .p-badge{
+    left:8px;font-size:10px;padding:2px 8px}
+}
+
+/* Hover-preview stability (Ahmed, 2026-12-11: standing on a tab
+   froze the system): the three brand heads stack in one grid
+   cell, so the head is always as tall as the tallest brand and
+   the project tabs below never move when a hover swaps the
+   identity. A moving tab slides out from under the pointer,
+   mouseleave reverts the identity, the tab jumps back and the
+   hover fires again — the flicker loop behind the freeze. */
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .proposals-head{
+  display:grid}
+body:is(.identity-najm,.identity-monark,.identity-capital) :is(.najm-brand,.monark-brand,.capital-brand){
+  grid-area:1/1;display:block;visibility:hidden}
+body.identity-najm .najm-brand,
+body.identity-monark .monark-brand,
+body.identity-capital .capital-brand{visibility:visible}
+
+/* no second R at the top far-left (Ahmed, 2026-12-11): the robot
+   lockup stays put in every identity, and the one large Royal R
+   lives above each tab's heading (.tab-r) */
+body.identity-capital .brand-slogan{color:var(--champagne)}
+@media (max-width:900px){
+  #view-proposals .grid{grid-template-columns:1fr}
+}
+body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1180px}
+/* unit-code suggestions open above the Best Unit section */
+#view-proposals .proposal-create-card{position:relative;z-index:5}
+#view-proposals .best-unit-section{position:relative;z-index:1}
+#view-proposals .unit-suggest{z-index:60}
+#view-proposals .pr-actions .btn.wa{flex:1;width:auto}
+
+/* Inventory glass (Ahmed, 2026-12-11): the text background was too
+   bold/heavy — lightened two to three degrees from the near-opaque
+   white (.87/.80, blur 14) so the project video reads through it,
+   but deliberately NOT as clear as the Proposal glass (.07/.03,
+   blur 4): a step heavier and more frosted than Proposal, so the
+   dense inventory text, filters and unit rows stay readable. */
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-card,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-bar{
+  background:linear-gradient(165deg,rgba(255,255,255,.66),rgba(247,250,252,.58));
+  border-color:rgba(255,255,255,.45);
+  -webkit-backdrop-filter:blur(11px) saturate(1.12);backdrop-filter:blur(11px) saturate(1.12);
+  box-shadow:0 16px 40px rgba(4,16,30,.24)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .project-switch{
+  background:rgba(255,255,255,.58);
+  -webkit-backdrop-filter:blur(11px) saturate(1.12);backdrop-filter:blur(11px) saturate(1.12)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .legend{
+  background:rgba(255,255,255,.42)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .type-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .select-wrap select,
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tab{
+  background:rgba(255,255,255,.46)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row.selected{
+  background:rgba(255,255,255,.66)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-chip{
+  background:rgba(255,255,255,.62)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empty{
+  background:rgba(255,255,255,.40)}
+
+/* Best Unit of the Day: the unit design itself is its own button —
+   standing/hovering on it lifts it a step with a magnifier badge,
+   tapping it opens the fullscreen layout magnifier (pinch /
+   double-tap / + −), while the copy beside it still opens the
+   unit in Creation Proposal. */
+.best-copy-btn{flex:1;min-width:0;text-align:left;padding:0}
+.best-thumb-btn{position:relative;flex:0 0 82px;width:82px;height:108px;padding:0;
+  border-radius:12px;transition:transform .18s ease,box-shadow .18s ease}
+.best-thumb-btn .best-thumb{width:100%;height:100%;flex:none;display:block}
+.best-thumb-zoom{position:absolute;right:6px;bottom:6px;width:26px;height:26px;
+  display:grid;place-items:center;border-radius:50%;color:#fff;
+  background:rgba(16,42,67,.82);border:1.5px solid rgba(255,255,255,.75);
+  opacity:0;transform:scale(.8);transition:opacity .18s ease,transform .18s ease;
+  pointer-events:none}
+.best-thumb-zoom svg{width:14px;height:14px}
+.best-thumb-btn:hover,.best-thumb-btn:focus-visible{
+  transform:scale(1.07);box-shadow:0 14px 30px rgba(0,0,0,.38);z-index:2}
+.best-thumb-btn:hover .best-thumb-zoom,
+.best-thumb-btn:focus-visible .best-thumb-zoom{opacity:1;transform:scale(1)}
+@media (hover:none){.best-thumb-zoom{opacity:.92;transform:scale(1)}}
+@media (max-width:640px){.best-thumb-btn{flex-basis:72px;width:72px;height:96px}}
+@media (prefers-reduced-motion:reduce){
+  .best-thumb-btn,.best-thumb-zoom{transition:none}
+  .best-thumb-btn:hover,.best-thumb-btn:focus-visible{transform:none}}
 </style>
 
 <style>
@@ -1047,21 +2065,39 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 <div class="daylight" aria-hidden="true"><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-evening"></i></div>
 
 <div class="identity-bg" aria-hidden="true">
-  <div class="id-video id-video-najm"><video id="najmBgVideo" muted loop playsinline preload="none" poster="assets/najm-bg-poster.jpg" tabindex="-1"><source src="assets/najm-bg-light.mp4" type="video/mp4"></video><div class="id-video-shade"></div></div>
-  <div class="id-video id-video-monark"><video id="monarkBgVideo" muted loop playsinline preload="none" poster="assets/monark-bg-poster.jpg" tabindex="-1"><source src="assets/monark-bg-light.mp4" type="video/mp4"></video><div class="id-video-shade monark"></div></div>
-  <div class="id-video id-video-capital"><video id="capitalBgVideo" muted loop playsinline preload="none" poster="assets/capital-prime-bg-poster.jpg" tabindex="-1"><source src="assets/capital-prime-bg-light.mp4" type="video/mp4"></video><div class="id-video-shade capital"></div></div>
+  <div class="id-bg id-bg-najm"></div>
+  <div class="id-video id-video-najm">
+    <video id="najmBgVideo" muted loop playsinline preload="none" poster="assets/najm-bg-poster.jpg" tabindex="-1"><source src="assets/najm-bg-full.mp4" type="video/mp4"></video>
+    <div class="id-video-shade"></div>
+  </div>
+  <div class="id-bg id-bg-monark"></div>
+  <div class="id-video id-video-monark">
+    <video id="monarkBgVideo" muted loop playsinline preload="none" poster="assets/monark-bg-poster.jpg" tabindex="-1"><source src="assets/monark-bg-full.mp4" type="video/mp4"></video>
+    <div class="id-video-shade monark"></div>
+  </div>
+  <div class="id-bg id-bg-capital"></div>
+  <div class="id-video id-video-capital">
+    <video id="capitalBgVideo" muted loop playsinline preload="none" poster="assets/capital-prime-bg-poster.jpg" tabindex="-1"><source src="assets/capital-prime-bg-light.mp4" type="video/mp4"></video>
+    <div class="id-video-shade capital"></div>
+  </div>
+  <div class="id-stars" id="identityStars"></div>
+  <div class="id-old-stars"><span style="left:6%;top:12%;font-size:10px;animation-delay:0.00s">✦</span><span style="left:14%;top:64%;font-size:15px;animation-delay:0.37s">✦</span><span style="left:22%;top:30%;font-size:20px;animation-delay:0.74s">✦</span><span style="left:33%;top:80%;font-size:25px;animation-delay:1.11s">✦</span><span style="left:47%;top:10%;font-size:10px;animation-delay:1.48s">✦</span><span style="left:58%;top:70%;font-size:15px;animation-delay:1.85s">✦</span><span style="left:66%;top:22%;font-size:20px;animation-delay:2.22s">✦</span><span style="left:74%;top:55%;font-size:25px;animation-delay:2.59s">✦</span><span style="left:83%;top:14%;font-size:10px;animation-delay:2.96s">✦</span><span style="left:90%;top:66%;font-size:15px;animation-delay:3.33s">✦</span><span style="left:95%;top:36%;font-size:20px;animation-delay:3.70s">✦</span><span style="left:40%;top:44%;font-size:25px;animation-delay:4.07s">✦</span><span style="left:12%;top:88%;font-size:10px;animation-delay:4.44s">✦</span><span style="left:70%;top:90%;font-size:15px;animation-delay:4.81s">✦</span><span style="left:28%;top:8%;font-size:20px;animation-delay:5.18s">✦</span></div>
+  <div class="id-capital"><span class="id-glow ca"></span><span class="id-glow cb"></span></div>
+  <div class="id-leaves"><span class="id-glow ga"></span><span class="id-glow gb"></span><span class="leaf l1"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l2"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l3"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span><span class="leaf l4"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M54 10C34 12 16 26 12 50c-1 4 1 6 5 5C40 51 52 34 54 10zM16 50C24 36 36 24 50 15c-12 12-24 24-34 35z"/></svg></span></div>
+  <div class="id-watermark wm-najm"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></div>
+  <div class="id-watermark wm-monark"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg></div>
+  <div class="id-watermark wm-capital"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></div>
 </div>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand">
-      <div class="monogram" aria-hidden="true">R</div>
-      <div>
-        <div class="brand-name">Royal Winners</div>
-        <div class="brand-sub">Sales Team</div>
-        <div class="brand-slogan">Building experiences... Inspiring futures</div>
+      <div class="brand-lockup">
+        <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+        <div class="brand-robot" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="4.4" r="2.7" fill="#c49a3f"/><rect x="5.5" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/><rect x="38" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/><rect x="11" y="12" width="26" height="26" rx="8.5" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="19" cy="24" r="2.5" fill="currentColor"/><circle cx="29" cy="24" r="2.5" fill="currentColor"/><path d="M19 31c1.7 1.9 8.3 1.9 10 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.6" cy="28.6" r="1.5" fill="#c49a3f"/><circle cx="32.4" cy="28.6" r="1.5" fill="#c49a3f"/></svg><span>AI</span></div>
+        <div class="brand-name"><span class="hub-word">Hub</span> System Sales</div>
       </div>
     </div>
-    <nav class="nav" aria-label="Royal Winners sections">
+    <nav class="nav" aria-label="Hub System Sales sections">
       <button type="button" data-nav="overview" class="active">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
         Overview
@@ -1094,14 +2130,12 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   <main>
     <div class="topbar">
       <div class="mobile-brand">
-        <div class="monogram" aria-hidden="true">R</div>
-        <div>
-          <div class="brand-name">Royal Winners</div>
-          <div class="brand-slogan">Building experiences... Inspiring futures</div>
-        </div>
+        <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
+        <div class="brand-robot" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><circle cx="24" cy="4.4" r="2.7" fill="#c49a3f"/><rect x="5.5" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/><rect x="38" y="22" width="4.5" height="9" rx="2.2" fill="currentColor"/><rect x="11" y="12" width="26" height="26" rx="8.5" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="19" cy="24" r="2.5" fill="currentColor"/><circle cx="29" cy="24" r="2.5" fill="currentColor"/><path d="M19 31c1.7 1.9 8.3 1.9 10 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="15.6" cy="28.6" r="1.5" fill="#c49a3f"/><circle cx="32.4" cy="28.6" r="1.5" fill="#c49a3f"/></svg><span>AI</span></div>
+        <div class="brand-name"><span class="hub-word">Hub</span> System Sales</div>
       </div>
       <span class="spacer"></span>
-      <span class="preview-pill">Preview</span>
+      <span class="preview-pill">Hub System Sales</span>
       <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="dialog" aria-label="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         Notifications <span class="notif-count" id="notifCount">0</span>
@@ -1110,10 +2144,10 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
     <!-- ============ OVERVIEW (profile + work summary, merged) ============ -->
     <section class="view active" id="view-overview" aria-label="Overview">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="hero">
         <p class="greet-date" id="greetDate"></p>
         <h1><span id="greetWord">Good morning</span>, <em>Winner</em></h1>
-        <p class="greet-summary">Create Proposals, check available units, follow Radar &amp; Compare, add Orientation and record Meetings — sheet saving is paused for now, so entries are not sent yet.</p>
         <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
           Royal Website
@@ -1143,7 +2177,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
           <div class="profile-body">
             <p class="profile-role">Sales Agent · Royal Developments</p>
             <input class="profile-name" id="profileName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
-            <p class="profile-hint">Tap the circle to add your photo, write your name, add your accounts — fingerprint for attendance, briefcase for CRM.</p>
+            <p class="profile-hint">Tap the circle to add your photo, write your name, add your accounts — fingerprint for attendance, briefcase for CRM, Tools and Outlook below.</p>
           </div>
           <div class="account-icons">
             <button type="button" class="account-icon fb" id="fbBtn" data-notif="facebook" aria-label="Add Facebook account" title="Add Facebook account">
@@ -1159,11 +2193,28 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
             <a class="account-icon fingerprint" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 2.2-.3 4.2-.9 6"/><path d="M3.5 12a8.5 8.5 0 0 1 2.2-5.7"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5c0 2.8-.4 5.3-1.1 7.5"/><path d="M6.5 12c0 3.2-.4 5.8-1.2 8"/><path d="M9.8 9.2A3.4 3.4 0 0 1 14.5 12c0 2.6-.3 5-1 7.3"/><path d="M9.7 12.4c0 2.8-.3 5.3-1 7.6"/></svg>
             </a>
-            <a class="account-icon crm" id="crmBtn" data-notif="crm" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
+            <a class="account-icon crm" id="crmBtn" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2.5 2.5 0 0 1 2.5-2.5h2A2.5 2.5 0 0 1 15.5 6v1.5"/><path d="M3 13h18"/><path d="M10.5 13v1.8h3V13"/></svg>
-              <span class="notif-badge" hidden aria-hidden="true">0</span>
             </a>
           </div>
+        </div>
+        <div class="quick-row">
+          <button type="button" class="quick-tile" id="toolsBtn" aria-haspopup="dialog" aria-label="Open Tools — Google Maps, Google Earth, Wikimapia, Zoom and Google Meet" title="Tools">
+            <span class="q-logo" aria-hidden="true"><span class="tools-combined">
+              <img src="assets/logo-google-maps.png" alt="">
+              <img src="assets/logo-google-earth.png" alt="">
+              <img src="assets/logo-zoom.png" alt="">
+              <img src="assets/logo-google-meet.png" alt="">
+            </span><span class="tools-badge"><img src="assets/logo-wikimapia.png" alt=""></span></span>
+            <span><b>Tools</b><small>Maps &middot; Earth &middot; Wikimapia &middot; Zoom &middot; Meet</small></span>
+            <span class="q-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+          </button>
+          <a class="quick-tile" id="outlookBtn" data-notif="outlook" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener noreferrer" aria-label="Open Outlook" title="Outlook">
+            <span class="q-logo" aria-hidden="true"><img src="assets/logo-outlook.png" alt=""></span>
+            <span><b>Outlook</b><small>Mail &amp; calendar</small></span>
+            <span class="q-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+            <span class="notif-badge" hidden aria-hidden="true">0</span>
+          </a>
         </div>
       </section>
 
@@ -1263,73 +2314,83 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
     <!-- ============ PROPOSALS ============ -->
     <section class="view" id="view-proposals" data-project="NAJM" aria-label="Proposals">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="view-head proposals-head">
-        <span class="head-logo" aria-hidden="true">
+        <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
           <svg class="logo-najm" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg>
-          <svg class="logo-monark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg>
-          <svg class="logo-capital" viewBox="0 0 64 64" aria-hidden="true"><path d="M47.7 14.5A23.5 23.5 0 1 0 47.7 49.5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M32 15l5 7v26H27V22l5-7zm-1.6 12h3.2v3.6h-3.2V27zm0 7h3.2v3.6h-3.2V34zm0 7h3.2v3.6h-3.2V41z"/><path fill="currentColor" d="M19.5 48V35l3-2.5V48h-3zm22 0V32.5l3 2.5v13h-3z"/></svg>
+          <img class="logo-monark" src="assets/monark-logo.png" alt="" aria-hidden="true">
+          <img class="logo-capital" src="assets/capital-prime-mark.png" alt="" aria-hidden="true">
         </span>
-        <div><h1>Proposals</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
+        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
+        <div class="najm-brand" aria-hidden="true">
+          <div class="najm-logo"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/></svg>NAJM</div>
+          <div class="najm-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="najm-slogan">LIFE FROM ABOVE</div>
+          <h1>Creation Proposal</h1>
+          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+        </div>
+        <div class="monark-brand">
+          <div class="monark-logo"><img src="assets/monark-logo.png" alt="" aria-hidden="true">MONARK</div>
+          <div class="monark-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="monark-slogan">FIND HOME WITHIN THE COMMUNITY</div>
+          <h1>Creation Proposal</h1>
+          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+        </div>
+        <div class="capital-brand">
+          <div class="capital-logo"><img src="assets/capital-prime-mark.png" alt=""><span class="capital-word"><span class="capital-name">CAPITAL PRIME</span><span class="capital-sub">BUSINESS PARK</span></span></div>
+          <div class="capital-by">BY <b>ROYAL DEVELOPMENTS</b></div>
+          <div class="capital-slogan">NEW ADMINISTRATIVE CAPITAL</div>
+          <h1>Creation Proposal</h1>
+          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="card proposal-create-card" aria-label="Creation Proposal">
+          <div class="card-head"><h2>Creation Proposal</h2></div>
+          <div class="field proposal-project-field"><label>Project</label>
+            <div class="seg" id="projectSeg" role="group" aria-label="Project">
+              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
+              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
+            </div>
+          </div>
+          <div class="field"><label for="unitCode">Unit Code</label>
+            <div class="unit-search">
+              <input id="unitCode" type="text" placeholder="NJ-C01-A45" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="unitSuggest" aria-autocomplete="list">
+              <div class="unit-suggest" id="unitSuggest" role="listbox" hidden></div>
+            </div>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <span class="step">Unit Code</span><span class="arrow">&rarr;</span>
+            <span class="step">Proposal PDF</span><span class="arrow">&rarr;</span>
+            <span class="step">Download</span><span class="arrow">&middot;</span>
+            <span class="step">WhatsApp</span>
+          </div>
+          <button class="btn" id="createProposalBtn" type="button" style="width:100%">Generate Proposal &darr;</button>
+          <p class="proposal-error" id="proposalError" role="alert" hidden></p>
+          <div class="proposal-result" id="proposalResult" aria-live="polite" hidden></div>
+        </section>
+
+        <div class="col">
+          <section class="card" aria-label="Unit Status">
+            <div class="card-head"><h2>Unit Status</h2><span class="tag">Reserved</span></div>
+            <div class="empty"><span class="dot-ok" aria-hidden="true"></span>No reserved units.</div>
+            <button class="btn ghost" id="pickLivePlanBtn" style="width:100%;padding:13px;margin-top:14px">Pick from Live Plan</button>
+          </section>
+        </div>
       </div>
 
-      <div class="grid-even">
-      <section class="card proposal-card" aria-label="Create Proposal">
-        <div class="card-head"><h2>Create Proposal</h2></div>
-        <div class="field"><label>Project</label>
-          <div class="seg" id="projectSeg" role="group" aria-label="Project">
-            <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5-29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM</span></button>
-            <button type="button" data-project="Monark" aria-pressed="false"><span class="p-logo monark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 5c4.4 4.4 4.4 9.6 0 14-4.4-4.4-4.4-9.6 0-14z" fill="currentColor" stroke="none"/><path d="M11 57V33a21 21 0 0 1 42 0v24"/><path d="M21 57V36l11 10 11-10v21"/></svg></span><span class="p-name">Monark</span></button>
-            <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-logo capital" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M47.7 14.5A23.5 23.5 0 1 0 47.7 49.5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M32 15l5 7v26H27V22l5-7zm-1.6 12h3.2v3.6h-3.2V27zm0 7h3.2v3.6h-3.2V34zm0 7h3.2v3.6h-3.2V41z"/><path fill="currentColor" d="M19.5 48V35l3-2.5V48h-3zm22 0V32.5l3 2.5v13h-3z"/></svg></span><span class="p-name">Capital Prime<small>Coming Soon</small></span></button>
-          </div>
-        </div>
-        <div class="field unit-field" style="margin-top:16px"><label for="unitCode">Unit Code</label>
-          <input id="unitCode" type="text" placeholder="NJ-C01-A45" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
-          <div class="unit-suggest" id="unitSuggest" hidden></div>
-        </div>
-        <div class="flow" aria-hidden="true">
-          <span class="step">Unit Code</span><span class="arrow">&rarr;</span>
-          <span class="step">Proposal PDF</span><span class="arrow">&rarr;</span>
-          <span class="step">Download</span><span class="arrow">&middot;</span>
-          <span class="step">WhatsApp</span>
-        </div>
-        <button class="btn" id="createProposalBtn" type="button">Create Proposal</button>
-        <div class="proposal-result" id="proposalResult" aria-live="polite">
-          <h3 id="proposalResultTitle"></h3>
-          <p id="proposalResultSub"></p>
-          <div class="proposal-price" id="proposalResultPrice"></div>
-          <div id="proposalPlans"></div>
-          <div class="proposal-pdf-status" id="proposalPdfStatus" aria-live="polite"></div>
-          <div class="proposal-pdf-bar" id="proposalPdfBar" hidden><i id="proposalPdfFill"></i></div>
-          <div class="proposal-actions">
-            <button class="btn ghost" id="proposalDownloadBtn" type="button">Download</button>
-            <button class="btn ghost" id="proposalWhatsBtn" type="button">WhatsApp</button>
-          </div>
-          <div class="proposal-pdf-name" id="proposalPdfName"></div>
-          <div class="proposal-thumbs" id="proposalThumbs" aria-label="Proposal page preview"></div>
-        </div>
+      <section class="card best-unit-section" aria-label="Best Unit of the Day">
+        <div class="card-head"><h2>Best Unit of the Day</h2></div>
+        <p class="best-date" id="bestDate"></p>
+        <div class="best-unit-body" id="bestUnitBody"></div>
+        <p class="best-note">Value = lowest price per Meter among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal — tap its layout design to enlarge it.</p>
       </section>
-
-      <div class="col">
-        <section class="card" aria-label="Best Unit of the Day">
-          <div class="card-head"><h2>Best Unit of the Day</h2></div>
-          <div class="best">
-            <span class="best-star" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span>
-            <p id="bestUnitText"><strong>NAJM &middot; Monark</strong><br>Today&rsquo;s pick, ready to send.</p>
-          </div>
-          <button class="btn" id="bestUnitBtn" type="button" style="width:100%;padding:13px;margin-top:16px">Create Best Unit Proposal</button>
-          <button class="btn ghost" id="pickLivePlanBtn" type="button" style="width:100%;padding:13px;margin-top:10px">Pick from Live Plan</button>
-        </section>
-
-        <section class="card" aria-label="Unit Status">
-          <div class="card-head"><h2>Unit Status</h2><span class="tag">Reserved</span></div>
-          <div class="empty"><span class="dot-ok" aria-hidden="true"></span>No reserved units.</div>
-        </section>
-      </div>
-      </div>
     </section>
 
     <!-- ============ INVENTORY / AVAILABLE UNITS ============ -->
     <section class="view" id="view-inventory" aria-label="Inventory">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
 
       <div class="project-switch" role="tablist" aria-label="Project">
@@ -1338,7 +2399,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
         <button type="button" role="tab" data-plan-project="capital" aria-selected="false">Capital Prime</button>
       </div>
 
-      <p id="capitalSoon" hidden style="margin:14px 0 0;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2b3038,#14171c);color:#e8d5a8;font-weight:800;text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:linear-gradient(150deg,#343945,#171b21);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)"><svg viewBox="0 0 64 64" style="width:27px;height:27px"><path d="M47.7 14.5A23.5 23.5 0 1 0 47.7 49.5" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M32 15l5 7v26H27V22l5-7zm-1.6 12h3.2v3.6h-3.2V27zm0 7h3.2v3.6h-3.2V34zm0 7h3.2v3.6h-3.2V41z"/><path fill="currentColor" d="M19.5 48V35l3-2.5V48h-3zm22 0V32.5l3 2.5v13h-3z"/></svg></span>Capital Prime — Coming Soon</p>
+      <p id="capitalSoon" hidden style="margin:14px 0 0;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2b3038,#14171c);color:#e8d5a8;font-weight:800;text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:linear-gradient(150deg,#343945,#171b21);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)"><img src="assets/capital-prime-mark.png" alt="" style="width:23px;height:37px;object-fit:contain;display:block"></span>Capital Prime — Coming Soon</p>
       <section class="filter-bar" id="filterBar" aria-label="Unit filters">
         <div class="filter-group type-group">
           <p class="filter-label">Unit Type</p>
@@ -1455,6 +2516,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
     <!-- ============ RADAR & COMPARE ============ -->
     <section class="view" id="view-market" aria-label="Radar &amp; Compare">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked &middot; Mostakbal City &middot; Sixth Settlement</p></div>
       <div class="grid-even">
         <section class="card" aria-label="Market brief">
@@ -1555,6 +2617,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
     <!-- ============ ORIENTATION ============ -->
     <section class="view" id="view-orientation" aria-label="Orientation">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="view-head">
         <h1>Orientation</h1>
         <p>Add your orientation. Sheet saving is paused for now — entries are not sent yet.</p>
@@ -1596,6 +2659,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 
     <!-- ============ MEETING ============ -->
     <section class="view" id="view-meeting" aria-label="Meeting">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
       <div class="view-head">
         <h1>Meeting</h1>
         <p>Record the visit when the client actually arrives. Sheet saving is paused for now — entries are not sent yet.</p>
@@ -1642,7 +2706,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   </main>
 </div>
 
-<nav class="bottom-nav" aria-label="Royal Winners sections">
+<nav class="bottom-nav" aria-label="Hub System Sales sections">
   <button type="button" data-nav="overview" class="active">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
     <span>Overview</span>
@@ -1693,8 +2757,33 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
   </button>
   <h3 id="notifTitle">Notifications</h3>
-  <p>Latest events across the system — CRM, Facebook and WhatsApp messages included.</p>
+  <p>Latest events across the system — CRM, Facebook, WhatsApp and Outlook messages included.</p>
   <ul class="notif-list" id="notifList"></ul>
+</section>
+
+<section class="sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle" hidden>
+  <button class="sheet-close" id="toolsClose" aria-label="Close Tools">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <h3 id="toolsTitle">Tools</h3>
+  <p>Tap an app to open it.</p>
+  <div class="tools-grid">
+    <a class="tool-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logo-google-maps.png" alt="Google Maps logo">Google Maps
+    </a>
+    <a class="tool-link" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logo-google-earth.png" alt="Google Earth logo">Google Earth
+    </a>
+    <a class="tool-link" href="https://zoom.us/" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logo-zoom.png" alt="Zoom logo">Zoom
+    </a>
+    <a class="tool-link" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logo-google-meet.png" alt="Google Meet logo">Google Meet
+    </a>
+    <a class="tool-link wide" href="https://wikimapia.org/" target="_blank" rel="noopener noreferrer">
+      <img src="assets/logo-wikimapia.png" alt="Wikimapia logo">Wikimapia
+    </a>
+  </div>
 </section>
 
 <section class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden>
@@ -1773,42 +2862,140 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     toastTimer=setTimeout(function(){t.classList.remove('show');},3200);
   }
 
-  /* ---- time of day: greeting + lighting, auto from the real clock ---- */
-  function phaseOf(h){ return h<12 ? 'morning' : (h<18 ? 'afternoon' : 'evening'); }
+  /* ---- time of day: the day in exactly 3 steps, real clock ----
+     1) 05-12 morning   — Good morning,   light at its highest
+     2) 12-18 afternoon — Good afternoon, light decreased
+     3) 18-05 evening   — Good evening,     light darker (moon + stars) */
+  function phaseOf(h){
+    return (h>=5&&h<12) ? 'morning'
+      : (h>=12&&h<18) ? 'afternoon' : 'evening';
+  }
   function applyDay(){
     var now=new Date(), phase=phaseOf(now.getHours());
     document.body.classList.remove('day-morning','day-afternoon','day-evening');
     document.body.classList.add('day-'+phase);
-    $('greetWord').textContent = phase==='morning' ? 'Good morning'
-      : phase==='afternoon' ? 'Good afternoon' : 'Good evening';
+    $('greetWord').textContent = 'Good '+phase;
     $('greetDate').textContent = now.toLocaleDateString('en-GB',
       {weekday:'long', day:'numeric', month:'long', year:'numeric'});
   }
   applyDay();
   requestAnimationFrame(function(){ document.body.classList.add('day-anim'); });
-  setInterval(applyDay, 60000);
+  setInterval(applyDay, 30000);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) applyDay(); });
+  window.addEventListener('focus',applyDay);
+  window.addEventListener('pageshow',applyDay);
 
 /* ---- project identity videos (Proposals + Inventory, like main) ---- */
-  function syncIdentityVideo(id,active){
+  function playIdentityVideo(video){
+    video.muted=true;
+    video.playbackRate=1;
+    var pr=video.play(); if(pr&&pr.catch)pr.catch(function(){});
+  }
+  function syncIdentityVideo(id,active,restart,hold){
     var video=$(id); if(!video)return;
     video.muted=true;
+    video.loop=true;
+    /* Hover preview of another project: hold the selected clip
+       paused at its position. A hover must never load, seek or
+       start a video — that thrash is what froze the system when
+       standing on a tab. The preview shows the poster + glass;
+       the clip itself starts on the actual click/selection. */
+    if(hold){ video.pause(); return; }
+    if(!video.dataset.loopGuard){
+      video.dataset.loopGuard='1';
+      /* belt and braces: if a browser ever lets the clip end
+         instead of looping, start it again so the full motion —
+         including its closing frames — always plays through */
+      video.addEventListener('ended',function(){
+        if(video.dataset.identityActive==='1'){
+          try{ video.currentTime=0; }catch(e){}
+          playIdentityVideo(video);
+        }
+      });
+      video.addEventListener('loadedmetadata',function(){
+        if(video.dataset.restartPending==='1'
+            &&video.dataset.identityActive==='1'){
+          video.dataset.restartPending='';
+          try{ video.currentTime=0; }catch(e){}
+          playIdentityVideo(video);
+        }
+      });
+    }
     if(active && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       if(video.preload!=='auto'){ video.preload='auto'; if(video.readyState===0)video.load(); }
-      var pr=video.play(); if(pr&&pr.catch)pr.catch(function(){});
-    }else{ video.pause(); video.preload='none'; }
+      /* Entering a tab or switching project starts its clip from
+         the beginning so the whole motion plays through to the
+         end (NAJM's full 45s clip, Monark's full clip — not a
+         mid-clip resume carried over from the other tab), then
+         it loops. Repeated syncs in the same tab+project never
+         restart it. */
+      if(restart||video.dataset.identityActive!=='1'){
+        video.dataset.identityActive='1';
+        if(video.readyState>=1){
+          video.dataset.restartPending='';
+          try{ video.currentTime=0; }catch(e){}
+        }else{
+          /* metadata not in yet: rewind as soon as it lands,
+             instead of a currentTime=0 the browser would drop */
+          video.dataset.restartPending='1';
+        }
+      }
+      playIdentityVideo(video);
+    }else{
+      video.dataset.identityActive='';
+      video.dataset.restartPending='';
+      /* pause only — never preload='none', which unloads the
+         buffer and forces a fresh download/decode (and a freeze)
+         on the next hover or tab switch */
+      video.pause();
+    }
   }
+  /* Which tab+project the identity is showing right now. A change
+     of context (Proposal ⇄ Inventory, or Monark ⇄ NAJM inside
+     either tab) is an entry, so that project's clip restarts and
+     plays in full; the same context re-syncing is not. */
+  var identityContext='';
   function updateIdentity(){
-    var project=null;
-    if($('view-proposals').classList.contains('active')) project=$('view-proposals').getAttribute('data-project');
-    else if($('view-inventory').classList.contains('active') && typeof state!=='undefined' && state)
+    var project=null,selected=null,context='';
+    if($('view-proposals').classList.contains('active')){
+      selected=$('view-proposals').getAttribute('data-project');
+      /* display identity follows the hover preview, but the
+         video context follows the SELECTED project only, so
+         hovering a tab (and leaving it) never counts as entering
+         a project and never restarts/loads a clip */
+      project=(typeof identityPreview!=='undefined'&&identityPreview)
+        ||selected;
+      context='proposals:'+selected;
+      /* NAJM and Monark share the same architecture (Ahmed, 2026-12-11):
+         each project's own video runs as the background under its
+         translucent identity panel — NAJM navy/purple/gold with the
+         LIFE FROM ABOVE slogan, Monark emerald/gold with FIND HOME
+         WITHIN THE COMMUNITY; font, logo, colors, word and the white
+         Royal R top-left unchanged. */
+    }
+    else if($('view-inventory').classList.contains('active') && typeof state!=='undefined' && state){
       project=state.project==='najm'?'NAJM':state.project==='monark'?'Monark':state.project==='capital'?'Capital Prime':null;
+      selected=project;
+      context='inventory:'+project;
+    }
+    var entered=context!==identityContext;
+    identityContext=context;
     document.body.classList.toggle('identity-najm',project==='NAJM');
     document.body.classList.toggle('identity-monark',project==='Monark');
     document.body.classList.toggle('identity-capital',project==='Capital Prime');
-    syncIdentityVideo('najmBgVideo',project==='NAJM');
-    syncIdentityVideo('monarkBgVideo',project==='Monark');
-    syncIdentityVideo('capitalBgVideo',project==='Capital Prime');
+    /* videos follow the selected project; while a hover previews
+       another project its poster+glass show and the selected
+       clip is merely held paused, resuming in place on leave */
+    var previewing=!!project&&project!==selected;
+    syncIdentityVideo('najmBgVideo',selected==='NAJM'&&!previewing,entered,selected==='NAJM'&&previewing);
+    syncIdentityVideo('monarkBgVideo',selected==='Monark'&&!previewing,entered,selected==='Monark'&&previewing);
+    syncIdentityVideo('capitalBgVideo',selected==='Capital Prime'&&!previewing,entered,selected==='Capital Prime'&&previewing);
   }
+  /* coming back to the tab resumes the clip instead of leaving it
+     frozen mid-motion (same context, so no restart) */
+  document.addEventListener('visibilitychange',function(){
+    if(!document.hidden)updateIdentity();
+  });
 
   /* ---- navigation: Overview / Proposals / Inventory / Radar & Compare / Orientation / Meeting ---- */
   function goto(id){
@@ -1898,7 +3085,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      an honest zero (no badge shown, nothing invented); when real
      counts arrive with the accounts/server phase they feed in
      through RoyalWinnersNotifications.setCount/add below. */
-  var notifCounts={facebook:0, whatsapp:0, crm:0};
+  var notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
@@ -1913,9 +3100,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       unread:notifReadIds.indexOf(n.id)===-1};
   });
   var centralUnread=centralEvents.filter(function(ev){return ev.unread;}).length;
-  var notifChannelName={facebook:'Facebook', whatsapp:'WhatsApp', crm:'CRM'};
-  var notifBaseLabel={facebook:'Add Facebook account', whatsapp:'Add WhatsApp account', crm:'Open CRM'};
-  var notifPrev={facebook:0, whatsapp:0, crm:0};
+  var notifChannelName={facebook:'Facebook', whatsapp:'WhatsApp', crm:'CRM', outlook:'Outlook'};
+  var notifBaseLabel={facebook:'Add Facebook account', whatsapp:'Add WhatsApp account', crm:'Open CRM', outlook:'Open Outlook'};
+  var notifPrev={facebook:0, whatsapp:0, crm:0, outlook:0};
   function renderNotifBadges(){
     var total=0;
     document.querySelectorAll('[data-notif]').forEach(function(el){
@@ -1937,7 +3124,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       el.setAttribute('aria-label', label);
       el.setAttribute('title', label);
     });
-    notifPrev={facebook:notifCounts.facebook, whatsapp:notifCounts.whatsapp, crm:notifCounts.crm};
+    notifPrev={facebook:notifCounts.facebook, whatsapp:notifCounts.whatsapp, crm:notifCounts.crm, outlook:notifCounts.outlook};
     /* mirror the total on Overview (sidebar + mobile bar) and the tab
        title, so a new CRM / Facebook / WhatsApp message is noticed
        from whichever section is open */
@@ -1955,12 +3142,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     pill.classList.toggle('zero', all<=0);
     $('notifBtn').setAttribute('aria-label', 'Notifications'
       +(all>0?', '+all+' unread':''));
-    document.title=(all>0?'('+all+') ':'')+'Royal Winners';
+    document.title=(all>0?'('+all+') ':'')+'Hub System Sales';
   }
   function renderNotifList(){
     var list=$('notifList');
     list.innerHTML='';
-    ['crm','facebook','whatsapp'].forEach(function(channel){
+    ['crm','facebook','whatsapp','outlook'].forEach(function(channel){
       var n=notifCounts[channel];
       if(n<=0)return;
       var li=document.createElement('li');
@@ -2000,7 +3187,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     centralEvents.forEach(function(ev){ev.unread=false;});
     try{ localStorage.setItem(NOTIF_READ_KEY,
       JSON.stringify(centralEvents.map(function(ev){return ev.id;}))); }catch(e){}
-    notifCounts={facebook:0, whatsapp:0, crm:0};
+    notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
     renderNotifBadges();
   }
   function closeNotifications(){
@@ -2030,7 +3217,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     add:addNotifCount,
     clear:clearNotifCount,
     counts:function(){
-      return {facebook:notifCounts.facebook, whatsapp:notifCounts.whatsapp, crm:notifCounts.crm};
+      return {facebook:notifCounts.facebook, whatsapp:notifCounts.whatsapp, crm:notifCounts.crm, outlook:notifCounts.outlook};
     },
     notify:addCentralEvent
   };
@@ -2038,14 +3225,37 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   $('fbBtn').addEventListener('click', function(){ clearNotifCount('facebook'); openAccount('facebook'); });
   $('waBtn').addEventListener('click', function(){ clearNotifCount('whatsapp'); openAccount('whatsapp'); });
   $('crmBtn').addEventListener('click', function(){ clearNotifCount('crm'); });
+  $('outlookBtn').addEventListener('click', function(){ clearNotifCount('outlook'); });
+  /* ---- Tools: Maps / Earth / Zoom / Meet / Wikimapia, official logos ---- */
+  var toolsCloseTimer=null;
+  function openTools(){
+    clearTimeout(toolsCloseTimer);
+    $('toolsSheet').hidden=false;
+    requestAnimationFrame(function(){
+      if($('toolsSheet').hidden)return;
+      $('overlay').classList.add('show');
+      $('toolsSheet').classList.add('show');
+      $('toolsClose').focus();
+    });
+  }
+  function closeTools(){
+    if($('toolsSheet').hidden)return;
+    $('overlay').classList.remove('show');
+    $('toolsSheet').classList.remove('show');
+    clearTimeout(toolsCloseTimer);
+    toolsCloseTimer=setTimeout(function(){ $('toolsSheet').hidden=true; }, 260);
+  }
+  $('toolsBtn').addEventListener('click', openTools);
+  $('toolsClose').addEventListener('click', function(){ closeTools(); $('toolsBtn').focus(); });
   $('notifBtn').addEventListener('click', openNotifications);
   $('notifClose').addEventListener('click', closeNotifications);
   $('accountClose').addEventListener('click', closeAccount);
-  $('overlay').addEventListener('click', function(){ closeAccount(); closeNotifications(); });
+  $('overlay').addEventListener('click', function(){ closeAccount(); closeNotifications(); closeTools(); });
   document.addEventListener('keydown', function(e){
     if(e.key!=='Escape')return;
     if(!$('accountSheet').hidden) closeAccount();
     if(!$('notifSheet').hidden) closeNotifications();
+    if(!$('toolsSheet').hidden) closeTools();
   });
   $('accountForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -2958,8 +4168,26 @@ window.OfficialProposalPdf = OfficialPdf;
   function escHtml(s){
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
+  /* Proposals exactly as the manager version: identity head with
+     logo + slogan per project, project cards, unit-code suggestions
+     above Best Unit, pr-* result, Best Unit of the Day cards. */
+  var identityPreview=null;
+  var previewTimer=null;
+  function previewIdentity(name){
+    clearTimeout(previewTimer);
+    if(!name){identityPreview=null;updateIdentity();return;}
+    if(name===identityPreview)return;
+    /* brief hover intent: sweeping the pointer across the tabs
+       must not flip the whole identity back and forth — only
+       actually standing on a tab previews it (140ms) */
+    previewTimer=setTimeout(function(){
+      identityPreview=name;updateIdentity();
+    },140);
+  }
   function selectProposalProject(name){
-    proposalProject=name;
+    var changed=proposalProject!==name;
+    proposalProject=name; identityPreview=null;
+    clearTimeout(previewTimer);
     document.querySelectorAll('#projectSeg button').forEach(function(x){
       var on=x.getAttribute('data-project')===name;
       x.classList.toggle('sel',on);
@@ -2968,84 +4196,128 @@ window.OfficialProposalPdf = OfficialPdf;
     $('view-proposals').setAttribute('data-project',name);
     $('unitCode').placeholder=CODE_HINT[name];
     var capital=name==='Capital Prime';
-    if(capital)$('unitCode').value='';
     $('unitCode').disabled=capital;
     $('createProposalBtn').disabled=capital;
-    $('bestUnitBtn').disabled=capital;
-    $('bestUnitText').style.visibility=capital?'hidden':'visible';
-    $('proposalResult').classList.remove('show');
-    currentProposal=null;
-    pdfSeq++; currentPdf=null;
-    renderSuggestions();
+    if(changed){
+      $('unitCode').value='';
+      $('unitSuggest').hidden=true;
+      $('unitCode').setAttribute('aria-expanded','false');
+      $('proposalError').hidden=true;
+      $('proposalResult').hidden=true;
+      $('proposalResult').innerHTML='';
+      currentProposal=null;
+      pdfSeq++; currentPdf=null;
+    }
+    renderBestUnits();
     updateIdentity();
   }
   document.querySelectorAll('#projectSeg button').forEach(function(b){
-    b.addEventListener('click',function(){
-      selectProposalProject(b.getAttribute('data-project'));
-      if(proposalProject==='Capital Prime')toast('Capital Prime — coming soon.');
-    });
-    b.addEventListener('mouseenter',function(){
-      if($('view-proposals').classList.contains('active')){
-        $('view-proposals').setAttribute('data-project',b.getAttribute('data-project'));
-        updateIdentity();
-      }
-    });
-    b.addEventListener('mouseleave',function(){
-      $('view-proposals').setAttribute('data-project',proposalProject);
-      updateIdentity();
-    });
+    var name=b.getAttribute('data-project');
+    b.addEventListener('click',function(){selectProposalProject(name);});
+    b.addEventListener('mouseenter',function(){previewIdentity(name);});
+    b.addEventListener('focus',function(){previewIdentity(name);});
   });
+  var projectSegEl=$('projectSeg');
+  if(projectSegEl){
+    projectSegEl.addEventListener('mouseleave',function(){previewIdentity(null);});
+    projectSegEl.addEventListener('focusout',function(e){
+      if(!projectSegEl.contains(e.relatedTarget))previewIdentity(null);
+    });
+  }
+  /* NAJM starfield: gently twinkling stars, a few gold sparkles */
+  (function(){
+    var layer=$('identityStars');
+    if(!layer)return;
+    for(var i=0;i<85;i++){
+      var star=document.createElement('span');
+      var spark=(i%11===0);
+      star.className='star'+(spark?' spark':(i%5===0?' gold':''));
+      star.style.left=(Math.random()*100)+'%';
+      star.style.top=(Math.random()*100)+'%';
+      var size=spark?(10+Math.random()*9):(1.2+Math.random()*2.3);
+      star.style.width=size+'px';
+      star.style.height=size+'px';
+      star.style.setProperty('--tw-dur',(2.6+Math.random()*3.6)+'s');
+      star.style.setProperty('--tw-delay',(-Math.random()*5)+'s');
+      layer.appendChild(star);
+    }
+  })();
+  /* --- unit-code search suggestions (real units, both projects) ---
+     Typing NJ or MK (even one letter) lists matching available
+     units above the Best Unit section; tapping one fills the code
+     and creates the proposal. Picks fire on pointerdown so the tap
+     lands before blur/keyboard movement can swallow it. */
+  function hideSuggest(){
+    $('unitSuggest').hidden=true;
+    $('unitCode').setAttribute('aria-expanded','false');
+  }
+  function pickSuggestion(code){
+    $('unitCode').value=code;
+    hideSuggest();
+    createFromCode(code);
+  }
   function renderSuggestions(){
-    var box=$('unitSuggest');
-    if(proposalProject==='Capital Prime'){box.hidden=true;box.innerHTML='';return;}
-    var q=normalizeCode($('unitCode').value);
-    if(q.length<2){box.hidden=true;box.innerHTML='';return;}
-    /* search both projects: a Monark code typed while NAJM is selected
-       (or the reverse) still suggests, and tapping it switches project.
-       Hyphens and spaces are ignored, so NJC01A21 finds NJ-C01-A21. */
+    var box=$('unitSuggest'), input=$('unitCode');
+    if(proposalProject==='Capital Prime'){hideSuggest();return;}
+    var q=normalizeCode(input.value);
+    if(q.length<1){hideSuggest();return;}
     var hits=allUnits('NAJM').concat(allUnits('Monark')).filter(function(u){
       return normalizeCode(u.code).indexOf(q)!==-1;
     }).sort(function(a,b){
-      function rank(u){
-        var c=normalizeCode(u.code);
-        return (c===q?0:c.indexOf(q)===0?1:2)*2+(u.project===proposalProject?0:1);
-      }
-      return rank(a)-rank(b);
+      var ap=normalizeCode(a.code).indexOf(q)===0?0:1;
+      var bp=normalizeCode(b.code).indexOf(q)===0?0:1;
+      return ap-bp||a.code.localeCompare(b.code);
     }).slice(0,6);
-    if(!hits.length){box.hidden=true;box.innerHTML='';return;}
-    box.innerHTML=hits.map(function(u){
-      return '<button type="button" data-code="'+u.code+'"><b>'+u.code+'</b>'
-        +'<span>'+u.project+' · '+u.sub+' · '+areaText(u)+' · '+money(u.price)+'</span></button>';
-    }).join('');
+    if(!hits.length){
+      box.innerHTML='<button type="button" disabled><b>No available unit matches</b><span>Check the code</span></button>';
+    }else{
+      box.innerHTML=hits.map(function(u){
+        return '<button type="button" role="option" data-code="'+u.code+'"><b>'+u.code+'</b>'
+          +'<span>'+u.project+' &middot; '+areaText(u)+'<br>EGP '+u.price.toLocaleString('en-US')+'</span></button>';
+      }).join('');
+      box.querySelectorAll('button[data-code]').forEach(function(b){
+        var code=b.getAttribute('data-code');
+        b.addEventListener('pointerdown',function(e){
+          e.preventDefault();pickSuggestion(code);
+        });
+        b.addEventListener('click',function(e){
+          if(e.detail===0)pickSuggestion(code);
+        });
+      });
+    }
     box.hidden=false;
+    input.setAttribute('aria-expanded','true');
   }
-  $('unitCode').addEventListener('input',renderSuggestions);
+  $('unitCode').addEventListener('input',function(){
+    var pos=this.selectionStart;
+    this.value=this.value.toUpperCase();
+    try{this.setSelectionRange(pos,pos);}catch(e){}
+    renderSuggestions();
+  });
   $('unitCode').addEventListener('focus',renderSuggestions);
-  $('unitSuggest').addEventListener('click',function(e){
-    var b=e.target.closest('[data-code]');
-    if(!b)return;
-    $('unitCode').value=b.getAttribute('data-code');
-    $('unitSuggest').hidden=true;
-    $('createProposalBtn').click();
+  document.addEventListener('pointerdown',function(e){
+    if(!$('unitSuggest').contains(e.target)&&e.target!==$('unitCode'))hideSuggest();
   });
   function setPdfStatus(text, frac){
-    $('proposalPdfStatus').textContent=text||'';
-    var bar=$('proposalPdfBar');
-    if(frac==null){ bar.hidden=true; return; }
-    bar.hidden=false;
-    $('proposalPdfFill').style.width=Math.round(Math.max(0,Math.min(1,frac))*100)+'%';
+    var st=$('proposalPdfStatus'), bar=$('proposalPdfBar');
+    if(st)st.textContent=text||'';
+    if(bar&&frac!=null)bar.style.width=Math.round(Math.max(0,Math.min(1,frac))*100)+'%';
   }
   function setPdfButtons(enabled){
-    $('proposalDownloadBtn').disabled=!enabled;
-    $('proposalWhatsBtn').disabled=!enabled;
+    var dl=$('proposalDownloadBtn'), wa=$('proposalWaBtn');
+    if(dl)dl.disabled=!enabled;
+    if(wa)wa.disabled=!enabled;
   }
   function renderPdfReady(pdf){
-    setPdfStatus('Official proposal PDF ready — '+pdf.pageCount+' pages', null);
-    $('proposalPdfName').textContent=pdf.filename;
-    $('proposalThumbs').innerHTML=pdf.thumbs.map(function(src,i){
-      return '<figure><img alt="Proposal page '+(i+1)+'" src="'+src+'">'
-        +'<figcaption>Page '+(i+1)+'</figcaption></figure>';
-    }).join('');
+    setPdfStatus('Ready — '+pdf.pageCount+' pages', 1);
+    var file=$('proposalPdfFile'), thumbs=$('proposalThumbs');
+    if(file){file.hidden=false;file.textContent=pdf.filename;}
+    if(thumbs&&pdf.thumbs&&pdf.thumbs.length){
+      thumbs.hidden=false;
+      thumbs.innerHTML=pdf.thumbs.map(function(src,i){
+        return '<img src="'+src+'" alt="Proposal page '+(i+1)+' of '+pdf.pageCount+'">';
+      }).join('');
+    }
     setPdfButtons(true);
   }
   /* Generate (or reuse) the full official PDF for a unit. Progress is
@@ -3055,10 +4327,10 @@ window.OfficialProposalPdf = OfficialPdf;
     if(pdfPromise&&pdfPromiseCode===u.code)return pdfPromise;
     var seq=++pdfSeq;
     var onScreen=function(){return currentProposal&&currentProposal.code===u.code;};
-    if(onScreen())setPdfStatus('Generating official proposal PDF…',0.02);
+    if(onScreen())setPdfStatus('Preparing…',0.02);
     pdfPromiseCode=u.code;
     pdfPromise=OfficialPdf.generate(u.project,u.code,function(text,frac){
-      if(onScreen()&&seq===pdfSeq)setPdfStatus(text+' — generating official proposal PDF…',frac);
+      if(onScreen()&&seq===pdfSeq)setPdfStatus(text,frac);
     }).then(function(pdf){
       pdf.code=u.code;
       if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
@@ -3070,58 +4342,122 @@ window.OfficialProposalPdf = OfficialPdf;
     }).catch(function(err){
       if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
       if(onScreen()&&seq===pdfSeq){
-        setPdfStatus('Could not generate the official PDF — check the connection, then tap Download to try again.',null);
+        setPdfStatus('Could not build the official PDF. Check the connection and create the proposal again.',null);
         setPdfButtons(true);
       }
       throw err;
     });
     return pdfPromise;
   }
+  function proposalSummary(u){
+    var info=OfficialPdf.plansFor(u.project,u.code);
+    if(!info)return {plans:[],maintenance:0,parkingClub:300000,parkingLabel:'Parking + Clubhouse'};
+    var plans=info.calc.plans.map(function(p){
+      var rest=null, rates=[];
+      p.rows.forEach(function(r){
+        if(r.label==='Quarterly')rest=r; else rates.push(r);
+      });
+      return {
+        name:(p.band?p.band+' — ':'')+p.title.replace(/\|/g,' — '),
+        downText:rates.map(function(r){
+          return r.label+' '+r.pct+(r.label==='Down Payment'?' down':'');
+        }).join(' + '),
+        down:rates.length?rates[0].value:p.price,
+        quarterly:rest?rest.value:0,
+        count:rest?parseInt(rest.pct,10):0
+      };
+    });
+    var ou=info.unit||{};
+    var garage=ou.garage!=null?ou.garage
+      :(u.project==='Monark'&&(u.type==='Townhouse'||u.type==='Quattro')?0:200000);
+    var clubhouse=ou.clubhouse!=null?ou.clubhouse:100000;
+    return {plans:plans,maintenance:info.calc.maintenance,
+      parkingClub:garage+clubhouse,
+      parkingLabel:garage?'Parking + Clubhouse':'Clubhouse'};
+  }
   function showProposal(u){
     currentProposal=u;
     currentPdf=null;
-    $('unitSuggest').hidden=true;
-    $('proposalResultTitle').textContent=u.project+' · '+u.code;
-    $('proposalResultSub').textContent=u.type+' · '+u.sub+' · '+areaText(u)+' · '
-      +floorName(u.floor)+' · Delivery '+u.delivery;
-    $('proposalResultPrice').textContent=money(u.price);
-    $('proposalPlans').innerHTML=paymentPlans(u).map(function(pl){
-      return '<div class="plan-row"><div><b>'+escHtml(pl.name)+'</b><small>'+escHtml(pl.note)+'</small></div>'
-        +'<div class="plan-nums">'+pl.rows.map(function(r){return '<span>'+r+'</span>';}).join('')
-        +'</div></div>';
+    hideSuggest();
+    var summary=proposalSummary(u);
+    var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
+    var rows=summary.plans.map(function(pl){
+      return '<tr><td>'+escHtml(pl.name)+'<br><small>'+escHtml(pl.downText)+'</small></td>'
+        +'<td>EGP '+pl.down.toLocaleString('en-US')+'</td>'
+        +'<td>'+(pl.count?('EGP '+pl.quarterly.toLocaleString('en-US')+' x '+pl.count):'—')+'</td></tr>';
     }).join('');
-    $('proposalPdfName').textContent='';
-    $('proposalThumbs').innerHTML='';
-    setPdfButtons(false);
-    setPdfStatus('Generating official proposal PDF…',0.02);
-    $('proposalResult').classList.add('show');
-    $('proposalResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+    $('proposalResult').innerHTML=
+      '<div class="pr-head">'
+      +(noLayout[u.code]?'':'<img class="pr-img" src="'+layoutPath(u.code)+'" alt="Layout of unit '+u.code+'" onerror="this.style.display=\'none\'">')
+      +'<div><div class="pr-code">'+u.code+'</div>'
+      +'<div class="pr-sub">'+u.project+' &middot; Building '+escHtml(u.building)
+      +' &middot; '+escHtml(u.type)+'</div>'
+      +'<div class="pr-price">EGP '+u.price.toLocaleString('en-US')+' <small>total price</small></div></div></div>'
+      +'<div class="pr-grid">'
+      +'<div><small>Area</small><b>'+areaText(u)+'</b></div>'
+      +'<div><small>Floor</small><b>'+floorName(u.floor)+'</b></div>'
+      +'<div><small>Delivery</small><b>'+u.delivery+'</b></div>'
+      +'<div><small>Price / Meter</small><b>EGP '+Math.round(u.price/u.area).toLocaleString('en-US')+'</b></div>'
+      +'</div>'
+      +'<table class="pr-plans"><thead><tr><th>Payment Plan</th><th>Down Payment</th><th>Quarterly</th></tr></thead>'
+      +'<tbody>'+rows+'</tbody></table>'
+      +'<p class="pr-note">Maintenance 8%: EGP '+summary.maintenance.toLocaleString('en-US')
+      +' &middot; '+summary.parkingLabel+': EGP '+summary.parkingClub.toLocaleString('en-US')+'</p>'
+      +'<div class="pr-official" id="proposalOfficial">'
+      +'<div class="pr-official-head"><b>Official Proposal PDF</b>'
+      +'<span id="proposalPdfStatus">Preparing…</span></div>'
+      +'<div class="pr-progress" aria-hidden="true"><i id="proposalPdfBar"></i></div>'
+      +'<div class="pr-file" id="proposalPdfFile" hidden></div>'
+      +'<div class="pr-thumbs" id="proposalThumbs" hidden></div>'
+      +'</div>'
+      +'<div class="pr-actions">'
+      +'<button class="btn" id="proposalDownloadBtn" type="button" disabled>Download PDF</button>'
+      +'<button class="btn wa" id="proposalWaBtn" type="button" disabled>WhatsApp</button>'
+      +'</div>';
+    $('proposalResult').hidden=false;
+    $('proposalDownloadBtn').addEventListener('click',function(){
+      if(currentProposal)downloadProposal(currentProposal);
+    });
+    $('proposalWaBtn').addEventListener('click',function(){
+      if(currentProposal)shareProposalWhatsApp(currentProposal);
+    });
+    setTimeout(function(){
+      $('proposalResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+    },60);
     ensureOfficialPdf(u).catch(function(){});
   }
-  $('createProposalBtn').addEventListener('click',function(){
-    if(proposalProject==='Capital Prime'){toast('Capital Prime — Coming Soon.');return;}
-    var code=$('unitCode').value.trim().toUpperCase();
+  function showProposalError(msg){
+    var e=$('proposalError'); e.textContent=msg; e.hidden=false;
+    $('proposalResult').hidden=true; currentProposal=null;
+  }
+  function createFromCode(raw){
+    var code=String(raw||'').trim();
+    $('proposalError').hidden=true;
+    hideSuggest();
+    if(proposalProject==='Capital Prime'&&!findUnit(code)){
+      showProposalError('Capital Prime — Coming Soon. No units yet.');
+      return null;
+    }
     if(!code){
-      toast(proposalProject==='Capital Prime'?'Capital Prime — coming soon.':'Write the unit code first.');
-      $('unitCode').focus();return;
+      showProposalError('Write the unit code first.');
+      $('unitCode').focus(); return null;
     }
     var u=findUnit(code);
     if(!u){
-      toast(proposalProject==='Capital Prime'?'Capital Prime — coming soon.'
-        :code+' is not an available unit — check the code.');
-      renderSuggestions();
-      $('unitCode').focus();
-      return;
+      showProposalError('Unit "'+code.toUpperCase()+'" is not in the available NAJM / Monark inventory. Check the code and try again.');
+      $('unitCode').focus(); return null;
     }
     if(u.project!==proposalProject)selectProposalProject(u.project);
     $('unitCode').value=u.code;
-    $('unitSuggest').hidden=true;
-    $('unitCode').blur();
     showProposal(u);
+    return u;
+  }
+  $('createProposalBtn').addEventListener('click',function(){
+    createFromCode($('unitCode').value);
   });
   $('unitCode').addEventListener('keydown',function(e){
-    if(e.key==='Enter'){e.preventDefault();$('createProposalBtn').click();}
-    if(e.key==='Escape')$('unitSuggest').hidden=true;
+    if(e.key==='Enter'){e.preventDefault();createFromCode(this.value);}
+    if(e.key==='Escape')hideSuggest();
   });
   function proposalFileName(u){
     var official=OfficialPdf.unitFor(u.project,u.code);
@@ -3160,26 +4496,109 @@ window.OfficialProposalPdf = OfficialPdf;
       toast('WhatsApp opened with the offer text — the PDF could not be generated, check the connection.');
     });
   }
-  $('proposalDownloadBtn').addEventListener('click',function(){
-    if(currentProposal)downloadProposal(currentProposal);
-  });
-  $('proposalWhatsBtn').addEventListener('click',function(){
-    if(currentProposal)shareProposalWhatsApp(currentProposal);
-  });
-  /* Best Unit of the Day: a real available unit, rotating daily */
-  setTimeout(function(){
-    var pool=allUnits('NAJM').concat(allUnits('Monark'));
-    if(!pool.length)return;
-    var day=Math.floor(Date.now()/86400000);
-    var pick=pool[day%pool.length];
-    $('bestUnitText').innerHTML='<strong>'+pick.project+' · '+pick.code+'</strong><br>'
-      +pick.sub+' · '+areaText(pick)+' · '+money(pick.price)+'<br>Today&rsquo;s pick, ready to send.';
-    $('bestUnitBtn').addEventListener('click',function(){
-      selectProposalProject(pick.project);
-      $('unitCode').value=pick.code;
-      showProposal(pick);
+  /* --- Best Unit of the Day, as the manager version: one card for
+     every type category in the selected project (apartments split
+     by bedrooms), ranked by the lowest real price per Meter, with
+     the daily pick rotating among each category's top 3. --- */
+  function bestHash(s){
+    var h=5381;
+    for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;
+    return h;
+  }
+  function bestCategoryKey(u){
+    var beds=u.type==='Apartment'?String(u.sub||'').replace('BR','').replace('B',''):'';
+    return u.type+'|'+beds;
+  }
+  function bestCategoryLabel(key){
+    var parts=key.split('|'),type=parts[0],beds=parts[1];
+    var bedsLabel=beds?beds+' Bedroom ':'';
+    return proposalProject+' — '+bedsLabel+type+(type==='Apartment'?'s':'');
+  }
+  function bestCategoryOrder(key){
+    var order={'Apartment|1':1,'Apartment|2':2,'Apartment|3':3,'Apartment|3+':4,
+      'Star House|':5,'Loft Garden|':6,'Quattro|':7,'Townhouse|':8,'Spin Villa|':9};
+    return order[key]||99;
+  }
+  function openBestUnit(code,whatsapp){
+    var u=findUnit(code);
+    if(!u)return;
+    if(u.project!==proposalProject)selectProposalProject(u.project);
+    $('unitCode').value=u.code;
+    showProposal(u);
+    if(whatsapp)shareProposalWhatsApp(u);
+  }
+  function renderBestUnits(){
+    var body=$('bestUnitBody');
+    if(!body)return;
+    var now=new Date();
+    $('bestDate').textContent='Best value units for '
+      +now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    if(proposalProject==='Capital Prime'){
+      body.innerHTML='<div class="empty"><span class="dot-ok" aria-hidden="true"></span>'
+        +'Capital Prime — Coming Soon. No units yet.</div>';
+      return;
+    }
+    var cats={};
+    allUnits(proposalProject).forEach(function(u){
+      if(!u.area||!u.price)return;
+      var key=bestCategoryKey(u);
+      (cats[key]=cats[key]||[]).push(u);
     });
-  },0);
+    var dstr=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')
+      +'-'+String(now.getDate()).padStart(2,'0');
+    var categories=Object.keys(cats).sort(function(a,b){
+      return bestCategoryOrder(a)-bestCategoryOrder(b)||a.localeCompare(b);
+    }).map(function(key){
+      var list=cats[key].slice().sort(function(a,b){
+        return (a.price/a.area)-(b.price/b.area)
+          ||a.price-b.price
+          ||a.code.localeCompare(b.code);
+      });
+      var top=list.slice(0,3);
+      return {key:key,label:bestCategoryLabel(key),
+        unit:top[bestHash(dstr+'|'+proposalProject+'|'+key)%top.length]};
+    });
+    var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
+    body.innerHTML='<div class="best-grid">'+categories.map(function(cat){
+      var u=cat.unit;
+      return '<article class="best-category">'
+        +'<div class="best-pick">'
+        +'<button class="best-copy-btn" type="button" data-best-code="'+u.code
+        +'" aria-label="Open '+u.code+' in Creation Proposal">'
+        +'<span class="best-copy"><span class="best-cat">'+escHtml(cat.label)+'</span>'
+        +'<span class="best-code">'+u.code+'</span>'
+        +'<span class="best-fig">Area <b>'+areaText(u)+'</b><br>Price <b>EGP '
+        +u.price.toLocaleString('en-US')+'</b></span>'
+        +'<span class="best-ppm">EGP '+Math.round(u.price/u.area).toLocaleString('en-US')+' / Meter</span></span>'
+        +'</button>'
+        /* the design itself enlarges (Ahmed, 2026-12-11): hover
+           lifts it with a magnifier badge, tap opens the
+           fullscreen layout magnifier at original resolution */
+        +(noLayout[u.code]?'':'<button class="best-thumb-btn" type="button" data-best-layout="'+u.code
+          +'" aria-label="Enlarge the layout design of unit '+u.code+'" title="Enlarge layout">'
+          +'<img class="best-thumb" src="\' + layoutPath(u.code) + \'" alt="Layout of unit '+u.code+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+          +'<span class="best-thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>'
+          +'</button>')
+        +'</div>'
+        +'<div class="best-actions">'
+        +'<button class="btn" type="button" data-best-code="'+u.code+'">Generate Proposal</button>'
+        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'">WhatsApp</button>'
+        +'</div></article>';
+    }).join('')+'</div>';
+    body.querySelectorAll('[data-best-code]').forEach(function(b){
+      b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-code'),false);});
+    });
+    body.querySelectorAll('[data-best-wa]').forEach(function(b){
+      b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-wa'),true);});
+    });
+    body.querySelectorAll('[data-best-layout]').forEach(function(b){
+      b.addEventListener('click',function(){
+        openLayoutViewer(b.getAttribute('data-best-layout'),b);
+      });
+    });
+  }
+  /* First render runs after REAL_UNITS is defined below — rendering
+     here would see no units yet and leave Best Unit empty. */
   $('pickLivePlanBtn').addEventListener('click',function(){
     setPlanProject(proposalProject==='Monark'?'monark':proposalProject==='Capital Prime'?'capital':'najm');
     goto('inventory');
@@ -3222,6 +4641,8 @@ window.OfficialProposalPdf = OfficialPdf;
       A09:[["NJ-A09-A02","Apartment","3BR+",195,0,0,11183000,"4 Years"],["NJ-A09-A14","Apartment","3BR",155,0,1,8243000,"4 Years"],["NJ-A09-A21","Apartment","3BR",160,0,2,8520000,"4 Years"],["NJ-A09-A31","Apartment","3BR",160,0,3,8520000,"4 Years"],["NJ-A09-A34","Apartment","3BR",155,0,3,8404000,"4 Years"],["NJ-A09-A41","Apartment","3BR",160,0,4,8520000,"4 Years"],["NJ-A09-A51","Apartment","3BR",160,0,5,8520000,"4 Years"],["NJ-A09-A54","Apartment","3BR",155,0,5,8404000,"4 Years"],["NJ-A09-A61","Apartment","3BR",160,0,6,8436000,"4 Years"],["NJ-A09-A64","Apartment","3BR",155,0,6,8324000,"4 Years"],["NJ-A09-A71","Apartment","3BR",160,0,7,8353000,"4 Years"],["NJ-A09-A74","Apartment","3BR",155,0,7,8243000,"4 Years"]]
     }
   };
+  /* Unit data is ready now: fill Best Unit of the Day on first load. */
+  renderBestUnits();
   /* Bedroom category from the real system data only: NAJM from its
      sheet's No. of bds (1BR/2BR/3BR/3BR+) with Star House as its own
      category; Monark from the unit name (1B/2B/3B/3B+). A unit whose
@@ -4082,12 +5503,22 @@ window.OfficialProposalPdf = OfficialPdf;
     }
     if(layoutViewer.classList.contains('open'))lvFit();
   }
-  function openLayoutViewer(){
-    var sel=selectedUnit();
-    if(!sel||(NO_LAYOUT[sel.code]&&!featureImage(sel)))return;
-    lv.code=sel.code;
-    lv.feature=featureImage(sel);
-    lv.hasLayout=!NO_LAYOUT[sel.code];
+  function openLayoutViewer(code,returnFocus){
+    if(code){
+      /* Best Unit of the Day: enlarge that unit's design directly */
+      if(NO_LAYOUT[code])return;
+      lv.code=code;
+      lv.feature=null;
+      lv.hasLayout=true;
+      lv.returnFocus=returnFocus||null;
+    }else{
+      var sel=selectedUnit();
+      if(!sel||(NO_LAYOUT[sel.code]&&!featureImage(sel)))return;
+      lv.code=sel.code;
+      lv.feature=featureImage(sel);
+      lv.hasLayout=!NO_LAYOUT[sel.code];
+      lv.returnFocus=null;
+    }
     layoutViewer.hidden=false;
     document.body.style.overflow='hidden';
     /* open on the image the bubble is showing */
@@ -4105,7 +5536,9 @@ window.OfficialProposalPdf = OfficialPdf;
     lv.code=null;lv.feature=null;lv.hasLayout=true;lv.token++;
     syncLayoutGallery();
     layoutImage.removeAttribute('src');
-    $('pinBubbleImgBtn').focus({preventScroll:true});
+    var back=lv.returnFocus;lv.returnFocus=null;
+    if(back&&document.contains(back))back.focus({preventScroll:true});
+    else $('pinBubbleImgBtn').focus({preventScroll:true});
   }
   $('pinBubbleImgBtn').addEventListener('click',function(e){
     e.stopPropagation();
@@ -4623,7 +6056,7 @@ window.OfficialProposalPdf = OfficialPdf;
           lines.push('BT /F1 9.5 Tf 221 '+y+' Td ('+pdfEscape(p.dev.slice(0,26))+') Tj 150 0 Td ('+pdfEscape(p.city)+') Tj 105 0 Td ('+pdfEscape(p.start)+') Tj 95 0 Td ('+pdfEscape(p.down+' / '+p.inst)+') Tj 130 0 Td ('+pdfEscape(p.delivery.slice(0,34))+') Tj ET');
           y-=15;
         });
-        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Royal Winners - Comparison Sheet) Tj ET');
+        lines.push('0.35 0.42 0.5 rg BT /F1 8.5 Tf 40 34 Td (Royal Developments - Hub System Sales - Comparison Sheet) Tj ET');
         var stream=lines.join('\n');
         var contentId=addObj('<< /Length '+stream.length+' >>\nstream\n'+stream+'\nendstream');
         pageIds.push(addObj('<< /Type /Page /Parent PAGES_ID 0 R /MediaBox [0 0 842 595] /Contents '+contentId+' 0 R /Resources << /Font << /F1 '+fontId+' 0 R /F2 '+fontBoldId+' 0 R >> >> >>'));
