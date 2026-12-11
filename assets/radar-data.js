@@ -26,17 +26,6 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
-   "id": "2026-12-10-royal-correction",
-   "title": "Royal data correction — Monark and Najm",
-   "body": "Cash discount 50%; payment systems include 10% down with installments over 10 years.",
-   "date": "Thursday 10 December 2026",
-   "tab": "comp",
-   "target": {
-    "tab": "comp",
-    "project": "Monark"
-   }
-  },
-  {
    "id": "2026-12-10-daily-brief",
    "title": "Daily brief: developer acquisitions",
    "body": "Today's brief is ready in Real Estate Radar.",
