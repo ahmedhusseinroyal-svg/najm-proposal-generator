@@ -297,10 +297,15 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
 .account-icon svg{width:27px;height:27px;fill:currentColor}
 .account-icon.fb{background:var(--fb)}
 .account-icon.wa{background:var(--wa)}
-.account-icon.fingerprint{background:linear-gradient(150deg,var(--gold-soft),var(--gold));color:var(--navy-2);text-decoration:none}
-.account-icon.fingerprint svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
-.account-icon.crm{background:#ffffff;color:var(--navy-2);text-decoration:none}
-.account-icon.crm svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Ahmed, 2026-12-11 (sales version only): the Royal System R app
+   icon sits on the fingerprint/attendance spot and the orange Valu
+   Business app icon on the briefcase/CRM spot above Tools. Both
+   images are background-removed (transparent outside the squircle),
+   so the button itself carries no circle or fill. */
+.account-icon.fingerprint,.account-icon.crm{background:transparent;box-shadow:none;
+  border-radius:16px;text-decoration:none}
+.account-icon.fingerprint img,.account-icon.crm img{width:56px;height:56px;display:block;
+  filter:drop-shadow(0 10px 16px rgba(2,10,20,.35))}
 .account-icon .check{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;
   display:none;place-items:center;background:#fff;color:var(--green);border:2px solid var(--navy-2)}
 .account-icon .check svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
@@ -2177,7 +2182,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
           <div class="profile-body">
             <p class="profile-role">Sales Agent · Royal Developments</p>
             <input class="profile-name" id="profileName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
-            <p class="profile-hint">Tap the circle to add your photo, write your name, add your accounts — fingerprint for attendance, briefcase for CRM, Tools and Outlook below.</p>
+            <p class="profile-hint">Tap the circle to add your photo, write your name, add your accounts — Royal System for attendance, Valu Business for CRM, Tools and Outlook below.</p>
           </div>
           <div class="account-icons">
             <button type="button" class="account-icon fb" id="fbBtn" data-notif="facebook" aria-label="Add Facebook account" title="Add Facebook account">
@@ -2191,10 +2196,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
               <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
             </button>
             <a class="account-icon fingerprint" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 2.2-.3 4.2-.9 6"/><path d="M3.5 12a8.5 8.5 0 0 1 2.2-5.7"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5c0 2.8-.4 5.3-1.1 7.5"/><path d="M6.5 12c0 3.2-.4 5.8-1.2 8"/><path d="M9.8 9.2A3.4 3.4 0 0 1 14.5 12c0 2.6-.3 5-1 7.3"/><path d="M9.7 12.4c0 2.8-.3 5.3-1 7.6"/></svg>
+              <img src="assets/icon-royal-system.png" alt="" aria-hidden="true">
             </a>
             <a class="account-icon crm" id="crmBtn" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 7.5V6a2.5 2.5 0 0 1 2.5-2.5h2A2.5 2.5 0 0 1 15.5 6v1.5"/><path d="M3 13h18"/><path d="M10.5 13v1.8h3V13"/></svg>
+              <img src="assets/icon-valu-business.png" alt="" aria-hidden="true">
             </a>
           </div>
         </div>
