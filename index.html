@@ -2621,6 +2621,31 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
 @media (min-width:861px) and (max-width:1100px){
   body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 344px}
 }
+/* Ahmed, 2026-12-13: the Building list in the Team version takes
+   the exact size measured in his Manager version (Monark):
+   348px wide x 664px tall — for NAJM and Monark alike, menu open
+   or hidden, at every desktop width. This supersedes the 388px
+   (344px at 861-1100px) right-hand column for these two projects;
+   the freed width goes to the master plan column. The panel is a
+   fixed-height flex column: title, sub-line and the selected-unit
+   actions keep their natural height and the unit list flexes to
+   fill the rest of the 664px, scrolling inside the panel, so the
+   panel measures exactly 348x664 whether or not a unit is
+   selected. Capital Prime keeps its previous size. Phones keep
+   the stacked full-width list below the map. */
+@media (min-width:861px){
+  body:is(.identity-najm,.identity-monark) .map-layout,
+  body:is(.identity-najm,.identity-monark).sidebar-collapsed .map-layout{
+    grid-template-columns:minmax(0,1fr) 348px}
+  body:is(.identity-najm,.identity-monark) #view-inventory .building-panel{
+    width:348px;height:664px;display:flex;flex-direction:column}
+  body:is(.identity-najm,.identity-monark) #view-inventory .building-panel .card-head,
+  body:is(.identity-najm,.identity-monark) #view-inventory .building-panel .building-sub,
+  body:is(.identity-najm,.identity-monark) #view-inventory .building-panel .selected-unit{
+    flex:0 0 auto}
+  body:is(.identity-najm,.identity-monark) #view-inventory .building-panel .unit-list{
+    flex:1 1 auto;min-height:0;max-height:none}
+}
 </style>
 
 <style>
@@ -3524,7 +3549,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v12: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v13: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3807,7 +3832,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v12: central notifications come from assets/radar-data.js;
+  /* live-v13: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -6015,10 +6040,10 @@ window.OfficialProposalPdf = OfficialPdf;
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
   var bubbleCode=null,bubbleView='feature',suppressBubbleClickUntil=0;
-  /* Ahmed, 2026-12-12: the building/layout unit card opens at 75%
-     (was 65%, before that 50%), below the pin and fully visible,
-     so the pin tip and the building on the plan stay clear;
-     + still enlarges from there and − returns to 75%.
+  /* Ahmed, 2026-12-13: the building/layout unit card opens at 75%
+     (before that 65%, before that 50%), below the pin and
+     fully visible, so the pin tip and the building on the plan
+     stay clear; + still enlarges from there and − returns to 75%.
      The card under the pin is on D02 in Monark ONLY (Ahmed,
      2026-12-12): every other unit — other Monark buildings and
      all of NAJM — shows the pin + code label only. */
@@ -6074,11 +6099,11 @@ window.OfficialProposalPdf = OfficialPdf;
     var shown=b?b.units.filter(matches):[];
     var selShown=!!(sel&&shown.some(function(u){return u.code===sel.code;}));
     var scale=1,x=50,y=50;
-    /* Ahmed, 2026-12-12: selection zoom at 75% of the original
-       (was 65%, before that 50%) in Monark and NAJM so the whole
-       building stays clear in frame: unit Monark 2.1->1.575,
-       NAJM 1.82->1.365; building Monark 1.68->1.26, NAJM
-       1.47->1.1025. Focused state is tracked separately from
+    /* Ahmed, 2026-12-13: selection zoom at 75% of the original
+       (before that 65%, before that 50%) in Monark and
+       NAJM so the whole building stays clear in frame: unit
+       Monark 2.1->1.575, NAJM 1.82->1.365; building Monark
+       1.68->1.26, NAJM 1.47->1.1025. Focused state is tracked separately from
        scale below; unit zoom origins on the pin itself, building
        zoom stays centred (origin 50/50), which keeps every
        building inside the frame. Overview (scale 1) is unchanged.
@@ -6876,7 +6901,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v12: comparison rows come from assets/radar-data.js when present;
+    /* live-v13: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -7325,7 +7350,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v12): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v13): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
