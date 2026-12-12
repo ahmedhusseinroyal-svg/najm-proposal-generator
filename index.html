@@ -526,6 +526,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .tab-r{
 .compare-stats strong{font-family:"Marcellus",serif;font-weight:400;font-size:28px;display:block;color:var(--navy-2)}
 .compare-stats span{font-size:11.5px;font-weight:700;color:var(--muted)}
 .compare-sheet-card{margin-top:18px}
+.compare-sheet-card[hidden]{display:none}
+#comparisonSheetCard,#cmpDetailPanel,#cmpVersusPanel{scroll-margin-top:14px;scroll-margin-bottom:180px}
 .sheet-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .area-filter{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--panel-3);
   border:1px solid var(--line-soft);max-width:100%;flex-wrap:wrap}
@@ -566,14 +568,16 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .tab-r{
 .cmp-table tbody tr.selected td{background:rgba(185,151,91,.16)}
 .cmp-table .c-num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .cmp-table .c-compare{text-align:center}
-.cmp-table .c-compare input{width:22px;height:22px;accent-color:var(--navy-2);cursor:pointer}
-.proj-link{font-weight:800;color:var(--navy-2);text-decoration:none;font-size:14.5px}
+.cmp-table .c-compare input{width:28px;height:28px;accent-color:var(--navy-2);cursor:pointer;flex:0 0 auto}
+.cmp-check{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px 6px 2px;cursor:pointer;font-weight:800;color:var(--navy-2)}
+.cmp-check span{display:none}
+.proj-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 2px;font-weight:800;color:var(--navy-2);text-decoration:none;font-size:14.5px}
 .proj-link:hover{text-decoration:underline}
-.loc-link{text-decoration:none;margin-left:6px;font-size:14px}
+.loc-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;margin-left:2px;font-size:16px;vertical-align:middle}
 .coverage-line{margin:14px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.6}
 .coverage-line b{color:var(--navy-2)}
 .compare-tray{position:fixed;left:50%;transform:translateX(-50%);z-index:45;
-  bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  bottom:calc(154px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   width:min(680px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   padding:12px 16px;border-radius:18px;background:var(--navy-2);color:#fff;
   box-shadow:0 18px 44px rgba(2,10,20,.45)}
@@ -658,7 +662,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .tab-r{
   .cmp-table td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:10px;
     font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
   .cmp-table td.c-compare{grid-column:1/-1;text-align:left}
-  .cmp-table td.c-compare::before{display:inline;margin-right:10px;vertical-align:middle}
+  .cmp-table td.c-compare::before{content:none}
+  .cmp-check span{display:inline}
   .cmp-table td.c-compare input{vertical-align:middle}
   .cmp-table td.c-project{grid-column:1/-1}
   .cmp-table .c-num{white-space:normal}
@@ -913,13 +918,16 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .filter-clear[hidden]{display:none}
 /* overview level: a small count badge only, so it never covers the
    building or its unit numbers; badges hide once zoomed in */
-.building-point{position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:29px;height:29px;min-height:29px;padding:0;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 4px 12px rgba(16,42,67,.4);font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s,filter .25s,transform .18s,box-shadow .25s}
-.building-point.reserved{background:var(--amber)}
-.building-point.sold{background:var(--gray)}
+/* 44px finger target, 29px visible badge painted by the gradient */
+.building-point{--badge:var(--green);position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at center,var(--badge) 0 12.5px,#fff 13px 15px,transparent 15.5px);border:0;filter:drop-shadow(0 4px 6px rgba(16,42,67,.4));font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s,filter .25s,transform .18s}
+.building-point.reserved{--badge:var(--amber)}
+.building-point.sold{--badge:var(--gray)}
 .building-point:hover,.building-point:focus-visible{transform:translate(-50%,-50%) scale(1.18)}
-.building-point.selected{background:var(--navy-2);box-shadow:0 0 0 4px rgba(16,42,67,.25),0 5px 14px rgba(16,42,67,.45)}
-.building-point.match{background:#b9821c;box-shadow:0 0 0 5px rgba(242,212,146,.8),0 0 18px rgba(217,166,46,.8),0 5px 14px rgba(16,42,67,.35)}
+.building-point.selected{--badge:var(--navy-2);filter:drop-shadow(0 0 4px rgba(16,42,67,.55)) drop-shadow(0 5px 7px rgba(16,42,67,.45))}
+.building-point.match{--badge:#b9821c;filter:drop-shadow(0 0 7px rgba(217,166,46,.9)) drop-shadow(0 5px 7px rgba(16,42,67,.35))}
 .building-point.dim{opacity:.35;filter:grayscale(.85)}
+.building-panel{scroll-margin-top:14px;scroll-margin-bottom:180px}
+.map-card{scroll-margin-top:14px}
 .map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
 .map-hint{padding:11px 16px;border-top:1px solid var(--line-soft);background:#fbfcfc;color:var(--muted);font-size:13px;font-weight:700}
 .building-panel{padding:20px}
@@ -961,13 +969,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .filter-bar{
 body.identity-najm .project-switch button.active{background:#102a43;color:#f2d492}
 body.identity-monark .project-switch button.active{background:#083329;color:#dcbc7d}
 body.identity-capital .project-switch button.active{background:#23272e;color:#e8d5a8}
+body.identity-monark .building-point.selected{--badge:#083329}
 body.identity-monark .units-tag,body.identity-monark .map-reset,
 body.identity-monark .floor-tab.active,body.identity-monark .type-tab.active,
-body.identity-monark .building-point.selected,body.identity-monark .pin-label,
+body.identity-monark .pin-label,
 body.identity-monark .pin-bubble-code{background:#083329}
+body.identity-capital .building-point.selected{--badge:#23272e}
 body.identity-capital .units-tag,body.identity-capital .map-reset,
 body.identity-capital .floor-tab.active,body.identity-capital .type-tab.active,
-body.identity-capital .building-point.selected,body.identity-capital .pin-label,
+body.identity-capital .pin-label,
 body.identity-capital .pin-bubble-code{background:#23272e}
 body.identity-capital .units-tag,body.identity-capital .map-reset{color:var(--champagne)}
 body.identity-monark .btn:not(.wa):not(.ghost):not([disabled]){background:linear-gradient(160deg,#0d5c48,#083329)}
@@ -986,7 +996,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .map-reset{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media (max-width:560px){
-  .building-point{width:26px;height:26px;min-height:26px;font-size:11.5px}
+  .building-point{font-size:11.5px}
   .filter-bar{padding:14px 16px;gap:12px 14px}
   .filter-group{flex:1 1 138px}.filter-group .select-wrap{min-width:0}
   .filter-group.type-group{flex-basis:100%}
@@ -1075,8 +1085,8 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 #view-proposals .dot-ok{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
 /* ---------- Working proposal result / search / best unit ---------- */
 .unit-search{position:relative}
-.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch}
-.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:manipulation}
+.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .unit-search input{text-transform:uppercase}
 .unit-suggest button:last-child{border-bottom:0}
 .unit-suggest button:hover,.unit-suggest button:focus{background:#eef4f8}
@@ -1182,7 +1192,7 @@ body.identity-capital .head-logo .logo-najm{display:none}
   .seg{gap:7px}#pageProjectSeg button,#projectSeg button{flex-direction:column;gap:5px;padding:10px 4px;font-size:13px;text-align:center}
   .seg .p-name{align-items:center}
   .seg .p-logo{width:30px;height:30px;flex-basis:30px}.seg .p-logo svg{width:17px;height:17px}
-  .building-point{width:26px;height:26px;min-height:26px;font-size:11.5px}
+  .building-point{font-size:11.5px}
   .filter-bar{padding:14px 16px;gap:12px 14px}
   .filter-group{flex:1 1 138px}.filter-group .select-wrap{min-width:0}
   .filter-group.type-group{flex-basis:100%}
@@ -1371,11 +1381,11 @@ body.identity-monark .project-switch button.active{background:#083329;color:#dcb
 body.identity-capital .project-switch button.active{background:#23272e;color:#e8d5a8}
 body.identity-monark .units-tag,body.identity-monark .map-reset,
 body.identity-monark .floor-tab.active,body.identity-monark .type-tab.active,
-body.identity-monark .building-point.selected,body.identity-monark .pin-label,
+body.identity-monark .pin-label,
 body.identity-monark .pin-bubble-code{background:#083329}
 body.identity-capital .units-tag,body.identity-capital .map-reset,
 body.identity-capital .floor-tab.active,body.identity-capital .type-tab.active,
-body.identity-capital .building-point.selected,body.identity-capital .pin-label,
+body.identity-capital .pin-label,
 body.identity-capital .pin-bubble-code{background:#23272e}
 body.identity-monark .btn:not(.wa):not(.ghost):not([disabled]){background:linear-gradient(160deg,#0d5c48,#083329)}
 body.identity-capital .btn:not(.wa):not(.ghost):not([disabled]){background:linear-gradient(160deg,#343945,#1d2129)}
@@ -2481,18 +2491,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <span class="legend-item"><i style="background:var(--amber)"></i>Reserved <span id="legendReserved">0</span></span>
             <span class="legend-item"><i style="background:var(--gray)"></i>Sold <span id="legendSold">0</span></span>
           </div>
-          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it and the plan zooms to that building; tap a unit in the list and a pin marks its exact number.</div>
+          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it to list all its available units, then tap a unit and a pin marks its exact number.</div>
         </section>
 
         <div class="col map-side">
-          <section class="card building-panel" aria-label="Building units">
+          <section class="card building-panel" id="buildingPanel" aria-label="Building units">
             <div class="card-head"><h2 id="buildingTitle">Building D D03</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
             <p class="building-sub" id="buildingSub"></p>
             <div class="unit-list" id="unitList"></div>
             <div class="selected-unit" id="selectedUnit">
               <div class="su-line">
-                <span class="su-code" id="selUnitCode">MK-D03-B14</span>
-                <span class="su-price"><span id="selUnitPrice">6,940,000</span> <span>EGP</span></span>
+                <span class="su-code" id="selUnitCode"></span>
+                <span class="su-price"><span id="selUnitPrice"></span> <span>EGP</span></span>
               </div>
               <div class="unit-actions">
                 <button class="btn" id="mapCreateBtn" type="button">Create Proposal</button>
@@ -2551,11 +2561,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <div><strong>29</strong><span>Mostakbal City</span></div>
             <div><strong>29</strong><span>Sixth Settlement</span></div>
           </div>
-          <button class="btn" id="openCompareBtn" type="button" style="width:100%">Open Comparison</button>
+          <button class="btn" id="openCompareBtn" type="button" style="width:100%" aria-expanded="false" aria-controls="comparisonSheetCard">Open Comparison</button>
         </section>
       </div>
 
-      <section class="card compare-sheet-card" id="comparisonSheetCard" aria-label="Comparison sheet">
+      <section class="card compare-sheet-card" id="comparisonSheetCard" aria-label="Comparison sheet" hidden>
         <div class="card-head"><h2>Comparison Sheet</h2><span class="tag" id="compareTag">58 Projects</span></div>
         <div class="sheet-tools">
           <div class="area-filter" role="group" aria-label="Filter by destination">
@@ -4249,9 +4259,13 @@ window.OfficialProposalPdf = OfficialPdf;
   })();
   /* --- unit-code search suggestions (real units, both projects) ---
      Typing NJ or MK (even one letter) lists matching available
-     units above the Best Unit section; tapping one fills the code
-     and creates the proposal. Picks fire on pointerdown so the tap
-     lands before blur/keyboard movement can swallow it. */
+     units above the Best Unit section. A unit is picked ONLY by a
+     deliberate tap/click: touching the list to scroll it must never
+     select the unit under the finger (Ahmed, 2026-12-12). So nothing
+     fires on pointerdown/touchstart — the press is only recorded,
+     and the following click is honoured only if the pointer stayed
+     within a small threshold and the list did not scroll. Keyboard
+     picks (click with detail 0) and ordinary mouse clicks still work. */
   function hideSuggest(){
     $('unitSuggest').hidden=true;
     $('unitCode').setAttribute('aria-expanded','false');
@@ -4260,6 +4274,25 @@ window.OfficialProposalPdf = OfficialPdf;
     $('unitCode').value=code;
     hideSuggest();
     createFromCode(code);
+  }
+  var suggestPress=null;
+  function trackSuggestPress(box){
+    box.addEventListener('pointerdown',function(e){
+      var b=e.target.closest?e.target.closest('button[data-code]'):null;
+      suggestPress=b?{code:b.getAttribute('data-code'),x:e.clientX,y:e.clientY,
+        scrollTop:box.scrollTop,moved:false}:null;
+    });
+    box.addEventListener('pointermove',function(e){
+      if(suggestPress&&Math.hypot(e.clientX-suggestPress.x,
+          e.clientY-suggestPress.y)>10)suggestPress.moved=true;
+    });
+    box.addEventListener('pointercancel',function(){
+      if(suggestPress)suggestPress.moved=true;
+    });
+    box.addEventListener('scroll',function(){
+      if(suggestPress&&Math.abs(box.scrollTop-suggestPress.scrollTop)>4)
+        suggestPress.moved=true;
+    },{passive:true});
   }
   function renderSuggestions(){
     var box=$('unitSuggest'), input=$('unitCode');
@@ -4280,13 +4313,20 @@ window.OfficialProposalPdf = OfficialPdf;
         return '<button type="button" role="option" data-code="'+u.code+'"><b>'+u.code+'</b>'
           +'<span>'+u.project+' &middot; '+areaText(u)+'<br>EGP '+u.price.toLocaleString('en-US')+'</span></button>';
       }).join('');
+      if(!box.dataset.pressTracked){
+        box.dataset.pressTracked='1';trackSuggestPress(box);
+      }
       box.querySelectorAll('button[data-code]').forEach(function(b){
         var code=b.getAttribute('data-code');
-        b.addEventListener('pointerdown',function(e){
-          e.preventDefault();pickSuggestion(code);
-        });
         b.addEventListener('click',function(e){
-          if(e.detail===0)pickSuggestion(code);
+          if(e.detail===0){pickSuggestion(code);return;}
+          var press=suggestPress; suggestPress=null;
+          if(press&&(press.code!==code||press.moved
+              ||Math.hypot(e.clientX-press.x,e.clientY-press.y)>10
+              ||Math.abs(box.scrollTop-press.scrollTop)>4)){
+            e.preventDefault();return;
+          }
+          pickSuggestion(code);
         });
       });
     }
@@ -4757,7 +4797,7 @@ window.OfficialProposalPdf = OfficialPdf;
      'building' = zoomed to the building; 'unit' = zoomed tighter
      with the pin on the selected unit's exact number */
   var state={project:'monark',type:'All',bedroom:'all',price:'all',delivery:'all',
-    floor:'lower',buildingId:'D03',unitCode:'MK-D03-B14',mapFocus:'overview'};
+    floor:'lower',buildingId:'D03',unitCode:null,mapFocus:'overview'};
   function currentFloor(){
     for(var i=0;i<NAJM_FLOORS.length;i++)
       if(NAJM_FLOORS[i].id===state.floor)return NAJM_FLOORS[i];
@@ -4788,9 +4828,9 @@ window.OfficialProposalPdf = OfficialPdf;
     return list[0]||null;
   }
   function selectedUnit(){
-    var b=currentBuilding(); if(!b)return null;
+    var b=currentBuilding(); if(!b||!state.unitCode)return null;
     for(var i=0;i<b.units.length;i++)if(b.units[i].code===state.unitCode)return b.units[i];
-    return b.units[0]||null;
+    return null;
   }
   /* Bedroom option counts are the project's real totals; a category
      with no units in the project shows 0 (e.g. Monark Star House). */
@@ -4841,7 +4881,7 @@ window.OfficialProposalPdf = OfficialPdf;
             var hits=buildings[i].units.filter(matches);
             if(hits.length){
               state.buildingId=buildings[i].id;
-              state.unitCode=hits[0].code;
+              state.unitCode=null;
               break;
             }
           }
@@ -4904,7 +4944,7 @@ window.OfficialProposalPdf = OfficialPdf;
         var hits=buildings[i].units.filter(matches);
         if(hits.length){
           state.buildingId=buildings[i].id;
-          state.unitCode=hits[0].code;
+          state.unitCode=null;
           break;
         }
       }
@@ -4921,7 +4961,7 @@ window.OfficialProposalPdf = OfficialPdf;
       $('mapTagText').textContent='NAJM · '+f.label;
       $('mapHint').textContent='Each floor shows its own numbered 3D image; '
         +'the badge is the building’s available count on this floor. Tap a badge '
-        +'to zoom to the building, then a unit in the list to pin its exact number '
+        +'to list all its available units, then tap a unit to pin its exact number '
         +'with its layout above the pin — tap the layout to magnify it, or its code strip to open the unit card. '
         +'Tap the zoomed plan again, or Full plan, to zoom back out.';
     }else if(state.project==='monark'){
@@ -4931,7 +4971,7 @@ window.OfficialProposalPdf = OfficialPdf;
       btn.setAttribute('aria-label','Open the full Monark numbered master plan');
       $('mapTagText').textContent='Monark · Live Inventory';
       $('mapHint').textContent='The badge is the building’s available count. '
-        +'Tap it and the plan zooms to that building; tap a unit in the list '
+        +'Tap it to list all its available units; tap a unit in the list '
         +'and a pin marks its exact number with its layout above the pin — '
         +'tap the layout to magnify it, or its code strip to open the unit card. Tap the zoomed plan again, or '
         +'Full plan, to zoom back out.';
@@ -4965,7 +5005,7 @@ window.OfficialProposalPdf = OfficialPdf;
       btn.title=b.label+' '+b.id+' — '+shown+' available';
       btn.setAttribute('aria-label',b.label+' '+b.id+', '+shown+' available units'
         +(state.project==='najm'?' on the '+currentFloor().label:'')
-        +(active?', matching the filter':'')+'. Zoom to this building.');
+        +(active?', matching the filter':'')+'. Show all its available units.');
       btn.textContent=shown;
       btn.addEventListener('click',function(){selectBuilding(b.id);});
       pointsEl.appendChild(btn);
@@ -5011,20 +5051,27 @@ window.OfficialProposalPdf = OfficialPdf;
     $('buildingTitle').textContent=b.label+' '+b.id;
     $('buildingStatus').className='status-chip '+b.state;
     $('buildingStatus').innerHTML='<i></i>'+cap(b.state);
-    var shown=b.units.filter(matches);
-    /* zero matches (e.g. a type absent from the system) shows zero:
-       no unit rows and no selected unit left over from another filter */
-    $('selectedUnit').style.display=shown.length?'':'none';
-    if(shown.length&&!shown.some(function(u){return u.code===state.unitCode;})){
-      state.unitCode=shown[0].code;
+    /* ALL of the building's available units, sorted by floor, for
+       Ahmed to choose from — tapping a building never preselects
+       one of them (2026-12-12) */
+    var shown=b.units.filter(matches).slice().sort(function(a,c){
+      return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
+    });
+    if(state.unitCode&&!shown.some(function(u){return u.code===state.unitCode;})){
+      state.unitCode=null;
+      if(state.mapFocus==='unit')state.mapFocus='building';
     }
+    var selNow=selectedUnit();
+    $('selectedUnit').style.display=selNow?'':'none';
     if(state.project==='najm'){
       $('buildingSub').innerHTML='<b>'+shown.length+'</b> available units · '
-        +currentFloor().label+(active?' · matching the filter':'');
+        +currentFloor().label+(active?' · matching the filter':'')
+        +' · sorted by floor'+(selNow?'':' — tap a unit to choose');
     }else{
-      $('buildingSub').innerHTML=active
+      $('buildingSub').innerHTML=(active
         ?'<b>'+shown.length+'</b> of '+b.units.length+' available units match the filter'
-        :'<b>'+b.units.length+'</b> available units · sorted by floor';
+        :'<b>'+b.units.length+'</b> available units')
+        +' · sorted by floor'+(selNow?'':' — tap a unit to choose');
     }
     if(!shown.length){
       listEl.innerHTML='<div class="panel-empty">No available units in this building'
@@ -5046,6 +5093,14 @@ window.OfficialProposalPdf = OfficialPdf;
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
         renderPanel();applyMapFocus();
+        /* on a phone the list sits below the plan: bring the pin
+           (and its layout / code strip to Create + WhatsApp) back
+           into view for the unit just chosen */
+        if(window.matchMedia('(max-width:1020px)').matches){
+          document.querySelector('.map-card').scrollIntoView({
+            behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ?'auto':'smooth',block:'start'});
+        }
       });
       listEl.appendChild(row);
     });
@@ -5148,7 +5203,7 @@ window.OfficialProposalPdf = OfficialPdf;
         :(state.project==='capital'
           ?'Capital Prime — coming soon'
           :'Open the full Monark numbered master plan')));
-    if(scale>1&&pos&&selShown){
+    if(state.mapFocus==='unit'&&scale>1&&pos&&selShown){
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
@@ -5259,11 +5314,17 @@ window.OfficialProposalPdf = OfficialPdf;
   function selectBuilding(id){
     state.buildingId=id;
     state.mapFocus='building';
-    var b=currentBuilding(),active=filterActive();
-    var pool=b.units.filter(matches);
-    if(pool.length)state.unitCode=pool[0].code;
-    if(id==='D03'&&state.project==='monark'&&!active)state.unitCode='MK-D03-B14';
+    /* no preselected unit: the panel lists every available unit in
+       the building (sorted by floor) and Ahmed taps the one he wants;
+       only that tap pins a unit and opens Create / WhatsApp */
+    state.unitCode=null;
     renderPoints();renderPanel();applyMapFocus();
+    $('unitList').scrollTop=0;
+    if(window.matchMedia('(max-width:1020px)').matches){
+      $('buildingPanel').scrollIntoView({
+        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ?'auto':'smooth',block:'start'});
+    }
   }
   function clearFilters(){
     state.type='All';state.bedroom='all';state.price='all';state.delivery='all';
@@ -5301,12 +5362,12 @@ window.OfficialProposalPdf = OfficialPdf;
       var typeC=new Image();typeC.src='assets/monark-type-c-building.jpg';
       var typeB=new Image();typeB.src='assets/monark-type-b-building.jpg';
       var typeA=new Image();typeA.src='assets/monark-type-a-building.jpg';
-      state.buildingId='D03';state.unitCode='MK-D03-B14';
+      state.buildingId='D03';state.unitCode=null;
     }
     else if(key==='najm'){
       preloadFloorImages();
       state.buildingId='C08';
-      state.unitCode=currentBuilding().units[0].code;
+      state.unitCode=null;
     }
     renderInventory();
     updateIdentity();
@@ -5350,7 +5411,7 @@ window.OfficialProposalPdf = OfficialPdf;
         var hits=buildings[i].units.filter(matches);
         if(hits.length){
           state.buildingId=buildings[i].id;
-          state.unitCode=hits[0].code;
+          state.unitCode=null;
           break;
         }
       }
@@ -5788,9 +5849,9 @@ window.OfficialProposalPdf = OfficialPdf;
           var p=x.p, sel=cmpState.selected.indexOf(x.i)!==-1;
           var dis=!sel&&cmpState.selected.length>=4;
           return '<tr'+(sel?' class="selected"':'')+'>'
-            +'<td class="c-compare" data-label="Compare"><input type="checkbox" data-compare="'+x.i+'"'
+            +'<td class="c-compare" data-label="Compare"><label class="cmp-check"><input type="checkbox" data-compare="'+x.i+'"'
             +(sel?' checked':'')+(dis?' disabled title="Maximum 4 projects"':'')
-            +' aria-label="Compare '+esc(p.name)+'"></td>'
+            +' aria-label="Compare '+esc(p.name)+'"><span>Compare</span></label></td>'
             +'<td class="c-project" data-label="Project"><a class="proj-link" href="#" data-detail="'+x.i+'">'+esc(p.name)+'</a>'
             +'<a class="loc-link" href="#" data-location="'+x.i+'" title="Location" aria-label="Location of '+esc(p.name)+'">📌</a></td>'
             +'<td data-label="Developer">'+esc(p.dev)+'</td>'
@@ -5822,10 +5883,18 @@ window.OfficialProposalPdf = OfficialPdf;
         $('cmpTrayNames').textContent=cmpState.selected.map(function(i){return PROJECTS[i].name;}).join(' · ');
       }
     }
+    function scrollToPanel(el){
+      requestAnimationFrame(function(){
+        el.scrollIntoView({behavior:window.matchMedia(
+          '(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+          block:'start'});
+      });
+    }
     function showSheet(){
       $('cmpDetailPanel').hidden=true;
       $('cmpVersusPanel').hidden=true;
       $('comparisonSheetCard').hidden=false;
+      $('openCompareBtn').setAttribute('aria-expanded','true');
       renderSheet();
     }
     function openDetail(i,focusLocation){
@@ -5868,8 +5937,8 @@ window.OfficialProposalPdf = OfficialPdf;
       $('cmpVersusPanel').hidden=true;
       $('cmpDetailPanel').hidden=false;
       updateTray();
-      if(focusLocation)$('cmpMapFigure').scrollIntoView({behavior:'smooth',block:'center'});
-      else $('cmpDetailPanel').scrollIntoView({behavior:'smooth',block:'start'});
+      if(focusLocation)scrollToPanel($('cmpMapFigure'));
+      else scrollToPanel($('cmpDetailPanel'));
     }
     function openCompare(){
       var sel=cmpState.selected.map(function(i){return PROJECTS[i];});
@@ -5906,7 +5975,7 @@ window.OfficialProposalPdf = OfficialPdf;
       $('cmpDetailPanel').hidden=true;
       $('cmpVersusPanel').hidden=false;
       updateTray();
-      $('cmpVersusPanel').scrollIntoView({behavior:'smooth',block:'start'});
+      scrollToPanel($('cmpVersusPanel'));
     }
 
     $('openRadarBtn').addEventListener('click',function(){
@@ -5918,7 +5987,7 @@ window.OfficialProposalPdf = OfficialPdf;
     });
     $('openCompareBtn').addEventListener('click',function(){
       showSheet();
-      $('comparisonSheetCard').scrollIntoView({behavior:'smooth',block:'start'});
+      scrollToPanel($('comparisonSheetCard'));
     });
     document.querySelectorAll('.area-filter button').forEach(function(b){
       b.addEventListener('click',function(){
@@ -5964,11 +6033,11 @@ window.OfficialProposalPdf = OfficialPdf;
     });
     $('cmpDetailBack').addEventListener('click',function(){
       showSheet();
-      $('comparisonSheetCard').scrollIntoView({behavior:'smooth',block:'start'});
+      scrollToPanel($('comparisonSheetCard'));
     });
     $('cmpVersusBack').addEventListener('click',function(){
       showSheet();
-      $('comparisonSheetCard').scrollIntoView({behavior:'smooth',block:'start'});
+      scrollToPanel($('comparisonSheetCard'));
     });
     document.querySelectorAll('[data-nav],[data-goto]').forEach(function(b){
       b.addEventListener('click',function(){setTimeout(updateTray,60);});

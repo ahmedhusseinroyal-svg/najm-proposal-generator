@@ -690,7 +690,9 @@ body.day-night .hero-slogan{color:#e8d5a8}
 
 
 /* ---------- Comparison sheet + download (PDF / Excel) ---------- */
-.compare-sheet-card{margin-top:14px}
+.compare-sheet-card{margin-top:14px;scroll-margin-top:16px;transition:box-shadow .3s ease}
+.compare-sheet-card.compare-flash{box-shadow:0 0 0 3px rgba(196,154,63,.75),0 18px 44px rgba(16,42,67,.20)}
+.compare-sheet-card h2:focus{outline:none}
 .sheet-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .area-filter{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--panel-3);border:1px solid var(--line-soft);max-width:100%;flex-wrap:wrap}
 .area-filter button{color:var(--muted);font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
@@ -703,19 +705,55 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .visits-head .download-btn{padding:11px 18px;font-size:14px}
 .sheet-scope{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .sheet-scope b{color:var(--navy-2)}
-.sheet-list{max-height:460px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc}
+.sheet-hint{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px;line-height:1.55}
+.sheet-list{max-height:460px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc;overscroll-behavior:contain}
 .sheet-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(16,42,67,.06)}
 .sheet-row:last-child{border-bottom:0}
+.sheet-row.picked{background:rgba(22,50,79,.055)}
 .sheet-row .sr-name{font-weight:800;color:var(--navy-2);font-size:15px}
+.sr-name-btn{display:block;text-align:left;padding:2px 0;min-height:0;font:inherit;font-weight:800;color:var(--navy-2);font-size:15.5px;line-height:1.3}
+.sr-name-btn .sr-chev{color:#b9975b;font-weight:800;margin-left:5px}
+.sr-name-btn:hover{text-decoration:underline;text-underline-offset:3px}
 .sheet-row .sr-dev{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:1px}
 .sheet-row .sr-cell{font-size:13.5px;font-weight:700;color:var(--ink)}
 .sheet-row .sr-cell small{display:block;color:var(--muted-2);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.sr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .dest-chip{font-size:11.5px;font-weight:800;border-radius:999px;padding:6px 11px;white-space:nowrap;background:rgba(22,50,79,.09);color:var(--navy-2)}
 .dest-chip.sixth{background:rgba(30,138,95,.13);color:#116b3f}
+.cmp-toggle{min-height:38px;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);color:var(--navy-2);background:#fff;font-weight:800;font-size:12.5px;white-space:nowrap}
+.cmp-toggle[aria-pressed="true"]{background:var(--navy-2);border-color:var(--navy-2);color:#fff}
+.compare-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff}
+.compare-bar[hidden]{display:none}
+.compare-bar .cb-count{font-weight:800;font-size:14px;line-height:1.4}
+.compare-bar .spacer{flex:1}
+.cmp-go{min-height:44px;padding:11px 20px;border-radius:12px;background:#c49a3f;color:#102a43;font-weight:800;font-size:14.5px}
+.cmp-go[disabled]{background:rgba(255,255,255,.22);color:rgba(255,255,255,.75);cursor:not-allowed}
+.cmp-clear{min-height:44px;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:14px}
+.sheet.wide{width:min(880px,calc(100vw - 32px))}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.detail-grid>div{background:var(--panel-3);border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px;min-width:0}
+.detail-grid>div.wide-cell{grid-column:1/-1}
+.detail-grid small{display:block;color:var(--muted-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.detail-grid b{color:var(--navy-2);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.cmp-table{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#fff}
+.cmp-row{display:grid;grid-template-columns:118px repeat(var(--cmp-n,2),minmax(0,1fr));border-bottom:1px solid rgba(16,42,67,.07)}
+.cmp-row:last-child{border-bottom:0}
+.cmp-row>div{padding:10px 11px;min-width:0;font-size:13px;font-weight:700;color:var(--navy-2);line-height:1.45;overflow-wrap:anywhere}
+.cmp-row>div+div{border-left:1px solid rgba(16,42,67,.07)}
+.cmp-row .cmp-label{background:var(--panel-3);color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.cmp-row.cmp-head>div{background:rgba(22,50,79,.08);font-family:"Marcellus",serif;font-size:16.5px;font-weight:400}
+.cmp-row.cmp-head .cmp-label{background:rgba(22,50,79,.14)}
+.cmp-row>div.cmp-best{background:var(--green-soft)}
+.best-tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--green);color:#fff;font-size:10.5px;font-weight:800;vertical-align:1px;white-space:nowrap}
 @media (max-width:720px){
   .sheet-row{grid-template-columns:minmax(0,1fr) auto}
   .sheet-row .sr-cell{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}
   .download-btn{width:100%;justify-content:center}
+  .detail-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .cmp-row{grid-template-columns:70px repeat(var(--cmp-n,2),minmax(0,1fr))}
+  .cmp-row>div{padding:8px 7px;font-size:11.5px}
+  .cmp-row.cmp-head>div{font-size:13.5px}
+  .cmp-row .cmp-label{font-size:9.5px}
 }
 .format-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .format-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 14px;border-radius:18px;border:1.5px solid var(--line-soft);background:rgba(16,42,67,.04);font-weight:800;font-size:17px;color:var(--navy-2);transition:border-color .18s,background .18s,transform .18s}
@@ -1156,11 +1194,13 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .building-point.dim{opacity:.35;filter:grayscale(.85)}
 .map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
 .map-hint{padding:11px 16px;border-top:1px solid var(--line-soft);background:#fbfcfc;color:var(--muted);font-size:13px;font-weight:700}
-.building-panel{padding:20px}
+.building-panel{padding:20px;scroll-margin-top:16px}
 .building-panel .card-head{margin-bottom:4px}
 .building-sub{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .building-sub b{color:var(--navy-2)}
-.unit-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding-right:2px}
+.unit-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding-right:2px;overscroll-behavior:contain}
+.choose-unit-hint{margin-top:16px;padding:14px;border:1px dashed rgba(16,42,67,.28);border-radius:14px;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55;text-align:center}
+.choose-unit-hint[hidden]{display:none}
 .unit-row{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid rgba(16,42,67,.09);background:#f7fafb;min-height:52px;transition:border-color .15s,background .15s}
 .unit-row:hover{border-color:rgba(22,50,79,.45)}
 .unit-row.selected{border-color:var(--navy-2);background:rgba(22,50,79,.09);box-shadow:inset 0 0 0 1px var(--navy-2)}
@@ -1176,6 +1216,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .selected-unit .su-code{font-size:19px;font-weight:800;color:var(--navy-2)}
 .selected-unit .su-price{font-weight:800;color:var(--navy-2)}
 .selected-unit .su-price span{color:var(--muted);font-size:12.5px}
+.selected-unit .su-meta{color:var(--muted);font-size:13px;font-weight:700;line-height:1.55;margin:-6px 0 12px}
 .selected-unit .unit-actions{display:flex;gap:10px;flex-wrap:nowrap;justify-content:flex-start}
 .selected-unit .unit-actions .btn:first-child{flex:1;min-width:0;padding:13px 14px}
 .selected-unit .unit-actions .btn.wa{width:54px;flex:0 0 54px;padding:11px 0}
@@ -1185,8 +1226,8 @@ body.day-night .hero-slogan{color:#e8d5a8}
 
 /* ---------- Working proposal result / search / best unit ---------- */
 .unit-search{position:relative}
-.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch}
-.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:manipulation}
+.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+.unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:pan-y}
 .unit-search input{text-transform:uppercase}
 .unit-suggest button:last-child{border-bottom:0}
 .unit-suggest button:hover,.unit-suggest button:focus{background:#eef4f8}
@@ -2705,19 +2746,21 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
             <span class="legend-item"><i style="background:var(--amber)"></i>Reserved <span id="legendReserved">0</span></span>
             <span class="legend-item"><i style="background:var(--gray)"></i>Sold <span id="legendSold">0</span></span>
           </div>
-          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it and the plan zooms to that building; tap a unit in the list and a pin marks its exact number.</div>
+          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it and all its available units list below, sorted by floor &mdash; tap the unit you want and a pin marks its exact number.</div>
         </section>
 
         <div class="col map-side">
-          <section class="card building-panel" aria-label="Building units">
+          <section class="card building-panel" id="buildingPanel" aria-label="Building units">
             <div class="card-head"><h2 id="buildingTitle">Building D D03</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
             <p class="building-sub" id="buildingSub"></p>
             <div class="unit-list" id="unitList"></div>
-            <div class="selected-unit" id="selectedUnit">
+            <div class="choose-unit-hint" id="chooseUnitHint">Tap a unit above to choose it — its pin, details, Create Proposal and WhatsApp appear here.</div>
+            <div class="selected-unit" id="selectedUnit" style="display:none">
               <div class="su-line">
-                <span class="su-code" id="selUnitCode">MK-D03-B14</span>
-                <span class="su-price"><span id="selUnitPrice">6,940,000</span> <span>EGP</span></span>
+                <span class="su-code" id="selUnitCode"></span>
+                <span class="su-price"><span id="selUnitPrice"></span> <span>EGP</span></span>
               </div>
+              <div class="su-meta" id="selUnitMeta"></div>
               <div class="unit-actions">
                 <button class="btn" id="mapCreateBtn" type="button">Create Proposal</button>
                 <button class="btn wa" id="mapWaBtn" type="button" aria-label="Send offer on WhatsApp">
@@ -2764,7 +2807,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
         </section>
       </div>
       <section class="card compare-sheet-card" id="comparisonSheetCard" aria-label="Comparison sheet">
-        <div class="card-head"><h2>Comparison Sheet</h2><span class="tag">58 Projects</span></div>
+        <div class="card-head"><h2 id="comparisonHeading" tabindex="-1">Comparison Sheet</h2><span class="tag">58 Projects</span></div>
         <div class="sheet-tools">
           <div class="area-filter" role="group" aria-label="Filter by destination">
             <button type="button" data-area="all" class="active" aria-pressed="true">All Projects</button>
@@ -2778,6 +2821,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
           </button>
         </div>
         <p class="sheet-scope" id="sheetScope"></p>
+        <p class="sheet-hint">Tap a project name for its details. Use Compare on 2 to 4 projects, then open the side-by-side comparison.</p>
+        <div class="compare-bar" id="compareBar" hidden>
+          <span class="cb-count" id="compareCount" role="status"></span>
+          <span class="spacer"></span>
+          <button class="cmp-clear" id="compareClearBtn" type="button">Clear</button>
+          <button class="cmp-go" id="compareGoBtn" type="button">Compare</button>
+        </div>
         <div class="sheet-list" id="sheetList"></div>
       </section>
     </section>
@@ -3628,6 +3678,21 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
 </section>
 
 
+<section class="sheet" id="projectDetailSheet" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle" hidden>
+  <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="projectDetailTitle">Project</h3>
+  <p class="sheet-sub" id="projectDetailSub"></p>
+  <div class="detail-grid" id="projectDetailBody"></div>
+  <button class="btn full" id="detailCompareBtn" type="button" aria-pressed="false">Add to Compare</button>
+</section>
+
+<section class="sheet wide" id="compareResultSheet" role="dialog" aria-modal="true" aria-labelledby="compareResultTitle" hidden>
+  <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="compareResultTitle">Side-by-Side Comparison</h3>
+  <p class="sheet-sub" id="compareResultSub"></p>
+  <div class="cmp-table" id="compareResultBody"></div>
+</section>
+
 <section class="sheet" id="orientDownloadSheet" role="dialog" aria-modal="true" aria-labelledby="orientDownloadTitle" hidden>
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="orientDownloadTitle">Download Orientation</h3>
@@ -3740,7 +3805,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        so the units are always there for the selected project —
        never an empty card (Ahmed, 2026-12-11). */
     if(id==='proposals'&&window.__bestUnitRefresh)window.__bestUnitRefresh();
-    window.scrollTo(0,0); /* instant: a smooth scroll here fought the section switch and felt like a freeze */
+    /* truly instant: html{scroll-behavior:smooth} would otherwise
+       animate this and fight the next scroll (e.g. Open Comparison
+       landing back at the top and looking like it never opened) */
+    try{window.scrollTo({top:0,left:0,behavior:'instant'});}
+    catch(e){window.scrollTo(0,0);}
   }
   function buildNav(container,bottom){
     SECTIONS.forEach(function(sec){
@@ -4042,13 +4111,21 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     this.setAttribute('aria-expanded',open?'true':'false');
     if(open)d.scrollIntoView({behavior:'smooth',block:'nearest'});
   });
-  $('openCompareBtn').addEventListener('click',function(){
+  /* Open Comparison must visibly open the list: switch to Radar &
+     Compare, scroll the sheet card into view, flash it, and move
+     focus to its heading so the opening is unmistakable. */
+  function openComparison(){
     closeSheet(); goView('market');
-    setTimeout(function(){$('comparisonSheetCard').scrollIntoView({behavior:'smooth',block:'start'});},350);
-  });
-  $('marketCompareBtn').addEventListener('click',function(){
-    $('comparisonSheetCard').scrollIntoView({behavior:'smooth',block:'start'});
-  });
+    setTimeout(function(){
+      var card=$('comparisonSheetCard');
+      card.scrollIntoView({behavior:'smooth',block:'start'});
+      card.classList.add('compare-flash');
+      setTimeout(function(){card.classList.remove('compare-flash');},1400);
+      try{$('comparisonHeading').focus({preventScroll:true});}catch(e){}
+    },80);
+  }
+  $('openCompareBtn').addEventListener('click',openComparison);
+  $('marketCompareBtn').addEventListener('click',openComparison);
   $('teamBtn').addEventListener('click',function(){
     toast('Team activity — 0 records in the system yet.');
   });
@@ -4222,8 +4299,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* mapFocus: 'overview' = whole plan + small count badges;
      'building' = zoomed to the building; 'unit' = zoomed tighter
      with the pin on the selected unit's exact number */
+  /* unitCode starts null: no unit is ever preselected for Ahmed.
+     Tapping a building lists ALL its available units (sorted by
+     floor) to choose from; only his tap on a unit selects it and
+     drops the pin (Ahmed, 2026-12-12). */
   var state={project:'monark',type:'All',bedroom:'all',price:'all',delivery:'all',
-    floor:'lower',buildingId:'D03',unitCode:'MK-D03-B14',mapFocus:'overview'};
+    floor:'lower',buildingId:'D03',unitCode:null,mapFocus:'overview'};
   function currentFloor(){
     for(var i=0;i<NAJM_FLOORS.length;i++)
       if(NAJM_FLOORS[i].id===state.floor)return NAJM_FLOORS[i];
@@ -4254,9 +4335,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     return list[0]||null;
   }
   function selectedUnit(){
-    var b=currentBuilding(); if(!b)return null;
+    var b=currentBuilding(); if(!b||!state.unitCode)return null;
     for(var i=0;i<b.units.length;i++)if(b.units[i].code===state.unitCode)return b.units[i];
-    return b.units[0]||null;
+    return null; /* never fall back to a random first unit */
   }
   /* Bedroom option counts are the project's real totals; a category
      with no units in the project shows 0 (e.g. Monark Star House). */
@@ -4307,7 +4388,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
             var hits=buildings[i].units.filter(matches);
             if(hits.length){
               state.buildingId=buildings[i].id;
-              state.unitCode=hits[0].code;
+              state.unitCode=null; /* list the matches to choose — no preselect */
               break;
             }
           }
@@ -4370,7 +4451,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         var hits=buildings[i].units.filter(matches);
         if(hits.length){
           state.buildingId=buildings[i].id;
-          state.unitCode=hits[0].code;
+          state.unitCode=null; /* list the matches to choose — no preselect */
           break;
         }
       }
@@ -4387,8 +4468,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       $('mapTagText').textContent='NAJM · '+f.label;
       $('mapHint').textContent='Each floor shows its own numbered 3D image; '
         +'the badge is the building’s available count on this floor. Tap a badge '
-        +'to zoom to the building, then a unit in the list to pin its exact number '
-        +'with its layout above the pin — tap the layout to magnify it, or its code strip to open the unit card. '
+        +'and all its available units list below, sorted by floor — tap the unit '
+        +'you want and a pin marks its exact number with its layout above the pin. '
         +'Tap the zoomed plan again, or Full plan, to zoom back out.';
     }else if(state.project==='monark'){
       var src='assets/monark-masterplan-numbered.jpg';
@@ -4397,9 +4478,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       btn.setAttribute('aria-label','Open the full Monark numbered master plan');
       $('mapTagText').textContent='Monark · Live Inventory';
       $('mapHint').textContent='The badge is the building’s available count. '
-        +'Tap it and the plan zooms to that building; tap a unit in the list '
-        +'and a pin marks its exact number with its layout above the pin — '
-        +'tap the layout to magnify it, or its code strip to open the unit card. Tap the zoomed plan again, or '
+        +'Tap it and all its available units list below, sorted by floor — '
+        +'tap the unit you want and a pin marks its exact number with its '
+        +'layout above the pin. Tap the zoomed plan again, or '
         +'Full plan, to zoom back out.';
     }else{
       img.removeAttribute('src');
@@ -4430,7 +4511,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       btn.title=b.label+' '+b.id+' — '+shown+' available';
       btn.setAttribute('aria-label',b.label+' '+b.id+', '+shown+' available units'
         +(state.project==='najm'?' on the '+currentFloor().label:'')
-        +(active?', matching the filter':'')+'. Zoom to this building.');
+        +(active?', matching the filter':'')+'. List its available units to choose from.');
       btn.textContent=shown;
       btn.addEventListener('click',function(){selectBuilding(b.id);});
       pointsEl.appendChild(btn);
@@ -4471,25 +4552,36 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       $('buildingStatus').innerHTML='<i></i>Coming Soon';
       listEl.innerHTML='<div class="panel-empty">Capital Prime joins the Live Master Plan soon.</div>';
       $('selectedUnit').style.display='none';
+      $('chooseUnitHint').hidden=true;
       return;
     }
     $('buildingTitle').textContent=b.label+' '+b.id;
     $('buildingStatus').className='status-chip '+b.state;
     $('buildingStatus').innerHTML='<i></i>'+cap(b.state);
-    var shown=b.units.filter(matches);
-    /* zero matches (e.g. a type absent from the system) shows zero:
-       no unit rows and no selected unit left over from another filter */
-    $('selectedUnit').style.display=shown.length?'':'none';
-    if(shown.length&&!shown.some(function(u){return u.code===state.unitCode;})){
-      state.unitCode=shown[0].code;
+    /* ALL available units the badge counted, sorted by floor then
+       code, for Ahmed to choose from — tapping the building never
+       preselects one (Ahmed, 2026-12-12) */
+    var shown=b.units.filter(matches).slice().sort(function(a,c){
+      return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
+    });
+    /* a chosen unit that no longer matches is cleared, never
+       swapped for another unit */
+    if(state.unitCode&&!shown.some(function(u){return u.code===state.unitCode;})){
+      state.unitCode=null;
+      if(state.mapFocus==='unit')state.mapFocus='building';
     }
+    var sel=selectedUnit();
+    $('selectedUnit').style.display=sel?'':'none';
+    $('chooseUnitHint').hidden=!shown.length||!!sel;
     if(state.project==='najm'){
       $('buildingSub').innerHTML='<b>'+shown.length+'</b> available units · '
-        +currentFloor().label+(active?' · matching the filter':'');
+        +currentFloor().label+(active?' · matching the filter':'')
+        +' · sorted by floor — tap a unit to choose';
     }else{
-      $('buildingSub').innerHTML=active
+      $('buildingSub').innerHTML=(active
         ?'<b>'+shown.length+'</b> of '+b.units.length+' available units match the filter'
-        :'<b>'+b.units.length+'</b> available units · sorted by floor';
+        :'<b>'+b.units.length+'</b> available units')
+        +' · sorted by floor — tap a unit to choose';
     }
     if(!shown.length){
       listEl.innerHTML='<div class="panel-empty">No available units in this building'
@@ -4514,10 +4606,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       });
       listEl.appendChild(row);
     });
-    var sel=selectedUnit();
     if(sel){
       $('selUnitCode').textContent=sel.code;
       $('selUnitPrice').textContent=fmt(sel.price);
+      $('selUnitMeta').textContent=floorLabel(sel.floor)+' · '+sel.type
+        +' · '+sel.area+' m²'+(sel.garden?' + '+sel.garden+' m² Garden':'')
+        +' · Delivery '+sel.delivery;
     }
   }
   /* Two-level precision: overview shows only the small count badges;
@@ -4612,7 +4706,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       :(state.project==='najm'
         ?'Open the full NAJM '+currentFloor().label+' numbered 3D image'
         :'Open the full Monark numbered master plan'));
-    if(scale>1&&pos&&selShown){
+    /* the pin belongs to a unit Ahmed tapped in the list — zooming
+       to a building alone never pins a preselected unit */
+    if(state.mapFocus==='unit'&&scale>1&&pos&&selShown){
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
@@ -4723,11 +4819,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function selectBuilding(id){
     state.buildingId=id;
     state.mapFocus='building';
-    var b=currentBuilding(),active=filterActive();
-    var pool=b.units.filter(matches);
-    if(pool.length)state.unitCode=pool[0].code;
-    if(id==='D03'&&state.project==='monark'&&!active)state.unitCode='MK-D03-B14';
+    /* no preselect: the panel lists ALL the building's available
+       units sorted by floor, and Ahmed taps the one he wants —
+       only then do the pin, detail, Create and WhatsApp appear */
+    state.unitCode=null;
     renderPoints();renderPanel();applyMapFocus();
+    /* on phones the list sits below the map: bring it into view so
+       the choice is right there (desktop already shows it) */
+    var panel=$('buildingPanel'),rect=panel.getBoundingClientRect();
+    if(rect.top>window.innerHeight*0.6||rect.bottom<0){
+      panel.scrollIntoView({
+        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
+        block:'start'
+      });
+    }
   }
   function clearFilters(){
     state.type='All';state.bedroom='all';state.price='all';state.delivery='all';
@@ -4763,12 +4868,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var typeC=new Image();typeC.src='assets/monark-type-c-building.jpg';
       var typeB=new Image();typeB.src='assets/monark-type-b-building.jpg';
       var typeA=new Image();typeA.src='assets/monark-type-a-building.jpg';
-      state.buildingId='D03';state.unitCode='MK-D03-B14';
+      state.buildingId='D03';state.unitCode=null;
     }
     else if(key==='najm'){
       preloadFloorImages();
       state.buildingId='C08';
-      state.unitCode=currentBuilding().units[0].code;
+      state.unitCode=null;
     }
     renderInventory();
     updateIdentity();
@@ -4812,7 +4917,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         var hits=buildings[i].units.filter(matches);
         if(hits.length){
           state.buildingId=buildings[i].id;
-          state.unitCode=hits[0].code;
+          state.unitCode=null; /* list the matches to choose — no preselect */
           break;
         }
       }
@@ -5950,10 +6055,45 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   /* --- unit-code search suggestions (real units, both projects) ---
      Typing NJ or MK (even one letter) lists matching available
      units; tapping one fills the code and creates the proposal.
-     The list opens above the field on phones so the keyboard
-     never covers it, and picks fire on pointerdown so the tap
-     lands before blur/keyboard movement can swallow it. */
+     Ahmed, 2026-12-12: a pick must be a DELIBERATE tap only.
+     Touching the list to scroll it was selecting the unit under
+     his finger, because picks fired on pointerdown. Now
+     pointerdown only records where the gesture started; the pick
+     fires on the completed click, and any click whose pointer
+     moved more than 10px (or scrolled the list more than 4px)
+     is ignored, so scrolling never selects. Keyboard activation
+     (click with detail 0) and plain mouse clicks still pick.
+     The list stays above the Best Unit card via the z-index
+     stacking on #view-proposals .grid / .best-unit-section. */
   var suggestPairs=[['pageUnitCode','unitSuggest'],['unitCode','sheetUnitSuggest']];
+  var suggestGesture=null;
+  function bindSuggestButton(b,inputId,suggestEl,code){
+    b.addEventListener('pointerdown',function(e){
+      /* record only — never pick on touch/pointer down */
+      suggestGesture={code:code,pointerId:e.pointerId,
+        x:e.clientX,y:e.clientY,scrollTop:suggestEl.scrollTop,moved:false};
+    });
+    b.addEventListener('pointermove',function(e){
+      var g=suggestGesture;
+      if(!g||g.code!==code||g.pointerId!==e.pointerId)return;
+      if(Math.hypot(e.clientX-g.x,e.clientY-g.y)>10||
+         Math.abs(suggestEl.scrollTop-g.scrollTop)>4)g.moved=true;
+    });
+    b.addEventListener('pointercancel',function(e){
+      /* the browser took the gesture over for scrolling */
+      if(suggestGesture&&suggestGesture.pointerId===e.pointerId)
+        suggestGesture.moved=true;
+    });
+    b.addEventListener('click',function(e){
+      if(e.detail===0){pickSuggestion(inputId,code);return;} /* keyboard */
+      var g=suggestGesture;
+      suggestGesture=null;
+      if(g&&g.code===code&&(g.moved||
+         Math.hypot(e.clientX-g.x,e.clientY-g.y)>10||
+         Math.abs(suggestEl.scrollTop-g.scrollTop)>4))return; /* scroll/drag */
+      pickSuggestion(inputId,code);
+    });
+  }
   function hideSuggest(){
     suggestPairs.forEach(function(pair){
       $(pair[1]).hidden=true;
@@ -5991,14 +6131,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           +'</b><span>'+h.project+' &middot; '+unitAreaText(h.unit)+'<br>EGP '+fmt(h.unit.price)+'</span></button>';
       }).join('');
       suggestEl.querySelectorAll('button[data-code]').forEach(function(b){
-        var code=b.getAttribute('data-code');
-        b.addEventListener('pointerdown',function(e){
-          e.preventDefault();pickSuggestion(inputId,code);
-        });
-        b.addEventListener('click',function(e){
-          /* keyboard activation only; pointer picks already fired */
-          if(e.detail===0)pickSuggestion(inputId,code);
-        });
+        bindSuggestButton(b,inputId,suggestEl,b.getAttribute('data-code'));
       });
     }
     suggestEl.hidden=false;
@@ -6547,16 +6680,109 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         ? 'Downloading pulls <b>the whole comparison — all '+n+' projects</b>. Pick a destination to download only that part.'
         : 'Downloading pulls <b>'+n+' '+esc(area)+' projects</b> only. Choose All Projects for the whole comparison.';
     }
+    /* Opening the comparison (Ahmed, 2026-12-12: "المقارنات مش
+       بيفتح"): every project name opens its detail sheet, Compare
+       toggles pick 2-4 projects, and the bar above the list opens
+       the side-by-side table. Destination sits directly under
+       Developer. All comparison text stays English. */
+    var selected=[], detailIdx=null;
+    var FIELDS=[
+      ['Developer',function(r){return r[1];}],
+      ['Destination',function(r){return r[2];}],
+      ['Starting Price',function(r){return money(r[3]);},3],
+      ['Price per m\u00B2',function(r){return r[4]?('EGP '+Number(r[4]).toLocaleString('en-US')):'—';},4],
+      ['Down Payment',function(r){return r[5]||'—';}],
+      ['Installments',function(r){return r[6]||'—';}],
+      ['Delivery',function(r){return r[7]||'—';}],
+      ['Maintenance',function(r){return r[8]||'—';}],
+      ['Cash Discount',function(r){return r[9]||'—';}],
+      ['Finishing',function(r){return r[10]||'—';}],
+      ['Source',function(r){return r[11]||'—';}]
+    ];
+    function isPicked(idx){return selected.indexOf(idx)>=0;}
+    function updateBar(){
+      var bar=$('compareBar');
+      bar.hidden=!selected.length;
+      $('compareCount').textContent=selected.length+' of 4 selected'
+        +(selected.length<2?' — pick at least one more':'');
+      var go=$('compareGoBtn');
+      go.disabled=selected.length<2;
+      go.textContent='Compare ('+selected.length+')';
+    }
     function render(){
-      var rows=filtered();
+      var rows=filtered(), list=$('sheetList'), st=list.scrollTop;
       $('sheetScope').innerHTML=scopeText();
-      $('sheetList').innerHTML=rows.map(function(r){
-        return '<div class="sheet-row"><div><div class="sr-name">'+esc(r[0])+'</div><div class="sr-dev">'+esc(r[1])+'</div></div>'
+      list.innerHTML=rows.map(function(r){
+        var idx=ROWS.indexOf(r), picked=isPicked(idx);
+        return '<div class="sheet-row'+(picked?' picked':'')+'"><div>'
+          +'<button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">&rsaquo;</span></button>'
+          +'<div class="sr-dev">'+esc(r[1])+'</div></div>'
           +'<div class="sr-cell"><small>Starting Price</small>'+money(r[3])+'</div>'
           +'<div class="sr-cell"><small>Payment</small>'+esc(r[5]||'—')+' down · '+esc(r[6]||'—')+'</div>'
-          +'<span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span></div>';
+          +'<div class="sr-side"><span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span>'
+          +'<button type="button" class="cmp-toggle" data-compare="'+idx+'" aria-pressed="'+picked+'" aria-label="'+(picked?'Remove ':'Add ')+esc(r[0])+(picked?' from':' to')+' comparison">'+(picked?'✓ Comparing':'Compare')+'</button></div></div>';
       }).join('');
+      list.scrollTop=st;
+      list.querySelectorAll('[data-detail]').forEach(function(b){
+        b.addEventListener('click',function(){openDetail(+b.getAttribute('data-detail'));});
+      });
+      list.querySelectorAll('[data-compare]').forEach(function(b){
+        b.addEventListener('click',function(){toggleCompare(+b.getAttribute('data-compare'));});
+      });
+      updateBar();
     }
+    function toggleCompare(idx){
+      var at=selected.indexOf(idx);
+      if(at>=0)selected.splice(at,1);
+      else if(selected.length>=4){toast('Compare is max 4 projects.');return false;}
+      else selected.push(idx);
+      render();
+      return true;
+    }
+    function refreshDetailBtn(){
+      var btn=$('detailCompareBtn'), picked=detailIdx!=null&&isPicked(detailIdx);
+      btn.setAttribute('aria-pressed',picked?'true':'false');
+      btn.textContent=picked?'✓ In Comparison — Tap to Remove':'Add to Compare';
+    }
+    function openDetail(idx){
+      var r=ROWS[idx]; if(!r)return;
+      detailIdx=idx;
+      $('projectDetailTitle').textContent=r[0];
+      $('projectDetailSub').textContent=r[1]+' · '+r[2];
+      $('projectDetailBody').innerHTML=FIELDS.map(function(f){
+        return '<div'+(f[0]==='Source'||f[0]==='Finishing'?' class="wide-cell"':'')
+          +'><small>'+esc(f[0])+'</small><b>'+esc(f[1](r))+'</b></div>';
+      }).join('');
+      refreshDetailBtn();
+      openSheet('projectDetailSheet');
+    }
+    $('detailCompareBtn').addEventListener('click',function(){
+      if(detailIdx==null)return;
+      if(toggleCompare(detailIdx))refreshDetailBtn();
+    });
+    $('compareClearBtn').addEventListener('click',function(){selected=[];render();});
+    $('compareGoBtn').addEventListener('click',function(){
+      if(selected.length<2){toast('Pick at least 2 projects to compare.');return;}
+      var rows=selected.map(function(i){return ROWS[i];});
+      $('compareResultSub').textContent=rows.length+' projects side by side — best starting price and price per m\u00B2 are marked.';
+      var html='<div class="cmp-row cmp-head" style="--cmp-n:'+rows.length+'"><div class="cmp-label">Project</div>'
+        +rows.map(function(r){return '<div>'+esc(r[0])+'</div>';}).join('')+'</div>';
+      FIELDS.forEach(function(f){
+        var best=null;
+        if(f[2]!=null){
+          var nums=rows.map(function(r){return Number(r[f[2]])||0;}).filter(function(n){return n>0;});
+          if(nums.length>1)best=Math.min.apply(null,nums);
+        }
+        html+='<div class="cmp-row" style="--cmp-n:'+rows.length+'"><div class="cmp-label">'+esc(f[0])+'</div>'
+          +rows.map(function(r){
+            var isBest=best!=null&&(Number(r[f[2]])||0)===best;
+            return '<div'+(isBest?' class="cmp-best"':'')+'>'+esc(f[1](r))
+              +(isBest?'<span class="best-tag">Best</span>':'')+'</div>';
+          }).join('')+'</div>';
+      });
+      $('compareResultBody').innerHTML=html;
+      openSheet('compareResultSheet');
+    });
     document.querySelectorAll('.area-filter button').forEach(function(b){
       b.addEventListener('click',function(){
         area=b.getAttribute('data-area');
