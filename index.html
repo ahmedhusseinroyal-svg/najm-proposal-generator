@@ -183,6 +183,56 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#
 .nav button.active{color:var(--navy-2);background:linear-gradient(90deg,rgba(22,50,79,.16),rgba(22,50,79,.04));box-shadow:inset 2px 0 0 var(--navy)}
 .side-foot{margin-top:auto;padding:14px;border:1px dashed rgba(22,50,79,.4);border-radius:14px;color:var(--navy-2);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
 main{flex:1;min-width:0;max-width:920px;margin:0 auto;padding:26px 30px 56px;width:100%}
+/* one-tap sidebar collapse (Ahmed, 2026-12-12) — DESKTOP/LAPTOP
+   ONLY: a small glassy translucent pill sitting in the content
+   directly ABOVE the Royal R (.tab-r) at the top of every tab —
+   chevron + "Hide menu". Sticky, so it stays reachable while
+   scrolling, and it lives in the content (not the sidebar), so
+   when the sidebar hides and the content/map expand to full width
+   the pill is still there, above the R, reading "Show menu".
+   Phones (<=860px) get NO sidebar and NO pill at all — bottom
+   navigation only, exactly as before. */
+.sidebar-toggle{position:sticky;top:12px;z-index:60;margin:18px 0 0;
+  height:34px;min-height:34px;padding:0 14px;border-radius:999px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(255,255,255,.38);color:var(--navy-2);
+  -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 6px 18px rgba(16,42,67,.16),inset 0 1px 0 rgba(255,255,255,.7);
+  transition:background .18s}
+.sidebar-toggle:hover{background:rgba(255,255,255,.55)}
+.sidebar-toggle:active{transform:scale(.96)}
+.sidebar-toggle svg{width:16px;height:16px;flex:0 0 16px;transition:transform .3s ease}
+.sidebar-toggle-label{font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  line-height:1;white-space:nowrap}
+body.day-evening .sidebar-toggle,
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle{
+  background:rgba(16,42,67,.35);color:#fff;border-color:rgba(255,255,255,.4);
+  box-shadow:0 6px 18px rgba(2,10,20,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+body.day-evening .sidebar-toggle:hover,
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle:hover{
+  background:rgba(16,42,67,.55)}
+/* the R sits closer under the pill than under the topbar */
+.sidebar-toggle + .view .tab-r{margin-top:14px}
+body.sidebar-collapsed .sidebar{display:none}
+body.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
+@media (min-width:861px){
+  /* laptop/desktop: left sidebar + glassy Hide/Show pill above the
+     R; no bottom navigation */
+  .bottom-nav{display:none !important}
+  body.sidebar-collapsed main{max-width:none;padding-left:30px;padding-right:18px}
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr)}
+  body.sidebar-collapsed .map-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+}
+@media (max-width:860px){
+  /* phone: bottom navigation ONLY — no left sidebar, no Hide/Show
+     pill, whatever state the desktop collapse class is in; the
+     content and the Live Map take the full width */
+  .sidebar,.sidebar-toggle{display:none !important}
+  main{max-width:none;width:100%}
+  .map-layout{grid-template-columns:minmax(0,1fr);width:100%}
+  .map-card{width:100%}
+}
 
 /* topbar */
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -501,6 +551,11 @@ body.day-evening .home-note{color:#c9d8e6}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .card-head h2{font-family:"Marcellus",serif;font-weight:400;font-size:23px;margin:0}
 .card-head .spacer{flex:1}
+.society-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 14px}
+.society-stats div{background:rgba(16,42,67,.045);border:1px solid var(--line-soft);border-radius:16px;padding:16px;text-align:center}
+.society-stats strong{display:block;font-size:26px;color:var(--navy-2)}
+.society-stats span{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:640px){.society-stats{grid-template-columns:1fr 1fr}}
 .grid-even{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 /* ===== NAJM identity (Ahmed, 2026-12-11): the same architecture as
    Monark, with NAJM's own picture — the NAJM project video runs as
@@ -806,7 +861,7 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .floor-tab.active small{color:#b9cbdd}
 .floor-tab.active .tab-count{background:rgba(255,255,255,.20);color:#fff}
 .floor-tab .tab-count{margin-top:2px}
-.building-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:1px solid var(--line-soft);background:#fbfcfc}
+.building-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:16px 14px 14px;border-top:1px solid var(--line-soft);background:#fbfcfc}
 .building-tabs:empty{display:none}
 .building-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;min-height:38px;border-radius:999px;border:1.5px solid rgba(30,138,95,.55);background:#fff;font-weight:800;font-size:13px;color:var(--navy-2);transition:opacity .2s,filter .2s,box-shadow .2s}
 .building-chip .b-count{display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:12px}
@@ -929,13 +984,19 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .building-panel{scroll-margin-top:14px;scroll-margin-bottom:180px}
 .map-card{scroll-margin-top:14px}
 .map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
-.map-hint{padding:11px 16px;border-top:1px solid var(--line-soft);background:#fbfcfc;color:var(--muted);font-size:13px;font-weight:700}
+/* light red outline tight on the zoomed building's own footprint:
+   a true rectangle in plan % coordinates, rotated to the building's
+   long axis (right angles, no diamond point, no skew) */
+.building-rect{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.building-rect polygon{fill:rgba(220,53,69,.10);stroke:rgba(220,53,69,.75);
+  stroke-width:.32;stroke-linejoin:round}
+.building-rect[hidden]{display:none}
 .building-panel{padding:20px}
 .building-panel .card-head{margin-bottom:4px}
 .building-sub{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .building-sub b{color:var(--navy-2)}
-.unit-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding-right:2px}
-.unit-row{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid rgba(16,42,67,.09);background:#f7fafb;min-height:52px;transition:border-color .15s,background .15s}
+.unit-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding-right:2px;touch-action:pan-y;overscroll-behavior:contain}
+.unit-row{touch-action:pan-y;flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid rgba(16,42,67,.09);background:#f7fafb;min-height:52px;transition:border-color .15s,background .15s}
 .unit-row:hover{border-color:rgba(22,50,79,.45)}
 .unit-row.selected{border-color:var(--navy-2);background:rgba(22,50,79,.09);box-shadow:inset 0 0 0 1px var(--navy-2)}
 .unit-row .u-code{grid-column:1;grid-row:1;font-weight:800;color:var(--navy-2);font-size:15px}
@@ -1043,7 +1104,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .unit-suggest{top:calc(100% + 8px);bottom:auto;transform:none}
   .proposal-result{scroll-margin-bottom:190px}
   #pickLivePlanBtn{margin-left:0;width:100%}
-  .bottom-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:10px;right:10px;
+  .bottom-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:10px;right:10px;
     bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;
     background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;
     box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
@@ -2138,8 +2199,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
         Meeting
       </button>
+      <button type="button" data-nav="society-ads">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+        Society Ads
+      </button>
     </nav>
-    <div class="side-foot">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting</div>
+    <div class="side-foot">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting · Society Ads</div>
   </aside>
 
   <main>
@@ -2156,6 +2221,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
         Notifications <span class="notif-count" id="notifCount">0</span>
       </button>
     </div>
+
+    <!-- sidebar hide/show (desktop/laptop only; hidden on phones,
+         which use the bottom navigation): small glass pill above the R -->
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" aria-label="Hide menu" title="Hide menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+      <span class="sidebar-toggle-label" id="sidebarToggleLabel">Hide menu</span>
+    </button>
 
     <!-- ============ OVERVIEW (profile + work summary, merged) ============ -->
     <section class="view active" id="view-overview" aria-label="Overview">
@@ -2322,6 +2394,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
           </span>
           <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
         </button>
+        <button type="button" class="launcher wide" data-goto="society-ads">
+          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+          <span><b>Society Ads</b><small>24 groups per day · 20 days · 461 groups · 10:00–19:00 EET</small></span>
+          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+        </button>
       </div>
 
       <p class="home-note">Orientation and Meeting sheet saving is paused for now —<br>you can fill the forms, but entries are not sent yet.</p>
@@ -2465,6 +2542,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
                 <img id="planImage" src="assets/monark-masterplan-numbered.jpg" alt="Monark numbered master plan showing every building and unit number">
               </button>
+              <svg class="building-rect" id="buildingRect" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><polygon id="buildingRectPoly" points=""/></svg>
               <div id="points"></div>
               <div class="unit-pin" id="unitPin" hidden>
                 <div class="pin-bubble" id="pinBubble" hidden>
@@ -2486,12 +2564,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <div class="map-soon"><span>Coming Soon</span></div>
           </div>
           <div class="building-tabs" id="buildingTabs" aria-label="Buildings"></div>
-          <div class="legend" aria-label="Unit status legend">
-            <span class="legend-item"><i style="background:var(--green)"></i>Available <span id="legendAvailable">94</span></span>
-            <span class="legend-item"><i style="background:var(--amber)"></i>Reserved <span id="legendReserved">0</span></span>
-            <span class="legend-item"><i style="background:var(--gray)"></i>Sold <span id="legendSold">0</span></span>
-          </div>
-          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it to list all its available units, then tap a unit and a pin marks its exact number.</div>
         </section>
 
         <div class="col map-side">
@@ -2718,6 +2790,26 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
         </form>
       </section>
     </section>
+    <!-- ============ SOCIETY ADS (read-only schedule for Team;
+         publishing controls are manager-only) ============ -->
+    <section class="view" id="view-society-ads" aria-label="Society Ads">
+      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <div class="view-head">
+        <h1>Society Ads</h1>
+        <p>Written company ads for Facebook Society groups · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p>
+      </div>
+      <section class="card" aria-label="Society Ads schedule">
+        <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
+        <div class="society-stats">
+          <div><strong>24</strong><span>Groups per day</span></div>
+          <div><strong>20</strong><span>Days per cycle</span></div>
+          <div><strong>461</strong><span>Groups total</span></div>
+          <div><strong>5</strong><span>Groups on last day</span></div>
+        </div>
+        <p class="form-sub">Publishing runs 10:00–19:00 EET: 24 groups per day for 19 days, then 5 groups on day 20 — 461 groups in the full cycle. 0 of 461 groups reached yet.</p>
+        <p class="form-sub">Schedule view only — writing, approving and publishing ads is manager-only.</p>
+      </section>
+    </section>
   </main>
 </div>
 
@@ -2746,6 +2838,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
   <button type="button" data-nav="meeting">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
     <span>Meeting</span>
+  </button>
+  <button type="button" data-nav="society-ads">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+    <span>Society Ads</span>
   </button>
 </nav>
 
@@ -2862,7 +2958,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v2: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v6: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3017,7 +3113,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview'){
       state.mapFocus='overview';applyMapFocus();
     }
-    ['overview','proposals','inventory','market','orientation','meeting'].forEach(function(v){
+    ['overview','proposals','inventory','market','orientation','meeting','society-ads'].forEach(function(v){
       $('view-'+v).classList.toggle('active', v===id);
     });
   
@@ -3032,6 +3128,28 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click', function(){ goto(b.getAttribute('data-goto')); });
+  });
+
+  /* ---- one-tap sidebar collapse, DESKTOP/LAPTOP ONLY: the glassy
+     pill above the R hides the left sidebar so the content/map
+     take the full width; the same pill ("Show menu") brings it
+     back. Phones have no sidebar and no pill — bottom navigation
+     only — so the collapse state is never set or toggled there. ---- */
+  function syncSidebarToggle(){
+    var collapsed=document.body.classList.contains('sidebar-collapsed');
+    var btn=$('sidebarToggle');
+    btn.setAttribute('aria-expanded', collapsed?'false':'true');
+    btn.setAttribute('aria-label', collapsed?'Show menu':'Hide menu');
+    btn.title=collapsed?'Show menu':'Hide menu';
+    $('sidebarToggleLabel').textContent=collapsed?'Show menu':'Hide menu';
+  }
+  syncSidebarToggle();
+  $('sidebarToggle').addEventListener('click', function(){
+    if(window.innerWidth<=860)return;
+    document.body.classList.toggle('sidebar-collapsed');
+    syncSidebarToggle();
+    /* the map just changed width: re-place pin/bubble/rectangle */
+    if(typeof applyMapFocus==='function')applyMapFocus();
   });
 
   /* ---- profile photo: tap to add, tap again to change (preview, in-session) ---- */
@@ -3104,7 +3222,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v2: central notifications come from assets/radar-data.js;
+  /* live-v6: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4709,31 +4827,51 @@ window.OfficialProposalPdf = OfficialPdf;
         status:'available'};
     });
   }
-  function building(id,label,x,y,rows){
-    return {id:id,label:label,x:x,y:y,units:makeUnits(rows)};
+  /* poly = the building's footprint outline in % of the plan image.
+     Every building in both master plans is a TRUE RECTANGLE (right
+     angles in image-pixel space) rotated to the building's long
+     axis and tight on its roof footprint — the A07 shape Ahmed
+     approved, applied to all of them (2026-12-12). Never a pointed
+     diamond, parallelogram or skewed hexagon: the short edges are
+     perpendicular to the long edges, so the outline reads as the
+     rectangle the building itself is. Corners were fitted from
+     centre + long-axis angle + length/width measured on the
+     numbered plans and visually verified building by building. */
+  function building(id,label,x,y,rows,poly){
+    return {id:id,label:label,x:x,y:y,poly:poly,units:makeUnits(rows)};
   }
   /* Building x/y = centre of that building's real unit numbers on the
      numbered image (from the pin coordinates below), in % of the image. */
   var BUILDINGS={
     monark:[
-      building('D02','Building D',85.3,52.8,REAL_UNITS.monark.D02),
-      building('D03','Building D',84.9,42.3,REAL_UNITS.monark.D03),
-      building('D04','Building D',83.7,31.1,REAL_UNITS.monark.D04),
-      building('E17','Building E',75.9,51.5,REAL_UNITS.monark.E17),
-      building('E18','Building E',74.9,40.9,REAL_UNITS.monark.E18),
-      building('E19','Building E',71.9,28.9,REAL_UNITS.monark.E19),
-      building('A07','Building A',49.5,15,REAL_UNITS.monark.A07),
-      building('B10','Building B',23.7,32.4,REAL_UNITS.monark.B10),
-      building('C11','Building C',33.4,45.6,REAL_UNITS.monark.C11),
-      building('Q22','Quattro',52.5,23,REAL_UNITS.monark.Q22),
-      building('T35','Townhouse',60,48,REAL_UNITS.monark.T35),
-      building('T36','Townhouse',67.2,47.2,REAL_UNITS.monark.T36)
+      /* All 12 Monark buildings recalibrated 2026-12-12: true
+         rectangles on the roof footprint (C11/B10 rotated to their
+         NW–SE long axis, D/E near-vertical with only their slight
+         real tilt, A07/Q22/T36 horizontal) — no diamond point and
+         no excessive skew on the short edges. */
+      building('D02','Building D',85.3,52.8,REAL_UNITS.monark.D02,[[87.11,50.04],[87.67,60.62],[81.89,60.96],[81.33,50.38]]),
+      building('D03','Building D',84.9,42.3,REAL_UNITS.monark.D03,[[86.06,36.66],[86.53,46.95],[80.94,47.24],[80.47,36.95]]),
+      building('D04','Building D',83.7,31.1,REAL_UNITS.monark.D04,[[85.53,23.83],[86.09,34.11],[80.17,34.47],[79.61,24.19]]),
+      building('E17','Building E',75.9,51.5,REAL_UNITS.monark.E17,[[77.57,49.39],[78.22,59.77],[71.93,60.21],[71.28,49.83]]),
+      building('E18','Building E',74.9,40.9,REAL_UNITS.monark.E18,[[76.6,35.59],[77.25,45.97],[71.0,46.41],[70.35,36.03]]),
+      building('E19','Building E',71.9,28.9,REAL_UNITS.monark.E19,[[74.39,22.2],[75.03,31.87],[69.21,32.3],[68.57,22.63]]),
+      building('A07','Building A',49.5,15,REAL_UNITS.monark.A07,[[48.5,11.4],[58.8,11.4],[58.8,16.1],[48.5,16.1]]),
+      building('B10','Building B',23.7,32.4,REAL_UNITS.monark.B10,[[25.06,25.74],[29.27,33.78],[24.66,36.5],[20.45,28.46]]),
+      building('C11','Building C',33.4,45.6,REAL_UNITS.monark.C11,[[31.25,35.71],[36.01,43.99],[32.07,46.55],[27.31,38.27]]),
+      building('Q22','Quattro',52.5,23,REAL_UNITS.monark.Q22,[[42.3,21.9],[53.9,21.9],[53.9,26.5],[42.3,26.5]]),
+      building('T35','Townhouse',60,48,REAL_UNITS.monark.T35,[[60.36,46.19],[60.52,50.88],[57.04,51.01],[56.88,46.32]]),
+      building('T36','Townhouse',67.2,47.2,REAL_UNITS.monark.T36,[[61.7,45.73],[67.6,45.73],[67.6,48.27],[61.7,48.27]])
     ],
     najm:[
-      building('B10','Building B',69.2,80.2,REAL_UNITS.najm.B10),
-      building('C08','Building C',84.8,48.2,REAL_UNITS.najm.C08),
-      building('C01','Building C',29.4,68.6,REAL_UNITS.najm.C01),
-      building('A09','Building A',56.6,52.3,REAL_UNITS.najm.A09)
+      /* All 4 NAJM buildings, same rule: true rectangle rotated to
+         the roof's long axis and tight on the roof footprint
+         (B10/C08 NE–SW, C01 NW–SE, A09 horizontal), identical on
+         every floor image — building positions do not move between
+         the Lower Ground / Ground / Typical / Star House images. */
+      building('B10','Building B',69.2,80.2,REAL_UNITS.najm.B10,[[57.4,83.82],[72.3,69.02],[79.2,75.98],[64.3,90.78]]),
+      building('C08','Building C',84.8,48.2,REAL_UNITS.najm.C08,[[76.07,49.95],[87.2,39.01],[93.65,45.57],[82.52,56.51]]),
+      building('C01','Building C',29.4,68.6,REAL_UNITS.najm.C01,[[23.59,58.69],[39.68,71.86],[34.49,78.21],[18.4,65.04]]),
+      building('A09','Building A',56.6,52.3,REAL_UNITS.najm.A09,[[45.45,48.95],[67.85,48.95],[67.85,55.85],[45.45,55.85]])
     ],
     capital:[]
   };
@@ -4959,28 +5097,17 @@ window.OfficialProposalPdf = OfficialPdf;
       img.alt=f.alt;
       btn.setAttribute('aria-label','Open the full NAJM '+f.label+' numbered 3D image');
       $('mapTagText').textContent='NAJM · '+f.label;
-      $('mapHint').textContent='Each floor shows its own numbered 3D image; '
-        +'the badge is the building’s available count on this floor. Tap a badge '
-        +'to list all its available units, then tap a unit to pin its exact number '
-        +'with its layout above the pin — tap the layout to magnify it, or its code strip to open the unit card. '
-        +'Tap the zoomed plan again, or Full plan, to zoom back out.';
     }else if(state.project==='monark'){
       var src='assets/monark-masterplan-numbered.jpg';
       if(img.getAttribute('src')!==src)img.src=src;
       img.alt='Monark numbered master plan showing every building and unit number';
       btn.setAttribute('aria-label','Open the full Monark numbered master plan');
       $('mapTagText').textContent='Monark · Live Inventory';
-      $('mapHint').textContent='The badge is the building’s available count. '
-        +'Tap it to list all its available units; tap a unit in the list '
-        +'and a pin marks its exact number with its layout above the pin — '
-        +'tap the layout to magnify it, or its code strip to open the unit card. Tap the zoomed plan again, or '
-        +'Full plan, to zoom back out.';
     }else{
       img.removeAttribute('src');
       img.alt='';
       btn.setAttribute('aria-label','Capital Prime — coming soon');
       $('mapTagText').textContent='Capital Prime · Coming Soon';
-      $('mapHint').textContent='Capital Prime — Coming Soon.';
     }
   }
   function renderPoints(){
@@ -5066,12 +5193,12 @@ window.OfficialProposalPdf = OfficialPdf;
     if(state.project==='najm'){
       $('buildingSub').innerHTML='<b>'+shown.length+'</b> available units · '
         +currentFloor().label+(active?' · matching the filter':'')
-        +' · sorted by floor'+(selNow?'':' — tap a unit to choose');
+        +' · sorted by floor — tap a unit to choose';
     }else{
       $('buildingSub').innerHTML=(active
         ?'<b>'+shown.length+'</b> of '+b.units.length+' available units match the filter'
         :'<b>'+b.units.length+'</b> available units')
-        +' · sorted by floor'+(selNow?'':' — tap a unit to choose');
+        +' · sorted by floor — tap a unit to choose';
     }
     if(!shown.length){
       listEl.innerHTML='<div class="panel-empty">No available units in this building'
@@ -5179,7 +5306,20 @@ window.OfficialProposalPdf = OfficialPdf;
     if(state.mapFocus==='unit'&&pos&&selShown){
       scale=state.project==='najm'?2.6:3;x=pos[0];y=pos[1];
     }else if(state.mapFocus!=='overview'&&b){
-      scale=state.project==='najm'?2.1:2.4;x=b.x;y=b.y;
+      scale=state.project==='najm'?2.1:2.4;
+      /* frame between the building centre and the first unit's pin
+         so the rectangle and the pin both stay inside the map */
+      if(pos&&selShown){x=(b.x+pos[0])/2;y=(b.y+pos[1])/2;}
+      else{x=b.x;y=b.y;}
+    }
+    var rectEl=$('buildingRect');
+    if(state.mapFocus!=='overview'&&b&&b.poly){
+      /* SVG element: toggle the attribute, .hidden does not reflect */
+      rectEl.removeAttribute('hidden');
+      $('buildingRectPoly').setAttribute('points',
+        b.poly.map(function(p){return p[0]+','+p[1];}).join(' '));
+    }else{
+      rectEl.setAttribute('hidden','');
     }
     viewport.style.transformOrigin=x+'% '+y+'%';
     viewport.style.transform='scale('+scale+')';
@@ -5203,7 +5343,7 @@ window.OfficialProposalPdf = OfficialPdf;
         :(state.project==='capital'
           ?'Capital Prime — coming soon'
           :'Open the full Monark numbered master plan')));
-    if(state.mapFocus==='unit'&&scale>1&&pos&&selShown){
+    if(state.mapFocus!=='overview'&&scale>1&&pos&&selShown){
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
@@ -5219,7 +5359,10 @@ window.OfficialProposalPdf = OfficialPdf;
       if(bubbleCode!==sel.code){bubbleCode=sel.code;bubbleView='feature';}
       if(!feature)bubbleView='layout';
       var showingFeature=!!feature&&(bubbleView==='feature'||!layoutSrc);
-      if(layoutSrc||feature){
+      /* building zoom shows the pin + code label only, so the light
+         red rectangle stays visible; the layout bubble opens when a
+         unit is tapped in the list (unit zoom) */
+      if(state.mapFocus==='unit'&&(layoutSrc||feature)){
         bubbleSrc=showingFeature?feature.src:layoutSrc;
         if(bubbleImg.getAttribute('src')!==bubbleSrc)bubbleImg.src=bubbleSrc;
         bubbleImg.alt=showingFeature?feature.alt:sel.code+' layout';
@@ -5314,14 +5457,21 @@ window.OfficialProposalPdf = OfficialPdf;
   function selectBuilding(id){
     state.buildingId=id;
     state.mapFocus='building';
-    /* no preselected unit: the panel lists every available unit in
-       the building (sorted by floor) and Ahmed taps the one he wants;
-       only that tap pins a unit and opens Create / WhatsApp */
-    state.unitCode=null;
+    /* the panel lists every available unit in the building (sorted
+       by floor) for Ahmed to choose from with a deliberate tap;
+       the zoom opens with the pin on the first unit in that list
+       (Ahmed, 2026-12-12) and tapping another unit moves the pin */
+    var b=currentBuilding();
+    var shown=b?b.units.filter(matches).slice().sort(function(a,c){
+      return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
+    }):[];
+    state.unitCode=shown.length?shown[0].code:null;
     renderPoints();renderPanel();applyMapFocus();
     $('unitList').scrollTop=0;
+    /* keep the whole map in view so the zoom, rectangle and pin are
+       seen; the unit list sits below the map on a phone */
     if(window.matchMedia('(max-width:1020px)').matches){
-      $('buildingPanel').scrollIntoView({
+      document.querySelector('.map-card').scrollIntoView({
         behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
           ?'auto':'smooth',block:'start'});
     }
@@ -5343,9 +5493,6 @@ window.OfficialProposalPdf = OfficialPdf;
     $('planProjectLoc').textContent=p.location;
     $('mapTagText').textContent=p.name+' · Live Inventory';
     $('mapUnitTotal').textContent=p.available+' units';
-    $('legendAvailable').textContent=p.available;
-    $('legendReserved').textContent=p.reserved;
-    $('legendSold').textContent=p.sold;
     $('statAvailable').textContent=p.available;
     $('statReserved').textContent=p.reserved;
     $('statSold').textContent=p.sold;
@@ -5773,7 +5920,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v2: comparison rows come from assets/radar-data.js when present;
+    /* live-v6: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -6222,7 +6369,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v2): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v6): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

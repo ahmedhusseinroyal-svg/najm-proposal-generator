@@ -221,6 +221,59 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#
 .nav button.active{color:var(--navy-2);background:linear-gradient(90deg,rgba(22,50,79,.16),rgba(22,50,79,.04));box-shadow:inset 2px 0 0 var(--navy)}
 .side-foot{margin-top:auto;padding:14px;border:1px dashed rgba(22,50,79,.4);border-radius:14px;color:var(--navy-2);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
 main{flex:1;min-width:0;max-width:1180px;margin:0 auto;padding:26px 30px 56px;width:100%}
+/* sidebar collapse (Ahmed, 2026-12-12): DESKTOP / LAPTOP ONLY
+   (>900px) — a small GLASSY pill sitting directly above the
+   large Royal R at the top of the main column, labelled
+   Hide menu / Show menu. One tap hides the left sidebar so
+   the content — the Live Map above all — takes the full
+   width; the pill stays in place above the R (sticky, so it
+   also stays reachable while scrolling) to bring the sidebar
+   back. PHONES (<=900px) keep the original layout: bottom
+   navigation only — no left sidebar and no Hide/Show pill,
+   whatever the collapsed state, so the content and the map
+   always take the full phone width. */
+.sidebar-toggle{position:sticky;top:12px;z-index:48;
+  display:inline-flex;align-items:center;gap:6px;
+  margin:18px 0 0;padding:6px 12px 6px 10px;min-height:32px;
+  border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.16));
+  -webkit-backdrop-filter:blur(16px) saturate(170%);
+  backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.65);color:var(--navy-2);
+  box-shadow:0 6px 18px rgba(16,42,67,.14),inset 0 1px 0 rgba(255,255,255,.70);
+  font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1;
+  transition:background .18s ease,transform .18s ease,margin-left .3s ease}
+.sidebar-toggle:hover{background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.40))}
+.sidebar-toggle:active{transform:scale(.97)}
+.sidebar-toggle svg{width:14px;height:14px;flex:0 0 14px;transition:transform .3s ease}
+.sidebar-toggle span{white-space:nowrap}
+body.day-night .sidebar-toggle,
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle{
+  color:#fff;border-color:rgba(255,255,255,.38);
+  background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+  box-shadow:0 8px 24px rgba(4,16,30,.30),inset 0 1px 0 rgba(255,255,255,.35)}
+body.day-night .sidebar-toggle:hover,
+body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle:hover{
+  background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.16))}
+body.sidebar-collapsed .sidebar{display:none}
+body.sidebar-collapsed main{max-width:none}
+.sidebar-toggle:focus-visible{outline:3px solid #c49a3f;outline-offset:2px}
+body.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
+/* clean breakpoint: one navigation per width, never both */
+@media (min-width:901px){
+  .bottom-nav{display:none!important}
+  .sidebar-toggle{display:inline-flex}
+  body:not(.sidebar-collapsed) .sidebar{display:flex}
+}
+@media (max-width:900px){
+  /* phones: bottom navigation only — the left sidebar and its
+     Hide/Show pill never render, collapsed or not */
+  .sidebar,body:not(.sidebar-collapsed) .sidebar,
+  body.sidebar-collapsed .sidebar{display:none!important}
+  .sidebar-toggle{display:none!important}
+  main{max-width:none;width:100%}
+  .map-layout,.map-card{width:100%;min-width:0}
+}
 
 /* header */
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -273,14 +326,14 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#
    the light identity, champagne at night, white over the
    NAJM / Monark / Capital Prime videos. The old second, small R
    at the far top-left is removed (2026-12-11). */
-.page-r{width:72px;height:70px;margin:36px 0 0;color:var(--navy-2);
+.page-r{width:72px;height:70px;margin:16px 0 0;color:var(--navy-2);
   pointer-events:none;transition:color .6s ease}
 .page-r svg{width:100%;height:100%;display:block}
 body.day-night .page-r{color:#e8d5a8}
 body:is(.identity-najm,.identity-monark,.identity-capital) .page-r{
   color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 @media (max-width:900px){
-  .page-r{width:56px;height:54px;margin-top:26px}
+  .page-r{width:56px;height:54px;margin-top:14px}
 }
 
 /* views */
@@ -985,7 +1038,19 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .map-tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
 .units-tag{background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .map-stage{position:relative;background:#dfe9dc;overflow:hidden}
-.map-viewport{position:relative;transform-origin:50% 50%;transition:transform .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.map-viewport{position:relative;transform-origin:50% 50%;transition:transform .65s cubic-bezier(.22,.61,.36,1),transform-origin .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
+/* light red rectangle around the zoomed building so its place on
+   the plan is unmistakable (Ahmed, 2026-12-12); it is rotated to
+   the building's own angle so it sits exactly on the footprint,
+   tight around it, never an axis-aligned box beside it; border
+   and radius counter-scale so they stay slim at any zoom */
+.building-rect{position:absolute;z-index:5;pointer-events:none;
+  transform-origin:50% 50%;
+  border:calc(3px/var(--map-scale,1)) solid rgba(214,69,65,.82);
+  background:rgba(214,69,65,.13);
+  border-radius:calc(7px/var(--map-scale,1));
+  box-shadow:inset 0 0 0 calc(1.5px/var(--map-scale,1)) rgba(255,255,255,.55)}
+.building-rect[hidden]{display:none}
 .map-stage svg.plan{display:block;width:100%;height:auto}
 /* floating return: fixed so it is always on screen while zoomed,
    never scrolled off the map or hidden under the bottom nav */
@@ -1073,7 +1138,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .floor-tab.active small{color:#b9cbdd}
 .floor-tab.active .tab-count{background:rgba(255,255,255,.20);color:#fff}
 .floor-tab .tab-count{margin-top:2px}
-.building-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:1px solid var(--line-soft);background:#fbfcfc}
+.building-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;padding:12px 14px;border-top:1px solid var(--line-soft);background:#fbfcfc}
 .building-tabs:empty{display:none}
 .building-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;min-height:38px;border-radius:999px;border:1.5px solid rgba(30,138,95,.55);background:#fff;font-weight:800;font-size:13px;color:var(--navy-2);transition:opacity .2s,filter .2s,box-shadow .2s}
 .building-chip .b-count{display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:12px}
@@ -1127,10 +1192,6 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .unit-point.sold .dot{background:var(--gray)}
 .unit-point.selected .dot{transform:scale(1.45);box-shadow:0 0 0 6px rgba(16,42,67,.18),0 4px 12px rgba(16,42,67,.4)}
 .unit-point.hidden-point{display:none}
-.legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:#fbfcfc;border-top:1px solid var(--line-soft);padding:12px 16px}
-.legend-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--navy-2)}
-.legend-item i{width:11px;height:11px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px rgba(16,42,67,.3)}
-.legend-item span{color:var(--muted);font-weight:700}
 .unit-card{border-top:1px solid var(--line-soft);padding:18px 20px;display:grid;gap:8px 20px;align-items:center;grid-template-columns:minmax(140px,1fr) minmax(0,1.4fr) auto;grid-template-areas:"id specs actions" "id price actions"}
 .unit-card .row-top{grid-area:id;display:flex;flex-direction:column;align-items:flex-start;gap:9px}
 .unit-specs{grid-area:specs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
@@ -1193,7 +1254,6 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .building-point.match{background:#b9821c;box-shadow:0 0 0 5px rgba(242,212,146,.8),0 0 18px rgba(217,166,46,.8),0 5px 14px rgba(16,42,67,.35)}
 .building-point.dim{opacity:.35;filter:grayscale(.85)}
 .map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
-.map-hint{padding:11px 16px;border-top:1px solid var(--line-soft);background:#fbfcfc;color:var(--muted);font-size:13px;font-weight:700}
 .building-panel{padding:20px;scroll-margin-top:16px}
 .building-panel .card-head{margin-bottom:4px}
 .building-sub{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
@@ -1437,9 +1497,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
   border-color:rgba(255,255,255,.5);
   -webkit-backdrop-filter:blur(10px) saturate(1.12);backdrop-filter:blur(10px) saturate(1.12)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tabs,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .legend,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-hint{
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs{
   background:rgba(255,255,255,.34)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .type-tabs{
   background:rgba(255,255,255,.36)}
@@ -2259,7 +2317,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
 
 @media (max-width:1020px){
   .unit-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"id actions" "specs specs" "price price"}
-  .map-layout{grid-template-columns:minmax(0,1fr)}
+  .map-layout{grid-template-columns:minmax(0,1fr);gap:22px}
   .map-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
 }
 @media (max-width:900px){
@@ -2456,7 +2514,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
   <div class="id-watermark wm-capital"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></div>
 </div>
 <div class="shell">
-  <aside class="sidebar" aria-label="System sections">
+  <aside class="sidebar" id="sidebar" aria-label="System sections">
     <div class="brand">
       <div class="brand-lockup">
         <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
@@ -2486,6 +2544,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
       </button>
     </div>
 
+    <!-- small glassy sidebar toggle, directly above the R -->
+    <button class="sidebar-toggle" id="sidebarToggle" type="button"
+      aria-controls="sidebar" aria-expanded="true" aria-label="Hide sidebar menu" title="Hide menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>
+      <span id="sidebarToggleLabel">Hide menu</span>
+    </button>
     <!-- Ahmed's large Royal R above Friday / the date, fixed at
          the top of every tab (it lives outside the views) -->
     <div class="page-r" aria-hidden="true"><svg aria-hidden="true"><use href="#royal-r"/></svg></div>
@@ -2720,6 +2784,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
                 <img id="planImage" src="assets/monark-masterplan-numbered.jpg" alt="Monark numbered master plan showing every building and unit number">
               </button>
+              <div class="building-rect" id="buildingRect" hidden aria-hidden="true"></div>
               <div id="points"></div>
               <div class="unit-pin" id="unitPin" hidden>
                 <div class="pin-bubble" id="pinBubble" hidden>
@@ -2741,12 +2806,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
             <div class="map-soon"><span><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true">Coming Soon</span></div>
           </div>
           <div class="building-tabs" id="buildingTabs" aria-label="Buildings"></div>
-          <div class="legend" aria-label="Unit status legend">
-            <span class="legend-item"><i style="background:var(--green)"></i>Available <span id="legendAvailable">94</span></span>
-            <span class="legend-item"><i style="background:var(--amber)"></i>Reserved <span id="legendReserved">0</span></span>
-            <span class="legend-item"><i style="background:var(--gray)"></i>Sold <span id="legendSold">0</span></span>
-          </div>
-          <div class="map-hint" id="mapHint">The badge is the building&rsquo;s available count. Tap it and all its available units list below, sorted by floor &mdash; tap the unit you want and a pin marks its exact number.</div>
         </section>
 
         <div class="col map-side">
@@ -3105,7 +3164,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
     <!-- ============ SOCIETY ADS (Facebook): icon grid, each thing
          its own icon opening its own full page ============ -->
     <section class="view" id="view-society-ads" aria-label="Society Ads">
-      <div class="view-head"><h1>Society Ads</h1><p>Written company ads for Facebook Society groups · <strong>20 groups a day</strong> · 10:00–19:00</p></div>
+      <div class="view-head"><h1>Society Ads</h1><p>Written company ads for Facebook Society groups · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p></div>
 
       <div class="society-grid">
       <button class="society-tile" type="button" data-goto="society-new-ad" aria-label="Open New Ad">
@@ -3117,13 +3176,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
       <button class="society-tile" type="button" data-goto="society-queue" aria-label="Open Publishing Queue">
         <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
         <b>Publishing Queue</b>
-        <small id="societyQueueMeta">Day 1 of 24 · 461 Society groups · 20 a day</small>
+        <small id="societyQueueMeta">Day 1 of 20 · 461 Society groups · 24 per day</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-published" aria-label="Open Published">
         <span class="society-tile-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
         <b>Published</b>
-        <small id="societyPublishedMeta">Today&rsquo;s batch · 20 groups · largest first</small>
+        <small id="societyPublishedMeta">Today&rsquo;s batch · 24 groups · largest first</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-feedback" aria-label="Open Feedback">
@@ -3155,9 +3214,9 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
             <h2>Company Ads for Facebook Society Groups</h2>
             <p>Write the company ad here, add an image or video if the ad has one, and approve it for your Society groups every day.</p>
             <div class="ads-rules">
-              <span><b>Facebook</b> · 20 groups / day</span>
-              <span><b>10:00 – 19:00</b></span>
-              <span><b>461</b> Society groups</span>
+              <span><b>Facebook</b> · 24 groups / day</span>
+              <span><b>10:00–19:00 EET</b></span>
+              <span><b>461</b> Society groups · 20 days · last day 5 groups</span>
             </div>
           </div>
           <div class="channel-btns">
@@ -3212,18 +3271,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
         </button>
         <div>
           <h1>Publishing Queue</h1>
-          <p>Society Ads · <strong>20 groups a day</strong> · 10:00–19:00</p>
+          <p>Society Ads · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p>
         </div>
       </div>
 
       <section class="card" style="margin-bottom:14px" aria-label="Publishing queue">
         <div class="card-head"><h2>Facebook Publishing Queue</h2><span class="tag">Society Groups · Cycle 1</span></div>
-        <div class="cycle-big"><b>Day 1</b><span>of 24 · 0 of 461 groups reached</span></div>
+        <div class="cycle-big"><b>Day 1</b><span>of 20 · 0 of 461 groups reached</span></div>
         <div class="cycle-bar" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0"><i id="cycleBarFill"></i></div>
         <div class="cycle-scale"><span>0 groups</span><span>461 groups</span></div>
         <div class="queue-stats">
-          <div><strong>20</strong><span>Groups today</span></div>
-          <div><strong>27 min</strong><span>Between posts</span></div>
+          <div><strong>24</strong><span>Groups today</span></div>
+          <div><strong>22.5 min</strong><span>Between posts</span></div>
           <div><strong>461</strong><span>Groups remaining</span></div>
         </div>
         <div class="queue-ad">
@@ -3234,15 +3293,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
           </div>
           <span class="status-pill waiting" id="queueAdStatus">Waiting</span>
         </div>
-        <p class="ads-note">After the 24-day cycle, groups are filtered by acceptance — publishing continues only to the groups that accept.</p>
+        <p class="ads-note">20-day cycle: 24 groups per day for 19 days, then 5 groups on the last day (461 total), 10:00–19:00 EET. After the cycle, groups are filtered by acceptance — publishing continues only to the groups that accept.</p>
       </section>
       <section class="card" aria-label="How it works">
         <div class="card-head"><h2>How It Works</h2></div>
         <div class="how-steps">
           <div class="how-step"><i>1</i><h3>Write the ad</h3><p>Ad title and text in Society Ads, with an image or video if the ad has one.</p></div>
           <div class="how-step"><i>2</i><h3>You approve</h3><p>The ad is ready for your approval — nothing goes out without it.</p></div>
-          <div class="how-step"><i>3</i><h3>Facebook publishing</h3><p>Publishing runs 20 Society groups a day, 10:00 to 19:00.</p></div>
-          <div class="how-step"><i>4</i><h3>Filter after the cycle</h3><p>After 24 days, only the groups that accept stay in the list.</p></div>
+          <div class="how-step"><i>3</i><h3>Facebook publishing</h3><p>Publishing runs 24 Society groups per day for 20 days (5 groups on the last day, 461 total), 10:00–19:00 EET.</p></div>
+          <div class="how-step"><i>4</i><h3>Filter after the cycle</h3><p>After 20 days, only the groups that accept stay in the list.</p></div>
         </div>
       </section>
     </section>
@@ -3261,7 +3320,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
       </div>
 
       <section class="card" style="margin-bottom:14px" aria-label="Today's batch">
-        <div class="card-head"><h2>Today&rsquo;s Batch</h2><span class="tag">20 Groups · Largest First</span><span class="spacer"></span>
+        <div class="card-head"><h2>Today&rsquo;s Batch</h2><span class="tag">24 Groups · Largest First</span><span class="spacer"></span>
           <div class="status-legend" aria-hidden="true">
             <span class="status-pill published">Published</span>
             <span class="status-pill pending">Pending Approval</span>
@@ -3269,7 +3328,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
           </div>
         </div>
         <div class="batch-list" id="batchList"></div>
-        <p class="batch-more">+ 15 more groups today · the full list fills in from your Society groups sheet when publishing starts</p>
+        <p class="batch-more">+ 19 more groups today · the full list fills in from your Society groups sheet when publishing starts</p>
       </section>
     </section>
 
@@ -3312,9 +3371,9 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
             <div class="accept-row"><span class="accept-dot" style="background:#d98a1f"></span><span class="accept-name">Pending approval</span><span class="accept-track"><i style="width:0;background:#d98a1f"></i></span><b>0</b></div>
             <div class="accept-row"><span class="accept-dot" style="background:#d64541"></span><span class="accept-name">Not accepting</span><span class="accept-track"><i style="width:0;background:#d64541"></i></span><b>0</b></div>
             <div class="accept-row"><span class="accept-dot" style="background:#93a3ae"></span><span class="accept-name">Not yet reached</span><span class="accept-track"><i style="width:100%;background:#c3d0da"></i></span><b>461</b></div>
-            <div class="daily-head"><span>Daily progress</span><span>20 groups × 24 days</span></div>
+            <div class="daily-head"><span>Daily progress</span><span>24 groups per day × 19 days + 5 on day 20 · 461 total</span></div>
             <div class="daily-bars" id="dailyBars" role="img" aria-label="Daily progress: no days completed yet"></div>
-            <div class="cycle-scale"><span>Day 1</span><span>Day 24</span></div>
+            <div class="cycle-scale"><span>Day 1</span><span>Day 20</span></div>
           </div>
           <div class="top-groups">
             <h3>Top Accepting Groups</h3>
@@ -3747,7 +3806,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v2: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v6: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3825,6 +3884,49 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     });
   }
   buildNav($('sideNav')); buildNav($('bottomNav'),true);
+  /* sidebar collapse/expand — desktop/laptop only (>900px):
+     one tap on the small glassy Hide menu / Show menu pill
+     above the R hides the left sidebar and the content (Live
+     Map) expands to the full width; the pill stays above the
+     R to restore it. Phones (<=900px) use the bottom
+     navigation only: CSS never renders the sidebar or the
+     pill there, and this handler ignores phone widths, so the
+     desktop collapsed state is simply preserved untouched
+     across the breakpoint. */
+  var sidebarToggle=$('sidebarToggle');
+  function setSidebarCollapsed(collapsed){
+    document.body.classList.toggle('sidebar-collapsed',collapsed);
+    if(!sidebarToggle)return;
+    sidebarToggle.setAttribute('aria-expanded',collapsed?'false':'true');
+    sidebarToggle.setAttribute('aria-label',collapsed?'Show sidebar menu':'Hide sidebar menu');
+    sidebarToggle.title=collapsed?'Show menu':'Hide menu';
+    var lbl=$('sidebarToggleLabel');
+    if(lbl)lbl.textContent=collapsed?'Show menu':'Hide menu';
+    /* the map frame just changed width: re-place the pin bubble
+       inside the new frame, keeping the zoom and selection */
+    try{
+      if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview')
+        applyMapFocus();
+    }catch(e){}
+  }
+  if(sidebarToggle){
+    sidebarToggle.addEventListener('click',function(){
+      if(window.innerWidth<=900)return; /* phones: bottom nav only */
+      setSidebarCollapsed(!document.body.classList.contains('sidebar-collapsed'));
+    });
+    /* crossing the breakpoint changes the map frame width
+       (sidebar in/out): re-place the pin bubble in the new
+       full-width frame, keeping the zoom and selection */
+    var navMq=window.matchMedia('(max-width:900px)');
+    var onNavBreakpoint=function(){
+      try{
+        if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview')
+          applyMapFocus();
+      }catch(e){}
+    };
+    if(navMq.addEventListener)navMq.addEventListener('change',onNavBreakpoint);
+    else if(navMq.addListener)navMq.addListener(onNavBreakpoint);
+  }
   /* Facebook / WhatsApp notification badges: structure is
      live, counts start at an honest zero — no invented alerts.
      A real source updates them through __setIconBadge.
@@ -4300,9 +4402,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      'building' = zoomed to the building; 'unit' = zoomed tighter
      with the pin on the selected unit's exact number */
   /* unitCode starts null: no unit is ever preselected for Ahmed.
-     Tapping a building lists ALL its available units (sorted by
-     floor) to choose from; only his tap on a unit selects it and
-     drops the pin (Ahmed, 2026-12-12). */
+     Tapping a building zooms to it (light red rectangle on its
+     place, pin previewing the first listed unit) and lists ALL
+     its available units sorted by floor; only his deliberate tap
+     on a unit selects it (Ahmed, 2026-12-12). */
   var state={project:'monark',type:'All',bedroom:'all',price:'all',delivery:'all',
     floor:'lower',buildingId:'D03',unitCode:null,mapFocus:'overview'};
   function currentFloor(){
@@ -4466,27 +4569,16 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       img.alt=f.alt;
       btn.setAttribute('aria-label','Open the full NAJM '+f.label+' numbered 3D image');
       $('mapTagText').textContent='NAJM · '+f.label;
-      $('mapHint').textContent='Each floor shows its own numbered 3D image; '
-        +'the badge is the building’s available count on this floor. Tap a badge '
-        +'and all its available units list below, sorted by floor — tap the unit '
-        +'you want and a pin marks its exact number with its layout above the pin. '
-        +'Tap the zoomed plan again, or Full plan, to zoom back out.';
     }else if(state.project==='monark'){
       var src='assets/monark-masterplan-numbered.jpg';
       if(img.getAttribute('src')!==src)img.src=src;
       img.alt='Monark numbered master plan showing every building and unit number';
       btn.setAttribute('aria-label','Open the full Monark numbered master plan');
       $('mapTagText').textContent='Monark · Live Inventory';
-      $('mapHint').textContent='The badge is the building’s available count. '
-        +'Tap it and all its available units list below, sorted by floor — '
-        +'tap the unit you want and a pin marks its exact number with its '
-        +'layout above the pin. Tap the zoomed plan again, or '
-        +'Full plan, to zoom back out.';
     }else{
       img.removeAttribute('src');
       img.alt='';
       $('mapTagText').textContent='Capital Prime · Coming Soon';
-      $('mapHint').textContent='Capital Prime — Coming Soon.';
     }
   }
   function renderPoints(){
@@ -4674,19 +4766,87 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         alt:'NAJM Type C building',title:'Type C Building'};
     return null;
   }
+  /* Building footprints on the plan image, as true rectangles
+     [centreX, centreY, width, height, angleDeg] in % of the image
+     (width % of image width, height % of image height, angle =
+     CSS rotation of the rectangle, i.e. its long axis where the
+     width is the long side). Recalibrated 2026-12-12 building by
+     building against the plans themselves, every building in both
+     master plans, to the standard Ahmed approved on Monark A07:
+     a true rectangle rotated only to the building's own long axis
+     and tight on its roof/footprint — never a pointed diamond or
+     skewed parallelogram reaching past the building into the
+     landscaping. The earlier fit boxed each building's whole
+     silhouette (Monark plot/shadow, NAJM roof + facade), which
+     stretched diagonal buildings (C11, B10, NAJM C08/B10/C01)
+     into long thin diamonds; these values hug the roof instead,
+     and NAJM's same render underlies all four floor images. */
+  var BUILDING_RECTS={
+    najm:{B10:[67.58,79.98,21.65,8.91,-42.33],
+          C08:[85.25,47.75,13.99,8.76,-47.75],
+          C01:[28.97,68.77,18.61,8.24,45],
+          A09:[56.85,56.05,22.1,12.7,0]},
+    monark:{D02:[85.7,55.3,5.7,10.45,-5.35],
+          D03:[84.27,41.7,5.78,10.86,-5.44],
+          D04:[82.95,28.6,6,10.8,-5.06],
+          E17:[75.7,54.2,5.89,10.26,-6.06],
+          E18:[74.15,40.7,5.89,10.47,-6.53],
+          E19:[72.58,27.1,5.89,10.45,-5.65],
+          A07:[54.15,13.65,11.47,4.72,0],
+          B10:[24.25,31.25,6.35,8.2,-23.84],
+          C11:[32.75,41.35,6,8.5,-28],
+          Q22:[47.95,24.05,11.47,4.94,0],
+          T35:[58.85,48.15,4.25,4.6,-2.7],
+          T36:[65.65,47.05,6.09,2.94,-0.9]}
+  };
+  function buildingRect(b){
+    if(!b)return null;
+    var byProject=BUILDING_RECTS[state.project];
+    return (byProject&&byProject[b.id])||null;
+  }
   var prevMapScale=1,returningTimer=null;
   function applyMapFocus(){
     var stage=$('mapStage'),viewport=$('mapViewport'),pin=$('unitPin');
     var b=currentBuilding(),sel=selectedUnit(),pos=unitPinPos(sel);
     var shown=b?b.units.filter(matches):[];
     var selShown=!!(sel&&shown.some(function(u){return u.code===sel.code;}));
-    var scale=1,x=50,y=50;
+    /* first unit in the list (same floor-then-code order the panel
+       shows): zooming to a building pins THIS unit's exact number
+       as a preview, without selecting it — the full list stays
+       below for Ahmed's deliberate tap (2026-12-12) */
+    var firstShown=shown.slice().sort(function(a,c){
+      return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
+    })[0]||null;
+    var previewUnit=(state.mapFocus==='building'&&!sel)?firstShown:null;
+    var previewPos=unitPinPos(previewUnit);
+    var rect=buildingRect(b);
+    var scale=1,x=50,y=50,originX=50,originY=50;
     if(state.mapFocus==='unit'&&pos&&selShown){
       scale=state.project==='najm'?2.6:3;x=pos[0];y=pos[1];
+      originX=x;originY=y;
     }else if(state.mapFocus!=='overview'&&b){
-      scale=state.project==='najm'?2.1:2.4;x=b.x;y=b.y;
+      scale=state.project==='najm'?2.1:2.4;
+      x=rect?rect[0]:b.x;
+      y=rect?rect[1]:b.y;
+      /* origin chosen so the building's centre lands at the centre
+         of the frame — the whole rectangle and the first unit's
+         pin stay inside the zoomed view, wherever the building
+         sits on the plan */
+      originX=(50-x*scale)/(1-scale);
+      originY=(50-y*scale)/(1-scale);
     }
-    viewport.style.transformOrigin=x+'% '+y+'%';
+    viewport.style.transformOrigin=originX+'% '+originY+'%';
+    /* light red rectangle on the zoomed building's exact place */
+    var rectEl=$('buildingRect');
+    if(scale>1&&rect){
+      rectEl.style.left=(rect[0]-rect[2]/2)+'%';
+      rectEl.style.top=(rect[1]-rect[3]/2)+'%';
+      rectEl.style.width=rect[2]+'%';rectEl.style.height=rect[3]+'%';
+      rectEl.style.transform='rotate('+rect[4]+'deg)';
+      rectEl.hidden=false;
+    }else{
+      rectEl.hidden=true;
+    }
     viewport.style.transform='scale('+scale+')';
     stage.style.setProperty('--map-scale',scale);
     stage.classList.toggle('zoomed',scale>1);
@@ -4706,9 +4866,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       :(state.project==='najm'
         ?'Open the full NAJM '+currentFloor().label+' numbered 3D image'
         :'Open the full Monark numbered master plan'));
-    /* the pin belongs to a unit Ahmed tapped in the list — zooming
-       to a building alone never pins a preselected unit */
-    if(state.mapFocus==='unit'&&scale>1&&pos&&selShown){
+    /* building zoom: pin the first listed unit's exact number as a
+       preview (code label only, no layout bubble, nothing selected
+       in the list); tapping any unit in the list then selects it
+       and brings its full pin + layout bubble */
+    if(previewUnit&&previewPos&&scale>1){
+      pin.hidden=false;
+      pin.style.left=previewPos[0]+'%';pin.style.top=previewPos[1]+'%';
+      pin.className='unit-pin'+(previewPos[0]>82?' label-right'
+        :previewPos[0]<18?' label-left':'');
+      $('pinLabel').textContent=previewUnit.code;
+      $('pinLabel').hidden=false;
+      $('pinBubble').hidden=true;
+      $('pinBubbleGallery').hidden=true;
+    }else if(state.mapFocus==='unit'&&scale>1&&pos&&selShown){
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
@@ -4786,7 +4957,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
             var targetY=Math.min(stageH-6,bh+59);
             var originY=(targetY/stageH*100-pos[1]*scale)/(1-scale);
             originY=Math.min(100,Math.max(0,originY));
-            viewport.style.transformOrigin=x+'% '+originY+'%';
+            viewport.style.transformOrigin=originX+'% '+originY+'%';
             pinY=(originY+(pos[1]-originY)*scale)/100*stageH;
             if(pinY<bh+59&&stageH-pinY>=bh+13){
               below=true;
@@ -4821,16 +4992,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     state.mapFocus='building';
     /* no preselect: the panel lists ALL the building's available
        units sorted by floor, and Ahmed taps the one he wants —
-       only then do the pin, detail, Create and WhatsApp appear */
+       only then do the detail, Create and WhatsApp appear (the
+       map pin previews the first listed unit until he taps) */
     state.unitCode=null;
     renderPoints();renderPanel();applyMapFocus();
-    /* on phones the list sits below the map: bring it into view so
-       the choice is right there (desktop already shows it) */
-    var panel=$('buildingPanel'),rect=panel.getBoundingClientRect();
-    if(rect.top>window.innerHeight*0.6||rect.bottom<0){
-      panel.scrollIntoView({
-        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',
-        block:'start'
+    /* the zoom, rectangle and first unit's pin are on the map, so
+       keep the WHOLE map in view — the unit list sits below it for
+       Ahmed's deliberate tap, never scrolled over the map
+       (2026-12-12). Only scroll when part of the map is off-screen
+       (e.g. tapping a building number under the map). */
+    var stageRect=$('mapStage').getBoundingClientRect();
+    if(stageRect.top<0||stageRect.top>window.innerHeight*0.35){
+      window.scrollBy({
+        top:stageRect.top-10,
+        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'
       });
     }
   }
@@ -4851,9 +5026,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('planProjectLoc').textContent=p.location;
     $('mapTagText').textContent=p.name+' · Live Inventory';
     $('mapUnitTotal').textContent=p.available+' units';
-    $('legendAvailable').textContent=p.available;
-    $('legendReserved').textContent=p.reserved;
-    $('legendSold').textContent=p.sold;
     $('statAvailable').textContent=p.available;
     $('statReserved').textContent=p.reserved;
     $('statSold').textContent=p.sold;
@@ -6476,7 +6648,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   (function(){
     var batch=$('batchList');
     if(batch){
-      var times=['10:00','10:27','10:55','11:22','11:50'];
+      var times=['10:00','10:22','10:45','11:07','11:30'];
       batch.innerHTML=times.map(function(t,i){
         return '<div class="batch-row"><span class="batch-time">'+t+'</span>'
           +'<span class="batch-group">Society Group '+(i+1)+'<small>Largest first · from your groups sheet</small></span>'
@@ -6486,7 +6658,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     var daily=$('dailyBars');
     if(daily){
       var bars='';
-      for(var d=0;d<24;d++)bars+='<i style="height:6%" title="Day '+(d+1)+'"></i>';
+      for(var d=0;d<20;d++)bars+='<i style="height:6%" title="Day '+(d+1)+'"></i>';
       daily.innerHTML=bars;
     }
     var fileInput=$('adFile'), zone=$('uploadZone'), title=$('adTitle'),
@@ -6534,9 +6706,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       if(!adText.value.trim()){toast('Write the ad text first.');adText.focus();return;}
       approved=true; refreshSteps();
       $('queueAdTitle').textContent=title.value.trim();
-      $('queueAdSub').textContent='Approved · starts today 10:00 · 20 Society groups a day';
+      $('queueAdSub').textContent='Approved · starts today 10:00 · 24 Society groups per day · 20 days · 461 total';
       var st=$('queueAdStatus'); st.textContent='In Queue'; st.className='status-pill queued';
-      var qm=$('societyQueueMeta'); if(qm)qm.textContent='Ad in queue · Day 1 of 24 · 20 Society groups a day';
+      var qm=$('societyQueueMeta'); if(qm)qm.textContent='Ad in queue · Day 1 of 20 · 24 Society groups per day';
       var nm=$('societyNewAdMeta'); if(nm)nm.textContent='Ad approved & in the queue · write the next one anytime';
       toast('Approved — ad added to the publishing queue.');
       goView('society-queue');
@@ -6661,7 +6833,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v2: comparison rows come from assets/radar-data.js when present;
+  /* live-v6: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -7230,7 +7402,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v2): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v6): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -7431,7 +7603,7 @@ if(btn) btn.addEventListener("click",function(){
   </div>
 </div>
 <script>
-/* ===== Admin PIN gate for Settings (live-v2) =====
+/* ===== Admin PIN gate for Settings (live-v6) =====
    Same gate as the current live admin: only the SHA-256 hash of the PIN
    is stored here, never the PIN itself; a correct entry unlocks
    Settings for this browser session only (sessionStorage payAdmin.v1).
