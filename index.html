@@ -221,8 +221,13 @@ body.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
      R; no bottom navigation */
   .bottom-nav{display:none !important}
   body.sidebar-collapsed main{max-width:none;padding-left:30px;padding-right:18px}
-  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr)}
-  body.sidebar-collapsed .map-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+  /* Ahmed, 2026-12-12: even with the sidebar hidden, the Live Map
+     side section (building unit list, Status Summary, Unit Status)
+     stays BESIDE the map image on desktop — map main/left, side
+     column panel right — never dropped underneath it. The extra
+     width goes to the map; the side column keeps its panel width. */
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 360px}
+  body.sidebar-collapsed .map-side{display:flex;flex-direction:column;gap:14px;min-width:0}
 }
 @media (max-width:860px){
   /* phone: bottom navigation ONLY — no left sidebar, no Hide/Show
@@ -555,7 +560,42 @@ body.day-evening .home-note{color:#c9d8e6}
 .society-stats div{background:rgba(16,42,67,.045);border:1px solid var(--line-soft);border-radius:16px;padding:16px;text-align:center}
 .society-stats strong{display:block;font-size:26px;color:var(--navy-2)}
 .society-stats span{font-size:12.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:640px){.society-stats{grid-template-columns:1fr 1fr}}
+.society-stats.progress{grid-template-columns:repeat(3,1fr)}
+.society-progress{height:8px;border-radius:99px;background:rgba(16,42,67,.10);margin:2px 0 14px;overflow:hidden}
+.society-progress i{display:block;height:100%;width:0;border-radius:99px;background:var(--navy-2)}
+@media(max-width:640px){.society-stats{grid-template-columns:1fr 1fr}.society-stats.progress{grid-template-columns:repeat(3,1fr)}.society-stats.progress strong{font-size:20px}}
+/* Society Ads Campaigns (Team preview, read-only): saved campaign
+   templates listed with status / schedule / real progress. No
+   management or publishing controls in the Team version. */
+.society-switch{margin:0 0 18px}
+.society-panel[hidden]{display:none}
+.campaign-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.campaign{background:rgba(16,42,67,.045);border:1px solid var(--line-soft);border-radius:18px;padding:20px}
+.campaign-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.campaign-top h3{font-family:"Marcellus",serif;font-weight:400;font-size:22px;margin:0;color:var(--navy-2)}
+.campaign-top p{margin:5px 0 0;font-size:14px;font-weight:600;color:var(--muted);line-height:1.5}
+.campaign-status{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--navy-2);border:1px solid rgba(185,151,91,.65);background:rgba(185,151,91,.14);
+  border-radius:999px;padding:6px 12px;white-space:nowrap}
+.campaign-meta{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:16px;margin-top:18px;
+  padding-top:16px;border-top:1px solid var(--line-soft)}
+.campaign-meta span{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.campaign-meta strong{display:block;font-size:16px;color:var(--navy-2);line-height:1.35}
+.campaign-meta small{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted);line-height:1.45}
+.campaign-meta .society-progress{margin:9px 0 2px}
+.campaign-note{margin:16px 0 0;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;
+  line-height:1.55;color:var(--navy-2);background:rgba(185,151,91,.12);border:1px solid rgba(185,151,91,.45)}
+@media(max-width:640px){
+  .campaign{padding:18px 16px}
+  /* status first on phones, so name + status are visible together
+     without scrolling past the description */
+  .campaign-top{flex-direction:column;gap:10px}
+  .campaign-status{order:-1;margin-left:0;align-self:flex-start}
+  .campaign-meta{grid-template-columns:1fr;gap:14px}
+  .society-switch{display:flex;width:100%}
+  .society-switch button{flex:1;padding:10px 6px}
+}
 .grid-even{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 /* ===== NAJM identity (Ahmed, 2026-12-11): the same architecture as
    Monark, with NAJM's own picture — the NAJM project video runs as
@@ -768,7 +808,14 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .project-switch{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid var(--line-soft);box-shadow:0 6px 18px rgba(16,42,67,.05);max-width:100%;margin-bottom:16px}
 .project-switch button{color:var(--muted);font-weight:800;font-size:14px;padding:10px 20px;border-radius:999px;white-space:nowrap;transition:background .18s,color .18s}
 .project-switch button.active{background:var(--navy-2);color:#fff}
+/* Live Map layout (Ahmed, 2026-12-12): on desktop the map image is
+   the main/left column and the below-map section — building unit
+   list, Status Summary, Unit Status — is a side column panel BESIDE
+   it, not underneath. Only on mobile (<=860px, bottom-nav width)
+   does that section stack below the map. */
 .map-layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start}
+.map-layout>.map-card{min-width:0}
+.map-side{min-width:0}
 .map-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:0 12px 32px rgba(16,42,67,.07);overflow:hidden}
 .map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
 .map-tag{display:inline-flex;align-items:center;gap:8px;color:var(--navy-2);font-size:13px;font-weight:800}
@@ -813,7 +860,8 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
    the code strip opens the unit card (Create Proposal / WhatsApp).
    A unit with no layout image in the system gets no bubble. */
 .pin-bubble{position:absolute;bottom:calc(100% + 7px);left:50%;
-  transform:translateX(calc(-50% + var(--bubble-x,0px)));
+  transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(var(--bubble-zoom,1));
+  transform-origin:50% 100%;transition:transform .25s cubic-bezier(.22,.61,.36,1);
   width:min(260px,54vw);padding:0;pointer-events:auto;text-align:center;
   background:#fff;border:1px solid rgba(16,42,67,.18);border-radius:12px;overflow:hidden;
   box-shadow:0 12px 30px rgba(16,42,67,.45);animation:pin-bubble-in .35s cubic-bezier(.22,.61,.36,1) both}
@@ -833,9 +881,31 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
   background:var(--navy-2);color:#fff;
   font-size:12px;font-weight:800;letter-spacing:.02em;padding:6px 8px;white-space:nowrap}
 .pin-bubble button:focus-visible{outline-offset:-2px}
-.unit-pin.bubble-below .pin-bubble{bottom:auto;top:calc(100% + 7px)}
+/* + / - zoom and close ON the unit design image itself (Ahmed,
+   2026-12-12 correction): the controls overlay the image corners,
+   not the building count badge and not a bar under the image —
+   a bar is wider than a narrow phone bubble and pushed + and
+   Close off the map. − sits bottom-left, + bottom-right and
+   Close bottom-centre, so all three stay reachable while the
+   image is enlarged; closing hides only the bubble and the
+   zoomed map, building and unit list underneath stay exactly
+   as they were. */
+.pin-bubble-media{position:relative;line-height:0}
+.pin-bubble-controls{position:absolute;inset:0;pointer-events:none}
+.pin-bubble-controls button{position:absolute;bottom:7px;pointer-events:auto;width:40px;height:40px;min-height:40px;border-radius:50%;font-weight:900;color:#fff;background:rgba(16,42,67,.88);border:1.5px solid rgba(255,255,255,.8);box-shadow:0 4px 12px rgba(16,42,67,.45);transition:filter .15s,opacity .15s}
+.pin-bubble-controls button:hover:not(:disabled){filter:brightness(1.25)}
+.pin-bubble-controls button:disabled{opacity:.38;cursor:default}
+.pin-bubble-controls .pin-zoom-btn{font-size:22px;line-height:1}
+/* counter-scale against the image zoom so −, + and Close keep
+   their normal size and corner places while the image grows */
+.pin-bubble-controls button{transform:scale(calc(1/var(--bubble-zoom,1)))}
+.pin-bubble-controls #pinZoomOut{left:7px;transform-origin:0 100%}
+.pin-bubble-controls #pinZoomIn{right:7px;transform-origin:100% 100%}
+.pin-bubble-controls .pin-zoom-level{position:absolute;top:7px;left:50%;transform:translateX(-50%) scale(calc(1/var(--bubble-zoom,1)));transform-origin:50% 0;background:rgba(16,42,67,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
+.pin-bubble-controls .pin-bubble-close{left:50%;transform:translateX(-50%) scale(calc(1/var(--bubble-zoom,1)));transform-origin:50% 100%;width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.unit-pin.bubble-below .pin-bubble{bottom:auto;top:calc(100% + 7px);transform-origin:50% 0}
 .pin-bubble:hover{filter:brightness(1.04)}
-.pin-bubble:active{transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(.97)}
+.pin-bubble:active{transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(calc(var(--bubble-zoom,1)*.97))}
 @keyframes pin-bubble-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.pin-bubble{animation:none}.pin-ring{animation:none}}
 .selected-unit{border-radius:14px;transition:box-shadow .3s ease,background .3s ease}
@@ -971,19 +1041,38 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .filter-clear{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:800;font-size:13.5px;color:var(--navy-2);background:#fff}
 .filter-clear:hover{border-color:rgba(22,50,79,.55)}
 .filter-clear[hidden]{display:none}
-/* overview level: a small count badge only, so it never covers the
-   building or its unit numbers; badges hide once zoomed in */
+/* overview level: a small plain count badge only, so it never
+   covers the building or its unit numbers. Tap it and the plan
+   zooms to that building (red rectangle, pin on the first listed
+   unit, full unit list). The badge is a plain number only — no
+   plus disc, no red minus collapse (Ahmed, 2026-12-12 correction);
+   the + / - zoom controls belong to the unit design image. The
+   other badges hide while zoomed so they never cover the building
+   or its unit numbers. */
 /* 44px finger target, 29px visible badge painted by the gradient */
 .building-point{--badge:var(--green);position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at center,var(--badge) 0 12.5px,#fff 13px 15px,transparent 15.5px);border:0;filter:drop-shadow(0 4px 6px rgba(16,42,67,.4));font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s,filter .25s,transform .18s}
 .building-point.reserved{--badge:var(--amber)}
 .building-point.sold{--badge:var(--gray)}
 .building-point:hover,.building-point:focus-visible{transform:translate(-50%,-50%) scale(1.18)}
 .building-point.selected{--badge:var(--navy-2);filter:drop-shadow(0 0 4px rgba(16,42,67,.55)) drop-shadow(0 5px 7px rgba(16,42,67,.45))}
+/* open state: counter-scale against the plan zoom (like the unit
+   pin) so the badge keeps its normal size in its place on the
+   building instead of swelling with the zoomed plan */
+.building-point.expanded{transform:translate(-50%,-50%) scale(calc(1/var(--map-scale,1)))}
+.building-point.expanded:hover,.building-point.expanded:focus-visible{transform:translate(-50%,-50%) scale(calc(1.18/var(--map-scale,1)))}
+/* the badge counter-scale animates with the plan zoom itself, so
+   the badge rides in place at a steady size going in and coming back */
+.map-stage.zoomed .building-point.expanded,
+.map-stage.returning .building-point.selected{transition:opacity .25s,filter .25s,transform .65s cubic-bezier(.22,.61,.36,1)}
 .building-point.match{--badge:#b9821c;filter:drop-shadow(0 0 7px rgba(217,166,46,.9)) drop-shadow(0 5px 7px rgba(16,42,67,.35))}
 .building-point.dim{opacity:.35;filter:grayscale(.85)}
 .building-panel{scroll-margin-top:14px;scroll-margin-bottom:180px}
 .map-card{scroll-margin-top:14px}
-.map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
+/* zoomed: only the open building's plain badge stays;
+   returning: that same badge stays visible all the way back to
+   its place while the rest wait for the full plan */
+.map-stage.zoomed .building-point:not(.expanded),
+.map-stage.returning .building-point:not(.selected){opacity:0;pointer-events:none}
 /* light red outline tight on the zoomed building's own footprint:
    a true rectangle in plan % coordinates, rotated to the building's
    long axis (right angles, no diamond point, no skew) */
@@ -1046,15 +1135,26 @@ body.identity-capital .btn:not(.wa):not(.ghost):not([disabled]){background:linea
 body.identity-capital .map-soon{background:linear-gradient(155deg,rgba(46,50,59,.48),rgba(23,27,34,.58));
   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px solid rgba(232,213,168,.75);color:var(--champagne)}
-@media (max-width:1020px){
-  .map-layout{grid-template-columns:minmax(0,1fr)}
-  .map-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+/* narrower desktop/laptop: still beside the map (Ahmed,
+   2026-12-12) — the side panel narrows a step instead of dropping
+   underneath; stacking is mobile-only (<=860px below) */
+@media (min-width:861px) and (max-width:1100px){
+  .map-layout{grid-template-columns:minmax(0,1fr) 304px}
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 332px}
+  .building-panel{padding:16px}
+  .status-stat{padding:12px 9px}
+  .status-stat b{font-size:24px}
 }
 @media (max-width:900px){
   .project-switch{display:flex;width:100%}
   .project-switch button{flex:1;padding:10px 6px;font-size:13.5px}
-  .map-side{grid-template-columns:minmax(0,1fr)}
   .map-reset{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+/* mobile: map first, then the building unit list, Status Summary
+   and Unit Status stacked below it in one column */
+@media (max-width:860px){
+  .map-layout{grid-template-columns:minmax(0,1fr)}
+  .map-side{display:flex;flex-direction:column;gap:14px;min-width:0}
 }
 @media (max-width:560px){
   .building-point{font-size:11.5px}
@@ -1134,8 +1234,10 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 #view-proposals .field input{width:100%;padding:14px 16px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:16px;letter-spacing:.04em}
 #view-proposals .field input::placeholder{color:var(--muted-2);font-weight:600}
 #view-proposals .flow{display:flex;align-items:center;gap:8px;margin:18px 0;flex-wrap:wrap}
-#view-proposals .flow .step{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--navy-2);background:rgba(22,50,79,.07)}
-#view-proposals .flow .arrow{color:var(--muted-2);font-weight:800}
+/* glass pills with white text (Ahmed, 2026-12-12) — never navy
+   text on glass, in any identity or none */
+#view-proposals .flow .step{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.55);color:#fff;background:linear-gradient(165deg,rgba(16,42,67,.78),rgba(16,42,67,.58));-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:0 8px 22px rgba(16,42,67,.28),inset 0 1px 0 rgba(255,255,255,.35);text-shadow:0 1px 8px rgba(2,10,20,.55)}
+#view-proposals .flow .arrow{color:var(--navy-2);font-weight:800}
 #view-proposals .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:13px;font-weight:800;font-size:14px;white-space:nowrap;background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;transition:filter .18s,transform .18s}
 #view-proposals .btn:hover{filter:brightness(1.07)}
 #view-proposals .btn:active{transform:scale(.98)}
@@ -1146,6 +1248,14 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 #view-proposals .dot-ok{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
 /* ---------- Working proposal result / search / best unit ---------- */
 .unit-search{position:relative}
+/* Reserved badge beside the unit code: shown ONLY when the typed/
+   selected code is an actually reserved unit. The placeholder
+   example (NJ-C01-A45 / MK-D03-B14) is not a selection, so an
+   empty input must never show it (Ahmed, 2026-12-12). The
+   [hidden] rule must win over display:inline-block, otherwise
+   the badge stays permanently visible. */
+.reserved-tag{display:inline-block;align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-size:12px;font-weight:800;letter-spacing:.04em}
+.reserved-tag[hidden]{display:none!important}
 .unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:80;background:#fff;border:1px solid rgba(16,42,67,.14);border-radius:14px;box-shadow:0 18px 40px rgba(16,42,67,.22);overflow-y:auto;max-height:min(330px,52dvh);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
 .unit-suggest button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;background:#fff;border:0;border-bottom:1px solid rgba(16,42,67,.07);font:inherit;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
 .unit-search input{text-transform:uppercase}
@@ -1522,9 +1632,7 @@ body.identity-najm #view-proposals .empty{
   color:var(--najm-muted);border-color:var(--najm-line);background:rgba(4,10,30,.35)}
 body.identity-najm .proposal-create-card>.card-head,
 body.identity-najm .proposal-project-field>label,
-body.identity-najm .proposal-create-card .flow,
-body.identity-najm #proposalSheet .proposal-project-field>label,
-body.identity-najm #proposalSheet .flow{display:none}
+body.identity-najm #proposalSheet .proposal-project-field>label{display:none}
 body.identity-najm :is(#view-proposals,#proposalSheet) .seg{gap:12px;margin:18px 0}
 body.identity-najm :is(#view-proposals,#proposalSheet) .seg button{
   min-height:92px;flex-direction:column;justify-content:center;gap:0;
@@ -1696,9 +1804,7 @@ body.identity-monark .monark-brand p{color:var(--monark-muted);font-size:14px;
   font-weight:600;margin-top:4px}
 body.identity-monark .proposal-create-card>.card-head,
 body.identity-monark .proposal-project-field>label,
-body.identity-monark .proposal-create-card .flow,
-body.identity-monark #proposalSheet .proposal-project-field>label,
-body.identity-monark #proposalSheet .flow{display:none}
+body.identity-monark #proposalSheet .proposal-project-field>label{display:none}
 body.identity-monark #view-proposals .card{
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
   border-color:var(--monark-line);color:var(--monark-ink);
@@ -1896,9 +2002,7 @@ body.identity-capital .capital-brand p{color:var(--capital-muted);font-size:14px
   font-weight:600;margin-top:4px}
 body.identity-capital .proposal-create-card>.card-head,
 body.identity-capital .proposal-project-field>label,
-body.identity-capital .proposal-create-card .flow,
-body.identity-capital #proposalSheet .proposal-project-field>label,
-body.identity-capital #proposalSheet .flow{display:none}
+body.identity-capital #proposalSheet .proposal-project-field>label{display:none}
 body.identity-capital #view-proposals .card{
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
   border-color:var(--capital-line);color:var(--capital-ink);
@@ -2022,6 +2126,27 @@ body.identity-capital #proposalSheet .sheet-close{
 body.identity-capital #view-proposals .flow .step{
   color:var(--capital-ink);border-color:var(--capital-line);background:rgba(220,188,125,.14)}
 body.identity-capital #view-proposals .flow .arrow{color:var(--capital-muted)}
+/* Proposals flow labels (Ahmed, 2026-12-12): Unit Code, Proposal
+   PDF, Download, WhatsApp were too glassy with navy text and read
+   as invisible over the project identities. Keep the glass pill
+   style, but the text is white and readable in every identity
+   (NAJM / Monark / Capital): dark translucent glass, light border,
+   blur and a soft shadow so the white letters hold over any frame
+   of the background video. The Unit Code field label goes white
+   with them. */
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .flow .step,
+body:is(.identity-najm,.identity-monark,.identity-capital) #proposalSheet .flow .step{
+  color:#fff;font-weight:800;
+  background:linear-gradient(165deg,rgba(10,24,44,.62),rgba(10,24,44,.42));
+  border:1px solid rgba(255,255,255,.55);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);
+  box-shadow:0 8px 22px rgba(2,10,20,.35),inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow:0 1px 8px rgba(2,10,20,.65)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .flow .arrow,
+body:is(.identity-najm,.identity-monark,.identity-capital) #proposalSheet .flow .arrow{
+  color:#fff;text-shadow:0 1px 8px rgba(2,10,20,.65)}
+body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#proposalSheet) .field label{
+  color:#fff;text-shadow:0 1px 8px rgba(2,10,20,.55)}
 @media (max-width:560px){
   .capital-logo{height:44px;gap:10px}
   .capital-logo img{height:44px}
@@ -2067,6 +2192,32 @@ body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1180px
 #view-proposals .best-unit-section{position:relative;z-index:1}
 #view-proposals .unit-suggest{z-index:60}
 #view-proposals .pr-actions .btn.wa{flex:1;width:auto}
+/* WhatsApp word always fully visible (Ahmed, 2026-12-12): with the
+   left sidebar open the content column narrows, and the Best Unit /
+   proposal WhatsApp buttons must read as clearly as Generate
+   Proposal — never clipped or hidden. The text WhatsApp buttons
+   are NOT the 54px icon buttons, so they get real text padding, a
+   minimum width that fits the whole word, and permission to wrap
+   onto their own full-width row instead of squeezing. */
+#view-proposals .best-actions{flex-wrap:wrap}
+#view-proposals .best-actions .btn{flex:1 1 164px;min-width:min(100%,164px);padding:11px 14px;overflow:visible}
+#view-proposals .best-actions .btn.wa{flex:1 1 118px;min-width:min(100%,118px);width:auto;padding:11px 16px;color:#fff;white-space:nowrap}
+#view-proposals .pr-actions{flex-wrap:wrap}
+#view-proposals .pr-actions .btn{flex:1 1 168px;min-width:min(100%,168px);padding:14px 16px;overflow:visible}
+#view-proposals .pr-actions .btn.wa{flex:1 1 140px;min-width:min(100%,140px);width:auto;padding:14px 16px;color:#fff;white-space:nowrap}
+/* even while the PDF is preparing (disabled), the WhatsApp word
+   stays readable white on green, not glassy/invisible — and the
+   Download PDF label beside it stays white on its glass too */
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .pr-actions .btn.wa[disabled],
+#view-proposals .pr-actions .btn.wa[disabled]{background:var(--wa);color:#fff;opacity:.55}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .pr-actions .btn[disabled]:not(.wa){
+  color:#fff;text-shadow:0 1px 8px rgba(2,10,20,.55)}
+/* sidebar open on a laptop: Best Unit goes two-across earlier so
+   each card (and its Generate Proposal + WhatsApp row) keeps a
+   readable width instead of three squeezed columns */
+@media (min-width:861px) and (max-width:1280px){
+  body:not(.sidebar-collapsed) .best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* Inventory glass (Ahmed, 2026-12-11): the text background was too
    bold/heavy — lightened two to three degrees from the near-opaque
@@ -2135,6 +2286,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 #reservedMsg{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:9999;background:#8a5a10;color:#fff;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(16,42,67,.35);opacity:0;pointer-events:none;transition:.25s;max-width:calc(100vw - 32px);text-align:center}
 #reservedMsg.show{opacity:1;transform:translateX(-50%)}
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
+.reserved-tag[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -2451,6 +2603,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
               <input id="unitCode" type="text" placeholder="NJ-C01-A45" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="unitSuggest" aria-autocomplete="list">
               <div class="unit-suggest" id="unitSuggest" role="listbox" hidden></div>
             </div>
+            <span class="reserved-tag" id="reservedTag" hidden>Reserved</span>
           </div>
           <div class="flow" aria-hidden="true">
             <span class="step">Unit Code</span><span class="arrow">&rarr;</span>
@@ -2546,10 +2699,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
               <div id="points"></div>
               <div class="unit-pin" id="unitPin" hidden>
                 <div class="pin-bubble" id="pinBubble" hidden>
-                  <button class="pin-bubble-img-btn" id="pinBubbleImgBtn" type="button" aria-label="Magnify the unit layout">
-                    <img id="pinBubbleImg" alt="" draggable="false">
-                    <span class="pin-bubble-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
-                  </button>
+                  <div class="pin-bubble-media">
+                    <button class="pin-bubble-img-btn" id="pinBubbleImgBtn" type="button" aria-label="Magnify the unit layout">
+                      <img id="pinBubbleImg" alt="" draggable="false">
+                      <span class="pin-bubble-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                    </button>
+                    <div class="pin-bubble-controls" role="group" aria-label="Unit image zoom controls">
+                      <button class="pin-zoom-btn" id="pinZoomOut" type="button" aria-label="Zoom out the unit image">&minus;</button>
+                      <span class="pin-zoom-level" id="pinZoomLevel" aria-live="polite">100%</span>
+                      <button class="pin-zoom-btn" id="pinZoomIn" type="button" aria-label="Zoom in the unit image">+</button>
+                      <button class="pin-bubble-close" id="pinBubbleClose" type="button" aria-label="Close the unit image and return to the map">Close</button>
+                    </div>
+                  </div>
                   <div class="pin-gallery" id="pinBubbleGallery" role="group" aria-label="Unit images" hidden>
                     <button type="button" data-bubble-view="feature" aria-pressed="true">Terrace</button>
                     <button type="button" data-bubble-view="layout" aria-pressed="false">Layout</button>
@@ -2798,7 +2959,44 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
         <h1>Society Ads</h1>
         <p>Written company ads for Facebook Society groups · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p>
       </div>
-      <section class="card" aria-label="Society Ads schedule">
+      <div class="project-switch society-switch" role="tablist" aria-label="Society Ads sections">
+        <button type="button" role="tab" id="societyTabCampaigns" class="active" data-society-tab="campaigns" aria-selected="true" aria-controls="societyCampaignsPanel">Campaigns</button>
+        <button type="button" role="tab" id="societyTabSchedule" data-society-tab="schedule" aria-selected="false" aria-controls="societySchedulePanel">Schedule</button>
+      </div>
+      <section class="card society-panel" id="societyCampaignsPanel" role="tabpanel" aria-labelledby="societyTabCampaigns" aria-label="Society Ads campaigns">
+        <div class="card-head"><h2>Campaigns</h2><span class="tag">Read-only · Preview</span></div>
+        <ul class="campaign-list">
+          <li class="campaign">
+            <div class="campaign-top">
+              <div>
+                <h3>First campaign</h3>
+                <p>Awaiting the manager&rsquo;s approved post — no template saved yet.</p>
+              </div>
+              <span class="campaign-status">Not started · Day 0</span>
+            </div>
+            <div class="campaign-meta">
+              <div>
+                <span>Schedule</span>
+                <strong>24 groups / day · 20 days</strong>
+                <small>10:00–19:00 EET · 5 groups on the last day</small>
+              </div>
+              <div>
+                <span>Progress</span>
+                <strong>0 / 461 groups</strong>
+                <div class="society-progress" role="progressbar" aria-label="First campaign progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" aria-valuetext="0 of 461 groups reached — not started"><i></i></div>
+                <small>461 groups remaining</small>
+              </div>
+              <div>
+                <span>Template</span>
+                <strong>Not saved yet</strong>
+                <small>Once approved, the post text, image and schedule stay saved here as a template, ready to reuse.</small>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <p class="campaign-note"><strong>Preview only — not live publishing.</strong> This list is read-only for the Team and does not post anything to Facebook. Campaigns are managed by the manager.</p>
+      </section>
+      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" aria-label="Society Ads schedule" hidden>
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
         <div class="society-stats">
           <div><strong>24</strong><span>Groups per day</span></div>
@@ -2806,7 +3004,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
           <div><strong>461</strong><span>Groups total</span></div>
           <div><strong>5</strong><span>Groups on last day</span></div>
         </div>
-        <p class="form-sub">Publishing runs 10:00–19:00 EET: 24 groups per day for 19 days, then 5 groups on day 20 — 461 groups in the full cycle. Day 0 · Not started · 0 of 461 published/reached · 461 groups remaining.</p>
+        <div class="society-stats progress">
+          <div><strong>Day 0</strong><span>Not started</span></div>
+          <div><strong>0 / 461</strong><span>Groups reached</span></div>
+          <div><strong>461</strong><span>Groups remaining</span></div>
+        </div>
+        <div class="society-progress" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" aria-valuetext="0 of 461 groups reached — not started"><i></i></div>
+        <p class="form-sub">Publishing has not started yet — Day 0. It runs 10:00–19:00 EET: 24 groups per day for 19 days, then 5 groups on day 20 — 461 groups in the full cycle. 0 of 461 groups reached, 461 remaining.</p>
         <p class="form-sub">Schedule view only — writing, approving and publishing ads is manager-only.</p>
       </section>
     </section>
@@ -2958,7 +3162,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v6: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v9: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3111,7 +3315,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* ---- navigation: Overview / Proposals / Inventory / Radar & Compare / Orientation / Meeting ---- */
   function goto(id){
     if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview'){
-      state.mapFocus='overview';applyMapFocus();
+      state.mapFocus='overview';syncBuildingBadges();applyMapFocus();
     }
     ['overview','proposals','inventory','market','orientation','meeting','society-ads'].forEach(function(v){
       $('view-'+v).classList.toggle('active', v===id);
@@ -3128,6 +3332,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click', function(){ goto(b.getAttribute('data-goto')); });
+  });
+
+  /* ---- Society Ads sub-tabs: Campaigns (read-only list) / Schedule ---- */
+  document.querySelectorAll('[data-society-tab]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var tab=b.getAttribute('data-society-tab');
+      document.querySelectorAll('[data-society-tab]').forEach(function(x){
+        var on=x===b;
+        x.classList.toggle('active', on);
+        x.setAttribute('aria-selected', on?'true':'false');
+      });
+      $('societyCampaignsPanel').hidden = tab!=='campaigns';
+      $('societySchedulePanel').hidden = tab!=='schedule';
+    });
   });
 
   /* ---- one-tap sidebar collapse, DESKTOP/LAPTOP ONLY: the glassy
@@ -3222,7 +3440,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v6: central notifications come from assets/radar-data.js;
+  /* live-v9: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4247,6 +4465,25 @@ window.OfficialProposalPdf = OfficialPdf;
   var proposalProject='NAJM';
   var CODE_HINT={'NAJM':'NJ-C01-A45','Monark':'MK-D03-B14','Capital Prime':'Coming Soon'};
   function normalizeCode(s){return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+  /* Reserved units (removed from the official sheet, PDF blocked):
+     currently none — the reserved list is empty and both
+     placeholder examples (NJ-C01-A45, MK-D03-B14) are available
+     units. The official-sheet sync fills this list when a unit
+     actually becomes reserved. */
+  var RESERVED_UNIT_CODES=window.RESERVED_UNIT_CODES||(window.RESERVED_UNIT_CODES=[]);
+  function isReservedCode(code){
+    var want=normalizeCode(code);
+    if(!want)return false;
+    return RESERVED_UNIT_CODES.some(function(c){return normalizeCode(c)===want;});
+  }
+  /* The badge reads the input VALUE only — never the placeholder.
+     Empty input (placeholder example showing), an available code,
+     or a cleared field all keep it hidden. */
+  function updateReservedTag(){
+    var tag=$('reservedTag'),input=$('unitCode');
+    if(!tag||!input)return;
+    tag.hidden=!isReservedCode(input.value);
+  }
   var currentProposal=null;
   var currentPdf=null;        /* {code, blob, filename, pageCount, thumbs} */
   var pdfPromise=null, pdfPromiseCode=null, pdfSeq=0;
@@ -4341,6 +4578,7 @@ window.OfficialProposalPdf = OfficialPdf;
       currentProposal=null;
       pdfSeq++; currentPdf=null;
     }
+    updateReservedTag();
     renderBestUnits();
     updateIdentity();
   }
@@ -4390,6 +4628,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function pickSuggestion(code){
     $('unitCode').value=code;
+    updateReservedTag();
     hideSuggest();
     createFromCode(code);
   }
@@ -4455,8 +4694,11 @@ window.OfficialProposalPdf = OfficialPdf;
     var pos=this.selectionStart;
     this.value=this.value.toUpperCase();
     try{this.setSelectionRange(pos,pos);}catch(e){}
+    updateReservedTag();
     renderSuggestions();
   });
+  $('unitCode').addEventListener('change',updateReservedTag);
+  updateReservedTag();
   $('unitCode').addEventListener('focus',renderSuggestions);
   document.addEventListener('pointerdown',function(e){
     if(!$('unitSuggest').contains(e.target)&&e.target!==$('unitCode'))hideSuggest();
@@ -4539,6 +4781,7 @@ window.OfficialProposalPdf = OfficialPdf;
       parkingLabel:garage?'Parking + Clubhouse':'Clubhouse'};
   }
   function showProposal(u){
+    updateReservedTag();
     currentProposal=u;
     currentPdf=null;
     hideSuggest();
@@ -4594,6 +4837,7 @@ window.OfficialProposalPdf = OfficialPdf;
     $('proposalResult').hidden=true; currentProposal=null;
   }
   function createFromCode(raw){
+    updateReservedTag();
     var code=String(raw||'').trim();
     $('proposalError').hidden=true;
     hideSuggest();
@@ -5121,23 +5365,32 @@ window.OfficialProposalPdf = OfficialPdf;
          until a filter narrows them */
       var shown=(state.project==='najm'||active)?hits:b.units.length;
       var lit=state.project==='najm'||active;
-      /* small count-only badge on the building — no label pill
-         covering the building or its numbers */
+      /* small plain count badge on the building — no label pill
+         covering the building or its numbers, and no + / − on the
+         badge (Ahmed, 2026-12-12 correction). Tapping it zooms to
+         the building; it never collapses the zoom. */
+      var open=b.id===state.buildingId&&state.mapFocus!=='overview';
       var btn=document.createElement('button');
       btn.type='button';
       btn.className='building-point '+b.state
         +(b.id===state.buildingId?' selected':'')
+        +(open?' expanded':'')
         +(active?(hits>0?' match':' dim'):(hits===0?' dim':''));
       btn.style.left=b.x+'%'; btn.style.top=b.y+'%';
+      btn.setAttribute('data-building-id',b.id);
+      btn.setAttribute('aria-expanded',open?'true':'false');
       btn.title=b.label+' '+b.id+' — '+shown+' available';
-      btn.setAttribute('aria-label',b.label+' '+b.id+', '+shown+' available units'
+      btn.setAttribute('data-base-label',b.label+' '+b.id+', '+shown+' available units'
         +(state.project==='najm'?' on the '+currentFloor().label:'')
-        +(active?', matching the filter':'')+'. Show all its available units.');
-      btn.textContent=shown;
+        +(active?', matching the filter':''));
+      btn.setAttribute('aria-label',btn.getAttribute('data-base-label')
+        +'. Show all its available units.');
+      btn.innerHTML='<span class="b-num">'+shown+'</span>';
       btn.addEventListener('click',function(){selectBuilding(b.id);});
       pointsEl.appendChild(btn);
       var chip=document.createElement('button');
       chip.type='button';
+      chip.setAttribute('data-building-id',b.id);
       chip.className='building-chip'
         +(b.id===state.buildingId?' selected':'')
         +(lit?(hits>0?' match':' dim'):'');
@@ -5219,6 +5472,7 @@ window.OfficialProposalPdf = OfficialPdf;
         +'<span class="u-price">'+fmt(u.price)+'<small>EGP</small></span>';
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
+        bubbleDismissedCode=null;bubbleZoom=1;
         renderPanel();applyMapFocus();
         /* on a phone the list sits below the plan: bring the pin
            (and its layout / code strip to Create + WhatsApp) back
@@ -5265,6 +5519,10 @@ window.OfficialProposalPdf = OfficialPdf;
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
   var bubbleCode=null,bubbleView='feature',suppressBubbleClickUntil=0;
+  var bubbleZoom=1,bubbleDismissedCode=null;
+  /* bubble placement inside the map frame, for keeping the enlarged
+     image (and its − / + / Close) inside the frame while zooming */
+  var bubbleBaseCentreX=null,bubbleBaseX=0,bubbleStageW=0;
   function featureImage(sel){
     if(!sel)return null;
     if(state.project==='monark'){
@@ -5325,8 +5583,10 @@ window.OfficialProposalPdf = OfficialPdf;
     viewport.style.transform='scale('+scale+')';
     stage.style.setProperty('--map-scale',scale);
     stage.classList.toggle('zoomed',scale>1);
-    /* keep badges hidden while the plan animates back to full size,
-       so they don't swell with the shrinking viewport */
+    /* keep the other badges hidden while the plan animates back to
+       full size, so they don't swell with the shrinking viewport;
+       the open building's own plain badge stays visible, riding
+       back to its place */
     if(scale===1&&prevMapScale>1){
       stage.classList.add('returning');
       clearTimeout(returningTimer);
@@ -5356,13 +5616,13 @@ window.OfficialProposalPdf = OfficialPdf;
       var bubble=$('pinBubble'),bubbleImg=$('pinBubbleImg'),
           layoutSrc=NO_LAYOUT[sel.code]?null:layoutPath(sel.code),
           feature=featureImage(sel),bubbleSrc=null;
-      if(bubbleCode!==sel.code){bubbleCode=sel.code;bubbleView='feature';}
+      if(bubbleCode!==sel.code){bubbleCode=sel.code;bubbleView='feature';bubbleZoom=1;bubbleDismissedCode=null;}
       if(!feature)bubbleView='layout';
       var showingFeature=!!feature&&(bubbleView==='feature'||!layoutSrc);
       /* building zoom shows the pin + code label only, so the light
          red rectangle stays visible; the layout bubble opens when a
          unit is tapped in the list (unit zoom) */
-      if(state.mapFocus==='unit'&&(layoutSrc||feature)){
+      if(state.mapFocus==='unit'&&(layoutSrc||feature)&&bubbleDismissedCode!==sel.code){
         bubbleSrc=showingFeature?feature.src:layoutSrc;
         if(bubbleImg.getAttribute('src')!==bubbleSrc)bubbleImg.src=bubbleSrc;
         bubbleImg.alt=showingFeature?feature.alt:sel.code+' layout';
@@ -5381,6 +5641,11 @@ window.OfficialProposalPdf = OfficialPdf;
           btn.setAttribute('aria-pressed',on?'true':'false');
         });
         bubble.hidden=false;
+        bubble.style.setProperty('--bubble-zoom',bubbleZoom);
+        bubble.setAttribute('data-bubble-zoom',bubbleZoom);
+        $('pinZoomLevel').textContent=Math.round(bubbleZoom*100)+'%';
+        $('pinZoomOut').disabled=bubbleZoom<=1.01;
+        $('pinZoomIn').disabled=bubbleZoom>=bubbleMaxZoom()-0.01;
         $('pinLabel').hidden=true;
       }else{
         $('pinBubbleGallery').hidden=true;
@@ -5408,6 +5673,8 @@ window.OfficialProposalPdf = OfficialPdf;
           :(showingFeature?feature.aspect:(state.project==='najm'?0.87:0.95));
         var codeH=$('pinBubbleCode').offsetHeight||26;
         var galleryH=(feature&&layoutSrc)?($('pinBubbleGallery').offsetHeight||46):0;
+        /* the + / - / Close controls overlay the image itself, so
+           they add no height under it */
         var chromeH=codeH+galleryH;
         var bw=Math.min(260,window.innerWidth*0.54,stageW-12);
         /* no max-height crop: a layout too tall for the frame gets a
@@ -5440,8 +5707,13 @@ window.OfficialProposalPdf = OfficialPdf;
         pin.className='unit-pin'+(below?' bubble-below':'');
         var bubbleLeft=Math.min(Math.max(pinX-bw/2,6),
           Math.max(6,stageW-bw-6));
-        bubble.style.setProperty('--bubble-x',
-          ((bubbleLeft+bw/2)-pinX)+'px');
+        bubbleBaseCentreX=bubbleLeft+bw/2;
+        bubbleBaseX=bubbleBaseCentreX-pinX;
+        bubbleStageW=stageW;
+        bubble.style.setProperty('--bubble-x',bubbleBaseX+'px');
+        /* now the bubble has its true width and place: refresh the
+           + / - limits against the room left inside the map */
+        syncBubbleZoom();
       }else{
         pin.className='unit-pin'+(pos[0]>82?' label-right':pos[0]<18?' label-left':'');
       }
@@ -5454,8 +5726,32 @@ window.OfficialProposalPdf = OfficialPdf;
     renderPlanImage();renderFloorTabs();renderTypeTabs();renderBedroomCounts();
     renderPoints();renderPanel();applyMapFocus();
   }
+  /* update the plain badges' selected state in place — never
+     recreating them — so the open building's badge rides the zoom
+     in its place on the building and back again */
+  function syncBuildingBadges(){
+    document.querySelectorAll('#points .building-point').forEach(function(btn){
+      var id=btn.getAttribute('data-building-id');
+      var open=id===state.buildingId&&state.mapFocus!=='overview';
+      btn.classList.toggle('selected',id===state.buildingId);
+      btn.classList.toggle('expanded',open);
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      var base=btn.getAttribute('data-base-label');
+      if(base)btn.setAttribute('aria-label',base
+        +'. Show all its available units.');
+    });
+    document.querySelectorAll('#buildingTabs .building-chip').forEach(function(chip){
+      var on=chip.getAttribute('data-building-id')===state.buildingId;
+      chip.classList.toggle('selected',on);
+      chip.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+  /* tapping a plain number badge (or its building chip) zooms to
+     that building — the badge never collapses the zoom; returning
+     to the full plan is the Full plan button / tapping the plan */
   function selectBuilding(id){
     state.buildingId=id;
+    bubbleZoom=1;bubbleDismissedCode=null;
     state.mapFocus='building';
     /* the panel lists every available unit in the building (sorted
        by floor) for Ahmed to choose from with a deliberate tap;
@@ -5466,7 +5762,7 @@ window.OfficialProposalPdf = OfficialPdf;
       return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
     }):[];
     state.unitCode=shown.length?shown[0].code:null;
-    renderPoints();renderPanel();applyMapFocus();
+    syncBuildingBadges();renderPanel();applyMapFocus();
     $('unitList').scrollTop=0;
     /* keep the whole map in view so the zoom, rectangle and pin are
        seen; the unit list sits below the map on a phone */
@@ -5569,7 +5865,10 @@ window.OfficialProposalPdf = OfficialPdf;
   $('deliveryFilter').addEventListener('change',function(){state.delivery=this.value;renderInventory();});
   $('clearFilters').addEventListener('click',clearFilters);
   function resetMapZoom(){
-    state.mapFocus='overview';applyMapFocus();
+    state.mapFocus='overview';
+    /* the plain badge rides the plan back to full size, ending
+       exactly where it started */
+    syncBuildingBadges();applyMapFocus();
   }
   $('mapReset').addEventListener('click',resetMapZoom);
   /* tapping the bubble's code strip opens the unit card; tapping the
@@ -5616,6 +5915,58 @@ window.OfficialProposalPdf = OfficialPdf;
       suppressBubbleClickUntil=Date.now()+400;
       applyMapFocus();
     }
+  });
+  /* + / - zoom the unit design image in the bubble itself, and
+     Close hides only the bubble — the zoomed map, the building,
+     its full unit list and the selected unit underneath are left
+     exactly as they were (Ahmed, 2026-12-12 correction). Tapping
+     the image still opens the fullscreen viewer, which carries
+     its own + / - and Close. */
+  /* the image may enlarge only while it still fits the map frame
+     width; as it grows it slides toward the frame centre, so its
+     −, + and Close always stay inside and it can always be
+     brought back with − or closed, the map staying underneath */
+  function bubbleMaxZoom(){
+    var bubble=$('pinBubble');
+    if(!bubble||bubble.hidden||!bubble.offsetWidth||!bubbleStageW)return 2.4;
+    return Math.max(1,Math.min(2.4,(bubbleStageW-8)/bubble.offsetWidth));
+  }
+  function syncBubbleZoom(){
+    var bubble=$('pinBubble');
+    if(bubbleBaseCentreX!==null&&bubbleStageW&&bubble.offsetWidth){
+      var scaledW=bubble.offsetWidth*bubbleZoom;
+      var centre=scaledW>=bubbleStageW-8?bubbleStageW/2
+        :Math.min(Math.max(bubbleBaseCentreX,scaledW/2+4),
+          bubbleStageW-scaledW/2-4);
+      bubble.style.setProperty('--bubble-x',
+        (bubbleBaseX+(centre-bubbleBaseCentreX))+'px');
+    }
+    bubble.style.setProperty('--bubble-zoom',bubbleZoom);
+    bubble.setAttribute('data-bubble-zoom',bubbleZoom);
+    $('pinZoomLevel').textContent=Math.round(bubbleZoom*100)+'%';
+    $('pinZoomOut').disabled=bubbleZoom<=1.01;
+    $('pinZoomIn').disabled=bubbleZoom>=bubbleMaxZoom()-0.01;
+  }
+  $('pinZoomIn').addEventListener('click',function(e){
+    e.stopPropagation();
+    bubbleZoom=Math.min(bubbleMaxZoom(),bubbleZoom*1.35);
+    syncBubbleZoom();
+  });
+  $('pinZoomOut').addEventListener('click',function(e){
+    e.stopPropagation();
+    bubbleZoom=Math.max(1,bubbleZoom/1.35);
+    if(bubbleZoom<1.01)bubbleZoom=1;
+    syncBubbleZoom();
+  });
+  $('pinBubbleClose').addEventListener('click',function(e){
+    e.stopPropagation();
+    var sel=selectedUnit();
+    bubbleDismissedCode=sel?sel.code:null;
+    bubbleZoom=1;syncBubbleZoom();
+    $('pinBubble').hidden=true;
+    $('pinLabel').hidden=false;
+    var row=document.querySelector('#unitList .unit-row.selected');
+    if(row)row.focus({preventScroll:true});
   });
   $('pinBubbleCode').addEventListener('click',function(e){
     e.stopPropagation();
@@ -5691,6 +6042,9 @@ window.OfficialProposalPdf = OfficialPdf;
   function setLayoutView(view){
     if(!lv.code)return;
     lv.view=view;lv.scale=1;lv.tx=0;lv.ty=0;
+    /* a Building/Layout switch made in the viewer is the same
+       switch the bubble shows on return */
+    if(lv.fromBubble)bubbleView=view;
     var token=++lv.token,code=lv.code;
     var showingFeature=view==='feature'&&!!lv.feature;
     $('layoutTitle').textContent=code
@@ -5723,6 +6077,7 @@ window.OfficialProposalPdf = OfficialPdf;
       lv.code=code;
       lv.feature=null;
       lv.hasLayout=true;
+      lv.fromBubble=false;
       lv.returnFocus=returnFocus||null;
     }else{
       var sel=selectedUnit();
@@ -5730,6 +6085,7 @@ window.OfficialProposalPdf = OfficialPdf;
       lv.code=sel.code;
       lv.feature=featureImage(sel);
       lv.hasLayout=!NO_LAYOUT[sel.code];
+      lv.fromBubble=true;
       lv.returnFocus=null;
     }
     layoutViewer.hidden=false;
@@ -5750,8 +6106,13 @@ window.OfficialProposalPdf = OfficialPdf;
     syncLayoutGallery();
     layoutImage.removeAttribute('src');
     var back=lv.returnFocus;lv.returnFocus=null;
+    var fromBubble=lv.fromBubble;lv.fromBubble=false;
+    /* closing returns to the same zoomed map, building and unit
+       list preserved underneath; re-place the bubble so it shows
+       the image (Building or Layout) last viewed */
+    if(fromBubble)applyMapFocus();
     if(back&&document.contains(back))back.focus({preventScroll:true});
-    else $('pinBubbleImgBtn').focus({preventScroll:true});
+    else if(!$('pinBubble').hidden)$('pinBubbleImgBtn').focus({preventScroll:true});
   }
   $('pinBubbleImgBtn').addEventListener('click',function(e){
     e.stopPropagation();
@@ -5920,7 +6281,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v6: comparison rows come from assets/radar-data.js when present;
+    /* live-v9: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -6369,7 +6730,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v6): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v9): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
