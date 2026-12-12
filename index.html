@@ -139,11 +139,16 @@ body.day-anim .view-head h1,body.day-anim .view-head p,body.day-anim .brand-name
 
 /* shell */
 .shell{display:flex;min-height:100vh;position:relative;z-index:1}
+/* Ahmed, 2026-12-12: the left menu frame is narrower (198px, was
+   238px) with every font size inside it unchanged — only the
+   frame width and its side padding shrank. */
 .sidebar{
-  width:238px;flex:0 0 238px;position:sticky;top:0;height:100vh;
-  padding:28px 16px 22px;display:flex;flex-direction:column;gap:8px;
+  width:198px;flex:0 0 198px;position:sticky;top:0;height:100vh;
+  padding:24px 12px 20px;display:flex;flex-direction:column;gap:8px;
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(221,230,236,.88));
-  border-right:1px solid var(--line-soft);
+  /* Ahmed, 2026-12-12: no line on the left menu — open or hidden,
+     there is no vertical border line; hidden, only the button */
+  border-right:0;
 }
 /* Brand lockup — copied exactly from Ahmed's own version
    (sales-command-center-preview, 2026-12-11): ROYAL DEVELOPMENTS
@@ -174,8 +179,8 @@ body.day-evening .brand-slogan{color:#e8d5a8}
 body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#e8d5a8}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav button{
-  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
-  padding:11px 13px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;
+  display:flex;align-items:center;gap:9px;text-align:left;width:100%;
+  padding:11px 10px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap;
   transition:background .18s,color .18s;
 }
 .nav button svg{width:20px;height:20px;flex:0 0 20px}
@@ -184,17 +189,19 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#
 .side-foot{margin-top:auto;padding:14px;border:1px dashed rgba(22,50,79,.4);border-radius:14px;color:var(--navy-2);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
 main{flex:1;min-width:0;max-width:920px;margin:0 auto;padding:26px 30px 56px;width:100%}
 /* one-tap sidebar collapse (Ahmed, 2026-12-12) — DESKTOP/LAPTOP
-   ONLY: a small glassy translucent pill sitting in the content
-   directly ABOVE the Royal R (.tab-r) at the top of every tab —
-   chevron + "Hide menu". Sticky, so it stays reachable while
-   scrolling, and it lives in the content (not the sidebar), so
-   when the sidebar hides and the content/map expand to full width
-   the pill is still there, above the R, reading "Show menu".
-   Phones (<=860px) get NO sidebar and NO pill at all — bottom
-   navigation only, exactly as before. */
-.sidebar-toggle{position:sticky;top:12px;z-index:60;margin:18px 0 0;
-  height:34px;min-height:34px;padding:0 14px;border-radius:999px;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+   ONLY: an icon-only panel toggle (rounded-rectangle outline with
+   a small filled vertical bar inside on the left, Ahmed's reference
+   shape) sitting at the START/TOP of the left sidebar menu, INSIDE
+   the sidebar frame itself as its first element, above the brand —
+   not beside/outside it in the content. When the menu is hidden the
+   sidebar frame collapses to a narrow rail (below) that keeps this
+   same toggle visible and reachable at the exact same spot inside
+   the frame, so it can show the menu again; the content/map take
+   the freed width. Phones (<=860px) get NO sidebar and NO toggle
+   at all — bottom navigation only, exactly as before. */
+.sidebar-toggle{position:relative;z-index:2;align-self:flex-start;flex:0 0 auto;margin:0 0 4px;
+  width:44px;height:38px;min-height:38px;padding:0;border-radius:12px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
   background:rgba(255,255,255,.38);color:var(--navy-2);
   -webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);
   border:1px solid rgba(255,255,255,.65);
@@ -202,9 +209,7 @@ main{flex:1;min-width:0;max-width:920px;margin:0 auto;padding:26px 30px 56px;wid
   transition:background .18s}
 .sidebar-toggle:hover{background:rgba(255,255,255,.55)}
 .sidebar-toggle:active{transform:scale(.96)}
-.sidebar-toggle svg{width:16px;height:16px;flex:0 0 16px;transition:transform .3s ease}
-.sidebar-toggle-label{font-size:12.5px;font-weight:800;letter-spacing:.02em;
-  line-height:1;white-space:nowrap}
+.sidebar-toggle svg{width:24px;height:24px;flex:0 0 24px;display:block}
 body.day-evening .sidebar-toggle,
 body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle{
   background:rgba(16,42,67,.35);color:#fff;border-color:rgba(255,255,255,.4);
@@ -212,24 +217,48 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle{
 body.day-evening .sidebar-toggle:hover,
 body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle:hover{
   background:rgba(16,42,67,.55)}
-body.sidebar-collapsed .sidebar{display:none}
-body.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
+/* hidden menu (Ahmed, 2026-12-12): NO line, NO frame, NO rail
+   strip — only the toggle button remains visible, at the same
+   top-left spot as when open. The sidebar keeps an invisible
+   69px layout width (transparent, no border, no overlay, no
+   fade) so the content and master plan keep exactly their
+   previous size and place; brand, nav and foot are hidden. */
+body.sidebar-collapsed .sidebar,
+body:is(.identity-najm,.identity-monark,.identity-capital).sidebar-collapsed .sidebar{
+  width:0;flex-basis:0;padding:0;background:transparent !important;border:0;transition:none;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none}
+body.sidebar-collapsed .sidebar::after{display:none !important;opacity:0 !important;transition:none}
+/* Ahmed, 2026-12-13: hidden menu = ONLY the button, floating at
+   the top-left; no small navy column/rail beside it. Tapping it
+   brings the menu back. The master plan alone takes the freed
+   menu space (see the exact-geometry block at the end of the
+   stylesheet); the right-hand list keeps its old size. */
+body.sidebar-collapsed .sidebar{z-index:70}
+body.sidebar-collapsed .sidebar-toggle{position:fixed;top:24px;left:12px;z-index:70;margin:0}
+body.sidebar-collapsed .sidebar .brand,
+body.sidebar-collapsed .sidebar .nav,
+body.sidebar-collapsed .sidebar .side-foot{display:none}
 @media (min-width:861px){
-  /* laptop/desktop: left sidebar + glassy Hide/Show pill above the
-     R; no bottom navigation */
+  /* laptop/desktop: left sidebar with the icon-only panel toggle
+     at the top inside its frame; no bottom navigation */
   .bottom-nav{display:none !important}
-  body.sidebar-collapsed main{max-width:none;padding-left:30px;padding-right:18px}
-  /* Ahmed, 2026-12-12: even with the sidebar hidden, the Live Map
-     side section (building unit list, Status Summary, Unit Status)
-     stays BESIDE the map image on desktop — map main/left, side
-     column panel right — never dropped underneath it. The extra
-     width goes to the map; the side column keeps its panel width. */
-  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 360px}
+  /* menu hidden: main grows by exactly the 198px menu width
+     (920px -> 1118px; identity 1220px -> 1418px at the end of
+     the stylesheet), same 30px padding — the master plan takes
+     the menu space, nothing else grows */
+  body.sidebar-collapsed main{max-width:1118px;padding-left:30px;padding-right:30px}
+  /* Ahmed, 2026-12-12/13: even with the sidebar hidden, the Live
+     Map side section (building unit list, Status Summary, Unit
+     Status) stays BESIDE the map image on desktop — map
+     main/left, side column panel right — never dropped
+     underneath it, and the right-hand list keeps its OLD size
+     (388px, exactly as with the menu open). */
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 388px}
   body.sidebar-collapsed .map-side{display:flex;flex-direction:column;gap:14px;min-width:0}
 }
 @media (max-width:860px){
-  /* phone: bottom navigation ONLY — no left sidebar, no Hide/Show
-     pill, whatever state the desktop collapse class is in; the
+  /* phone: bottom navigation ONLY — no left sidebar, no panel
+     toggle, whatever state the desktop collapse class is in; the
      content and the Live Map take the full width */
   .sidebar,.sidebar-toggle{display:none !important}
   main{max-width:none;width:100%}
@@ -826,7 +855,12 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
    list, Status Summary, Unit Status — is a side column panel BESIDE
    it, not underneath. Only on mobile (<=860px, bottom-nav width)
    does that section stack below the map. */
-.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start}
+/* Ahmed, 2026-12-12: master plan size stays exactly as before the
+   left menu narrowed — the 40px freed by the menu goes to this
+   side panel (348px -> 388px), never to the master plan column,
+   whose width is unchanged at every desktop width (paired with
+   the identity main max-width 1180px -> 1220px below). */
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 388px;gap:14px;align-items:start}
 .map-layout>.map-card{min-width:0}
 .map-side{min-width:0}
 .map-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:0 12px 32px rgba(16,42,67,.07);overflow:hidden}
@@ -834,8 +868,23 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .map-tag{display:inline-flex;align-items:center;gap:8px;color:var(--navy-2);font-size:13px;font-weight:800}
 .map-tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
 .units-tag{background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.map-stage{position:relative;background:#dfe9dc;overflow:hidden}
-.map-viewport{position:relative;transform-origin:50% 50%;transition:transform .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.map-stage{position:relative;background:#dfe9dc;overflow:hidden;contain:paint}
+/* sub-1 focus scale / shifted origin (Ahmed, 2026-12-12):
+   the sharp plan sits smaller inside the frame, so a blurred copy
+   of the same plan fills the margin — no blank strip around it */
+.map-backdrop{position:absolute;inset:-24px;z-index:0;background-size:cover;background-position:center;filter:blur(18px) brightness(1.04) saturate(.85);opacity:0;transition:opacity .65s ease;pointer-events:none}
+.map-stage.focused-sub .map-backdrop{opacity:1}
+/* no permanent transform layer on the plan at overview (Ahmed,
+   2026-12-12: it shook on hover) — will-change only while zoomed,
+   and applyMapFocus sets transform:none at scale 1.
+   Zoom is INSTANT, never animated (Ahmed, 2026-12-12: shake still
+   there, both projects): animating transform and transform-origin
+   together made the plan wobble while zooming, and the badge /
+   bubble moved at their own rates. No transition on the plan at
+   all — it snaps to the building/unit and stays exactly still. */
+.map-viewport{position:relative;z-index:1;transform-origin:50% 50%;backface-visibility:hidden}
+.map-stage.zoomed .map-viewport{will-change:transform}
+.map-stage.focused-sub .map-viewport{box-shadow:0 10px 34px rgba(16,42,67,.35)}
 .map-stage svg.plan{display:block;width:100%;height:auto}
 /* floating return: fixed so it is always on screen while zoomed,
    never scrolled off the map or hidden under the bottom nav */
@@ -859,25 +908,25 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .unit-pin.label-right .pin-label{transform:translateX(-86%)}
 .unit-pin.label-left .pin-label{transform:translateX(-14%)}
 .pin-label[hidden]{display:none}
-/* the selected unit's real layout, large and clear in a bubble above
-   the pin: the image fills the bubble edge-to-edge at its natural
-   aspect ratio (object-fit:contain, no max-height cap) with only a
-   slim code strip below, so the FULL layout always shows uncropped.
-   JS sizes the bubble from the image's true aspect ratio (narrowing
-   it for very tall layouts), shifts it sideways inside the map,
-   flips it below the pin tip when that fits, or shifts the zoom
-   origin so the pin sits lower and the whole bubble fits above it —
-   the image is never clipped by the map frame. Tapping the image
-   (magnifier badge) opens the fullscreen viewer with the
+/* the selected unit's real layout, large and clear in a unit card
+   BELOW the pin (Ahmed, 2026-12-12): the image fills the card
+   edge-to-edge at its natural aspect ratio (object-fit:contain, no
+   max-height cap) with only a slim code strip below, so the FULL
+   layout always shows uncropped. JS sizes the card from the image's
+   true aspect ratio, shifts it sideways inside the map, and shifts
+   the zoom origin so the pin sits higher when that is what it takes
+   for the whole card to fit fully visible below the pin tip inside
+   the map frame — the pin tip itself stays visible above the card.
+   Tapping the image (magnifier badge) opens the fullscreen viewer with the
    original-resolution layout for explaining to the client; tapping
    the code strip opens the unit card (Create Proposal / WhatsApp).
    A unit with no layout image in the system gets no bubble. */
-.pin-bubble{position:absolute;bottom:calc(100% + 7px);left:50%;
-  transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(var(--bubble-zoom,1));
-  transform-origin:50% 100%;transition:transform .25s cubic-bezier(.22,.61,.36,1);
+.pin-bubble{position:absolute;top:calc(100% + 7px);left:50%;
+  transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(var(--bubble-zoom,.75));
+  transform-origin:50% 0;
   width:min(260px,54vw);padding:0;pointer-events:auto;text-align:center;
   background:#fff;border:1px solid rgba(16,42,67,.18);border-radius:12px;overflow:hidden;
-  box-shadow:0 12px 30px rgba(16,42,67,.45);animation:pin-bubble-in .35s cubic-bezier(.22,.61,.36,1) both}
+  box-shadow:0 12px 30px rgba(16,42,67,.45)}
 .pin-bubble[hidden]{display:none}
 .pin-bubble-img-btn{display:block;width:100%;padding:0;min-height:0;position:relative;cursor:zoom-in;line-height:0;touch-action:pan-y}
 .pin-bubble img{display:block;width:100%;height:auto;object-fit:contain;background:#fff}
@@ -909,17 +958,19 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .pin-bubble-controls button:hover:not(:disabled){filter:brightness(1.25)}
 .pin-bubble-controls button:disabled{opacity:.38;cursor:default}
 .pin-bubble-controls .pin-zoom-btn{font-size:22px;line-height:1}
-/* counter-scale against the image zoom so −, + and Close keep
-   their normal size and corner places while the image grows */
-.pin-bubble-controls button{transform:scale(calc(1/var(--bubble-zoom,1)))}
+/* counter-scale against the image zoom above 100% so −, + and
+   Close keep their normal size and corner places while the image
+   grows; at the 75% opening size they shrink with the bubble, so
+   all three still fit side by side without covering each other */
+.pin-bubble-controls button{transform:scale(calc(1/max(1,var(--bubble-zoom,.75))))}
 .pin-bubble-controls #pinZoomOut{left:7px;transform-origin:0 100%}
 .pin-bubble-controls #pinZoomIn{right:7px;transform-origin:100% 100%}
-.pin-bubble-controls .pin-zoom-level{position:absolute;top:7px;left:50%;transform:translateX(-50%) scale(calc(1/var(--bubble-zoom,1)));transform-origin:50% 0;background:rgba(16,42,67,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
-.pin-bubble-controls .pin-bubble-close{left:50%;transform:translateX(-50%) scale(calc(1/var(--bubble-zoom,1)));transform-origin:50% 100%;width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+.pin-bubble-controls .pin-zoom-level{position:absolute;top:7px;left:50%;transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));transform-origin:50% 0;background:rgba(16,42,67,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
+.pin-bubble-controls .pin-bubble-close{left:50%;transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));transform-origin:50% 100%;width:auto;padding:0 14px;border-radius:999px;font-size:13px}
 .unit-pin.bubble-below .pin-bubble{bottom:auto;top:calc(100% + 7px);transform-origin:50% 0}
-.pin-bubble:hover{filter:brightness(1.04)}
-.pin-bubble:active{transform:translateX(calc(-50% + var(--bubble-x,0px))) scale(calc(var(--bubble-zoom,1)*.97))}
-@keyframes pin-bubble-in{from{opacity:0}to{opacity:1}}
+/* no hover/press movement on the bubble either — nothing over the
+   master plan changes filter/transform on hover or press
+   (Ahmed, 2026-12-12: shake) */
 @media (prefers-reduced-motion:reduce){.pin-bubble{animation:none}.pin-ring{animation:none}}
 .selected-unit{border-radius:14px;transition:box-shadow .3s ease,background .3s ease}
 .selected-unit.flash{background:rgba(22,50,79,.07);box-shadow:0 0 0 2px rgba(22,50,79,.45)}
@@ -928,7 +979,7 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 @keyframes pin-pulse{0%{transform:translate(-50%,50%) scale(.4);opacity:.95}70%{opacity:.25}100%{transform:translate(-50%,50%) scale(1.25);opacity:0}}
 .plan-image-btn{display:block;width:100%;padding:0;min-height:0;cursor:zoom-in;line-height:0}
 .map-stage.zoomed .plan-image-btn{cursor:zoom-out}
-.plan-image-btn img{display:block;width:100%;height:auto}
+.plan-image-btn img{display:block;width:100%;height:auto;backface-visibility:hidden}
 .map-soon{position:absolute;inset:0;display:none;place-items:center;background:var(--panel-3);z-index:8}
 .map-soon span{background:var(--navy-2);color:#fff;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:12px 22px;border-radius:999px}
 .map-stage.coming{min-height:320px}
@@ -949,7 +1000,7 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
    the plan image (Ahmed, 2026-12-12) — not below the map */
 .building-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:#fbfcfc}
 .building-tabs:empty{display:none}
-.building-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;min-height:38px;border-radius:999px;border:1.5px solid rgba(30,138,95,.55);background:#fff;font-weight:800;font-size:13px;color:var(--navy-2);transition:opacity .2s,filter .2s,box-shadow .2s}
+.building-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;min-height:38px;border-radius:999px;border:1.5px solid rgba(30,138,95,.55);background:#fff;font-weight:800;font-size:13px;color:var(--navy-2);transition:opacity .2s,box-shadow .2s}
 .building-chip .b-count{display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:12px}
 .building-chip.selected{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(16,42,67,.16)}
 .building-chip.match{border-color:#d9a62e;box-shadow:0 0 0 4px rgba(242,212,146,.7)}
@@ -981,6 +1032,32 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
   .building-tabs.cols-6 .building-chip{gap:1px;padding:4px 1px;font-size:10.5px}
   .building-tabs.cols-6 .building-chip .b-count{min-width:16px;height:16px;font-size:9.5px}
 }
+
+/* Live Map tools (Ahmed, 2026-12-12): hide/show unit card —
+   Inventory only, both projects. It lives in the filter bar
+   above the plan as a compact "Unit card" group, so the master
+   plan card keeps its full space. Unit-code search removed by
+   Ahmed, 2026-12-12. Play tour and Clubhouse/Pool markers
+   cancelled by Ahmed. */
+#view-inventory .filter-bar{position:relative;z-index:20}
+.find-unit-group{flex:0 1 auto;min-width:0}
+.find-unit-group .filter-label{display:block}
+.map-tools{display:flex;gap:8px;align-items:stretch}
+.map-tool-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(22,50,79,.35);background:#fff;color:var(--navy-2);font-weight:800;font-size:13.5px;white-space:nowrap;transition:background .18s,color .18s,border-color .18s}
+.map-tool-btn svg{width:15px;height:15px;flex:0 0 auto}
+.map-tool-btn:hover:not(:disabled){border-color:var(--navy-2)}
+.map-tool-btn:disabled{opacity:.42;cursor:default}
+.unit-suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid rgba(16,42,67,.16);border-radius:14px;box-shadow:0 16px 36px rgba(16,42,67,.28);overflow:hidden}
+.unit-suggest[hidden]{display:none}
+.unit-suggest button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:9px 14px;text-align:left;font-weight:800;color:var(--navy-2);font-size:14px}
+.unit-suggest button:hover,.unit-suggest button:focus-visible{background:rgba(22,50,79,.07)}
+.unit-suggest button small{color:var(--muted);font-weight:700;font-size:12px;margin-left:auto;white-space:nowrap}
+.unit-suggest .no-hit{padding:12px 14px;color:var(--muted);font-weight:700;font-size:13.5px}
+@media (max-width:560px){
+  .map-tools{gap:7px}
+  .map-tool-btn{padding:8px 12px;font-size:13px}
+}
+
 /* tap-to-zoom lightbox for the numbered plan images */
 .zoom-overlay{position:fixed;inset:0;z-index:60;background:#0a1a2a;display:none;flex-direction:column}
 .zoom-overlay.open{display:flex}
@@ -1021,7 +1098,7 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 }
 .unit-point{position:absolute;z-index:6;width:38px;height:38px;margin:-19px 0 0 -19px;padding:0;display:grid;place-items:center;border-radius:50%;min-height:38px}
 .unit-point .dot{width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 9px rgba(16,42,67,.35);transition:transform .15s;display:block}
-.unit-point:hover .dot,.unit-point:focus-visible .dot{transform:scale(1.35)}
+.unit-point:hover .dot,.unit-point:focus-visible .dot{box-shadow:0 0 0 4px rgba(16,42,67,.22),0 3px 9px rgba(16,42,67,.35)}
 .unit-point.available .dot{background:var(--green)}
 .unit-point.reserved .dot{background:var(--amber)}
 .unit-point.sold .dot{background:var(--gray)}
@@ -1051,10 +1128,16 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .unit-actions .btn{padding:13px 18px}
 .unit-actions .btn.wa{width:54px;flex:0 0 54px;padding:11px 0}
 .unit-actions .btn.wa svg{flex:0 0 24px}
-.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.status-stat{border-radius:16px;padding:14px 12px}
-.status-stat small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
-.status-stat small i{width:8px;height:8px;border-radius:50%}
+/* Ahmed, 2026-12-12: the Status Summary boxes were spilling out
+   of their card (Sold box outside the rectangle) on narrower
+   laptop widths, both projects — the three columns now shrink
+   inside the card (minmax(0,1fr) + min-width:0) instead of being
+   forced wider than it by the Available/Reserved labels. */
+.map-side>.card{min-width:0}
+.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.status-stat{border-radius:16px;padding:14px 10px;min-width:0;overflow:hidden}
+.status-stat small{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;overflow-wrap:anywhere}
+.status-stat small i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
 .status-stat b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:28px;margin-top:5px;color:var(--navy-2)}
 .status-stat.available{background:var(--green-soft)}.status-stat.available small{color:#116b3f}.status-stat.available i{background:var(--green)}
 .status-stat.reserved{background:var(--amber-soft)}.status-stat.reserved small{color:#8a5a10}.status-stat.reserved i{background:var(--amber)}
@@ -1092,29 +1175,27 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
    other badges hide while zoomed so they never cover the building
    or its unit numbers. */
 /* 44px finger target, 29px visible badge painted by the gradient */
-.building-point{--badge:var(--green);position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at center,var(--badge) 0 12.5px,#fff 13px 15px,transparent 15.5px);border:0;filter:drop-shadow(0 4px 6px rgba(16,42,67,.4));font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s,filter .25s,transform .18s}
+/* Ahmed, 2026-12-12: the master plan shook badly on hover — the
+   badges no longer scale or transition their filter on hover
+   (both forced the whole plan to repaint under the pointer);
+   hover/focus only adds a steady ring, nothing moves. */
+.building-point{--badge:var(--green);position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:radial-gradient(circle at center,var(--badge) 0 12.5px,#fff 13px 15px,transparent 15.5px);border:0;font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s}
 .building-point.reserved{--badge:var(--amber)}
 .building-point.sold{--badge:var(--gray)}
-.building-point:hover,.building-point:focus-visible{transform:translate(-50%,-50%) scale(1.18)}
-.building-point.selected{--badge:var(--navy-2);filter:drop-shadow(0 0 4px rgba(16,42,67,.55)) drop-shadow(0 5px 7px rgba(16,42,67,.45))}
+.building-point:hover,.building-point:focus-visible{outline:2px solid rgba(255,255,255,.95);outline-offset:-6px}
+.building-point.selected{--badge:var(--navy-2);outline:2px solid rgba(255,255,255,.95);outline-offset:-6px}
 /* open state: counter-scale against the plan zoom (like the unit
    pin) so the badge keeps its normal size in its place on the
    building instead of swelling with the zoomed plan */
 .building-point.expanded{transform:translate(-50%,-50%) scale(calc(1/var(--map-scale,1)))}
-.building-point.expanded:hover,.building-point.expanded:focus-visible{transform:translate(-50%,-50%) scale(calc(1.18/var(--map-scale,1)))}
-/* the badge counter-scale animates with the plan zoom itself, so
-   the badge rides in place at a steady size going in and coming back */
-.map-stage.zoomed .building-point.expanded,
-.map-stage.returning .building-point.selected{transition:opacity .25s,filter .25s,transform .65s cubic-bezier(.22,.61,.36,1)}
-.building-point.match{--badge:#b9821c;filter:drop-shadow(0 0 7px rgba(217,166,46,.9)) drop-shadow(0 5px 7px rgba(16,42,67,.35))}
-.building-point.dim{opacity:.35;filter:grayscale(.85)}
+/* badge counter-scale is instant with the plan zoom (no animated
+   movement anywhere on the plan — Ahmed, 2026-12-12: shake) */
+.building-point.match{--badge:#b9821c;outline:3px solid rgba(217,166,46,.9);outline-offset:-7px}
+.building-point.dim{opacity:.35}
 .building-panel{scroll-margin-top:14px;scroll-margin-bottom:180px}
 .map-card{scroll-margin-top:14px}
-/* zoomed: only the open building's plain badge stays;
-   returning: that same badge stays visible all the way back to
-   its place while the rest wait for the full plan */
-.map-stage.zoomed .building-point:not(.expanded),
-.map-stage.returning .building-point:not(.selected){opacity:0;pointer-events:none}
+/* zoomed: only the open building's plain badge stays */
+.map-stage.zoomed .building-point:not(.expanded){opacity:0;pointer-events:none}
 /* light red outline tight on the zoomed building's own footprint:
    a true rectangle in plan % coordinates, rotated to the building's
    long axis (right angles, no diamond point, no skew) */
@@ -1181,8 +1262,11 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
    2026-12-12) — the side panel narrows a step instead of dropping
    underneath; stacking is mobile-only (<=860px below) */
 @media (min-width:861px) and (max-width:1100px){
-  .map-layout{grid-template-columns:minmax(0,1fr) 304px}
-  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 332px}
+  /* +40px side panel (304px -> 344px): master plan width unchanged
+     after the left menu narrowed; with the menu hidden the
+     right-hand list keeps this same old 344px size */
+  .map-layout{grid-template-columns:minmax(0,1fr) 344px}
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 344px}
   .building-panel{padding:16px}
   .status-stat{padding:12px 9px}
   .status-stat b{font-size:24px}
@@ -2233,7 +2317,10 @@ body.identity-capital .brand-slogan{color:var(--champagne)}
 @media (max-width:900px){
   #view-proposals .grid{grid-template-columns:1fr}
 }
-body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1180px}
+/* +40px = exactly the width the narrower left menu freed, so the
+   master plan column keeps its previous width on wide screens too
+   (the extra goes to the map side panel, see .map-layout) */
+body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1220px}
 /* unit-code suggestions open above the Best Unit section */
 #view-proposals .proposal-create-card{position:relative;z-index:5}
 #view-proposals .best-unit-section{position:relative;z-index:1}
@@ -2272,23 +2359,38 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .pr-a
    but deliberately NOT as clear as the Proposal glass (.07/.03,
    blur 4): a step heavier and more frosted than Proposal, so the
    dense inventory text, filters and unit rows stay readable. */
+/* Ahmed, 2026-12-12 (shake still there, both projects): NO
+   backdrop blur anywhere in Inventory — blurred glass over the
+   moving identity video kept repainting around/under the master
+   plan on hover. Steadier, more opaque white instead; size,
+   layout, plan image and text unchanged. */
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .card,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-card,
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-bar{
-  background:linear-gradient(165deg,rgba(255,255,255,.66),rgba(247,250,252,.58));
+  background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(247,250,252,.84));
   border-color:rgba(255,255,255,.45);
-  -webkit-backdrop-filter:blur(11px) saturate(1.12);backdrop-filter:blur(11px) saturate(1.12);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:0 16px 40px rgba(4,16,30,.24)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-card{
+  background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.90));
+  border-color:rgba(255,255,255,.45);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
   box-shadow:0 16px 40px rgba(4,16,30,.24)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .project-switch{
-  background:rgba(255,255,255,.58);
-  -webkit-backdrop-filter:blur(11px) saturate(1.12);backdrop-filter:blur(11px) saturate(1.12)}
+  background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+/* while the pointer is over the master plan, every moving layer
+   behind it freezes (identity video paused in JS, stars / leaves
+   / watermark animations held) so nothing repaints under the plan */
+body.map-hovering .identity-bg *,
+body.map-hovering .id-stars *,
+body.map-hovering .id-old-stars *{animation-play-state:paused !important}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs,
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .legend{
   background:rgba(255,255,255,.42)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row,
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .type-tabs,
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .select-wrap select,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tab{
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tab:not(.active){
   background:rgba(255,255,255,.46)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .unit-row.selected{
   background:rgba(255,255,255,.66)}
@@ -2333,7 +2435,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
   #view-inventory .filter-bar{gap:9px 10px;padding:11px 12px}
   #view-inventory .filter-bar .filter-group{flex:1 1 130px}
   #view-inventory .filter-bar .filter-group.type-group,
-  #view-inventory .filter-bar .filter-group.floor-group{flex-basis:100%}
+  #view-inventory .filter-bar .filter-group.floor-group,
+  #view-inventory .filter-bar .filter-group.find-unit-group{flex-basis:100%;max-width:none}
   #view-inventory .filter-bar .filter-group .select-wrap{min-width:0}
   #view-inventory .filter-bar .type-tab{padding:6px 4px;min-height:34px;font-size:12px}
   #view-inventory .filter-bar .type-tabs.rest-3 .type-tab:not(:first-child){gap:4px;font-size:11.5px}
@@ -2376,6 +2479,148 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 @media (prefers-reduced-motion:reduce){
   .best-thumb-btn,.best-thumb-zoom{transition:none}
   .best-thumb-btn:hover,.best-thumb-btn:focus-visible{transform:none}}
+
+/* One-row filter lists (Ahmed, 2026-12-12): the last list at the
+   bottom (NAJM Floor) sits in the SAME row as the list above it
+   (Bedrooms / Price / Delivery / Find a unit), like Monark's
+   panel which has no extra floor row — tabs shortened (Lower /
+   Ground / Typical / Star, count beside the word, full name in
+   the aria-label). Unit Type "All" joins its types in one row
+   too (NAJM 4 tabs, Monark 5), so the whole panel is two rows. */
+#view-inventory .filter-bar .type-tabs.rest-3,
+#view-inventory .filter-bar .type-tabs.rest-4{
+  grid-template-columns:repeat(var(--type-cols,4),minmax(0,1fr))}
+#view-inventory .filter-bar .type-tab:first-child{
+  grid-column:auto;min-height:36px}
+#view-inventory .filter-bar{gap:10px}
+#view-inventory .filter-bar .filter-group.floor-group{flex:0 1 264px;min-width:0}
+#view-inventory .filter-bar .floor-tab{
+  gap:1px;min-height:48px;padding:5px 3px;
+  font-size:11.5px;white-space:nowrap}
+#view-inventory .filter-bar .floor-tab .tab-count{margin-top:0}
+#view-inventory .filter-bar .select-group{flex:0 1 112px;min-width:0}
+#view-inventory .filter-bar .select-group .select-wrap{min-width:0}
+#view-inventory .filter-bar .find-unit-group{
+  flex:1 1 260px;max-width:300px;min-width:min(250px,100%)}
+#view-inventory .filter-bar .unit-search input{min-height:40px;font-size:12.5px;padding-left:34px}
+#view-inventory .filter-bar .map-tool-btn{
+  min-height:40px;padding:8px 11px;font-size:12.5px}
+#view-inventory .filter-bar .filter-result{
+  flex:1 1 160px;align-self:center;margin:0;text-align:right;font-size:11.5px}
+#view-inventory .filter-bar .filter-clear{align-self:center}
+@media (max-width:1179px){
+  #view-inventory .filter-bar .select-group{flex:1 1 128px}
+  #view-inventory .filter-bar .filter-group.floor-group{flex:1 1 290px}
+  #view-inventory .filter-bar .filter-result{text-align:left}
+}
+@media (max-width:560px){
+  #view-inventory .filter-bar .filter-group.type-group,
+  #view-inventory .filter-bar .filter-group.floor-group,
+  #view-inventory .filter-bar .filter-group.find-unit-group{
+    flex-basis:100%;max-width:none}
+  #view-inventory .filter-bar .select-group{flex:1 1 30%}
+  #view-inventory .filter-bar .type-tab{
+    gap:3px;padding:6px 2px;min-height:34px;font-size:11px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab{
+    font-size:10px}
+  #view-inventory .filter-bar .floor-tab{font-size:11.5px;min-height:46px}
+  #view-inventory .filter-bar .filter-result{flex-basis:100%}
+}
+
+/* Master-plan shake, final fix (Ahmed, 2026-12-12: still shaking
+   exactly the same, both projects): in Inventory NOTHING moves
+   or repaints around/under the plan. The identity background is
+   the project's still poster + shade (the clip itself plays in
+   Proposals, where there is no plan), stars/leaves/watermark
+   animations are off, every Inventory surface is opaque with no
+   backdrop blur, hovering the plan or its badges changes
+   nothing at all, and the plan viewport only transitions while
+   a zoom is actually running. */
+body.inventory-active .identity-bg *,
+body.inventory-active .daylight *{
+  animation:none !important;transition:none !important}
+body.inventory-active .id-video video{display:none}
+body.inventory-active .sidebar,
+body.inventory-active .preview-pill,
+body.inventory-active .notif-btn,
+body.inventory-active .project-switch,
+body.inventory-active .bottom-nav{
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .card,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .filter-bar,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .map-card{
+  background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .building-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .legend{background:#fbfcfc}
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .unit-row,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .type-tabs,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .select-wrap select,
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .floor-tab:not(.active){background:#f4f7f9}
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .building-chip{background:#fff}
+.map-backdrop{visibility:hidden;transition:none}
+.map-stage.focused-sub .map-backdrop{visibility:visible}
+.map-stage .map-viewport{transition:none}
+.building-point:hover{outline:none}
+.building-point.selected:hover,
+.building-point.match:hover{outline:2px solid rgba(255,255,255,.95);outline-offset:-6px}
+.unit-point:hover .dot{box-shadow:0 3px 9px rgba(16,42,67,.35)}
+.pin-ring{animation:none;opacity:.5;transform:translate(-50%,50%) scale(.9)}
+.plan-image-btn img{-webkit-user-drag:none;user-select:none}
+
+/* NAJM floor buttons in the Unit Type row (Ahmed, 2026-12-12:
+   the yellow-circled floor buttons move into the red-circled
+   type row): the Floor group sits beside Unit Type in the same
+   row, same pill container and tab size. Monark has no floor
+   group, so its Unit Type row stays full width exactly as
+   before. Unit search removed: the Unit card group is just the
+   Hide card button now. */
+#view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group{flex:1 1 640px}
+#view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex:1 1 480px;min-width:0}
+#view-inventory .filter-bar .floor-tabs{padding:4px;border:1px solid var(--line-soft);border-radius:13px;background:var(--panel-3)}
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filter-bar .floor-tabs{background:#f4f7f9}
+#view-inventory .filter-bar .floor-tab{flex-direction:row;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 6px;border:0;border-radius:9px;font-size:12.5px;white-space:nowrap}
+#view-inventory .filter-bar .floor-tab .tab-count{margin-top:0}
+#view-inventory .filter-bar .find-unit-group{flex:0 1 auto;max-width:none;min-width:0}
+@media (max-width:1179px){
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group{flex-basis:460px}
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex-basis:360px}
+}
+@media (max-width:560px){
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group,
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex-basis:100%}
+  #view-inventory .filter-bar .floor-tab{min-height:42px;font-size:11.5px;padding:6px 3px}
+  #view-inventory .filter-bar .find-unit-group{flex-basis:auto}
+}
+/* Ahmed, 2026-12-13 (clarified): menu hidden -> the MASTER PLAN
+   alone takes the freed menu space, and the right-hand list
+   keeps its OLD size. Exact geometry: the sidebar is 198px, so
+   main grows by exactly 198px (920px -> 1118px, identity
+   1220px -> 1418px) with the SAME 30px side padding and auto
+   margins as the open menu. That shifts the content left by
+   exactly the menu width and leaves the right edge — and with
+   it the right-hand list, still 388px (344px at 861-1100px) —
+   in exactly its old place and size; every freed pixel goes to
+   the master plan column and nothing else moves or grows. */
+@media (min-width:861px){
+  body.sidebar-collapsed main{
+    max-width:1118px;width:100%;margin:0 auto;padding-left:30px;padding-right:30px}
+  body.sidebar-collapsed:is(.identity-najm,.identity-monark,.identity-capital) main{
+    max-width:1418px}
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 388px;width:100%}
+}
+@media (min-width:861px) and (max-width:1100px){
+  body.sidebar-collapsed .map-layout{grid-template-columns:minmax(0,1fr) 344px}
+}
 </style>
 
 <style>
@@ -2420,6 +2665,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 </div>
 <div class="shell">
   <aside class="sidebar">
+    <!-- sidebar hide/show (desktop/laptop only; hidden on phones,
+         which use the bottom navigation): icon-only panel toggle at
+         the start/top of the sidebar, INSIDE its frame — rounded-
+         rectangle outline, small filled vertical bar at left. It
+         stays in this same spot inside the collapsed rail when the
+         menu is hidden, to show it again. -->
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" aria-label="Hide menu" title="Hide menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+    </button>
     <div class="brand">
       <div class="brand-lockup">
         <div class="brand-company"><div class="brand-sub">Royal Developments</div><div class="brand-slogan">Building experiences... Inspiring futures</div></div>
@@ -2475,13 +2729,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
         Notifications <span class="notif-count" id="notifCount">0</span>
       </button>
     </div>
-
-    <!-- sidebar hide/show (desktop/laptop only; hidden on phones,
-         which use the bottom navigation): small glass pill above the R -->
-    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" aria-label="Hide menu" title="Hide menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
-      <span class="sidebar-toggle-label" id="sidebarToggleLabel">Hide menu</span>
-    </button>
 
     <!-- ============ OVERVIEW (profile + work summary, merged) ============ -->
     <section class="view active" id="view-overview" aria-label="Overview">
@@ -2752,7 +2999,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
           <p class="filter-label">Unit Type</p>
           <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Unit type"></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group floor-group" id="floorGroup" hidden>
+          <p class="filter-label">Floor</p>
+          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+        </div>
+        <div class="filter-group select-group">
           <p class="filter-label">Bedrooms</p>
           <div class="select-wrap"><select id="bedroomFilter" aria-label="Bedrooms">
             <option value="all">All (94)</option>
@@ -2763,7 +3014,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <option value="star">Star House (0)</option>
           </select></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group select-group">
           <p class="filter-label">Price Range</p>
           <div class="select-wrap"><select id="priceFilter" aria-label="Price range">
             <option value="all">All prices</option>
@@ -2773,17 +3024,22 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <option value="over12">Over EGP 12M</option>
           </select></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group select-group">
           <p class="filter-label">Delivery</p>
           <div class="select-wrap"><select id="deliveryFilter" aria-label="Delivery">
-            <option value="all">All delivery dates</option>
+            <option value="all">All dates</option>
             <option value="2 Years">2 Years</option>
             <option value="4 Years">4 Years</option>
           </select></div>
         </div>
-        <div class="filter-group floor-group" id="floorGroup" hidden>
-          <p class="filter-label">Floor</p>
-          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+        <div class="filter-group find-unit-group" id="mapTools">
+          <p class="filter-label">Unit card</p>
+          <div class="map-tools">
+            <button class="map-tool-btn" id="toggleCardBtn" type="button" disabled aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="toggleCardLabel">Hide card</span>
+            </button>
+          </div>
         </div>
         <p class="filter-result" id="filterResult" aria-live="polite"></p>
         <button class="filter-clear" id="clearFilters" type="button" hidden>Clear filters</button>
@@ -2797,9 +3053,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
           </div>
           <div class="building-tabs cols-6" id="buildingTabs" aria-label="Buildings"></div>
           <div class="map-stage" id="mapStage">
+            <div class="map-backdrop" id="mapBackdrop" aria-hidden="true"></div>
             <div class="map-viewport" id="mapViewport">
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
-                <img id="planImage" src="assets/monark-masterplan-numbered.jpg" alt="Monark numbered master plan showing every building and unit number">
+                <img id="planImage" draggable="false" src="assets/monark-masterplan-numbered.jpg" alt="Monark numbered master plan showing every building and unit number">
               </button>
               <svg class="building-rect" id="buildingRect" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" hidden><polygon id="buildingRectPoly" points=""/></svg>
               <div id="points"></div>
@@ -2812,7 +3069,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
                     </button>
                     <div class="pin-bubble-controls" role="group" aria-label="Unit image zoom controls">
                       <button class="pin-zoom-btn" id="pinZoomOut" type="button" aria-label="Zoom out the unit image">&minus;</button>
-                      <span class="pin-zoom-level" id="pinZoomLevel" aria-live="polite">100%</span>
+                      <span class="pin-zoom-level" id="pinZoomLevel" aria-live="polite">75%</span>
                       <button class="pin-zoom-btn" id="pinZoomIn" type="button" aria-label="Zoom in the unit image">+</button>
                       <button class="pin-bubble-close" id="pinBubbleClose" type="button" aria-label="Close the unit image and return to the map">Close</button>
                     </div>
@@ -2834,7 +3091,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
         <div class="col map-side">
           <section class="card building-panel" id="buildingPanel" aria-label="Building units">
-            <div class="card-head"><h2 id="buildingTitle">Building D D03</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
+            <div class="card-head"><h2 id="buildingTitle">Building D D02</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
             <p class="building-sub" id="buildingSub"></p>
             <div class="unit-list" id="unitList"></div>
             <div class="selected-unit" id="selectedUnit">
@@ -3267,7 +3524,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v11: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v12: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3400,6 +3657,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
     var entered=context!==identityContext;
     identityContext=context;
+    /* Inventory is fully still around the master plan (shake
+       fix): poster + shade only, the clip plays in Proposals */
+    var inInventory=context.indexOf('inventory:')===0;
+    document.body.classList.toggle('inventory-active',inInventory);
     document.body.classList.toggle('identity-najm',project==='NAJM');
     document.body.classList.toggle('identity-monark',project==='Monark');
     document.body.classList.toggle('identity-capital',project==='Capital Prime');
@@ -3407,9 +3668,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        another project its poster+glass show and the selected
        clip is merely held paused, resuming in place on leave */
     var previewing=!!project&&project!==selected;
-    syncIdentityVideo('najmBgVideo',selected==='NAJM'&&!previewing,entered,selected==='NAJM'&&previewing);
-    syncIdentityVideo('monarkBgVideo',selected==='Monark'&&!previewing,entered,selected==='Monark'&&previewing);
-    syncIdentityVideo('capitalBgVideo',selected==='Capital Prime'&&!previewing,entered,selected==='Capital Prime'&&previewing);
+    syncIdentityVideo('najmBgVideo',selected==='NAJM'&&!previewing&&!inInventory,entered,selected==='NAJM'&&previewing);
+    syncIdentityVideo('monarkBgVideo',selected==='Monark'&&!previewing&&!inInventory,entered,selected==='Monark'&&previewing);
+    syncIdentityVideo('capitalBgVideo',selected==='Capital Prime'&&!previewing&&!inInventory,entered,selected==='Capital Prime'&&previewing);
   }
   /* coming back to the tab resumes the clip instead of leaving it
      frozen mid-motion (same context, so no restart) */
@@ -3425,7 +3686,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     ['overview','proposals','inventory','market','orientation','meeting','society-ads'].forEach(function(v){
       $('view-'+v).classList.toggle('active', v===id);
     });
-  
   document.querySelectorAll('[data-nav]').forEach(function(b){
       b.classList.toggle('active', b.getAttribute('data-nav')===id);
     });
@@ -3453,18 +3713,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     });
   });
 
-  /* ---- one-tap sidebar collapse, DESKTOP/LAPTOP ONLY: the glassy
-     pill above the R hides the left sidebar so the content/map
-     take the full width; the same pill ("Show menu") brings it
-     back. Phones have no sidebar and no pill — bottom navigation
-     only — so the collapse state is never set or toggled there. ---- */
+  /* ---- one-tap sidebar collapse, DESKTOP/LAPTOP ONLY: the
+     icon-only panel toggle at the top inside the sidebar frame
+     hides the menu (the frame collapses to a narrow rail keeping
+     the toggle at the same spot) so the content/map take the
+     freed width; the same toggle (aria-label/title "Show menu")
+     brings it back. Phones have no sidebar and no toggle —
+     bottom navigation only — so the collapse state is never set
+     or toggled there. ---- */
   function syncSidebarToggle(){
     var collapsed=document.body.classList.contains('sidebar-collapsed');
     var btn=$('sidebarToggle');
     btn.setAttribute('aria-expanded', collapsed?'false':'true');
     btn.setAttribute('aria-label', collapsed?'Show menu':'Hide menu');
     btn.title=collapsed?'Show menu':'Hide menu';
-    $('sidebarToggleLabel').textContent=collapsed?'Show menu':'Hide menu';
   }
   syncSidebarToggle();
   $('sidebarToggle').addEventListener('click', function(){
@@ -3545,7 +3807,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v11: central notifications come from assets/radar-data.js;
+  /* live-v12: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5332,8 +5594,10 @@ window.OfficialProposalPdf = OfficialPdf;
   /* mapFocus: 'overview' = whole plan + small count badges;
      'building' = zoomed to the building; 'unit' = zoomed tighter
      with the pin on the selected unit's exact number */
+  /* Monark opens on D02 — the card under the pin is on D02 in
+     Monark only (Ahmed, 2026-12-12) */
   var state={project:'monark',type:'All',bedroom:'all',price:'all',delivery:'all',
-    floor:'lower',buildingId:'D03',unitCode:null,mapFocus:'overview'};
+    floor:'lower',buildingId:'D02',unitCode:null,mapFocus:'overview'};
   function currentFloor(){
     for(var i=0;i<NAJM_FLOORS.length;i++)
       if(NAJM_FLOORS[i].id===state.floor)return NAJM_FLOORS[i];
@@ -5368,6 +5632,64 @@ window.OfficialProposalPdf = OfficialPdf;
     for(var i=0;i<b.units.length;i++)if(b.units[i].code===state.unitCode)return b.units[i];
     return null;
   }
+  /* Selection scroll (Ahmed, 2026-12-12): on a phone, choosing a
+     unit (unit-list tap or building select) centres the plan
+     STAGE itself in the space above the fixed bottom nav, so the
+     whole plan — pin tip and the unit card below the pin — sits
+     fully visible instead of half of it sliding under the nav.
+     Reduced motion gets an instant jump (the page-wide CSS
+     smooth-scroll is suspended for that one move). Wider screens
+     keep the previous behaviour: the map card's top into view up
+     to 1020px, no page scroll at all on desktop. */
+  var planScrollTimer=null,planScrollFrame=null;
+  function scrollPlanStageIntoView(){
+    if(!window.matchMedia('(max-width:1020px)').matches)return;
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!window.matchMedia('(max-width:860px)').matches){
+      var card=document.querySelector('.map-card');
+      if(!card)return;
+      if(reduced){
+        document.documentElement.style.scrollBehavior='auto';
+        card.scrollIntoView({behavior:'auto',block:'start'});
+        document.documentElement.style.scrollBehavior='';
+      }else{
+        card.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+      return;
+    }
+    clearTimeout(planScrollTimer);
+    if(planScrollFrame&&window.cancelAnimationFrame)
+      cancelAnimationFrame(planScrollFrame);
+    var run=function(){
+      planScrollTimer=null;planScrollFrame=null;
+      var stage=$('mapStage'); if(!stage)return;
+      var rect=stage.getBoundingClientRect();
+      var nav=document.querySelector('.bottom-nav');
+      var navRect=nav?nav.getBoundingClientRect():null;
+      var availBottom=window.innerHeight;
+      if(navRect&&navRect.height>0&&navRect.top>0)
+        availBottom=Math.min(availBottom,navRect.top);
+      var gap=10,desiredTop;
+      if(rect.height<=availBottom-gap*2)
+        desiredTop=(availBottom-rect.height)/2;
+      else
+        /* stage taller than the space above the nav (short /
+           landscape phone): bottom-align it above the nav so the
+           pin and the card below it stay visible */
+        desiredTop=availBottom-rect.height-gap;
+      var target=Math.max(0,window.pageYOffset+rect.top-desiredTop);
+      if(reduced){
+        document.documentElement.style.scrollBehavior='auto';
+        window.scrollTo(0,target);
+        document.documentElement.style.scrollBehavior='';
+      }else{
+        window.scrollTo({top:target,behavior:'smooth'});
+      }
+    };
+    if(window.requestAnimationFrame)
+      planScrollFrame=requestAnimationFrame(run);
+    else run();
+  }
   /* Bedroom option counts are the project's real totals; a category
      with no units in the project shows 0 (e.g. Monark Star House). */
   var BEDROOM_LABELS={'all':'All','1':'1 Bedroom','2':'2 Bedroom',
@@ -5388,9 +5710,12 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function renderTypeTabs(){
     var wrap=$('typeTabs'); wrap.innerHTML='';
-    /* "All" on its own row, the remaining types in one row under it */
+    /* "All" in the same single row as its types (Ahmed,
+       2026-12-12: shorten the tabs, one row like Monark) */
     wrap.className='type-tabs rest-'
       +Math.max(0,PROJECTS[state.project].types.length-1);
+    wrap.style.setProperty('--type-cols',
+      PROJECTS[state.project].types.length);
     var buildings=currentBuildings();
     PROJECTS[state.project].types.forEach(function(t){
       var count=0;
@@ -5443,8 +5768,9 @@ window.OfficialProposalPdf = OfficialPdf;
   function renderFloorTabs(){
     var wrap=$('floorTabs');
     wrap.innerHTML='';
-    /* the whole Floor group (label + buttons) sits in the filter
-       panel and shows only for NAJM */
+    /* the whole Floor group (label + buttons) sits beside Unit
+       Type in the same row (Ahmed, 2026-12-12) and shows only
+       for NAJM */
     var group=$('floorGroup');
     if(group)group.hidden=state.project!=='najm';
     wrap.classList.toggle('show',state.project==='najm');
@@ -5460,7 +5786,12 @@ window.OfficialProposalPdf = OfficialPdf;
       tab.setAttribute('role','tab');
       tab.setAttribute('aria-selected',state.floor===f.id?'true':'false');
       tab.setAttribute('aria-label',f.label+', '+count+' available units');
-      tab.innerHTML='<span>'+f.label+'</span><small>'+f.sub+'</small>'
+      tab.title=f.label+' · '+f.sub;
+      /* shortened tab word so the Floor buttons fit in the Unit
+         Type row beside Apartment / Star House / Loft Garden */
+      var short={lower:'Lower',ground:'Ground',
+        typical:'Typical',star:'Star'}[f.id]||f.label;
+      tab.innerHTML='<span>'+short+'</span>'
         +'<span class="tab-count">'+count+'</span>';
       tab.addEventListener('click',function(){selectFloor(f.id);});
       wrap.appendChild(tab);
@@ -5584,6 +5915,7 @@ window.OfficialProposalPdf = OfficialPdf;
     }
     $('clearFilters').hidden=!active;
   }
+
   function renderPanel(){
     var b=currentBuilding(),active=filterActive(),listEl=$('unitList');
     listEl.innerHTML='';
@@ -5640,16 +5972,12 @@ window.OfficialProposalPdf = OfficialPdf;
         +'<span class="u-price">'+fmt(u.price)+'<small>EGP</small></span>';
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
-        bubbleDismissedCode=null;bubbleZoom=1;
+        bubbleDismissedCode=null;bubbleZoom=BUBBLE_BASE_ZOOM;
         renderPanel();applyMapFocus();
-        /* on a phone the list sits below the plan: bring the pin
-           (and its layout / code strip to Create + WhatsApp) back
-           into view for the unit just chosen */
-        if(window.matchMedia('(max-width:1020px)').matches){
-          document.querySelector('.map-card').scrollIntoView({
-            behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
-              ?'auto':'smooth',block:'start'});
-        }
+        /* on a phone the list sits below the plan: centre the
+           plan stage above the bottom nav so the pin and its
+           card are fully visible for the unit just chosen */
+        scrollPlanStageIntoView();
       });
       listEl.appendChild(row);
     });
@@ -5687,10 +6015,28 @@ window.OfficialProposalPdf = OfficialPdf;
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
   var bubbleCode=null,bubbleView='feature',suppressBubbleClickUntil=0;
-  var bubbleZoom=1,bubbleDismissedCode=null;
+  /* Ahmed, 2026-12-12: the building/layout unit card opens at 75%
+     (was 65%, before that 50%), below the pin and fully visible,
+     so the pin tip and the building on the plan stay clear;
+     + still enlarges from there and − returns to 75%.
+     The card under the pin is on D02 in Monark ONLY (Ahmed,
+     2026-12-12): every other unit — other Monark buildings and
+     all of NAJM — shows the pin + code label only. */
+  var BUBBLE_BASE_ZOOM=.75;
+  function cardEligible(sel){
+    /* Ahmed, 2026-12-13: the card shows in the Team version on
+       BOTH projects — every Monark unit and every NAJM unit */
+    return !!(sel&&(state.project==='monark'||state.project==='najm'));
+  }
+  var bubbleZoom=BUBBLE_BASE_ZOOM,bubbleDismissedCode=null;
   /* bubble placement inside the map frame, for keeping the enlarged
-     image (and its − / + / Close) inside the frame while zooming */
+     image (and its − / + / Close) inside the frame while zooming.
+     The viewport zoom and the pin counter-scale cancel out, so
+     the card's visual size on the stage is its layout size times
+     bubbleZoom; bubbleFrameMaxZoom caps + so the card below the
+     pin always stays fully inside the frame (width and height). */
   var bubbleBaseCentreX=null,bubbleBaseX=0,bubbleStageW=0;
+  var bubbleFrameMaxZoom=2.4;
   function featureImage(sel){
     if(!sel)return null;
     if(state.project==='monark'){
@@ -5722,22 +6068,28 @@ window.OfficialProposalPdf = OfficialPdf;
         alt:'NAJM Type C building',title:'Type C Building'};
     return null;
   }
-  var prevMapScale=1,returningTimer=null;
   function applyMapFocus(){
     var stage=$('mapStage'),viewport=$('mapViewport'),pin=$('unitPin');
     var b=currentBuilding(),sel=selectedUnit(),pos=unitPinPos(sel);
     var shown=b?b.units.filter(matches):[];
     var selShown=!!(sel&&shown.some(function(u){return u.code===sel.code;}));
     var scale=1,x=50,y=50;
+    /* Ahmed, 2026-12-12: selection zoom at 75% of the original
+       (was 65%, before that 50%) in Monark and NAJM so the whole
+       building stays clear in frame: unit Monark 2.1->1.575,
+       NAJM 1.82->1.365; building Monark 1.68->1.26, NAJM
+       1.47->1.1025. Focused state is tracked separately from
+       scale below; unit zoom origins on the pin itself, building
+       zoom stays centred (origin 50/50), which keeps every
+       building inside the frame. Overview (scale 1) is unchanged.
+       The zoom snaps instantly — no animation (shake fix). */
     if(state.mapFocus==='unit'&&pos&&selShown){
-      scale=state.project==='najm'?2.6:3;x=pos[0];y=pos[1];
+      scale=state.project==='najm'?1.365:1.575;
+      if(scale>1){x=pos[0];y=pos[1];}
     }else if(state.mapFocus!=='overview'&&b){
-      scale=state.project==='najm'?2.1:2.4;
-      /* frame between the building centre and the first unit's pin
-         so the rectangle and the pin both stay inside the map */
-      if(pos&&selShown){x=(b.x+pos[0])/2;y=(b.y+pos[1])/2;}
-      else{x=b.x;y=b.y;}
+      scale=state.project==='najm'?1.1025:1.26;
     }
+    var focused=state.mapFocus!=='overview'&&!!b;
     var rectEl=$('buildingRect');
     if(state.mapFocus!=='overview'&&b&&b.poly){
       /* SVG element: toggle the attribute, .hidden does not reflect */
@@ -5748,30 +6100,26 @@ window.OfficialProposalPdf = OfficialPdf;
       rectEl.setAttribute('hidden','');
     }
     viewport.style.transformOrigin=x+'% '+y+'%';
-    viewport.style.transform='scale('+scale+')';
+    /* overview: no transform layer at all on the plan (hover shake) */
+    viewport.style.transform=scale===1?'none':'scale('+scale+')';
     stage.style.setProperty('--map-scale',scale);
-    stage.classList.toggle('zoomed',scale>1);
-    /* keep the other badges hidden while the plan animates back to
-       full size, so they don't swell with the shrinking viewport;
-       the open building's own plain badge stays visible, riding
-       back to its place */
-    if(scale===1&&prevMapScale>1){
-      stage.classList.add('returning');
-      clearTimeout(returningTimer);
-      returningTimer=setTimeout(function(){stage.classList.remove('returning');},680);
-    }else if(scale>1){
-      stage.classList.remove('returning');
-    }
-    prevMapScale=scale;
-    $('mapReset').hidden=scale<=1;
-    $('planImageBtn').setAttribute('aria-label',scale>1
+    /* focused, not scale>1: sub-1 selection scales still hide the
+       other badges and show rectangle / pin / bubble / reset */
+    stage.classList.toggle('zoomed',focused);
+    stage.classList.toggle('focused-sub',focused&&scale<1);
+    var backdrop=$('mapBackdrop'),planSrc=$('planImage').getAttribute('src');
+    var backdropCss=planSrc?'url("'+planSrc+'")':'';
+    if(backdrop.style.backgroundImage!==backdropCss)
+      backdrop.style.backgroundImage=backdropCss;
+    $('mapReset').hidden=!focused;
+    $('planImageBtn').setAttribute('aria-label',focused
       ?'Zoom back out to the full plan'
       :(state.project==='najm'
         ?'Open the full NAJM '+currentFloor().label+' numbered 3D image'
         :(state.project==='capital'
           ?'Capital Prime — coming soon'
           :'Open the full Monark numbered master plan')));
-    if(state.mapFocus!=='overview'&&scale>1&&pos&&selShown){
+    if(focused&&pos&&selShown){
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
@@ -5784,13 +6132,15 @@ window.OfficialProposalPdf = OfficialPdf;
       var bubble=$('pinBubble'),bubbleImg=$('pinBubbleImg'),
           layoutSrc=NO_LAYOUT[sel.code]?null:layoutPath(sel.code),
           feature=featureImage(sel),bubbleSrc=null;
-      if(bubbleCode!==sel.code){bubbleCode=sel.code;bubbleView='feature';bubbleZoom=1;bubbleDismissedCode=null;}
+      if(bubbleCode!==sel.code){bubbleCode=sel.code;bubbleView='feature';bubbleZoom=BUBBLE_BASE_ZOOM;bubbleDismissedCode=null;}
       if(!feature)bubbleView='layout';
       var showingFeature=!!feature&&(bubbleView==='feature'||!layoutSrc);
       /* building zoom shows the pin + code label only, so the light
          red rectangle stays visible; the layout bubble opens when a
-         unit is tapped in the list (unit zoom) */
-      if(state.mapFocus==='unit'&&(layoutSrc||feature)&&bubbleDismissedCode!==sel.code){
+         unit is tapped in the list (unit zoom) — on D02 in Monark
+         only (Ahmed, 2026-12-12); everywhere else the pin + code
+         label stay, with no card under the pin */
+      if(state.mapFocus!=='overview'&&cardEligible(sel)&&(layoutSrc||feature)&&bubbleDismissedCode!==sel.code){
         bubbleSrc=showingFeature?feature.src:layoutSrc;
         if(bubbleImg.getAttribute('src')!==bubbleSrc)bubbleImg.src=bubbleSrc;
         bubbleImg.alt=showingFeature?feature.alt:sel.code+' layout';
@@ -5812,7 +6162,7 @@ window.OfficialProposalPdf = OfficialPdf;
         bubble.style.setProperty('--bubble-zoom',bubbleZoom);
         bubble.setAttribute('data-bubble-zoom',bubbleZoom);
         $('pinZoomLevel').textContent=Math.round(bubbleZoom*100)+'%';
-        $('pinZoomOut').disabled=bubbleZoom<=1.01;
+        $('pinZoomOut').disabled=bubbleZoom<=BUBBLE_BASE_ZOOM+.01;
         $('pinZoomIn').disabled=bubbleZoom>=bubbleMaxZoom()-0.01;
         $('pinLabel').hidden=true;
       }else{
@@ -5820,17 +6170,20 @@ window.OfficialProposalPdf = OfficialPdf;
         bubble.hidden=true;
         $('pinLabel').hidden=false;
       }
-      /* Place the bubble so the FULL layout image fits inside the
-         map frame, uncropped, for every unit in both projects:
-         size the bubble from the image's true aspect ratio
-         (narrowing it when a tall NAJM layout would exceed the
-         frame height), clamp it sideways inside the map, flip it
-         below the pin tip when that fits, and otherwise shift the
-         zoom origin so the pin sits lower with the whole bubble
-         above it. The pin tip always stays on the unit's printed
-         number — only the plan's zoom centre moves. Screen
-         position of the pin follows the viewport zoom around its
-         transform origin. */
+      /* Place the unit card BELOW the pin, fully visible inside
+         the map frame, uncropped — D02 in Monark only (Ahmed,
+         2026-12-12): size the card from the image's true
+         aspect ratio, clamp it sideways inside the map, and when
+         there is not enough room under the pin, shift the zoom
+         origin so the pin sits higher with the whole card below
+         it — narrowing the card only if even that cannot fit it.
+         The pin tip always stays on the unit's printed number and
+         visible above the card — only the plan's zoom centre
+         moves. Screen position of the pin follows the viewport
+         zoom around its transform origin. The viewport zoom and
+         the pin counter-scale cancel out, so the card's visual
+         size on the stage is its layout size times bubbleZoom
+         (75% on open). */
       if(!bubble.hidden){
         var stageW=stage.clientWidth,stageH=stage.clientHeight;
         var pinX=(x+(pos[0]-x)*scale)/100*stageW;
@@ -5845,41 +6198,51 @@ window.OfficialProposalPdf = OfficialPdf;
            they add no height under it */
         var chromeH=codeH+galleryH;
         var bw=Math.min(260,window.innerWidth*0.54,stageW-12);
-        /* no max-height crop: a layout too tall for the frame gets a
-           narrower bubble so its whole height still fits */
-        var maxImgH=Math.max(80,stageH-chromeH-65);
-        if(bw/aspect>maxImgH)bw=maxImgH*aspect;
-        bubble.style.width=bw+'px';
-        var bh=bw/aspect+chromeH;
-        var below=false;
-        if(pinY<bh+59){
-          if(stageH-pinY>=bh+13){
-            below=true;
-          }else{
-            var targetY=Math.min(stageH-6,bh+59);
-            var originY=(targetY/stageH*100-pos[1]*scale)/(1-scale);
-            originY=Math.min(100,Math.max(0,originY));
+        var effZoom=bubbleZoom;
+        var gap=7,edge=8;
+        /* the whole pin stays in frame above the card */
+        var minPinY=46+6;
+        var bh=(bw/aspect+chromeH)*effZoom;
+        if(pinY+gap+bh+edge>stageH){
+          /* not enough room below: move the pin up by shifting the
+             zoom origin (it may pass 100% for low pins — the
+             blurred backdrop then fills the margin under the plan,
+             as it already does for sub-1 scales) */
+          var targetPinY=Math.max(minPinY,stageH-gap-bh-edge);
+          if(targetPinY<pinY&&Math.abs(1-scale)>=0.001){
+            var originY=(targetPinY/stageH*100-pos[1]*scale)/(1-scale);
             viewport.style.transformOrigin=x+'% '+originY+'%';
-            pinY=(originY+(pos[1]-originY)*scale)/100*stageH;
-            if(pinY<bh+59&&stageH-pinY>=bh+13){
-              below=true;
-            }else if(pinY<bh+59){
-              /* origin clamp left too little room above: narrow the
-                 bubble further so the full image fits the space */
-              bw=Math.min(bw,Math.max(80,pinY-59-chromeH)*aspect);
-              bubble.style.width=bw+'px';
-              bh=bw/aspect+chromeH;
-            }
+            if(originY<0||originY>100)stage.classList.add('focused-sub');
+            pinY=targetPinY;
+          }
+          if(pinY+gap+bh+edge>stageH){
+            /* still too tall (very tall layout on a short frame):
+               narrow the card so its whole height fits below the
+               pin — never a max-height crop */
+            var availH=Math.max(40,stageH-pinY-gap-edge);
+            bw=Math.max(60,(availH/effZoom-chromeH)*aspect);
+            bh=(bw/aspect+chromeH)*effZoom;
           }
         }
-        pin.className='unit-pin'+(below?' bubble-below':'');
-        var bubbleLeft=Math.min(Math.max(pinX-bw/2,6),
-          Math.max(6,stageW-bw-6));
-        bubbleBaseCentreX=bubbleLeft+bw/2;
-        bubbleBaseX=bubbleBaseCentreX-pinX;
+        bubble.style.width=bw+'px';
+        pin.className='unit-pin bubble-below';
+        /* cap + so the enlarged card still fits the frame fully:
+           width across the stage, height below a pin raised to
+           minPinY; + enlarges, − returns to the 75% opening size */
+        bubbleFrameMaxZoom=Math.max(BUBBLE_BASE_ZOOM,Math.min(2.4,
+          (stageW-8)/bw,
+          Math.max(40,stageH-gap-minPinY-edge)/(bw/aspect+chromeH)));
+        var scaledW=bw*effZoom;
+        var bubbleLeft=Math.min(Math.max(pinX-scaledW/2,6),
+          Math.max(6,stageW-scaledW-6));
+        bubbleBaseCentreX=bubbleLeft+scaledW/2;
+        /* --bubble-x sits inside the card's own scale transform,
+           so its visual offset on the stage is
+           bubbleBaseX * bubbleZoom */
+        bubbleBaseX=(bubbleBaseCentreX-pinX)/bubbleZoom;
         bubbleStageW=stageW;
         bubble.style.setProperty('--bubble-x',bubbleBaseX+'px');
-        /* now the bubble has its true width and place: refresh the
+        /* now the card has its true width and place: refresh the
            + / - limits against the room left inside the map */
         syncBubbleZoom();
       }else{
@@ -5889,10 +6252,26 @@ window.OfficialProposalPdf = OfficialPdf;
       pin.hidden=true;
       $('pinBubble').hidden=true;
     }
+    syncCardToggle();
+  }
+  /* Hide card / Show card: hiding leaves the pin + code label on the
+     unit's exact place; Show card brings the unit card back below
+     the pin at its 75% opening size. The card exists on D02 in
+     Monark only, so the button enables only there. */
+  function syncCardToggle(){
+    var btn=$('toggleCardBtn'); if(!btn)return;
+    var sel=selectedUnit();
+    var canToggle=!!(sel&&state.mapFocus!=='overview'&&cardEligible(sel));
+    var cardHidden=canToggle&&bubbleDismissedCode===sel.code;
+    btn.disabled=!canToggle;
+    btn.setAttribute('aria-pressed',cardHidden?'true':'false');
+    $('toggleCardLabel').textContent=cardHidden?'Show card':'Hide card';
+    btn.setAttribute('aria-label',cardHidden
+      ?'Show the unit card again':'Hide the unit card and show the unit place');
   }
   function renderInventory(){
     renderPlanImage();renderFloorTabs();renderTypeTabs();renderBedroomCounts();
-    renderPoints();renderPanel();applyMapFocus();
+    renderPoints();renderPanel();applyMapFocus();syncMapTools();
   }
   /* update the plain badges' selected state in place — never
      recreating them — so the open building's badge rides the zoom
@@ -5919,7 +6298,7 @@ window.OfficialProposalPdf = OfficialPdf;
      to the full plan is the Full plan button / tapping the plan */
   function selectBuilding(id){
     state.buildingId=id;
-    bubbleZoom=1;bubbleDismissedCode=null;
+    bubbleZoom=BUBBLE_BASE_ZOOM;bubbleDismissedCode=null;
     state.mapFocus='building';
     /* the panel lists every available unit in the building (sorted
        by floor) for Ahmed to choose from with a deliberate tap;
@@ -5932,13 +6311,10 @@ window.OfficialProposalPdf = OfficialPdf;
     state.unitCode=shown.length?shown[0].code:null;
     syncBuildingBadges();renderPanel();applyMapFocus();
     $('unitList').scrollTop=0;
-    /* keep the whole map in view so the zoom, rectangle and pin are
-       seen; the unit list sits below the map on a phone */
-    if(window.matchMedia('(max-width:1020px)').matches){
-      document.querySelector('.map-card').scrollIntoView({
-        behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
-          ?'auto':'smooth',block:'start'});
-    }
+    /* centre the plan stage above the bottom nav on a phone so
+       the zoom, rectangle and pin are fully seen; the unit list
+       sits below the map there */
+    scrollPlanStageIntoView();
   }
   function clearFilters(){
     state.type='All';state.bedroom='all';state.price='all';state.delivery='all';
@@ -5973,7 +6349,7 @@ window.OfficialProposalPdf = OfficialPdf;
       var typeC=new Image();typeC.src='assets/monark-type-c-building.jpg';
       var typeB=new Image();typeB.src='assets/monark-type-b-building.jpg';
       var typeA=new Image();typeA.src='assets/monark-type-a-building.jpg';
-      state.buildingId='D03';state.unitCode=null;
+      state.buildingId='D02';state.unitCode=null;
     }
     else if(key==='najm'){
       preloadFloorImages();
@@ -6039,6 +6415,25 @@ window.OfficialProposalPdf = OfficialPdf;
     syncBuildingBadges();applyMapFocus();
   }
   $('mapReset').addEventListener('click',resetMapZoom);
+
+  /* ---- Live Map tools: unit-code search, hide/show card
+     (Ahmed, 2026-12-12 — Monark + NAJM, Inventory only;
+     Play tour cancelled by Ahmed the same day) ---- */
+  function syncMapTools(){
+    var tools=$('mapTools');
+    if(tools)tools.style.display=state.project==='capital'?'none':'';
+    syncCardToggle();
+  }
+  $('toggleCardBtn').addEventListener('click',function(){
+    var sel=selectedUnit();
+    if(!sel||state.mapFocus==='overview'||!cardEligible(sel))return;
+    if(bubbleDismissedCode===sel.code){
+      bubbleDismissedCode=null;bubbleZoom=BUBBLE_BASE_ZOOM;
+    }else{
+      bubbleDismissedCode=sel.code;
+    }
+    applyMapFocus();
+  });
   /* tapping the bubble's code strip opens the unit card; tapping the
      layout image opens the fullscreen magnifier (below) */
   /* once the layout image is in, re-place the bubble with its true
@@ -6090,14 +6485,16 @@ window.OfficialProposalPdf = OfficialPdf;
      exactly as they were (Ahmed, 2026-12-12 correction). Tapping
      the image still opens the fullscreen viewer, which carries
      its own + / - and Close. */
-  /* the image may enlarge only while it still fits the map frame
-     width; as it grows it slides toward the frame centre, so its
-     −, + and Close always stay inside and it can always be
-     brought back with − or closed, the map staying underneath */
+  /* the image may enlarge only while the whole card below the pin
+     still fits the map frame (width and height, capped in
+     applyMapFocus); as it grows it slides toward the frame centre
+     and the pin rises if needed, so its −, + and Close always
+     stay inside and it can always be brought back with − to the
+     75% opening size or closed, the map staying underneath */
   function bubbleMaxZoom(){
     var bubble=$('pinBubble');
     if(!bubble||bubble.hidden||!bubble.offsetWidth||!bubbleStageW)return 2.4;
-    return Math.max(1,Math.min(2.4,(bubbleStageW-8)/bubble.offsetWidth));
+    return bubbleFrameMaxZoom;
   }
   function syncBubbleZoom(){
     var bubble=$('pinBubble');
@@ -6107,32 +6504,35 @@ window.OfficialProposalPdf = OfficialPdf;
         :Math.min(Math.max(bubbleBaseCentreX,scaledW/2+4),
           bubbleStageW-scaledW/2-4);
       bubble.style.setProperty('--bubble-x',
-        (bubbleBaseX+(centre-bubbleBaseCentreX))+'px');
+        (bubbleBaseX+(centre-bubbleBaseCentreX)/bubbleZoom)+'px');
     }
     bubble.style.setProperty('--bubble-zoom',bubbleZoom);
     bubble.setAttribute('data-bubble-zoom',bubbleZoom);
     $('pinZoomLevel').textContent=Math.round(bubbleZoom*100)+'%';
-    $('pinZoomOut').disabled=bubbleZoom<=1.01;
+    $('pinZoomOut').disabled=bubbleZoom<=BUBBLE_BASE_ZOOM+.01;
     $('pinZoomIn').disabled=bubbleZoom>=bubbleMaxZoom()-0.01;
   }
   $('pinZoomIn').addEventListener('click',function(e){
     e.stopPropagation();
     bubbleZoom=Math.min(bubbleMaxZoom(),bubbleZoom*1.35);
-    syncBubbleZoom();
+    /* re-place below the pin so the enlarged card stays fully
+       visible inside the frame, pin tip above it */
+    applyMapFocus();
   });
   $('pinZoomOut').addEventListener('click',function(e){
     e.stopPropagation();
-    bubbleZoom=Math.max(1,bubbleZoom/1.35);
-    if(bubbleZoom<1.01)bubbleZoom=1;
-    syncBubbleZoom();
+    bubbleZoom=Math.max(BUBBLE_BASE_ZOOM,bubbleZoom/1.35);
+    if(bubbleZoom<BUBBLE_BASE_ZOOM+.01)bubbleZoom=BUBBLE_BASE_ZOOM;
+    applyMapFocus();
   });
   $('pinBubbleClose').addEventListener('click',function(e){
     e.stopPropagation();
     var sel=selectedUnit();
     bubbleDismissedCode=sel?sel.code:null;
-    bubbleZoom=1;syncBubbleZoom();
+    bubbleZoom=BUBBLE_BASE_ZOOM;syncBubbleZoom();
     $('pinBubble').hidden=true;
     $('pinLabel').hidden=false;
+    syncCardToggle();
     var row=document.querySelector('#unitList .unit-row.selected');
     if(row)row.focus({preventScroll:true});
   });
@@ -6424,6 +6824,14 @@ window.OfficialProposalPdf = OfficialPdf;
     if(state.mapFocus!=='overview'){resetMapZoom();return;}
     openZoom();
   });
+  /* Ahmed, 2026-12-12: master plan shook on hover, both projects,
+     and still shook after the pause-on-hover fix — so hovering
+     the plan now changes NOTHING at all (no mouseenter/leave
+     handlers, no hover styles on the plan or its badges), and
+     Inventory itself is fully still: updateIdentity keeps the
+     identity clip paused there (poster + shade) and the
+     body.inventory-active CSS stops every background animation
+     and backdrop blur around the plan. */
   $('zoomClose').addEventListener('click',closeZoom);
   zoomImage.addEventListener('click',function(){
     zoomImage.classList.toggle('zoomed');
@@ -6468,7 +6876,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v11: comparison rows come from assets/radar-data.js when present;
+    /* live-v12: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -6917,7 +7325,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v11): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v12): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
