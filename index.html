@@ -212,8 +212,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle{
 body.day-evening .sidebar-toggle:hover,
 body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle:hover{
   background:rgba(16,42,67,.55)}
-/* the R sits closer under the pill than under the topbar */
-.sidebar-toggle + .view .tab-r{margin-top:14px}
 body.sidebar-collapsed .sidebar{display:none}
 body.sidebar-collapsed .sidebar-toggle svg{transform:rotate(180deg)}
 @media (min-width:861px){
@@ -604,12 +602,27 @@ body.day-evening .home-note{color:#c9d8e6}
    star logo beside the NAJM word, the LIFE FROM ABOVE slogan, the
    white Royal R at the panel's top-left, and the twinkling ✦ stars.
    Capital Prime keeps charcoal/champagne. */
-.tab-r{display:block;width:54px;height:auto;margin:26px 0 0;
+/* Royal R on every tab: 72x70 with margin-top 16px on desktop,
+   56x54 with margin-top 14px at max-width 900px. Ahmed,
+   2026-12-12: the R is WHITE — always, in every tab, every
+   time-of-day phase and every project identity (he compared the
+   versions and found it navy in the Team version). The soft
+   drop-shadow keeps the white glyph readable on the light
+   morning / afternoon backgrounds. The navy PNG is used as a
+   mask sized 100% 100% so the glyph fills the box the same way
+   (not letterboxed smaller inside it). */
+.tab-r{display:block;width:72px;height:70px;margin:16px 0 0;
+  background-color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35));
+  -webkit-mask-image:url("assets/royal-r-logo-navy.png");
+  mask-image:url("assets/royal-r-logo-navy.png");
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
   user-select:none;pointer-events:none}
 .tab-r + .hero,.tab-r + .view-head{margin-top:18px}
-body.day-evening .tab-r,
-body:is(.identity-najm,.identity-monark,.identity-capital) .tab-r{
-  filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(2,10,20,.55))}
+@media (max-width:900px){
+  .tab-r{width:56px;height:54px;margin-top:14px}
+}
 .brief-ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;font-size:19px;
   font-weight:600;line-height:1.75;padding:16px;border-radius:14px;
   background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);margin:0}
@@ -931,7 +944,10 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .floor-tab.active small{color:#b9cbdd}
 .floor-tab.active .tab-count{background:rgba(255,255,255,.20);color:#fff}
 .floor-tab .tab-count{margin-top:2px}
-.building-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:16px 14px 14px;border-top:1px solid var(--line-soft);background:#fbfcfc}
+/* building chips sit where the NAJM floor buttons used to be:
+   the strip at the top of the map card, between the map head and
+   the plan image (Ahmed, 2026-12-12) — not below the map */
+.building-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:#fbfcfc}
 .building-tabs:empty{display:none}
 .building-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;min-height:38px;border-radius:999px;border:1.5px solid rgba(30,138,95,.55);background:#fff;font-weight:800;font-size:13px;color:var(--navy-2);transition:opacity .2s,filter .2s,box-shadow .2s}
 .building-chip .b-count{display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border-radius:999px;background:var(--green);color:#fff;font-size:12px}
@@ -939,6 +955,32 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .building-chip.match{border-color:#d9a62e;box-shadow:0 0 0 4px rgba(242,212,146,.7)}
 .building-chip.match .b-count{background:#b9821c}
 .building-chip.dim{opacity:.38;filter:grayscale(.85)}
+/* Row count (Ahmed, 2026-12-12): NAJM's 4 buildings all in ONE row,
+   Monark 6 per row (12 buildings = 2 rows) with the chips a step
+   smaller so they fit — fixed grid columns, never wrapping early
+   on a phone the way the old flex row did (A09 dropping to row 2). */
+.building-tabs.cols-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px}
+.building-tabs.cols-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:10px 10px}
+.building-tabs.cols-4 .building-chip,
+.building-tabs.cols-6 .building-chip{justify-content:center;min-width:0;white-space:nowrap}
+.building-tabs.cols-4 .building-chip{gap:5px;padding:6px 5px;min-height:36px;font-size:12.5px}
+.building-tabs.cols-4 .building-chip .b-count{min-width:21px;height:21px;padding:0 4px;font-size:11.5px}
+.building-tabs.cols-6 .building-chip{gap:3px;padding:5px 3px;min-height:34px;font-size:11.5px}
+.building-tabs.cols-6 .building-chip .b-count{min-width:19px;height:19px;padding:0 3px;font-size:10.5px}
+@media (max-width:400px){
+  .building-tabs.cols-4{gap:5px;padding:9px 9px}
+  .building-tabs.cols-4 .building-chip{gap:4px;padding:5px 3px;min-height:34px;font-size:12px}
+  .building-tabs.cols-4 .building-chip .b-count{min-width:20px;height:20px;font-size:11px}
+  .building-tabs.cols-6{gap:4px;padding:9px 7px}
+  .building-tabs.cols-6 .building-chip{gap:2px;padding:4px 2px;min-height:32px;font-size:11px}
+  .building-tabs.cols-6 .building-chip .b-count{min-width:18px;height:18px;padding:0 2px;font-size:10px}
+}
+@media (max-width:340px){
+  .building-tabs.cols-4 .building-chip{font-size:11.5px}
+  .building-tabs.cols-6{gap:3px;padding:8px 6px}
+  .building-tabs.cols-6 .building-chip{gap:1px;padding:4px 1px;font-size:10.5px}
+  .building-tabs.cols-6 .building-chip .b-count{min-width:16px;height:16px;font-size:9.5px}
+}
 /* tap-to-zoom lightbox for the numbered plan images */
 .zoom-overlay{position:fixed;inset:0;z-index:60;background:#0a1a2a;display:none;flex-direction:column}
 .zoom-overlay.open{display:flex}
@@ -1155,6 +1197,12 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
 @media (max-width:860px){
   .map-layout{grid-template-columns:minmax(0,1fr)}
   .map-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+  /* no nested scroll trap on mobile (Ahmed, 2026-12-12): the unit
+     list expands to its full height and the page itself scrolls,
+     so a finger anywhere on the list / Status Summary moves the
+     page up and down — no need to drag from the screen edge.
+     Desktop keeps the capped, internally scrolling side panel. */
+  #view-inventory .unit-list{max-height:none;overflow:visible;overscroll-behavior:auto;padding-right:0}
 }
 @media (max-width:560px){
   .building-point{font-size:11.5px}
@@ -1186,7 +1234,6 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .inv-rows{grid-template-columns:1fr}
   .najm-panel{padding:24px 16px 26px;border-radius:22px}
   .najm-r{left:18px;top:16px;width:42px}
-  .tab-r{width:42px;margin-top:20px}
   .najm-head{margin-top:34px}
   .najm-by{font-size:11px;letter-spacing:.27em;text-indent:.27em;white-space:nowrap}
   .najm-slogan{font-size:12.5px;letter-spacing:.3em;text-indent:.3em;white-space:nowrap;margin-top:13px}
@@ -2250,6 +2297,60 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .buil
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empty{
   background:rgba(255,255,255,.40)}
 
+/* Swap (Ahmed, 2026-12-12): the NAJM floor selector (Lower Ground /
+   Ground / Typical / Star House) lives INSIDE the filter panel with
+   Unit Type / Bedrooms / Price / Delivery, and the building chips
+   that were below the map take the floor buttons' old strip at the
+   top of the map card (Monark + NAJM). Same buttons, counts and
+   handlers; only their homes moved. */
+#view-inventory .filter-bar .filter-group.floor-group{flex:1 1 100%}
+#view-inventory .filter-bar .filter-group[hidden]{display:none}
+#view-inventory .filter-bar .floor-tabs{padding:0;border-bottom:0;background:transparent}
+
+/* Compact filter panel (Ahmed, 2026-12-12): the whole panel a step
+   smaller; Unit Type "All" on its own row with the rest in one row
+   under it (NAJM Apartment/Star House/Loft Garden, Monark its 4);
+   the 4 NAJM floor buttons in ONE smaller row, never 2x2. */
+#view-inventory .filter-bar{gap:10px 14px;padding:12px 14px;margin-bottom:10px}
+#view-inventory .filter-bar .filter-label{font-size:10.5px;margin:0 0 5px}
+#view-inventory .filter-bar .type-tabs{display:grid;gap:4px;padding:4px;border-radius:13px}
+#view-inventory .filter-bar .type-tabs.rest-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#view-inventory .filter-bar .type-tabs.rest-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#view-inventory .filter-bar .type-tab{min-width:0;gap:6px;padding:7px 6px;min-height:36px;border-radius:9px;font-size:12.5px;line-height:1.15;white-space:normal;text-align:center}
+#view-inventory .filter-bar .type-tab:first-child{grid-column:1/-1;min-height:34px}
+#view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){gap:3px;padding:6px 3px;font-size:11.5px}
+#view-inventory .filter-bar .tab-count{min-width:21px;height:19px;padding:0 5px;font-size:11px}
+#view-inventory .filter-bar .select-wrap select{min-height:40px;padding:8px 34px 8px 11px;border-radius:11px;font-size:13px}
+#view-inventory .filter-bar .select-wrap::after{right:13px}
+#view-inventory .filter-bar .filter-group .select-wrap{min-width:142px}
+#view-inventory .filter-bar .filter-result{margin:0 0 6px;font-size:12px}
+#view-inventory .filter-bar .filter-clear{min-height:34px;padding:7px 13px;font-size:12.5px}
+#view-inventory .filter-bar .floor-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#view-inventory .filter-bar .floor-tab{gap:1px;padding:6px 3px;min-height:50px;border-radius:10px;font-size:11px;line-height:1.15}
+#view-inventory .filter-bar .floor-tab small{font-size:10px}
+#view-inventory .filter-bar .floor-tab .tab-count{margin-top:1px}
+@media (max-width:560px){
+  #view-inventory .filter-bar{gap:9px 10px;padding:11px 12px}
+  #view-inventory .filter-bar .filter-group{flex:1 1 130px}
+  #view-inventory .filter-bar .filter-group.type-group,
+  #view-inventory .filter-bar .filter-group.floor-group{flex-basis:100%}
+  #view-inventory .filter-bar .filter-group .select-wrap{min-width:0}
+  #view-inventory .filter-bar .type-tab{padding:6px 4px;min-height:34px;font-size:12px}
+  #view-inventory .filter-bar .type-tabs.rest-3 .type-tab:not(:first-child){gap:4px;font-size:11.5px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){gap:2px;padding:6px 2px;font-size:10.5px}
+  #view-inventory .filter-bar .filter-result{flex:1 1 145px;font-size:11.5px}
+  #view-inventory .filter-bar .tab-count{min-width:19px;height:18px;padding:0 4px;font-size:10.5px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .tab-count{min-width:17px}
+  #view-inventory .filter-bar .select-wrap select{min-height:38px;padding-right:29px;font-size:12.5px}
+  #view-inventory .filter-bar .select-wrap::after{right:11px}
+  #view-inventory .filter-bar .floor-tab{padding:5px 2px;min-height:48px;font-size:10.5px}
+  #view-inventory .filter-bar .floor-tab small{font-size:9.5px}
+}
+@media (max-width:340px){
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){font-size:10px}
+  #view-inventory .filter-bar .floor-tab{font-size:10px}
+}
+
 /* Best Unit of the Day: the unit design itself is its own button —
    standing/hovering on it lifts it a step with a magnifier badge,
    tapping it opens the fullscreen layout magnifier (pinch /
@@ -2384,7 +2485,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ OVERVIEW (profile + work summary, merged) ============ -->
     <section class="view active" id="view-overview" aria-label="Overview">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="hero">
         <p class="greet-date" id="greetDate"></p>
         <h1><span id="greetWord">Good morning</span>, <em>Winner</em></h1>
@@ -2559,7 +2660,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ PROPOSALS ============ -->
     <section class="view" id="view-proposals" data-project="NAJM" aria-label="Proposals">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head proposals-head">
         <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
           <svg class="logo-najm" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg>
@@ -2636,7 +2737,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ INVENTORY / AVAILABLE UNITS ============ -->
     <section class="view" id="view-inventory" aria-label="Inventory">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
 
       <div class="project-switch" role="tablist" aria-label="Project">
@@ -2680,6 +2781,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <option value="4 Years">4 Years</option>
           </select></div>
         </div>
+        <div class="filter-group floor-group" id="floorGroup" hidden>
+          <p class="filter-label">Floor</p>
+          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+        </div>
         <p class="filter-result" id="filterResult" aria-live="polite"></p>
         <button class="filter-clear" id="clearFilters" type="button" hidden>Clear filters</button>
       </section>
@@ -2690,7 +2795,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
             <span class="units-tag" id="mapUnitTotal">94 units</span>
           </div>
-          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+          <div class="building-tabs cols-6" id="buildingTabs" aria-label="Buildings"></div>
           <div class="map-stage" id="mapStage">
             <div class="map-viewport" id="mapViewport">
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
@@ -2725,7 +2830,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
             </div>
             <div class="map-soon"><span>Coming Soon</span></div>
           </div>
-          <div class="building-tabs" id="buildingTabs" aria-label="Buildings"></div>
         </section>
 
         <div class="col map-side">
@@ -2765,7 +2869,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ RADAR & COMPARE ============ -->
     <section class="view" id="view-market" aria-label="Radar &amp; Compare">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked &middot; Mostakbal City &middot; Sixth Settlement</p></div>
       <div class="grid-even">
         <section class="card" aria-label="Market brief">
@@ -2866,7 +2970,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ ORIENTATION ============ -->
     <section class="view" id="view-orientation" aria-label="Orientation">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Orientation</h1>
         <p>Add your orientation. Sheet saving is paused for now — entries are not sent yet.</p>
@@ -2908,7 +3012,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 
     <!-- ============ MEETING ============ -->
     <section class="view" id="view-meeting" aria-label="Meeting">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Meeting</h1>
         <p>Record the visit when the client actually arrives. Sheet saving is paused for now — entries are not sent yet.</p>
@@ -2955,7 +3059,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
     <!-- ============ SOCIETY ADS (read-only schedule for Team;
          publishing controls are manager-only) ============ -->
     <section class="view" id="view-society-ads" aria-label="Society Ads">
-      <img class="tab-r" src="assets/royal-r-logo-navy.png" alt="" aria-hidden="true">
+      <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Society Ads</h1>
         <p>Written company ads for Facebook Society groups · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p>
@@ -3163,7 +3267,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v10: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v11: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3441,7 +3545,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v10: central notifications come from assets/radar-data.js;
+  /* live-v11: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5284,6 +5388,9 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function renderTypeTabs(){
     var wrap=$('typeTabs'); wrap.innerHTML='';
+    /* "All" on its own row, the remaining types in one row under it */
+    wrap.className='type-tabs rest-'
+      +Math.max(0,PROJECTS[state.project].types.length-1);
     var buildings=currentBuildings();
     PROJECTS[state.project].types.forEach(function(t){
       var count=0;
@@ -5336,6 +5443,10 @@ window.OfficialProposalPdf = OfficialPdf;
   function renderFloorTabs(){
     var wrap=$('floorTabs');
     wrap.innerHTML='';
+    /* the whole Floor group (label + buttons) sits in the filter
+       panel and shows only for NAJM */
+    var group=$('floorGroup');
+    if(group)group.hidden=state.project!=='najm';
     wrap.classList.toggle('show',state.project==='najm');
     if(state.project!=='najm')return;
     NAJM_FLOORS.forEach(function(f){
@@ -5408,6 +5519,13 @@ window.OfficialProposalPdf = OfficialPdf;
     var pointsEl=$('points'),chipsEl=$('buildingTabs'),
         active=filterActive(),matchUnits=0,matchBuildings=0;
     pointsEl.innerHTML=''; chipsEl.innerHTML='';
+    /* NAJM: all 4 buildings in one row; Monark: 6 per row, smaller
+       chips (Ahmed, 2026-12-12) */
+    chipsEl.className='building-tabs'
+      +(state.project==='najm'?' cols-4':state.project==='monark'?' cols-6':'');
+    /* Building chips live in the strip at the top of the map card
+       (the floor buttons' old spot) for Monark + NAJM; Capital
+       Prime has no buildings yet, so the strip stays empty/hidden */
     currentBuildings().forEach(function(b){
       var hits=b.units.filter(matches).length;
       if(hits>0){matchUnits+=hits;matchBuildings++;}
@@ -6350,7 +6468,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v10: comparison rows come from assets/radar-data.js when present;
+    /* live-v11: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -6799,7 +6917,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v10): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v11): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

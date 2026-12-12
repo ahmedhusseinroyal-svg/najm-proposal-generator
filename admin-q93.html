@@ -112,8 +112,8 @@ body.day-morning .sidebar{background:rgba(255,248,232,.92)}
 body.day-afternoon .hero h1 em{color:#14507f}
 body.day-afternoon .greet-date{color:#123f63}
 body.day-afternoon .sidebar{background:rgba(232,240,247,.92)}
-body.day-morning .page-r{color:#9a5a14}
-body.day-afternoon .page-r{color:#14507f}
+body.day-morning .page-r{color:#fff}
+body.day-afternoon .page-r{color:#fff}
 /* evening: darkened navy room, light cards stay lit and readable */
 body.day-night::before{color:rgba(255,255,255,.06)}
 body.day-night .hero h1,body.day-night .view-head h1{color:#f4f8fb}
@@ -322,14 +322,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#
 /* Ahmed's Royal R, LARGE, above Friday / the date — he liked it
    fixed at the top of every page and tab he enters, so it sits
    in the main column above the views (present in all of them,
-   directly over the date on Overview), no frame or chip. Navy on
-   the light identity, champagne at night, white over the
-   NAJM / Monark / Capital Prime videos. The old second, small R
+   directly over the date on Overview), no frame or chip. WHITE
+   in every tab and at every time of day (Ahmed, 2026-12-12:
+   «خلي اللون ابيض بتاع حرف R») — a soft navy drop-shadow keeps
+   the white letter readable on the light morning/afternoon
+   grounds; over the NAJM / Monark / Capital Prime videos the
+   shadow deepens. The old second, small R
    at the far top-left is removed (2026-12-11). */
-.page-r{width:72px;height:70px;margin:16px 0 0;color:var(--navy-2);
-  pointer-events:none;transition:color .6s ease}
+.page-r{width:72px;height:70px;margin:16px 0 0;color:#fff;
+  pointer-events:none;transition:color .6s ease;
+  filter:drop-shadow(0 1px 3px rgba(16,42,67,.45)) drop-shadow(0 4px 14px rgba(16,42,67,.25))}
 .page-r svg{width:100%;height:100%;display:block}
-body.day-night .page-r{color:#e8d5a8}
+body.day-night .page-r{color:#fff}
 body:is(.identity-najm,.identity-monark,.identity-capital) .page-r{
   color:#fff;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 @media (max-width:900px){
@@ -1363,6 +1367,69 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .filter-clear{border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:800;font-size:13.5px;color:var(--navy-2);background:#fff}
 .filter-clear:hover{border-color:rgba(22,50,79,.55)}
 .filter-clear[hidden]{display:none}
+/* Floor selector (NAJM) lives INSIDE the filter panel with Unit
+   Type / Bedrooms / Price / Delivery (Ahmed, 2026-12-12: في مونارك
+   ونجم) — same padded container look as the Unit Type tabs. The
+   Building chips that used to sit below the map take the floor
+   buttons' old spot: a strip at the top of the map card, under the
+   map head and above the plan image (Ahmed, 2026-12-12: القايمه
+   اللي تحت تحطها مكان ازرار الادوار) — NAJM and Monark alike. */
+.filter-group.selector-group{flex:1 1 100%}
+.filter-group.selector-group[hidden]{display:none}
+.filter-bar .floor-tabs{margin-top:0;padding:5px;border:1px solid var(--line-soft);border-radius:16px;background:var(--panel-3)}
+.building-strip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;border-bottom:1px solid var(--line-soft);background:#fbfcfc}
+.building-strip[hidden]{display:none}
+.building-strip .filter-label{margin:0}
+/* Building numbering above the master plan (Ahmed, 2026-12-12:
+   الترقيم اللي فوق الماستر بلان كله في صف واحد في نجم، ومونارك
+   ٦ في الصف علشان الحجم يصغر شوية) — a fixed-column grid, never
+   flex-wrap: NAJM's 4 buildings always sit in ONE row, Monark's 12
+   always sit 6 per row (two rows), with the chips a step smaller
+   than before so the rows fit a phone without wrapping or clipping. */
+.building-strip .building-tabs{flex:1 1 auto;min-width:0;display:grid;gap:6px;margin-top:0;padding:0;border-top:none;background:transparent}
+.building-strip .building-tabs[data-project="najm"]{grid-template-columns:repeat(4,minmax(0,118px))}
+.building-strip .building-tabs[data-project="monark"]{grid-template-columns:repeat(6,minmax(0,108px));gap:5px}
+.building-strip .building-chip{justify-content:center;min-width:0;white-space:nowrap;gap:5px;padding:5px 8px 5px 6px;min-height:34px;font-size:12.5px}
+.building-strip .building-chip .b-count{min-width:21px;height:21px;font-size:11.5px}
+.building-strip .building-tabs[data-project="monark"] .building-chip{gap:3px;padding:4px 5px 4px 4px;min-height:32px;font-size:clamp(10px,2.8vw,12px)}
+.building-strip .building-tabs[data-project="monark"] .building-chip .b-count{min-width:18px;height:18px;padding:0 3px;font-size:10.5px}
+.building-strip .building-chip.selected{box-shadow:0 0 0 2px rgba(16,42,67,.16)}
+.building-strip .building-chip.match{box-shadow:0 0 0 2.5px rgba(242,212,146,.7)}
+@media (max-width:560px){
+  /* phone: the Building label takes its own line (as it already
+     wrapped) and the grid spans the full strip width, so NAJM's 4
+     and Monark's 6 share the row evenly */
+  .building-strip{flex-direction:column;align-items:stretch;gap:7px;padding:9px 10px}
+  .building-strip .building-tabs{width:100%}
+  .building-strip .building-tabs[data-project="najm"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .building-strip .building-tabs[data-project="monark"]{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+/* Compact Inventory filter panel (Ahmed, 2026-12-12): the whole
+   panel a step smaller; Unit Type "All" in its own row with the
+   rest together in the next row (NAJM Apartment / Star House /
+   Loft Garden, Monark its four types); the four NAJM floor buttons
+   (Lower Ground / Ground / Typical / Star House) all in ONE row,
+   smaller. Inventory only — nothing outside this panel changes. */
+#view-inventory .filter-bar{gap:10px 14px;padding:12px 14px;margin-bottom:10px}
+#view-inventory .filter-group .filter-label{margin:0 0 5px;font-size:10.5px}
+#view-inventory .type-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px}
+#view-inventory .type-tabs[data-project="monark"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#view-inventory .type-tab{min-width:0;flex-wrap:wrap;gap:2px 6px;padding:7px 6px;min-height:38px;border-radius:9px;font-size:12.5px;white-space:normal;text-align:center;line-height:1.15}
+#view-inventory .type-tab:first-child{grid-column:1/-1;min-height:36px}
+#view-inventory .tab-count{min-width:21px;height:19px;padding:0 5px;font-size:11px}
+#view-inventory .select-wrap select{min-height:40px;padding:8px 34px 8px 11px;border-radius:11px;font-size:13px}
+#view-inventory .filter-bar .filter-result{margin:0 0 6px;font-size:12px}
+#view-inventory .filter-clear{min-height:34px;padding:6px 13px;font-size:12.5px}
+#view-inventory .filter-bar .floor-tabs.show{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border-radius:13px}
+#view-inventory .floor-tab{flex-direction:row;flex-wrap:wrap;align-content:center;gap:2px 5px;padding:7px 3px;min-height:52px;border-radius:10px;font-size:11.5px;line-height:1.15}
+#view-inventory .floor-tab>span:first-child{flex:1 1 100%}
+#view-inventory .floor-tab small{font-size:9.5px}
+#view-inventory .floor-tab .tab-count{margin-top:0}
+@media (max-width:560px){
+  #view-inventory .filter-bar{padding:11px 12px;gap:9px 10px}
+  #view-inventory .type-tab{font-size:12px;padding:7px 4px}
+  #view-inventory .floor-tab{font-size:11px;min-height:50px}
+}
 /* overview level: a small count badge only, so it never covers the
    building or its unit numbers; badges hide once zoomed in */
 .building-point{position:absolute;z-index:6;transform:translate(-50%,-50%);display:grid;place-items:center;width:29px;height:29px;min-height:29px;padding:0;border-radius:50%;background:var(--green);border:2.5px solid #fff;box-shadow:0 4px 12px rgba(16,42,67,.4);font-weight:800;font-size:12.5px;color:#fff;transition:opacity .25s,filter .25s,transform .18s,box-shadow .25s}
@@ -1378,10 +1445,24 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .building-point .b-num{line-height:1}
 .map-stage.zoomed .building-point,.map-stage.returning .building-point{opacity:0;pointer-events:none}
 .building-panel{padding:20px;scroll-margin-top:16px}
+.map-card{scroll-margin-top:14px}
 .building-panel .card-head{margin-bottom:4px}
 .building-sub{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .building-sub b{color:var(--navy-2)}
 .unit-list{display:flex;flex-direction:column;gap:8px;max-height:430px;overflow-y:auto;padding-right:2px;overscroll-behavior:contain}
+/* Inventory mobile scroll (Ahmed, 2026-12-12): on phones the unit
+   list must NOT be its own scroll box — its capped height +
+   overscroll containment trapped the finger, so after opening a
+   building and scrolling to the end of the list to check the
+   Status Summary below, the page would only move from the very
+   edge of the screen. On mobile the list now flows at full height
+   in the page, so a vertical drag anywhere — on a unit row, the
+   panel, the status cards — scrolls the page naturally. Desktop
+   keeps the capped list in the side column beside the map. */
+@media (max-width:900px){
+  #view-inventory .unit-list{max-height:none;overflow:visible;padding-right:0;overscroll-behavior:auto;touch-action:pan-y}
+  #view-inventory .unit-row{touch-action:pan-y}
+}
 .choose-unit-hint{margin-top:16px;padding:14px;border:1px dashed rgba(16,42,67,.28);border-radius:14px;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55;text-align:center}
 .choose-unit-hint[hidden]{display:none}
 .unit-row{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;width:100%;text-align:left;padding:11px 13px;border-radius:14px;border:1px solid rgba(16,42,67,.09);background:#f7fafb;min-height:52px;transition:border-color .15s,background .15s}
@@ -1640,7 +1721,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
   border-color:rgba(255,255,255,.5);
   -webkit-backdrop-filter:blur(10px) saturate(1.12);backdrop-filter:blur(10px) saturate(1.12)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .floor-tabs,
-body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-tabs{
+body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .building-strip{
   background:rgba(255,255,255,.34)}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .type-tabs{
   background:rgba(255,255,255,.36)}
@@ -2899,7 +2980,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
       <section class="filter-bar" aria-label="Unit filters">
         <div class="filter-group type-group">
           <p class="filter-label">Unit Type</p>
-          <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Unit type"></div>
+          <div class="type-tabs" id="typeTabs" data-project="monark" role="tablist" aria-label="Unit type"></div>
         </div>
         <div class="filter-group">
           <p class="filter-label">Bedrooms</p>
@@ -2930,6 +3011,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             <option value="4 Years">4 Years</option>
           </select></div>
         </div>
+        <div class="filter-group selector-group" id="floorFilterGroup" hidden>
+          <p class="filter-label">Floor</p>
+          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+        </div>
         <p class="filter-result" id="filterResult" aria-live="polite"></p>
         <button class="filter-clear" id="clearFilters" type="button" hidden>Clear filters</button>
       </section>
@@ -2940,7 +3025,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
             <span class="units-tag" id="mapUnitTotal">94 units</span>
           </div>
-          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+          <div class="building-strip" id="buildingFilterGroup">
+            <p class="filter-label">Building</p>
+            <div class="building-tabs" id="buildingTabs" data-project="monark" aria-label="Buildings"></div>
+          </div>
           <div class="map-stage" id="mapStage">
             <div class="map-viewport" id="mapViewport">
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
@@ -2970,7 +3058,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             </div>
             <div class="map-soon"><span><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true">Coming Soon</span></div>
           </div>
-          <div class="building-tabs" id="buildingTabs" aria-label="Buildings"></div>
         </section>
 
         <div class="col map-side">
@@ -4059,7 +4146,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v10: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v11: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4754,6 +4841,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function renderTypeTabs(){
     var wrap=$('typeTabs'); wrap.innerHTML='';
+    /* All in its own row, the rest in one row (Ahmed, 2026-12-12) */
+    wrap.setAttribute('data-project',state.project);
     var buildings=currentBuildings();
     PROJECTS[state.project].types.forEach(function(t){
       var count=0;
@@ -4807,6 +4896,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var wrap=$('floorTabs');
     wrap.innerHTML='';
     wrap.classList.toggle('show',state.project==='najm');
+    $('floorFilterGroup').hidden=state.project!=='najm';
     if(state.project!=='najm')return;
     NAJM_FLOORS.forEach(function(f){
       var count=0;
@@ -4877,6 +4967,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var pointsEl=$('points'),chipsEl=$('buildingTabs'),
         active=filterActive(),matchUnits=0,matchBuildings=0;
     pointsEl.innerHTML=''; chipsEl.innerHTML='';
+    /* chip grid columns follow the project: NAJM 4 in one row,
+       Monark 6 per row (Ahmed, 2026-12-12) */
+    chipsEl.setAttribute('data-project',state.project);
+    $('buildingFilterGroup').hidden=!currentBuildings().length;
     currentBuildings().forEach(function(b){
       var hits=b.units.filter(matches).length;
       if(hits>0){matchUnits+=hits;matchBuildings++;}
@@ -4993,6 +5087,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         state.unitCode=u.code;state.mapFocus='unit';
         bubbleCollapsed=false; /* deliberate tap brings the image up */
         renderPanel();applyMapFocus();
+        /* on a phone the list sits below the plan: bring the pin
+           (and its layout / code strip to Create + WhatsApp) back
+           into view for the unit just chosen — same mechanism as
+           the Team version, for NAJM and Monark alike */
+        if(window.matchMedia('(max-width:1020px)').matches){
+          document.querySelector('.map-card').scrollIntoView({
+            behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches
+              ?'auto':'smooth',block:'start'});
+        }
       });
       listEl.appendChild(row);
     });
@@ -7678,7 +7781,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v10: comparison rows come from assets/radar-data.js when present;
+  /* live-v11: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -8247,7 +8350,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v10): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v11): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -8448,7 +8551,7 @@ if(btn) btn.addEventListener("click",function(){
   </div>
 </div>
 <script>
-/* ===== Admin PIN gate for Settings (live-v10) =====
+/* ===== Admin PIN gate for Settings (live-v11) =====
    Same gate as the current live admin: only the SHA-256 hash of the PIN
    is stored here, never the PIN itself; a correct entry unlocks
    Settings for this browser session only (sessionStorage payAdmin.v1).
