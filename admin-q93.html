@@ -3176,13 +3176,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
       <button class="society-tile" type="button" data-goto="society-queue" aria-label="Open Publishing Queue">
         <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
         <b>Publishing Queue</b>
-        <small id="societyQueueMeta">Day 1 of 20 · 461 Society groups · 24 per day</small>
+        <small id="societyQueueMeta">Day 0 · Not started · 461 Society groups · 24 per day</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-published" aria-label="Open Published">
         <span class="society-tile-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
         <b>Published</b>
-        <small id="societyPublishedMeta">Today&rsquo;s batch · 24 groups · largest first</small>
+        <small id="societyPublishedMeta">Not started · 0 of 461 published</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-feedback" aria-label="Open Feedback">
@@ -3277,11 +3277,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
 
       <section class="card" style="margin-bottom:14px" aria-label="Publishing queue">
         <div class="card-head"><h2>Facebook Publishing Queue</h2><span class="tag">Society Groups · Cycle 1</span></div>
-        <div class="cycle-big"><b>Day 1</b><span>of 20 · 0 of 461 groups reached</span></div>
+        <div class="cycle-big"><b>Day 0</b><span>Not started · 0 of 461 published/reached · 461 groups remaining</span></div>
         <div class="cycle-bar" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0"><i id="cycleBarFill"></i></div>
         <div class="cycle-scale"><span>0 groups</span><span>461 groups</span></div>
         <div class="queue-stats">
-          <div><strong>24</strong><span>Groups today</span></div>
+          <div><strong>0</strong><span>Published</span></div>
           <div><strong>22.5 min</strong><span>Between posts</span></div>
           <div><strong>461</strong><span>Groups remaining</span></div>
         </div>
@@ -3289,7 +3289,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
           <span class="q-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
           <div class="q-body">
             <div class="q-title" id="queueAdTitle">No ad in the queue yet</div>
-            <div class="q-sub" id="queueAdSub">Write and approve an ad to start Day 1</div>
+            <div class="q-sub" id="queueAdSub">Write and approve an ad to start the cycle</div>
           </div>
           <span class="status-pill waiting" id="queueAdStatus">Waiting</span>
         </div>
@@ -3315,12 +3315,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
         </button>
         <div>
           <h1>Published</h1>
-          <p>Society Ads · today&rsquo;s batch in the Society groups</p>
+          <p>Society Ads · not started · 0 of 461 published</p>
         </div>
       </div>
 
-      <section class="card" style="margin-bottom:14px" aria-label="Today's batch">
-        <div class="card-head"><h2>Today&rsquo;s Batch</h2><span class="tag">24 Groups · Largest First</span><span class="spacer"></span>
+      <section class="card" style="margin-bottom:14px" aria-label="Published">
+        <div class="card-head"><h2>Published</h2><span class="tag">0 of 461 published</span><span class="spacer"></span>
           <div class="status-legend" aria-hidden="true">
             <span class="status-pill published">Published</span>
             <span class="status-pill pending">Pending Approval</span>
@@ -3328,7 +3328,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
           </div>
         </div>
         <div class="batch-list" id="batchList"></div>
-        <p class="batch-more">+ 19 more groups today · the full list fills in from your Society groups sheet when publishing starts</p>
+        <p class="batch-more">Not started · 0 of 461 published · 461 groups remaining</p>
       </section>
     </section>
 
@@ -6647,18 +6647,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   /* ---------- Society Ads: ad intake, Facebook queue, analytics ---------- */
   (function(){
     var batch=$('batchList');
-    if(batch){
-      var times=['10:00','10:22','10:45','11:07','11:30'];
-      batch.innerHTML=times.map(function(t,i){
-        return '<div class="batch-row"><span class="batch-time">'+t+'</span>'
-          +'<span class="batch-group">Society Group '+(i+1)+'<small>Largest first · from your groups sheet</small></span>'
-          +'<span class="status-pill notyet">Not Yet</span></div>';
-      }).join('');
-    }
+    if(batch){ batch.innerHTML=''; }
     var daily=$('dailyBars');
     if(daily){
       var bars='';
-      for(var d=0;d<20;d++)bars+='<i style="height:6%" title="Day '+(d+1)+'"></i>';
+      for(var d=0;d<20;d++)bars+='<i style="height:6%;flex:'+(d<19?24:5)+'" title="Day '+(d+1)+' · '+(d<19?24:5)+' groups"></i>';
       daily.innerHTML=bars;
     }
     var fileInput=$('adFile'), zone=$('uploadZone'), title=$('adTitle'),
@@ -6706,9 +6699,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       if(!adText.value.trim()){toast('Write the ad text first.');adText.focus();return;}
       approved=true; refreshSteps();
       $('queueAdTitle').textContent=title.value.trim();
-      $('queueAdSub').textContent='Approved · starts today 10:00 · 24 Society groups per day · 20 days · 461 total';
+      $('queueAdSub').textContent='Approved · in queue · 24 Society groups per day · 19 days + 5 on day 20 · 461 total';
       var st=$('queueAdStatus'); st.textContent='In Queue'; st.className='status-pill queued';
-      var qm=$('societyQueueMeta'); if(qm)qm.textContent='Ad in queue · Day 1 of 20 · 24 Society groups per day';
+      var qm=$('societyQueueMeta'); if(qm)qm.textContent='Ad in queue · Day 0 · Not started · 24 Society groups per day';
       var nm=$('societyNewAdMeta'); if(nm)nm.textContent='Ad approved & in the queue · write the next one anytime';
       toast('Approved — ad added to the publishing queue.');
       goView('society-queue');
