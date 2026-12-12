@@ -2259,6 +2259,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 .best-thumb-btn{position:relative;flex:0 0 82px;width:82px;height:108px;padding:0;
   border-radius:12px;transition:transform .18s ease,box-shadow .18s ease}
 .best-thumb-btn .best-thumb{width:100%;height:100%;flex:none;display:block}
+.best-thumb-btn .best-thumb.is-building{object-fit:cover;padding:0}
 .best-thumb-zoom{position:absolute;right:6px;bottom:6px;width:26px;height:26px;
   display:grid;place-items:center;border-radius:50%;color:#fff;
   background:rgba(16,42,67,.82);border:1.5px solid rgba(255,255,255,.75);
@@ -3162,7 +3163,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .empt
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v9: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v10: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3440,7 +3441,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v9: central notifications come from assets/radar-data.js;
+  /* live-v10: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4934,6 +4935,39 @@ window.OfficialProposalPdf = OfficialPdf;
     showProposal(u);
     if(whatsapp)shareProposalWhatsApp(u);
   }
+  /* Building image for a unit, from its own code/type — the
+     fallback a Best Unit card (and its fullscreen viewer) shows
+     when that unit has no layout image in the system, so every
+     NAJM and Monark card always carries a tappable picture. */
+  function buildingImageForUnit(u){
+    if(!u||!u.code)return null;
+    var code=u.code,type=u.type||u.typeKey||'';
+    function img(src,alt,title){return {src:src,label:'Building',alt:alt,title:title};}
+    if(code.indexOf('MK-')===0){
+      if(type==='Quattro'||code.indexOf('MK-Q')===0)
+        return img('assets/monark-type-q-building.jpg','Monark Type Q building','Type Q Building');
+      if(type==='Townhouse'||code.indexOf('MK-T')===0)
+        return img('assets/monark-townhouse-building.jpg','Monark Townhouse building','Townhouse Building');
+      if(/^MK-E1[789]-/.test(code))
+        return img('assets/monark-type-e-building.jpg','Monark Type E building','Type E Building');
+      if(/^MK-D0[234]-/.test(code))
+        return img('assets/monark-type-d-building.jpg','Monark Type D building','Type D Building');
+      if(code.indexOf('MK-C11-')===0)
+        return img('assets/monark-type-c-building.jpg','Monark Type C building','Type C Building');
+      if(code.indexOf('MK-B10-')===0)
+        return img('assets/monark-type-b-building.jpg','Monark Type B building','Type B Building');
+      if(code.indexOf('MK-A07-')===0)
+        return img('assets/monark-type-a-building.jpg','Monark Type A building','Type A Building');
+      return null;
+    }
+    if(code.indexOf('NJ-A09-')===0)
+      return img('assets/najm-type-a-building.jpg','NAJM Type A building','Type A Building');
+    if(code.indexOf('NJ-B10-')===0)
+      return img('assets/najm-type-b-building.jpg','NAJM Type B building','Type B Building');
+    if(code.indexOf('NJ-C08-')===0||code.indexOf('NJ-C01-')===0)
+      return img('assets/najm-type-c-building.jpg','NAJM Type C building','Type C Building');
+    return null;
+  }
   function renderBestUnits(){
     var body=$('bestUnitBody');
     if(!body)return;
@@ -4968,6 +5002,14 @@ window.OfficialProposalPdf = OfficialPdf;
     var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
     body.innerHTML='<div class="best-grid">'+categories.map(function(cat){
       var u=cat.unit;
+      var building=buildingImageForUnit(u);
+      var hasLayout=!noLayout[u.code];
+      var thumbSrc=hasLayout?layoutPath(u.code)
+        :(building?building.src:'');
+      var thumbAlt=hasLayout?'Layout of unit '+u.code
+        :(building?building.alt:'');
+      var thumbLabel=(hasLayout?'Enlarge the layout design of unit '
+        :'Enlarge the building image of unit ')+u.code;
       return '<article class="best-category">'
         +'<div class="best-pick">'
         +'<button class="best-copy-btn" type="button" data-best-code="'+u.code
@@ -4980,12 +5022,20 @@ window.OfficialProposalPdf = OfficialPdf;
         +'</button>'
         /* the design itself enlarges (Ahmed, 2026-12-11): hover
            lifts it with a magnifier badge, tap opens the
-           fullscreen layout magnifier at original resolution */
-        +(noLayout[u.code]?'':'<button class="best-thumb-btn" type="button" data-best-layout="'+u.code
-          +'" aria-label="Enlarge the layout design of unit '+u.code+'" title="Enlarge layout">'
-          +'<img class="best-thumb" src="\' + layoutPath(u.code) + \'" alt="Layout of unit '+u.code+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'">'
+           fullscreen layout magnifier at original resolution.
+           A unit with no layout image — or whose layout file
+           fails to load — shows its building image instead, so
+           no Best Unit card is ever left without its picture. */
+        +(thumbSrc?'<button class="best-thumb-btn" type="button" data-best-layout="'+u.code
+          +'" aria-label="'+thumbLabel+'" title="Enlarge '+(hasLayout?'layout':'building')+'">'
+          +'<img class="best-thumb'+(hasLayout?'':' is-building')+'" src="'+thumbSrc
+          +'" alt="'+thumbAlt+'" loading="lazy"'
+          +(hasLayout&&building
+            ?' onerror="if(!this.dataset.fb){this.dataset.fb=1;this.classList.add(\'is-building\');this.alt=\''+building.alt+'\';this.parentNode.setAttribute(\'aria-label\',\'Enlarge the building image of unit '+u.code+'\');this.src=\''+building.src+'\';}"'
+            :'')
+          +'>'
           +'<span class="best-thumb-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>'
-          +'</button>')
+          +'</button>':'')
         +'</div>'
         +'<div class="best-actions">'
         +'<button class="btn" type="button" data-best-code="'+u.code+'">Generate Proposal</button>'
@@ -6072,12 +6122,16 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function openLayoutViewer(code,returnFocus){
     if(code){
-      /* Best Unit of the Day: enlarge that unit's design directly */
-      if(NO_LAYOUT[code])return;
+      /* Best Unit of the Day: enlarge that unit's design directly;
+         a unit with no layout image enlarges its building image
+         instead, with the same + / − / Close controls */
       lv.code=code;
-      lv.feature=null;
-      lv.hasLayout=true;
+      lv.hasLayout=!NO_LAYOUT[code];
+      lv.feature=lv.hasLayout?null
+        :buildingImageForUnit(findUnit(code)||{code:code});
+      if(!lv.hasLayout&&!lv.feature)return;
       lv.fromBubble=false;
+      lv.bestFallback=true;
       lv.returnFocus=returnFocus||null;
     }else{
       var sel=selectedUnit();
@@ -6086,6 +6140,7 @@ window.OfficialProposalPdf = OfficialPdf;
       lv.feature=featureImage(sel);
       lv.hasLayout=!NO_LAYOUT[sel.code];
       lv.fromBubble=true;
+      lv.bestFallback=false;
       lv.returnFocus=null;
     }
     layoutViewer.hidden=false;
@@ -6102,7 +6157,7 @@ window.OfficialProposalPdf = OfficialPdf;
     layoutViewer.classList.remove('open');
     layoutViewer.hidden=true;
     document.body.style.overflow='';
-    lv.code=null;lv.feature=null;lv.hasLayout=true;lv.token++;
+    lv.code=null;lv.feature=null;lv.hasLayout=true;lv.bestFallback=false;lv.token++;
     syncLayoutGallery();
     layoutImage.removeAttribute('src');
     var back=lv.returnFocus;lv.returnFocus=null;
@@ -6129,6 +6184,20 @@ window.OfficialProposalPdf = OfficialPdf;
   $('layoutZoomOut').addEventListener('click',function(){lvZoomAt(0,0,lv.scale/1.5);});
   layoutImage.addEventListener('load',function(){
     if(layoutViewer.classList.contains('open'))lvFit();
+  });
+  layoutImage.addEventListener('error',function(){
+    /* Best Unit: a layout file that fails to load falls back to
+       the unit's building image instead of an empty viewer; a
+       failed high-resolution swap first retries the card image */
+    if(!lv.bestFallback||!lv.code||lv.view!=='layout')return;
+    if(layoutImage.src.indexOf('layouts/')>=0){
+      layoutImage.src=layoutPath(lv.code);
+      return;
+    }
+    var building=buildingImageForUnit(findUnit(lv.code)||{code:lv.code});
+    if(!building)return;
+    lv.feature=building;lv.hasLayout=false;
+    setLayoutView('feature');
   });
   window.addEventListener('resize',function(){
     if(layoutViewer.classList.contains('open'))lvFit();
@@ -6281,7 +6350,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v9: comparison rows come from assets/radar-data.js when present;
+    /* live-v10: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -6730,7 +6799,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v9): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v10): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
