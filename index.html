@@ -913,6 +913,21 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .map-tag i{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
 #mapTagText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .units-tag{flex:0 0 auto;background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+/* Ahmed, 2026-12-13: Monark external link pill, immediately beside
+   the 94 units pill in the header row above the master plan —
+   Monark only (hidden for NAJM / Capital Prime by setPlanProject),
+   opens in a new tab. Same one-row header: the title shrinks,
+   this pill never wraps. */
+.monark-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:38px;
+  padding:7px 12px;border-radius:999px;border:1.5px solid rgba(13,92,72,.5);
+  background:rgba(13,92,72,.08);color:#0d5c48;text-decoration:none;
+  font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  transition:background .18s,border-color .18s}
+.monark-link:hover{background:rgba(13,92,72,.16);border-color:#0d5c48}
+.monark-link:active{transform:scale(.97)}
+.monark-link:focus-visible{outline:2px solid #0d5c48;outline-offset:2px}
+.monark-link svg{width:13px;height:13px;flex:0 0 auto}
+.monark-link[hidden]{display:none}
 .map-head .map-tools{margin-left:auto;flex:0 0 auto}
 .map-head .map-tool-btn{min-height:38px;padding:7px 13px}
 @media (max-width:560px){
@@ -920,12 +935,14 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
   .map-head-left{gap:6px}
   .map-tag{gap:6px;font-size:11.5px}
   .units-tag{padding:5px 9px;font-size:10px}
+  .monark-link{min-height:36px;padding:6px 9px;font-size:11px}
   .map-head .map-tool-btn{min-height:36px;padding:6px 10px;font-size:12px}
   .map-head .map-tool-btn svg{width:13px;height:13px}
 }
 @media (max-width:380px){
   .map-tag{font-size:11.5px}
   .units-tag{padding:4px 8px;font-size:9.5px}
+  .monark-link{padding:5px 8px;font-size:10.5px}
   .map-head .map-tool-btn{padding:6px 9px;font-size:11.5px}
 }
 .map-stage{position:relative;background:#dfe9dc;overflow:hidden;contain:paint}
@@ -3272,6 +3289,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
             <span class="map-head-left">
               <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
               <span class="units-tag" id="mapUnitTotal">94 units</span>
+              <a class="monark-link" id="monarkExternalLink" href="https://rollinreal.com/monark2/" target="_blank" rel="noopener noreferrer" aria-label="Take a tour — open Monark link in a new tab"><span>Take a tour</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
             </span>
             <div class="map-tools" id="mapTools">
               <button class="map-tool-btn" id="toggleCardBtn" type="button" disabled aria-pressed="false">
@@ -3789,7 +3807,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v18: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v19: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4083,7 +4101,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v18: central notifications come from assets/radar-data.js;
+  /* live-v19: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -7520,6 +7538,8 @@ window.OfficialProposalPdf = OfficialPdf;
     $('planProjectLoc').textContent=p.location;
     $('mapTagText').textContent=p.name+' · Live Inventory';
     $('mapUnitTotal').textContent=p.available+' units';
+    /* Monark external link beside the units pill: Monark only */
+    $('monarkExternalLink').hidden=key!=='monark';
     $('statAvailable').textContent=p.available;
     $('statReserved').textContent=p.reserved;
     $('statSold').textContent=p.sold;
@@ -8128,7 +8148,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v18: comparison rows come from assets/radar-data.js when present;
+    /* live-v19: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -8618,7 +8638,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v18): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v19): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
