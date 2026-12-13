@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v39-orientation-delete">
+<meta name="hub-build" content="live-v40-whatsapp-text-first">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -7046,7 +7046,7 @@ const ASSET_BASE = "https://ahmedhusseinroyal-svg.github.io/najm-proposal-genera
 const IMG_CACHE = new Map();
 const loadImg = src => {
   if (IMG_CACHE.has(src)) return IMG_CACHE.get(src);
-  const p = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = src.indexOf("assets/") === 0 ? ASSET_BASE + src : src; });
+  const p = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; const t = setTimeout(() => { i.onload = i.onerror = null; rej(new Error("Timed out loading " + src)); }, 20000); i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); rej(new Error("Could not load " + src)); }; i.src = src.indexOf("assets/") === 0 ? ASSET_BASE + src : src; });
   IMG_CACHE.set(src, p);
   p.catch(() => { if (IMG_CACHE.get(src) === p) IMG_CACHE.delete(src); });
   return p;
@@ -7768,9 +7768,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      Real units only (REAL_UNITS / BUILDINGS above). Create Proposal
      finds the unit, shows its real price/area/layout and payment
      plans, builds the full official proposal PDF in the browser,
-     and WhatsApp sends that PDF file (never the offer as written
-     text): it shares the file where the device supports it,
-     otherwise downloads the PDF and opens WhatsApp to attach it. */
+     and WhatsApp opens with the offer text built from the unit
+     data, sharing the PDF file too where the device supports it
+     (otherwise the PDF downloads to attach in the client chat);
+     opening WhatsApp never waits on the PDF build. */
   var ALL_UNITS=[];
   ['najm','monark'].forEach(function(pk){
     BUILDINGS[pk].forEach(function(b){
@@ -7986,45 +7987,77 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   function offerText(hit){
     return OfficialPDF.whatsappMessage(hit.project,hit.unit.code);
   }
-  /* --- WhatsApp sends the offer as a PDF (Ahmed, 2026-12-13:
-     "when I press WhatsApp to send any client the offer it
-     should be PDF — when I send it, it is written text, not
-     PDF; for both versions and both projects").
-     Why it arrived as text: a WhatsApp tap before the PDF had
-     finished building (Best Unit / Live Map taps build nothing
-     beforehand, and a fresh proposal is still building), and
-     every desktop tap, opened a WhatsApp link carrying the
-     offer as written text; the phone share also carried the
-     full offer text alongside the file.
-     Now every WhatsApp tap — Proposal, Best Unit and Live Map,
-     NAJM and Monark alike — first makes sure the official PDF
-     is built, then shares the PDF FILE ALONE (no text payload,
-     so WhatsApp receives a document, never a written message)
-     through the phone/tablet share sheet, where Ahmed picks
-     the client chat. WhatsApp has no link that attaches a
-     file, so where file sharing is unavailable (desktop, or a
-     share that really failed) the PDF downloads and WhatsApp
-     opens with no prefilled text, ready to attach the PDF in
-     the client chat. It never falls back to sending the offer
-     as text. --- */
-  function openWhatsAppNoText(){
+  /* --- WhatsApp share \u2014 stuck "Preparing\u2026" fix (Ahmed,
+     2026-12-13). Root cause: the old tap awaited the PDF build
+     with no timeout before opening anything; the build loads
+     template/layout images from the generator site, so one
+     stalled image left the button on Preparing\u2026 forever (and a
+     window.open / share sheet after a long await also loses the
+     tap's permission and gets blocked). Now the offer TEXT is
+     built first from the unit data and WhatsApp opens
+     immediately with it \u2014 wa.me on phones, WhatsApp Web on
+     computers, text encodeURIComponent'd \u2014 so opening WhatsApp
+     never depends on the PDF. If the PDF is already built,
+     phones share the PDF file with the text and computers
+     download the PDF while WhatsApp opens with the text, ready
+     to attach. If the PDF is still building or failed before,
+     the text opens anyway and the build continues in the
+     background under a clear timeout; on failure the button is
+     restored and the error below is shown. A busy lock stops
+     double taps opening more than one window, and nothing is
+     ever sent automatically \u2014 Ahmed picks the chat and sends. --- */
+  var WA_PDF_TIMEOUT_MS=45000;
+  var waBusyUntil=0;
+  function waShareText(entry){
+    var hit=entry.hit,u=hit.unit;
+    var lines=[hit.project+' \u2014 Unit '+u.code];
+    if(u.type)lines.push('Type: '+u.type);
+    lines.push('Area: '+unitAreaText(u));
+    lines.push('Price: EGP '+fmt(u.price));
+    if(u.area)lines.push('Price per m\u00b2: EGP '
+      +fmt(Math.round(u.price/u.area))+'/m\u00b2');
+    if(u.delivery)lines.push('Delivery: '+u.delivery);
+    try{
+      var plans=paymentPlans(hit);
+      if(plans.length){
+        lines.push('Payment systems:');
+        plans.forEach(function(p){
+          lines.push('\u2022 '+p.name+': '+p.rows.map(function(r){
+            return r.label+' EGP '+fmt(r.value);
+          }).join(', '));
+        });
+      }
+    }catch(e){/* plans are a bonus; the offer text stands alone */}
+    if(entry.blob&&entry.blob.size&&entry.pageCount)
+      lines.push('Proposal PDF: '+entry.fileName
+        +' ('+entry.pageCount+' pages)');
+    lines.push('Royal Developments: https://royaldev.com/');
+    return lines.join('\n');
+  }
+  function openWhatsAppText(text){
     var coarse=window.matchMedia
       &&window.matchMedia('(pointer:coarse)').matches;
-    var w=window.open(coarse?'https://wa.me/'
-      :'https://web.whatsapp.com/','_blank','noopener');
+    var url=(coarse?'https://wa.me/?text='
+      :'https://web.whatsapp.com/send?text=')
+      +encodeURIComponent(text);
+    var w=window.open(url,'_blank','noopener');
     return !!w;
   }
-  function downloadPdfForWhatsApp(entry){
-    downloadEntryPdf(entry);
-    toast(openWhatsAppNoText()
-      ?'PDF downloaded — open the client chat in WhatsApp and attach the PDF.'
-      :'PDF downloaded — open WhatsApp and attach the PDF in the client chat.');
+  function waPdfWithTimeout(entry){
+    return Promise.race([
+      startPdfBuild(entry),
+      new Promise(function(resolve,reject){
+        setTimeout(function(){
+          reject(new Error('PDF build timed out'));
+        },WA_PDF_TIMEOUT_MS);
+      })
+    ]);
   }
-  /* Opens the share sheet with the PDF file alone; returns false
-     when this device cannot share files into WhatsApp (desktop
-     share sheets have no WhatsApp target), so the caller takes
-     the download-and-attach path instead. */
-  function trySharePdfFile(entry){
+  /* Phone/tablet share sheet with the PDF file + offer text;
+     false when this device cannot share files into WhatsApp
+     (desktop share sheets have no WhatsApp target), so the
+     caller takes the open-text-and-download path instead. */
+  function trySharePdfFile(entry,text){
     if(entry.waShareFailed||!navigator.share||!navigator.canShare
         ||!window.matchMedia
         ||!window.matchMedia('(pointer:coarse)').matches)return false;
@@ -8035,50 +8068,70 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(!navigator.canShare({files:[file]}))return false;
     }catch(e){return false;}
     try{
-      navigator.share({files:[file],title:entry.fileName})
+      navigator.share({files:[file],title:entry.fileName,text:text})
         .catch(function(err){
           if(err&&err.name==='AbortError')return; /* sheet closed */
-          if(err&&err.name==='NotAllowedError'){
-            /* the tap's permission expired while the PDF was
-               building; it is ready now, so the next tap shares
-               it straight away */
-            toast('PDF is ready — tap WhatsApp again to send the PDF.');
-            return;
-          }
-          entry.waShareFailed=true;
-          downloadPdfForWhatsApp(entry);
+          if(err&&err.name!=='NotAllowedError')
+            entry.waShareFailed=true;
+          /* tap permission expired or share failed: the offer
+             text still opens in WhatsApp on its own */
+          if(!openWhatsAppText(text))
+            toast('Could not prepare the proposal. Try WhatsApp text sharing instead.');
         });
     }catch(e){
-      if(e&&e.name==='NotAllowedError'){
-        toast('PDF is ready — tap WhatsApp again to send the PDF.');
-        return true;
-      }
+      if(e&&e.name==='NotAllowedError')return false;
       entry.waShareFailed=true;
       return false;
     }
     return true;
   }
   function shareEntryWhatsApp(entry,btn){
-    if(!entry||entry.waBusy)return;
-    if(entry.blob&&entry.blob.size){
-      if(!trySharePdfFile(entry))downloadPdfForWhatsApp(entry);
+    if(!entry)return;
+    var now=Date.now();
+    if(entry.waBusy||now<waBusyUntil)return; /* one window per tap */
+    var original=btn?btn.innerHTML:null;
+    function restoreBtn(){
+      entry.waBusy=false;
+      if(btn){btn.disabled=false;btn.innerHTML=original;}
+    }
+    var text;
+    try{
+      text=waShareText(entry); /* text first, before any PDF wait */
+    }catch(e){
+      restoreBtn();
+      toast('Could not prepare the proposal. Try WhatsApp text sharing instead.');
       return;
     }
-    /* PDF not built yet: build it FIRST and only then share —
-       never open WhatsApp with the offer as written text. */
     entry.waBusy=true;
-    var original=btn?btn.innerHTML:null;
-    if(btn){btn.disabled=true;btn.textContent='Preparing…';}
-    toast('Preparing the PDF…');
-    startPdfBuild(entry).then(function(){
-      entry.waBusy=false;
-      if(btn){btn.disabled=false;btn.innerHTML=original;}
-      if(!trySharePdfFile(entry))downloadPdfForWhatsApp(entry);
-    }).catch(function(){
-      entry.waBusy=false;
-      if(btn){btn.disabled=false;btn.innerHTML=original;}
-      toast('Could not build the official PDF. Check the connection and tap WhatsApp again.');
+    waBusyUntil=now+1500;
+    if(btn)btn.disabled=true;
+    if(entry.blob&&entry.blob.size){
+      /* PDF ready: file + text on phones; on computers WhatsApp
+         opens with the text and the PDF downloads to attach. */
+      if(!trySharePdfFile(entry,text)){
+        var opened=openWhatsAppText(text);
+        downloadEntryPdf(entry);
+        toast(opened
+          ?'WhatsApp opened with the offer \u2014 PDF downloaded, attach it in the client chat.'
+          :'PDF downloaded \u2014 open WhatsApp and attach the PDF in the client chat.');
+      }
+      setTimeout(restoreBtn,600);
+      return;
+    }
+    /* PDF not ready (still building or failed before): open the
+       offer text now \u2014 never leave the button on Preparing\u2026 \u2014
+       and keep building in the background under a timeout so a
+       later tap can share the file. */
+    var openedNow=openWhatsAppText(text);
+    if(btn)btn.textContent='Opening\u2026';
+    toast(openedNow
+      ?'Opening WhatsApp with the offer text \u2014 the PDF is still preparing.'
+      :'Could not prepare the proposal. Try WhatsApp text sharing instead.');
+    waPdfWithTimeout(entry).catch(function(){
+      toast('Could not prepare the proposal. Try WhatsApp text sharing instead.');
     });
+    /* the button always comes back, whatever the PDF does */
+    setTimeout(restoreBtn,1200);
   }
   function shareProposalWhatsApp(btn){
     if(!currentProposal)return;
