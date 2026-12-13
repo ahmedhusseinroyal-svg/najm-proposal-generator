@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v33">
+<meta name="hub-build" content="live-v35">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2470,9 +2470,20 @@ body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1220px
 #view-proposals .best-actions{flex-wrap:wrap}
 #view-proposals .best-actions .btn{flex:1 1 164px;min-width:min(100%,164px);padding:11px 14px;overflow:visible}
 #view-proposals .best-actions .btn.wa{flex:1 1 118px;min-width:min(100%,118px);width:auto;padding:11px 16px;color:#fff;white-space:nowrap}
-#view-proposals .pr-actions{flex-wrap:wrap}
-#view-proposals .pr-actions .btn{flex:1 1 168px;min-width:min(100%,168px);padding:14px 16px;overflow:visible}
-#view-proposals .pr-actions .btn.wa{flex:1 1 140px;min-width:min(100%,140px);width:auto;padding:14px 16px;color:#fff;white-space:nowrap}
+/* Narrower Download PDF / WhatsApp in the proposal only (Ahmed,
+   2026-12-13): width only — the same height (14px vertical
+   padding), the same labels fully visible, just no longer
+   stretched across the whole card. Centred as a pair; on phones
+   they stay stacked as before, centred at a narrower width. */
+#view-proposals .pr-actions{flex-wrap:wrap;justify-content:center}
+#view-proposals .pr-actions .btn{flex:0 1 184px;min-width:min(100%,150px);padding:14px 16px;overflow:visible}
+#view-proposals .pr-actions .btn.wa{flex:0 1 152px;min-width:min(100%,128px);width:auto;padding:14px 16px;color:#fff;white-space:nowrap}
+@media (max-width:560px){
+  #view-proposals .pr-actions{align-items:center}
+  #view-proposals .pr-actions .btn{flex:none;width:min(80%,248px)}
+  #view-proposals .pr-actions .btn.wa{flex:none;width:min(80%,248px)}
+}
+.pr-wa-fallback{display:block;text-align:center;margin-top:12px;font-weight:800;font-size:14px;color:#0d7a43;text-decoration:underline;text-underline-offset:3px}
 /* even while the PDF is preparing (disabled), the WhatsApp word
    stays readable white on green, not glassy/invisible — and the
    Download PDF label beside it stays white on its glass too */
@@ -4128,7 +4139,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v33: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v35: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4484,7 +4495,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v33: central notifications come from assets/radar-data.js;
+  /* live-v35: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -7414,6 +7425,9 @@ window.OfficialProposalPdf = OfficialPdf;
     updateReservedTag();
     currentProposal=u;
     currentPdf=null;
+    waTextFallbackCode=null;
+    var oldWaFallback=$('proposalWaFallback');
+    if(oldWaFallback)oldWaFallback.remove();
     hideSuggest();
     var summary=proposalSummary(u);
     var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
@@ -7519,22 +7533,91 @@ window.OfficialProposalPdf = OfficialPdf;
       toast('Could not generate the official PDF — check the connection and try again.');
     });
   }
+  /* WhatsApp (fixed 2026-12-13 — the button appeared dead): the
+     share/open used to run only after the PDF promise resolved,
+     outside the tap, so browsers blocked window.open and rejected
+     navigator.share for lost user activation — and the rejection
+     was swallowed silently, so a tap did nothing at all. Now:
+     with the PDF already prepared (the proposal buttons enable
+     only then) the share/open happens synchronously inside the
+     tap, canShare is checked against the exact payload shared,
+     a cancelled share says so, and any block leaves a real
+     "Open WhatsApp" link to tap instead of a false success. */
+  var waTextFallbackCode=null;
+  function whatsappTextUrl(text){
+    return 'https://api.whatsapp.com/send?text='+encodeURIComponent(text);
+  }
+  function showWhatsAppFallback(u,text){
+    waTextFallbackCode=u.code;
+    if(!currentProposal||currentProposal.code!==u.code)return;
+    var link=$('proposalWaFallback');
+    if(!link){
+      var actions=document.querySelector('#proposalResult .pr-actions');
+      if(!actions)return;
+      link=document.createElement('a');
+      link.id='proposalWaFallback';
+      link.className='pr-wa-fallback';
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      link.textContent='Open WhatsApp with the offer text';
+      actions.parentNode.insertBefore(link,actions.nextSibling);
+    }
+    link.href=whatsappTextUrl(text);
+  }
   function shareProposalWhatsApp(u){
     if(!requireTeamAccess())return;
     var text=OfficialPdf.whatsappText(u.project,u.code);
-    ensureOfficialPdf(u).then(function(pdf){
+    var pdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
+    if(!pdf){
+      /* Best Unit / Live Map taps land here before the PDF exists:
+         prepare it, then ask for the tap that can actually share
+         (a share fired seconds later, outside the tap, is blocked). */
+      toast('Preparing the proposal PDF — tap WhatsApp again when it is ready.');
+      ensureOfficialPdf(u).then(function(){
+        if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
+        toast('Proposal PDF ready — tap WhatsApp to send it.');
+      }).catch(function(){
+        if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
+        showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
+          'Proposal PDF could not be prepared — ask me and I will send it.'));
+        toast('The PDF could not be prepared — tap WhatsApp again to send the offer text.');
+      });
+      return;
+    }
+    if(waTextFallbackCode!==u.code){
       var file=null;
       try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:pdf.filename,text:text}).catch(function(){});
+      var payload=null;
+      if(file&&navigator.canShare){
+        var withText={files:[file],title:pdf.filename,text:text};
+        try{
+          if(navigator.canShare(withText))payload=withText;
+          else if(navigator.canShare({files:[file]}))payload={files:[file]};
+        }catch(e){payload=null;}
+      }
+      if(payload&&navigator.share){
+        navigator.share(payload).then(function(){
+          waTextFallbackCode=null;
+        }).catch(function(err){
+          if(err&&err.name==='AbortError'){toast('Sharing cancelled.');return;}
+          showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
+            'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.'));
+          toast('Sharing the PDF was blocked — tap "Open WhatsApp" below, or tap WhatsApp again.');
+        });
         return;
       }
-      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+    }
+    waTextFallbackCode=null;
+    var win=window.open(whatsappTextUrl(text.replace('Proposal PDF attached.',
+      'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.')),
+      '_blank','noopener');
+    if(win){
       toast('WhatsApp opened with the offer text — attach the downloaded PDF there.');
-    }).catch(function(){
-      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
-      toast('WhatsApp opened with the offer text — the PDF could not be generated, check the connection.');
-    });
+    }else{
+      showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
+        'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.'));
+      toast('WhatsApp was blocked by the browser — tap "Open WhatsApp" below.');
+    }
   }
   /* --- Best Unit of the Day, as the manager version: one card for
      every type category in the selected project (apartments split
@@ -9253,7 +9336,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v33: comparison rows come from assets/radar-data.js when present;
+    /* live-v35: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9763,7 +9846,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v33): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v35): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
