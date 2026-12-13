@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v32">
+<meta name="hub-build" content="live-v33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4128,7 +4128,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v32: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v33: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4484,7 +4484,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v32: central notifications come from assets/radar-data.js;
+  /* live-v33: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -6369,7 +6369,58 @@ const fmtArea = n => n == null || isNaN(n) ? "-" : fmtNum(n) + " m²";
    Access-Control-Allow-Origin: * — crossOrigin keeps the canvas
    untainted so the PDF can be assembled in the browser. */
 const ASSET_BASE = "https://ahmedhusseinroyal-svg.github.io/najm-proposal-generator/";
-const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = ASSET_BASE + src; });
+/* Page assets are shared by every unit of the same type/deck, so
+   each one is downloaded and decoded ONCE per session and reused:
+   the first proposal warms the cache, later ones only fetch their
+   own location/layout pages. A failed load is evicted (and retried
+   once) so a flaky connection never poisons the next attempt. */
+const imgCache = new Map();
+function loadImgOnce(src){
+  return new Promise((res, rej) => {
+    const i = new Image(); i.crossOrigin = "anonymous"; i.decoding = "async";
+    i.onload = () => { if (i.decode) i.decode().then(() => res(i), () => res(i)); else res(i); };
+    i.onerror = () => rej(new Error("Could not load " + src));
+    i.src = ASSET_BASE + src;
+  });
+}
+function loadImg(src){
+  let p = imgCache.get(src);
+  if (!p){
+    p = loadImgOnce(src).catch(() => new Promise(r => setTimeout(r, 350)).then(() => loadImgOnce(src)));
+    imgCache.set(src, p);
+    p.catch(() => { if (imgCache.get(src) === p) imgCache.delete(src); });
+  }
+  return p;
+}
+/* Every remote file a unit's proposal needs, so they can all be
+   fetched in parallel up front instead of one after another. */
+function assetList(project, code, u){
+  if (project === "Monark"){
+    const tpl = `assets/mk/templates/${u.deck}`;
+    return [2, 3, 4, 5].map(n => `${tpl}/s${n}.jpg`)
+      .concat([`assets/mk/loc/${code}.jpg`, `assets/mk/lay/${code}.jpg`,
+               `${tpl}/pay.jpg`, u.deck === "q" ? "assets/mk/rlogo-q.jpg" : "assets/mk/rlogo.jpg"])
+      .concat([9, 10].map(n => `${tpl}/s${n}.jpg`), [`${tpl}/bc.jpg`]);
+  }
+  const type = u.building[0], folder = "assets/templates/" + type.toLowerCase();
+  const kind = u.floor === "L" ? "lg" : u.floor === 8 ? "roof" : u.floor === 0 ? "ground" : "typical";
+  const list = [];
+  for (let n = 1; n <= GEO[type].pages; n++) list.push(`${folder}/p${n}.jpg`);
+  list.push("assets/pics/" + kind + ".jpg", "assets/pin.png");
+  if (!((LAYOUTS_NJ && LAYOUTS_NJ.missing) || []).includes(code)) list.push("assets/layouts/" + code + ".jpg");
+  return list;
+}
+/* Kick off every download at once; report real progress as the
+   pages land (the bulk of the wait on a slow connection). */
+function warmAssets(project, code, u, step){
+  const list = assetList(project, code, u);
+  let done = 0;
+  list.forEach(src => loadImg(src).then(() => {
+    done++;
+    if (step) step("Loading pages " + done + " of " + list.length, 0.65 * done / list.length);
+  }, () => {}));
+  return list;
+}
 const SANS = 'Arial, Helvetica, sans-serif';
 const SERIF = 'Georgia, "Times New Roman", serif';
 
@@ -6611,8 +6662,7 @@ function newPageCanvas(){ const c = document.createElement("canvas"); c.width = 
 
 async function pinnedPicture(u){
   const kind = u.floor === "L" ? "lg" : u.floor === 8 ? "roof" : u.floor === 0 ? "ground" : "typical";
-  const pic = await loadImg("assets/pics/" + kind + ".jpg");
-  const pin = await loadImg("assets/pin.png");
+  const [pic, pin] = await Promise.all([loadImg("assets/pics/" + kind + ".jpg"), loadImg("assets/pin.png")]);
   const pos = PINMAP[kind][u.building][u.entrance][String(u.unit)];
   const c = document.createElement("canvas"); c.width = pic.naturalWidth; c.height = pic.naturalHeight;
   const x = c.getContext("2d"); x.drawImage(pic, 0, 0);
@@ -6627,9 +6677,15 @@ function drawCoverFit(x, src, box){
   x.fillStyle = "rgb(13,27,62)"; x.fillRect(bx, by, bw, bh);
   const cs = Math.max(bw / src.width, bh / src.height);
   const cw = bw / cs, ch = bh / cs;
-  try { x.filter = "blur(24px) brightness(0.7)"; } catch (e) {}
-  x.drawImage(src, (src.width - cw) / 2, (src.height - ch) / 2, cw, ch, bx, by, bw, bh);
-  try { x.filter = "none"; } catch (e) {}
+  /* Blurred backdrop: shrink the crop to a thumbnail and stretch it
+     back — the upscale is the blur. A 24px filter over the full
+     1953px box was one of the slowest steps on a phone. */
+  const tc = document.createElement("canvas");
+  tc.width = 180; tc.height = Math.max(1, Math.round(180 * bh / bw));
+  tc.getContext("2d").drawImage(src, (src.width - cw) / 2, (src.height - ch) / 2, cw, ch, 0, 0, tc.width, tc.height);
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+  x.drawImage(tc, bx, by, bw, bh);
+  x.fillStyle = "rgba(0,0,0,0.3)"; x.fillRect(bx, by, bw, bh);
   const s = Math.min(bw / src.width, bh / src.height);
   const dw = src.width * s, dh = src.height * s;
   x.drawImage(src, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh);
@@ -6637,12 +6693,13 @@ function drawCoverFit(x, src, box){
 }
 
 async function composePages(code, u, step){
+  warmAssets("NAJM", code, u, step);
   const type = u.building[0], G = GEO[type], folder = "assets/templates/" + type.toLowerCase();
   const hasLayout = !(LAYOUTS.missing || []).includes(code);
   const pages = [];
   const total = G.pages + 1;
   for (let n = 1; n <= G.pages; n++){
-    step(`Page ${pages.length + 1} of ${total}`, pages.length / total);
+    step(`Page ${pages.length + 1} of ${total}`, 0.65 + 0.25 * pages.length / total);
     const base = await loadImg(`${folder}/p${n}.jpg`);
     if (n !== 5 && n !== 6 && n !== 7){ pages.push(base); continue; }
     const c = newPageCanvas(), x = c.getContext("2d");
@@ -6667,7 +6724,7 @@ async function composePages(code, u, step){
       x.drawImage(sheet, bx, by + (bh - dh) / 2, bw, dh);
     }
     pages.push(c);
-    if (n === 7){ step("Data page", pages.length / total); pages.push(drawDataPage(code, u)); }
+    if (n === 7){ step("Data page", 0.65 + 0.25 * pages.length / total); pages.push(drawDataPage(code, u)); }
   }
   return pages;
 }
@@ -6874,16 +6931,17 @@ function drawMkDataPage(code, u){
 
 /* ================= Monark page composition ================= */
 async function composeMkPages(code, u, step){
+  warmAssets("Monark", code, u, step);
   const tpl = `assets/mk/templates/${u.deck}`;
   const pages = [];
   const total = 11;
-  const add = async (p, label) => { step(label, pages.length / total); pages.push(await p); };
+  const add = async (p, label) => { step(label, 0.65 + 0.25 * pages.length / total); pages.push(await p); };
   for (const n of [2, 3, 4, 5]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
   await add(loadImg(`assets/mk/loc/${code}.jpg`), "Location page");
   await add(loadImg(`assets/mk/lay/${code}.jpg`), "Layout page");
-  step("Payment page", pages.length / total);
+  step("Payment page", 0.65 + 0.25 * pages.length / total);
   pages.push(u.twoYear ? (u.deck === "q" ? await drawMkPaymentQ(code, u) : await drawMkPayment2(code, u)) : await drawMkPayment4(code, u));
-  step("Data page", pages.length / total);
+  step("Data page", 0.65 + 0.25 * pages.length / total);
   pages.push(drawMkDataPage(code, u));
   for (const n of [9, 10]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
   await add(loadImg(`${tpl}/bc.jpg`), `Page ${pages.length + 1} of ${total}`);
@@ -6891,17 +6949,41 @@ async function composeMkPages(code, u, step){
 }
 
 /* ================= minimal PDF writer (full-page JPEGs) ================= */
+/* Pages are encoded at 1440px wide (from 1953 NAJM / 2400 Monark)
+   at JPEG 0.83: still sharper than a phone screen or an A4 print,
+   but well under half the pixels to encode and a fraction of the
+   old full-size 0.88 file. Three pages encode at a time so a
+   phone never holds eleven full pages plus eleven canvases in
+   memory at once, and each page's preview thumbnail is taken from
+   the same scaled canvas instead of re-drawing the full page. */
+const PDF_MAX_W = 1440, PDF_Q = 0.83;
 async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   const enc = new TextEncoder();
   const parts = []; let len = 0;
   const push = b => { parts.push(b); len += typeof b === "string" ? enc.encode(b).length : b.byteLength; };
-  const blobs = [];
-  for (const p of pages){
-    const cv = p instanceof HTMLCanvasElement ? p : (() => { const c = document.createElement("canvas"); c.width = PWpx; c.height = PHpx; c.getContext("2d").drawImage(p, 0, 0, PWpx, PHpx); return c; })();
-    blobs.push(await new Promise(r => cv.toBlob(r, "image/jpeg", 0.88)));
+  const scale = Math.min(1, PDF_MAX_W / PWpx);
+  const EW = Math.round(PWpx * scale), EH = Math.round(PHpx * scale);
+  const bufs = new Array(pages.length);
+  const thumbs = new Array(pages.length);
+  const TW = 160, TH = Math.round(TW * EH / EW);
+  let next = 0;
+  async function encodeWorker(){
+    while (next < pages.length){
+      const k = next++;
+      const cv = document.createElement("canvas"); cv.width = EW; cv.height = EH;
+      const x = cv.getContext("2d");
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high";
+      x.drawImage(pages[k], 0, 0, EW, EH);
+      pages[k] = null;               /* composed canvases can be freed now */
+      const tc = document.createElement("canvas"); tc.width = TW; tc.height = TH;
+      tc.getContext("2d").drawImage(cv, 0, 0, TW, TH);
+      thumbs[k] = tc.toDataURL("image/jpeg", 0.68);
+      const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", PDF_Q));
+      cv.width = 0; cv.height = 0;
+      bufs[k] = new Uint8Array(await blob.arrayBuffer());
+    }
   }
-  const bufs = [];
-  for (const b of blobs) bufs.push(new Uint8Array(await b.arrayBuffer()));
+  await Promise.all([encodeWorker(), encodeWorker(), encodeWorker()]);
   const N = bufs.length, W = Wpt, H = Hpt;
   const offsets = []; let head = "%PDF-1.4\n";
   push(head);
@@ -6914,14 +6996,14 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     const stream = `q ${W} 0 0 ${H} 0 0 cm /Im0 Do Q`;
     obj(cNum, `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);
     offsets[iNum] = len;
-    push(`${iNum} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${PWpx} /Height ${PHpx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${buf.byteLength} >>\nstream\n`);
+    push(`${iNum} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${EW} /Height ${EH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${buf.byteLength} >>\nstream\n`);
     push(buf); push("\nendstream\nendobj\n");
   });
   const xrefAt = len;
   let xref = `xref\n0 ${3 + N * 3}\n0000000000 65535 f \n`;
   for (let i = 1; i < 3 + N * 3; i++) xref += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
   push(xref + `trailer\n<< /Size ${3 + N * 3} /Root 1 0 R >>\nstartxref\n${xrefAt}\n%%EOF`);
-  return new Blob(parts.map(p => typeof p === "string" ? enc.encode(p) : p), { type: "application/pdf" });
+  return { blob: new Blob(parts.map(p => typeof p === "string" ? enc.encode(p) : p), { type: "application/pdf" }), thumbs: thumbs };
 }
 
 /* ---- adapter: same generate() flow as the live tool ---- */
@@ -6959,14 +7041,6 @@ function whatsappText(project, code){
   lines.push("Proposal PDF attached.");
   return lines.join("\n");
 }
-function makeThumbs(pages, w, h){
-  return pages.map(p => {
-    const tw = 220, th = Math.round(tw * h / w);
-    const c = document.createElement("canvas"); c.width = tw; c.height = th;
-    c.getContext("2d").drawImage(p, 0, 0, tw, th);
-    return c.toDataURL("image/jpeg", 0.72);
-  });
-}
 async function generate(project, code, step){
   step = step || function(){};
   const u = unitFor(project, code);
@@ -6974,25 +7048,30 @@ async function generate(project, code, step){
   let pages, pdf;
   if (project === "Monark"){
     pages = await composeMkPages(code, u, step);
-    step("Assembling PDF", 0.96);
-    pdf = await buildPDF(pages, MW, MH, 1080, 1919.7);
   } else {
     LAYOUTS = LAYOUTS_NJ;
     pages = await composePages(code, u, step);
-    step("Assembling PDF", 0.96);
-    pdf = await buildPDF(pages, PW, PH, 1081, 1920);
   }
+  const pageCount = pages.length;
+  step("Assembling PDF", 0.92);
+  pdf = project === "Monark"
+    ? await buildPDF(pages, MW, MH, 1080, 1919.7)
+    : await buildPDF(pages, PW, PH, 1081, 1920);
   step("Done ✔", 1);
   return {
-    blob: pdf,
+    blob: pdf.blob,
     filename: fileNameFor(project, code, u),
-    pageCount: pages.length,
-    thumbs: makeThumbs(pages, project === "Monark" ? MW : PW, project === "Monark" ? MH : PH),
+    pageCount: pageCount,
+    thumbs: pdf.thumbs,
     unit: u
   };
 }
+function prefetch(project, code){
+  const u = unitFor(project, code);
+  if (u) warmAssets(project, code, u, null);
+}
 return { generate: generate, plansFor: plansFor, whatsappText: whatsappText,
-         fileNameFor: fileNameFor, unitFor: unitFor };
+         fileNameFor: fileNameFor, unitFor: unitFor, prefetch: prefetch };
 })();
 /* exposed so the official generation can be verified headlessly */
 window.OfficialProposalPdf = OfficialPdf;
@@ -7231,12 +7310,21 @@ window.OfficialProposalPdf = OfficialPdf;
     box.hidden=false;
     input.setAttribute('aria-expanded','true');
   }
+  var pdfWarmTimer=null;
   $('unitCode').addEventListener('input',function(){
     var pos=this.selectionStart;
     this.value=this.value.toUpperCase();
     try{this.setSelectionRange(pos,pos);}catch(e){}
     updateReservedTag();
     renderSuggestions();
+    /* A complete valid code starts its proposal pages downloading
+       in the background, so Create Proposal is mostly assembly. */
+    clearTimeout(pdfWarmTimer);
+    var typed=this.value;
+    pdfWarmTimer=setTimeout(function(){
+      var u=findUnit(typed);
+      if(u)OfficialPdf.prefetch(u.project,u.code);
+    },250);
   });
   $('unitCode').addEventListener('change',updateReservedTag);
   updateReservedTag();
@@ -9165,7 +9253,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v32: comparison rows come from assets/radar-data.js when present;
+    /* live-v33: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9675,7 +9763,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v32): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v33): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
