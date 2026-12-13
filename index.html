@@ -1489,7 +1489,7 @@ body.identity-capital .map-soon span{background:rgba(20,22,28,.62);border:1px so
   .unit-suggest{top:calc(100% + 8px);bottom:auto;transform:none}
   .proposal-result{scroll-margin-bottom:190px}
   #pickLivePlanBtn{margin-left:0;width:100%}
-  .bottom-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:fixed;left:10px;right:10px;
+  .bottom-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:10px;right:10px;
     bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;
     background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;
     box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
@@ -2834,8 +2834,9 @@ main :is(p,li,td,th,h1,h2,h3,span,b,strong,small,a,button,label){overflow-wrap:b
   .bottom-nav{left:8px;right:8px;max-width:calc(100vw - 16px);
     bottom:calc(var(--bottom-nav-offset) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{padding:7px 0;min-height:60px}
-  /* eight destinations since Social Media joined (2026-12-13) */
-  .bottom-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.12fr) minmax(0,1.22fr) minmax(0,.85fr) minmax(0,1.05fr) minmax(0,.8fr)}
+  /* seven destinations since Society Ads left the menu (Ahmed,
+     2026-12-13); Social Media stays */
+  .bottom-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.12fr) minmax(0,1.22fr) minmax(0,.85fr) minmax(0,.8fr)}
   .bottom-nav button>span:not(.nav-notif-badge){display:block;max-width:100%;
     overflow-wrap:normal;word-break:normal;text-align:center}
   .toast{bottom:calc(var(--bottom-clearance) + 6px);width:max-content}
@@ -3062,16 +3063,12 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
         Meeting
       </button>
-      <button type="button" data-nav="society-ads">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-        Society Ads
-      </button>
       <button type="button" data-nav="social-media">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
         Social Media
       </button>
     </nav>
-    <div class="side-foot" aria-hidden="true">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting · Society Ads<br>Social Media</div>
+    <div class="side-foot" aria-hidden="true">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting<br>Social Media</div>
   </aside>
 
   <main>
@@ -4039,10 +4036,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
     <span>Meeting</span>
   </button>
-  <button type="button" data-nav="society-ads">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
-    <span>Society Ads</span>
-  </button>
   <button type="button" data-nav="social-media">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
     <span>Social</span>
@@ -4212,7 +4205,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v24: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v25: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4568,7 +4561,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v24: central notifications come from assets/radar-data.js;
+  /* live-v25: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -9446,7 +9439,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v24: comparison rows come from assets/radar-data.js when present;
+    /* live-v25: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9956,7 +9949,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v24): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v25): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
