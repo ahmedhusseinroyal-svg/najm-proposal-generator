@@ -613,12 +613,37 @@ body.day-evening .home-note{color:#c9d8e6}
 .campaign-meta .society-progress{margin:9px 0 2px}
 .campaign-note{margin:16px 0 0;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;
   line-height:1.55;color:var(--navy-2);background:rgba(185,151,91,.12);border:1px solid rgba(185,151,91,.45)}
+/* Society Ads server states (Team, read-only): campaigns load from
+   Supabase public.society_campaigns; signed-out / loading / empty /
+   error states replace any local placeholder data. */
+.society-state{padding:26px 22px;border:1px dashed rgba(22,50,79,.35);border-radius:18px;
+  background:rgba(16,42,67,.035);text-align:center}
+.society-state h3{font-family:"Marcellus",serif;font-weight:400;font-size:22px;margin:0 0 8px;color:var(--navy-2)}
+.society-state p{margin:0 auto;max-width:520px;font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.6}
+.society-state .btn{margin-top:16px;padding:12px 24px}
+.society-state[hidden],#societyScheduleContent[hidden],.society-refresh[hidden]{display:none !important}
+.society-state.warning{margin-bottom:14px;padding:16px 18px;text-align:left}
+.society-state.warning h3{font-size:18px}
+.society-state.warning p{margin:0}
+.society-state.warning .btn{margin-top:12px;padding:10px 20px}
+.society-refresh{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(255,255,255,.85);color:var(--navy-2);font-size:13.5px;font-weight:800;cursor:pointer}
+.society-refresh:hover{border-color:rgba(22,50,79,.55)}
+.society-refresh[disabled]{opacity:.55;cursor:wait}
+.campaign-thumb{width:84px;height:84px;flex:0 0 84px;object-fit:cover;border-radius:14px;
+  border:1px solid var(--line-soft);background:rgba(16,42,67,.06)}
+.campaign-ad{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.55);
+  border:1px solid var(--line-soft);font-size:14px;font-weight:600;line-height:1.65;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.campaign-link{display:inline-flex;margin-top:14px;font-weight:800;color:var(--navy-2);
+  text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){
   .campaign{padding:18px 16px}
   /* status first on phones, so name + status are visible together
      without scrolling past the description */
   .campaign-top{flex-direction:column;gap:10px}
   .campaign-status{order:-1;margin-left:0;align-self:flex-start}
+  .campaign-thumb{width:64px;height:64px;flex-basis:64px}
   .campaign-meta{grid-template-columns:1fr;gap:14px}
   .society-switch{display:flex;width:100%}
   .society-switch button{flex:1;padding:10px 6px}
@@ -3521,67 +3546,50 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
         </form>
       </section>
     </section>
-    <!-- ============ SOCIETY ADS (read-only schedule for Team;
+    <!-- ============ SOCIETY ADS (Team: read-only, server-backed;
+         campaigns load from Supabase public.society_campaigns and
          publishing controls are manager-only) ============ -->
     <section class="view" id="view-society-ads" aria-label="Society Ads" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Society Ads</h1>
-        <p>Written company ads for Facebook Society groups · <strong>24 groups per day</strong> · 20 days · 461 groups total · last day 5 groups · 10:00–19:00 EET</p>
+        <p>Written company ads for Facebook Society groups · campaigns, schedule and progress load from the server</p>
       </div>
       <div class="project-switch society-switch" role="tablist" aria-label="Society Ads sections">
         <button type="button" role="tab" id="societyTabCampaigns" class="active" data-society-tab="campaigns" aria-selected="true" aria-controls="societyCampaignsPanel">Campaigns</button>
         <button type="button" role="tab" id="societyTabSchedule" data-society-tab="schedule" aria-selected="false" aria-controls="societySchedulePanel">Schedule</button>
       </div>
       <section class="card society-panel" id="societyCampaignsPanel" role="tabpanel" aria-labelledby="societyTabCampaigns" aria-label="Society Ads campaigns">
-        <div class="card-head"><h2>Campaigns</h2><span class="tag">Read-only · Preview</span></div>
-        <ul class="campaign-list">
-          <li class="campaign">
-            <div class="campaign-top">
-              <div>
-                <h3>First campaign</h3>
-                <p>Awaiting the manager&rsquo;s approved post — no template saved yet.</p>
-              </div>
-              <span class="campaign-status">Not started · Day 0</span>
-            </div>
-            <div class="campaign-meta">
-              <div>
-                <span>Schedule</span>
-                <strong>24 groups / day · 20 days</strong>
-                <small>10:00–19:00 EET · 5 groups on the last day</small>
-              </div>
-              <div>
-                <span>Progress</span>
-                <strong>0 / 461 groups</strong>
-                <div class="society-progress" role="progressbar" aria-label="First campaign progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" aria-valuetext="0 of 461 groups reached — not started"><i></i></div>
-                <small>461 groups remaining</small>
-              </div>
-              <div>
-                <span>Template</span>
-                <strong>Not saved yet</strong>
-                <small>Once approved, the post text, image and schedule stay saved here as a template, ready to reuse.</small>
-              </div>
-            </div>
-          </li>
-        </ul>
-        <p class="campaign-note"><strong>Preview only — not live publishing.</strong> This list is read-only for the Team and does not post anything to Facebook. Campaigns are managed by the manager.</p>
+        <div class="card-head"><h2>Campaigns</h2><span class="spacer"></span><span class="tag" id="societyCampaignsTag">Read-only</span><button type="button" class="society-refresh" id="societyRefresh" hidden>Refresh</button></div>
+        <div class="society-state" id="societyCampaignState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>Campaigns saved on the server will appear here.</p>
+        </div>
+        <ul class="campaign-list" id="societyCampaignList"></ul>
+        <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. Campaigns are created and managed by the manager and saved on the server.</p>
       </section>
       <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" aria-label="Society Ads schedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
-        <div class="society-stats">
-          <div><strong>24</strong><span>Groups per day</span></div>
-          <div><strong>20</strong><span>Days per cycle</span></div>
-          <div><strong>461</strong><span>Groups total</span></div>
-          <div><strong>5</strong><span>Groups on last day</span></div>
+        <div class="society-state" id="societyScheduleState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>The campaign schedule saved on the server will appear here.</p>
         </div>
-        <div class="society-stats progress">
-          <div><strong>Day 0</strong><span>Not started</span></div>
-          <div><strong>0 / 461</strong><span>Groups reached</span></div>
-          <div><strong>461</strong><span>Groups remaining</span></div>
+        <div id="societyScheduleContent" hidden>
+          <p class="form-sub" id="societyScheduleCaption"></p>
+          <div class="society-stats">
+            <div><strong id="societyStatPerDay">—</strong><span>Groups per day</span></div>
+            <div><strong id="societyStatDays">—</strong><span>Days per cycle</span></div>
+            <div><strong id="societyStatTotal">—</strong><span>Groups total</span></div>
+            <div><strong id="societyStatLastDay">—</strong><span>Groups on last day</span></div>
+          </div>
+          <div class="society-stats progress">
+            <div><strong id="societyStatDay">—</strong><span id="societyStatDayLabel">Current day</span></div>
+            <div><strong id="societyStatReached">—</strong><span>Groups reached</span></div>
+            <div><strong id="societyStatRemaining">—</strong><span>Groups remaining</span></div>
+          </div>
+          <div class="society-progress" id="societyScheduleProgress" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="societyScheduleBar"></i></div>
+          <p class="form-sub">Schedule view only — writing, approving and publishing ads is manager-only.</p>
         </div>
-        <div class="society-progress" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" aria-valuetext="0 of 461 groups reached — not started"><i></i></div>
-        <p class="form-sub">Publishing has not started yet — Day 0. It runs 10:00–19:00 EET: 24 groups per day for 19 days, then 5 groups on day 20 — 461 groups in the full cycle. 0 of 461 groups reached, 461 remaining.</p>
-        <p class="form-sub">Schedule view only — writing, approving and publishing ads is manager-only.</p>
       </section>
     </section>
   </main>
@@ -3781,7 +3789,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v17: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v18: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4075,7 +4083,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v17: central notifications come from assets/radar-data.js;
+  /* live-v18: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4402,6 +4410,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('authSetPasswordSubmit').textContent=passwordSetupBusy ? 'Setting password…' : 'Set password';
     $('authSignOut').disabled=authBusy;
     refreshSaveForms();
+    syncSocietyCampaigns(false);
   }
 
   function fetchProfile(userId){
@@ -4453,6 +4462,320 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     });
     return authLoadPromise;
   }
+
+  /* ---- Society Ads (Team, read-only): campaigns are saved on the
+     server in Supabase public.society_campaigns (RLS: own rows +
+     admin) and listed here with name / status / schedule /
+     progress. No management or publishing controls in the Team
+     version, and no local placeholder is ever shown as server
+     data: signed out shows a sign-in prompt, an empty table shows
+     an empty state, and a failed load shows an error with retry. */
+  var societyCampaigns=null; /* null = not loaded yet */
+  var societyCampaignsUserId=null;
+  var societyCampaignsLoading=false;
+  var societyCampaignsError=false;
+  var societyCampaignsRequest=0;
+  var societyCampaignsLoadedAt=0;
+  var societyRenderedKey='';
+
+  function societyNumber(v){
+    var n=Number(v);
+    return isFinite(n)&&n>0 ? Math.floor(n) : 0;
+  }
+  function societyStatusLabel(status){
+    var s=String(status||'').replace(/[_-]+/g,' ').trim();
+    if(!s)return 'Saved';
+    return s.replace(/\b\w/g,function(c){return c.toUpperCase();});
+  }
+  function societyDateLabel(value){
+    if(!value)return '';
+    var d=new Date(value);
+    if(isNaN(d.getTime()))return '';
+    return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+      +' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }
+  function societySafeUrl(value,whatsappOnly){
+    try{
+      var u=new URL(String(value||''));
+      if(u.protocol!=='https:'&&u.protocol!=='http:')return '';
+      if(whatsappOnly&&['wa.me','api.whatsapp.com','chat.whatsapp.com'].indexOf(u.hostname)===-1)return '';
+      return u.href;
+    }catch(e){ return ''; }
+  }
+  function societyDerived(c){
+    var perDay=societyNumber(c.groups_per_day);
+    var total=societyNumber(c.total_groups);
+    var posted=Math.min(societyNumber(c.posted_count), total||societyNumber(c.posted_count));
+    var days=(perDay&&total) ? Math.ceil(total/perDay) : 0;
+    return {
+      perDay:perDay, total:total, posted:posted, days:days,
+      lastDay:days ? total-perDay*(days-1) : 0,
+      dayNow:(days&&posted) ? Math.min(days,Math.ceil(posted/perDay)) : 0,
+      remaining:total ? Math.max(total-posted,0) : 0,
+      pct:total ? Math.min(100,posted/total*100) : 0
+    };
+  }
+  function societyEl(tag,className,text){
+    var el=document.createElement(tag);
+    if(className)el.className=className;
+    if(text!=null)el.textContent=text;
+    return el;
+  }
+  function setSocietyState(el,title,text,actionLabel,action,warning){
+    el.innerHTML='';
+    el.className='society-state'+(warning?' warning':'');
+    el.appendChild(societyEl('h3','',title));
+    el.appendChild(societyEl('p','',text));
+    if(actionLabel&&action){
+      var btn=societyEl('button','btn',actionLabel);
+      btn.type='button';
+      btn.addEventListener('click',action);
+      el.appendChild(btn);
+    }
+    el.hidden=false;
+  }
+  function renderSocietyCampaignCard(c){
+    var d=societyDerived(c);
+    var li=societyEl('li','campaign');
+    var top=societyEl('div','campaign-top');
+    var imageUrl=societySafeUrl(c.image_url,false);
+    if(imageUrl){
+      var img=document.createElement('img');
+      img.className='campaign-thumb';
+      img.src=imageUrl;
+      img.alt='';
+      img.loading='lazy';
+      img.addEventListener('error',function(){ img.remove(); });
+      top.appendChild(img);
+    }
+    var heading=societyEl('div','');
+    heading.appendChild(societyEl('h3','',c.name||'Untitled campaign'));
+    var updated=societyDateLabel(c.updated_at||c.created_at);
+    heading.appendChild(societyEl('p','',updated ? 'Saved on the server · updated '+updated : 'Saved on the server'));
+    top.appendChild(heading);
+    var status=societyStatusLabel(c.status);
+    if(d.dayNow)status+=' · Day '+d.dayNow+(d.days?' of '+d.days:'');
+    else if(d.total&&!d.posted)status+=' · Day 0';
+    top.appendChild(societyEl('span','campaign-status',status));
+    li.appendChild(top);
+
+    var adText=String(c.ad_text||'').trim();
+    if(adText){
+      var excerpt=adText.length>240 ? adText.slice(0,240).trim()+'…' : adText;
+      var ad=societyEl('p','campaign-ad',excerpt);
+      ad.setAttribute('dir','auto');
+      li.appendChild(ad);
+    }
+
+    var meta=societyEl('div','campaign-meta');
+    var schedule=societyEl('div','');
+    schedule.appendChild(societyEl('span','','Schedule'));
+    schedule.appendChild(societyEl('strong','',
+      d.perDay&&d.days ? d.perDay+' groups / day · '+d.days+' days' : 'Not set yet'));
+    schedule.appendChild(societyEl('small','',
+      d.total ? d.total+' groups total · '+d.lastDay+' on the last day'
+              : 'The manager has not set the group schedule yet.'));
+    meta.appendChild(schedule);
+
+    var progress=societyEl('div','');
+    progress.appendChild(societyEl('span','','Progress'));
+    progress.appendChild(societyEl('strong','',
+      d.total ? d.posted+' / '+d.total+' groups' : d.posted+' groups posted'));
+    var barWrap=societyEl('div','society-progress');
+    barWrap.setAttribute('role','progressbar');
+    barWrap.setAttribute('aria-label',(c.name||'Campaign')+' progress');
+    barWrap.setAttribute('aria-valuemin','0');
+    barWrap.setAttribute('aria-valuemax',String(d.total||0));
+    barWrap.setAttribute('aria-valuenow',String(d.posted));
+    barWrap.setAttribute('aria-valuetext',d.total
+      ? d.posted+' of '+d.total+' groups reached'
+      : d.posted+' groups posted');
+    var bar=document.createElement('i');
+    bar.style.width=d.pct+'%';
+    barWrap.appendChild(bar);
+    progress.appendChild(barWrap);
+    progress.appendChild(societyEl('small','',
+      d.total ? d.remaining+' groups remaining · '+Math.round(d.pct)+'%'
+              : 'Total groups not set yet.'));
+    meta.appendChild(progress);
+
+    var template=societyEl('div','');
+    template.appendChild(societyEl('span','','Template'));
+    template.appendChild(societyEl('strong','','Saved on server'));
+    var parts=[];
+    parts.push(adText?'Ad text saved':'No ad text yet');
+    parts.push(imageUrl?'image saved':'no image yet');
+    parts.push(societySafeUrl(c.whatsapp_link,true)?'WhatsApp link saved':'no WhatsApp link yet');
+    template.appendChild(societyEl('small','',parts.join(' · ')+'.'));
+    meta.appendChild(template);
+    li.appendChild(meta);
+
+    var whatsappUrl=societySafeUrl(c.whatsapp_link,true);
+    if(whatsappUrl){
+      var link=societyEl('a','campaign-link','Open WhatsApp link');
+      link.href=whatsappUrl;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      li.appendChild(link);
+    }
+    return li;
+  }
+  function renderSocietySchedule(){
+    var state=$('societyScheduleState'), content=$('societyScheduleContent');
+    if(!societyCampaigns||!societyCampaigns.length){
+      content.hidden=true;
+      setSocietyState(state,'No campaign schedule yet',
+        'Once the manager saves a campaign on the server, its schedule and progress will appear here.');
+      return;
+    }
+    var chosen=null;
+    societyCampaigns.forEach(function(c){
+      if(!chosen&&/active|running|publishing|in.progress/i.test(String(c.status||'')))chosen=c;
+    });
+    if(!chosen)chosen=societyCampaigns[0];
+    var d=societyDerived(chosen);
+    state.hidden=true;
+    content.hidden=false;
+    $('societyScheduleCaption').textContent=(chosen.name||'Untitled campaign')
+      +' · '+societyStatusLabel(chosen.status)
+      +(societyCampaigns.length>1 ? ' · other campaigns are listed in the Campaigns tab.' : '.');
+    $('societyStatPerDay').textContent=d.perDay||'—';
+    $('societyStatDays').textContent=d.days||'—';
+    $('societyStatTotal').textContent=d.total||'—';
+    $('societyStatLastDay').textContent=d.lastDay||'—';
+    $('societyStatDay').textContent=d.days ? 'Day '+d.dayNow : '—';
+    $('societyStatDayLabel').textContent=d.posted ? 'Current day' : 'Not started';
+    $('societyStatReached').textContent=d.total ? d.posted+' / '+d.total : d.posted;
+    $('societyStatRemaining').textContent=d.total ? d.remaining : '—';
+    var progress=$('societyScheduleProgress');
+    progress.setAttribute('aria-valuemax',String(d.total||0));
+    progress.setAttribute('aria-valuenow',String(d.posted));
+    progress.setAttribute('aria-valuetext',d.total
+      ? d.posted+' of '+d.total+' groups reached, '+d.remaining+' remaining'
+      : d.posted+' groups posted');
+    $('societyScheduleBar').style.width=d.pct+'%';
+  }
+  function renderSocietyCampaigns(){
+    var refresh=$('societyRefresh');
+    refresh.hidden=!authSession||!!pendingPasswordSetup;
+    refresh.disabled=societyCampaignsLoading;
+    refresh.textContent=societyCampaignsLoading?'Refreshing…':'Refresh';
+    $('societyCampaignsTag').textContent=societyCampaignsLoading&&societyCampaigns
+      ? 'Refreshing…' : 'Read-only · Server';
+
+    var key=[authReady,authLoadError,pendingPasswordSetup||'',
+      authSession&&authSession.user?authSession.user.id:'',
+      societyCampaignsLoading,societyCampaignsError,
+      societyCampaigns?JSON.stringify(societyCampaigns):''].join('|');
+    if(key===societyRenderedKey)return;
+    societyRenderedKey=key;
+
+    var state=$('societyCampaignState'), list=$('societyCampaignList');
+    var scheduleState=$('societyScheduleState'), scheduleContent=$('societyScheduleContent');
+    list.innerHTML='';
+
+    function bothStates(title,text,actionLabel,action){
+      setSocietyState(state,title,text,actionLabel,action);
+      scheduleContent.hidden=true;
+      setSocietyState(scheduleState,title,text,actionLabel,action);
+    }
+    if(authLoadError){
+      bothStates('Sign-in could not load',
+        'Check your connection and refresh the page, then sign in to load the campaigns saved on the server.',
+        'Refresh page',function(){ window.location.reload(); });
+      return;
+    }
+    if(!authReady){
+      bothStates('Checking sign-in…','Campaigns saved on the server will appear here.');
+      return;
+    }
+    if(pendingPasswordSetup){
+      bothStates('Set your password first',
+        'Finish setting up your Royal account, then the campaigns saved on the server will load here.',
+        'Set password',openAuth);
+      return;
+    }
+    if(!authSession){
+      bothStates('Sign in to see Society Ads campaigns',
+        'Campaigns are saved on the server. Sign in with your Royal account to load them here.',
+        'Sign in',openAuth);
+      return;
+    }
+    if(societyCampaignsLoading&&!societyCampaigns){
+      bothStates('Loading campaigns…','Loading the campaigns saved on the server.');
+      return;
+    }
+    if(societyCampaignsError&&!societyCampaigns){
+      bothStates('Campaigns could not be loaded',
+        'The server did not return the campaigns. Check your connection and try again.',
+        'Try again',function(){ syncSocietyCampaigns(true); });
+      return;
+    }
+    if(!societyCampaigns||!societyCampaigns.length){
+      bothStates('No campaigns saved yet',
+        'There are no Society Ads campaigns on the server yet. Once the manager saves one, it will appear here with its schedule and progress.');
+      return;
+    }
+    if(societyCampaignsError){
+      setSocietyState(state,'Could not refresh',
+        'Showing the campaigns as last loaded from the server. Check your connection and try again.',
+        'Try again',function(){ syncSocietyCampaigns(true); },true);
+    }else{
+      state.hidden=true;
+    }
+    societyCampaigns.forEach(function(c){ list.appendChild(renderSocietyCampaignCard(c)); });
+    renderSocietySchedule();
+  }
+  function syncSocietyCampaigns(force){
+    var userId=authSession&&authSession.user ? authSession.user.id : null;
+    if(!userId||pendingPasswordSetup||authLoadError||!authReady){
+      if(!userId){ societyCampaigns=null; societyCampaignsUserId=null; societyCampaignsError=false; }
+      renderSocietyCampaigns();
+      return;
+    }
+    if(societyCampaignsUserId!==userId){
+      societyCampaigns=null; societyCampaignsError=false; societyCampaignsUserId=userId;
+    }
+    if(societyCampaignsLoading){ renderSocietyCampaigns(); return; }
+    if(!force&&(societyCampaigns!==null||societyCampaignsError)){
+      renderSocietyCampaigns();
+      return;
+    }
+    if(!supabaseClient){ societyCampaignsError=true; renderSocietyCampaigns(); return; }
+    var request=++societyCampaignsRequest;
+    societyCampaignsLoading=true;
+    renderSocietyCampaigns();
+    supabaseClient.from('society_campaigns')
+      .select('id,name,ad_text,image_url,whatsapp_link,status,groups_per_day,total_groups,posted_count,created_at,updated_at')
+      .order('updated_at',{ascending:false})
+      .then(function(res){
+        if(request!==societyCampaignsRequest)return;
+        if(!authSession||!authSession.user||authSession.user.id!==userId)return;
+        if(res.error)throw res.error;
+        societyCampaigns=Array.isArray(res.data)?res.data:[];
+        societyCampaignsError=false;
+        societyCampaignsLoadedAt=Date.now();
+      })
+      .catch(function(){
+        if(request!==societyCampaignsRequest)return;
+        if(!authSession||!authSession.user||authSession.user.id!==userId)return;
+        societyCampaignsError=true;
+      })
+      .then(function(){
+        if(request!==societyCampaignsRequest)return;
+        societyCampaignsLoading=false;
+        renderSocietyCampaigns();
+      });
+  }
+  $('societyRefresh').addEventListener('click',function(){ syncSocietyCampaigns(true); });
+  /* entering the tab re-checks the server (at most every 30s), so
+     progress updated by the manager shows without a page reload */
+  document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab]')
+    .forEach(function(b){
+      b.addEventListener('click',function(){
+        if(Date.now()-societyCampaignsLoadedAt>30000)syncSocietyCampaigns(true);
+      });
+    });
 
   /* ---- auth sheet open/close (same sheet pattern as the rest) ---- */
   var authCloseTimer=null;
@@ -7805,7 +8128,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v17: comparison rows come from assets/radar-data.js when present;
+    /* live-v18: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -8295,7 +8618,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v17): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v18): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
