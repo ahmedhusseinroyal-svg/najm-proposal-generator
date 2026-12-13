@@ -2,6 +2,35 @@
 window.RADAR_DATA = {
  "digest": [
   {
+   "date": "الأحد 13 ديسمبر 2026",
+   "items": [
+    {
+     "source": "اليوم السابع",
+     "title": "سعر الحديد اليوم الأحد 13 ديسمبر 2026.. بكم الطن في السوق؟",
+     "body": "استقر سعر الحديد اليوم بمتوسط نحو 41 ألف جنيه للطن لدى الموزعين وفق أسعار مبيعات ديسمبر. تسليم أرض المصنع: حديد عز (الدخيلة) أطوال 40,850 جنيهًا واللفائف 38,000 جنيه، وبشاي 40,200 جنيه، والسويس للصلب 39,950 جنيهًا، والمراكبي أطوال 39,800 جنيه واللفائف 38,500 جنيه، والجارحي 39,200 جنيه، والمصريين 38,500 جنيه، والجيوشي 36,500 جنيه، ومصر ستيل 36,000 جنيه للطن. المصري اليوم نشر اليوم نفس أرقام الحديد في البنود المشتركة فلم تُكرر. نُشر 13 ديسمبر 2026 الساعة 02:00.",
+     "url": "https://www.youm7.com/story/2026/12/13/سعر-الحديد-اليوم-الأحد-13-ديسمبر-2026-بكم-الطن-في/7652939"
+    },
+    {
+     "source": "المصري اليوم",
+     "title": "سعر طن الحديد والأسمنت ومواد البناء اليوم الأحد 13 ديسمبر 2026",
+     "body": "استقرار نسبي في سوق مواد البناء اليوم. الأسمنت: متوسط سعر الطن للمستهلك نحو 4,200 جنيه، وتسليم أرض المصنع نحو 3,820 جنيهًا؛ الأسمنت الرمادي 4,121 جنيهًا، والسويس 3,880 جنيهًا، ومصر بني سويف 3,720 جنيهًا، والسويدي 3,650 جنيهًا للطن (أرقام بأسس قياس مختلفة داخل الخبر نفسه: مستهلك مقابل أرض مصنع). وفي الحديد ينفرد الخبر بسعر الحديد الاستثماري 39,324 جنيهًا للطن (وفق بوابة الأسعار المحلية بمجلس الوزراء)، وباقي أرقام الحديد مطابقة لما نشره اليوم السابع اليوم فلم تُكرر. نُشر 13 ديسمبر 2026 (ساعة النشر غير ظاهرة في الصفحة).",
+     "url": "https://www.almasryalyoum.com/news/details/4436404"
+    },
+    {
+     "source": "المصري اليوم",
+     "title": "شروط التنازل عن شقة الإسكان الاجتماعي بعد مرور 7 سنوات.. الرسوم والأوراق المطلوبة",
+     "body": "نقل ملكية وحدات الإسكان الاجتماعي يتم إلكترونيًا عبر أجهزة المدن الجديدة ومديريات الإسكان، بشرط مرور 7 سنوات كاملة على الاستلام، وموافقة كتابية من صندوق الإسكان الاجتماعي، وموافقة جهة التمويل أو السداد المعجل. الرسوم: 1% من قيمة الوحدة بالعقد للأقارب من الدرجة الأولى (بحد أدنى 5,000 جنيه) و10% لغيرهم، إضافة إلى 1% لجهاز المدينة أو مديرية الإسكان، ووديعة صيانة 5% أو ما يثبت سدادها. التصرف بالمخالفة لقانون 93 لسنة 2018 عقوبته الحبس مدة لا تقل عن سنة وغرامة 20–100 ألف جنيه أو إحداهما، مع رد الوحدة والدعم. نُشر 13 ديسمبر 2026 الساعة 00:28.",
+     "url": "https://www.almasryalyoum.com/news/details/4436424"
+    }
+   ],
+   "coverage": [
+    "التغطية: اتفحص 47 مصدرًا مكتوبًا من 47 صباح الأحد 13 ديسمبر 2026 — 3 بنود بتاريخ اليوم (اليوم السابع بند + المصري اليوم بندان، مع حذف مكرر أرقام الحديد بينهما)؛ باقي المصادر فاضية عقاريًا النهاردة حتى وقت الفحص أو لا إصدار جديد منها.",
+    "فاضية عقاريًا النهاردة: الجريدة العقارية، بروبرتي بلس، أموال الغد، المال، بيزنس 25، البورصة، العربية Business، أصول مصر، Invest-Gate، حابي (المجاني القابل للتحقق؛ عدد النشرة المدفوع لليوم غير مؤكد)، مصراوي، بوابة الأهرام، سوق المال، الشروق، Daily News Egypt، Ahram Online، Enterprise، البوابة العقارية، عقار مصر (متوقف منذ يوليو 2026)، The Property Stats، عقارات القاهرة الجديدة، كايرو عقار، Realty Catalogue، هيئة المجتمعات العمرانية، الجهاز المركزي للإحصاء، الرقابة المالية، عقارماب، Nawy، Bayut مصر، منصة مصر العقارية، SIVA Properties (صفحاته بلا تاريخ نشر ظاهر)، AGBI، Zawya، الشرق بلومبرغ.",
+    "لا إصدار جديد بإيقاعه: نشرة بلوم الأسبوعية (أحدث عدد 234 في 8 ديسمبر)، المجلة العقارية ربع السنوية (حواراتها تُنشر تباعًا على موقع الجريدة دون إعلان عدد جديد)، وتقارير JLL (أحدثها Cairo Living Q3 في 18 نوفمبر) وKnight Frank وSavills وGlobal Property Guide وStatista — لا إصدار جديد هذا الأسبوع، والأخيران جزئيًا خلف اشتراك مدفوع.",
+    "محجوب/تعذّر التحقق الكامل: البنك المركزي (Request Rejected)، الجريدة المصرية العقارية (تعذّر الوصول ولا نتائج بحث)، وزارة الإسكان (الموقع لا يعطي نصًا قابلًا للاستخراج وغير مفهرس)، وموقع البورصة المصرية نفسه (آخر زحف قبل نحو 18 ساعة؛ لا إفصاح عقاري بتاريخ اليوم ظهر). صفحة خبر The Property Stats خلف كابتشا فالتاريخ من قائمة الرئيسية. الفحص صباحي قبل اكتمال النشر اليومي، فمصادر ممكن تنشر عقاريًا بتاريخ اليوم لاحقًا."
+   ]
+  },
+  {
    "date": "السبت 12 ديسمبر 2026",
    "items": [
     {
@@ -85,6 +114,16 @@ window.RADAR_DATA = {
   }
  ],
  "notifications": [
+  {
+   "id": "2026-12-13-daily-brief",
+   "title": "Daily brief: steel steady, cement and social-housing transfer rules",
+   "body": "Today's brief is ready in Real Estate Radar.",
+   "date": "Sunday 13 December 2026",
+   "tab": "radar",
+   "target": {
+    "tab": "radar"
+   }
+  },
   {
    "id": "2026-12-12-daily-brief",
    "title": "Daily brief: real estate stocks lead EGX trading",
@@ -184,8 +223,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ mostakbal-city.com (Aug 2026) shows a different table: studios 65–85 m² from EGP 4,026,060 and townhouses 215–320 m² from EGP 9,000,000.",
     "⚠️ Price/m²: Masharf states 53,150 (duplex); mostakbal-city.com states from 41,858 (townhouse).",
-    "⚠️ Delivery: Masharf states Aug 2030; mostakbal-city.com states 2028–2029.",
-    "Construction >50%. Unit table and delivery differ on mostakbal-city.com (2028–2029). ⚠️ Area 528 feddans (Hapi 2021) vs 545 map."
+    "⚠️ Delivery: Masharf states Aug 2030; mostakbal-city.com states 2028–2029."
    ],
    "pin": {
     "x": 25.1,
@@ -277,11 +315,10 @@ window.RADAR_DATA = {
     "⚠️ Finishing: core-and-shell (Estate-View, undated) vs 4/5BR villas fully finished (Masharf); other types not stated.",
     "⚠️ Installments: 8 years (Masharf) vs 8–13 years (mostakbal-city.com).",
     "⚠️ Delivery: Jan 2030 (Masharf) vs Q4 2028 for Roofscape (mostakbal-city.com).",
-    "⚠️ Cash: no pure cash discount on Masharf; up to 45% on mostakbal-city.com is tied to a 23% down-payment plan.",
-    "Finishing and delivery figures conflict between sources."
+    "⚠️ Cash: no pure cash discount on Masharf; up to 45% on mostakbal-city.com is tied to a 23% down-payment plan."
    ],
    "pin": {
-    "x": 30.0,
+    "x": 30,
     "y": 55.6
    },
    "map": "mostakbal"
@@ -347,8 +384,7 @@ window.RADAR_DATA = {
     "⚠️ Maintenance: 8% (mostakbal-city.com) vs ~7% (WestCapital).",
     "⚠️ Cash discount: 20–25% by plan (mostakbal-city.com) vs 40–50% by delivery, 50% for 2-year-delivery units (RealEstate-Capsule, Dec 2026).",
     "Delivery by unit type runs 2028–2030 on Masharf; Phase 1 delivery Jul 2027 per the developer via press (Nov 2026).",
-    "Official correction by Royal sales management, 10 Dec 2026: cash discount 50%; payment systems include 10% down with installments over 10 years. Earlier market-source cash/down-payment figures are superseded.",
-    "Construction: Phase 1 ~85% complete. Royal payment terms corrected 10 Dec 2026: 50% cash discount; payment plans include 10% down with installments over 10 years. Royal official cash 50% governs over broker 40% claims."
+    "Official correction by Royal sales management, 10 Dec 2026: cash discount 50%; payment systems include 10% down with installments over 10 years. Earlier market-source cash/down-payment figures are superseded."
    ],
    "pin": {
     "x": 32.2,
@@ -408,8 +444,7 @@ window.RADAR_DATA = {
     "⚠️ mostakbal-city.com adds lake houses/townhouses absent from Masharf, and lists 3BR+maid 152–220 m² from EGP 6,270,000, far below Masharf.",
     "⚠️ Price/m²: apartments 62,449–69,437 (Masharf); mostakbal-city.com all types 41,250–125,682.",
     "⚠️ Delivery: villas/twin end-2026 and apartments Aug/Sep 2029 (Masharf) vs ready villas now and the rest 2026–2027 (mostakbal-city.com) and overall Dec 2029 (WestCapital).",
-    "⚠️ Cash: the highest announced 32% is a 40%-down/5-year plan discount (mostakbal-city.com); WestCapital states up to 50% cash on Waterside villas.",
-    "Construction passed 50%. ⚠️ Area ~44 feddans (As-home) vs 61 map/Masharf/Invest-Gate."
+    "⚠️ Cash: the highest announced 32% is a 40%-down/5-year plan discount (mostakbal-city.com); WestCapital states up to 50% cash on Waterside villas."
    ],
    "pin": {
     "x": 34.9,
@@ -482,8 +517,7 @@ window.RADAR_DATA = {
     "⚠️ Price/m²: apartments ~61,000–64,000 (Masharf); mostakbal-city.com from 56,923.",
     "⚠️ Finishing conflict: fully finished (mostakbal-city.com) vs core & shell (WestCapital; FLD.eg warns of conflicting information).",
     "⚠️ Installments: 8.5 years (Masharf) vs up to 10 years (mostakbal-city.com).",
-    "Construction percentage not published; construction began 13 Jan 2026 with a five-year build (WestCapital).",
-    "Finishing conflict: fully finished vs core & shell — unresolved between sources."
+    "Construction percentage not published; construction began 13 Jan 2026 with a five-year build (WestCapital)."
    ],
    "pin": {
     "x": 34.5,
@@ -578,12 +612,11 @@ window.RADAR_DATA = {
    "notes": [
     "Unit types also include studios, duplexes, penthouses, town villas and twin houses; 2BR areas run 104–127 m² (Bayut).",
     "Phase entry prices are from the developer-release site: Courtyard from EGP 5.84M, Vues–Terraces from EGP 7.69M, Lakeside from EGP 7.78M, Cluster from EGP 10.42M, Lakes Villas from EGP 20.91M.",
-    "Construction percentage not published.",
-    "Maintenance not yet announced by the developer. Cheapest 2BR: The Vues–Terraces, delivery Jun 2028. ⚠️ Area 415 feddans (incl. 90 educational) vs 315 on Ahmed’s map — flagged for Ahmed’s call."
+    "Construction percentage not published."
    ],
    "pin": {
     "x": 38.6,
-    "y": 53.0
+    "y": 53
    },
    "map": "mostakbal"
   },
@@ -593,7 +626,7 @@ window.RADAR_DATA = {
    "destination": "Mostakbal City",
    "area": 28,
    "areaNote": "",
-   "start": 5800000,
+   "start": 5921764,
    "ppm": 50785,
    "ppmNote": "From (townhouse rate)",
    "finishing": "Semi-finished; fully-finished option on selected units",
@@ -604,7 +637,7 @@ window.RADAR_DATA = {
    "delivery": "Ready (Phase One)",
    "deliverySort": "2026-01",
    "maintenance": "7%",
-   "cash": "⚠️ 40–50% (agent claims)",
+   "cash": "—",
    "source": "mostakbal-city.com, Aug 2026",
    "brief": "28-feddan Grand Plaza compound whose Phase One (25 buildings, 608 units) is delivered and occupied. The Mirasol phase was at 80% of the whole project at launch.",
    "units": [
@@ -655,11 +688,10 @@ window.RADAR_DATA = {
    "construction": "Phase One delivered & occupied; 80% of whole project at Mirasol launch",
    "notes": [
     "Overall range 91–374 m² from EGP 5,800,000 per source; the lowest priced unit row is the 2BR at EGP 5,921,764.",
-    "Mirasol delivery is within 3 years of contract; Phase One is delivered.",
-    "Construction 80% at Mirasol launch; Phase One delivered and occupied. ⚠️ Area 77 acres (Invest-Gate 2018) vs 28 feddans on map; cash agent claims unconfirmed."
+    "Mirasol delivery is within 3 years of contract; Phase One is delivered."
    ],
    "pin": {
-    "x": 42.0,
+    "x": 42,
     "y": 49.3
    },
    "map": "mostakbal"
@@ -678,10 +710,10 @@ window.RADAR_DATA = {
    "downPct": 0,
    "inst": "Up to 10.5 years ⚠️",
    "instYears": 10.5,
-   "delivery": "⚠️ Q4 2028 / Jan 2030",
+   "delivery": "Q4 2028 ⚠️",
    "deliverySort": "2028-10",
    "maintenance": "8%",
-   "cash": "45% ⚠️ (broker)",
+   "cash": "—",
    "source": "mostakbal-city.com, Aug 2026",
    "brief": "20-feddan TLD compound of duplexes, penthouses, townhouses, twins and standalone villas, under construction since May 2025. Finishing is fully or semi-finished at the buyer's choice.",
    "units": [
@@ -722,8 +754,7 @@ window.RADAR_DATA = {
     "⚠️ Masharf (upd 16 Nov 2026, TLD Oct 2026 offer) table differs: townhouse 160–285 m² at EGP 16,530,000; twin 320–345 m² at EGP 25,900,000; villa 345–420 m² at EGP 28,900,000.",
     "⚠️ Down payment/installments: from 2% up to 10.5 years (mostakbal-city.com) vs 0% over 10 years (Masharf).",
     "⚠️ Delivery: Q4 2028 (mostakbal-city.com) vs Jan 2030 (Masharf).",
-    "Construction percentage not published; construction started May 2025.",
-    "Masharf differs: Twin 320–345 m² — 25,900,000; Villa 345–420 — 28,900,000."
+    "Construction percentage not published; construction started May 2025."
    ],
    "pin": {
     "x": 43.8,
@@ -748,7 +779,7 @@ window.RADAR_DATA = {
    "delivery": "Aug 2027",
    "deliverySort": "2027-08",
    "maintenance": "8%",
-   "cash": "35% ⚠️ (broker)",
+   "cash": "—",
    "source": "Masharf, Nov 2026",
    "brief": "30-feddan HDP compound of semi-finished apartments and red-brick townhouses delivering in August 2027. Published prices are on the 4-year plan.",
    "units": [
@@ -780,8 +811,7 @@ window.RADAR_DATA = {
    "payment": "From 0% down, installments up to 12 years. HDP plans (Jul 2026): 15%/4 years with 15% discount (basis of the prices shown); 10% + 10% on handover / 9 years; 5% + 5% after 3 months / 11 years; 5% + 5% + 5% / 12 years. Maintenance 8% at handover. Cash discount not published.",
    "construction": null,
    "notes": [
-    "Construction percentage not published on priority sources (non-priority claims of 60% are unverified).",
-    "Prices on the 15% / 4-year plan basis. Cash 35% first named source (Platform, broker); prices are plan-basis dependent ⚠️."
+    "Construction percentage not published on priority sources (non-priority claims of 60% are unverified)."
    ],
    "pin": {
     "x": 43.2,
@@ -803,10 +833,10 @@ window.RADAR_DATA = {
    "downPct": 5,
    "inst": "Up to 10 years",
    "instYears": 10,
-   "delivery": "⚠️ 2029 / Sep 2030",
+   "delivery": "2029 ⚠️",
    "deliverySort": "2029-06",
    "maintenance": "8%",
-   "cash": "Up to 30% Apts / 42% Villas",
+   "cash": "Up to 42%",
    "source": "mostakbal-city.com, Aug 2026",
    "brief": "60-feddan Cornerstone compound with Flexi Finishing (80% finished) across apartments, townhouses, twins and standalone villas. Cash discounts reach 30% on apartments and 42% on villas.",
    "units": [
@@ -853,8 +883,7 @@ window.RADAR_DATA = {
     "⚠️ Masharf (upd 3 Nov 2026) starts higher: 1BR 76 m² at EGP 4,712,000; 2BR 103–151 m² from EGP 6,820,000; 3BR 146–240 m² from EGP 9,344,000; 5BR villa 424 m² at EGP 71,690,000.",
     "⚠️ Price/m²: 56,963 garden apartments (mostakbal-city.com) vs cheapest apartment ~62,000/m² (Masharf).",
     "⚠️ Delivery: 2029 (mostakbal-city.com) vs Sep 2030 (Masharf).",
-    "Construction percentage not published on priority sources (developer Facebook post, Oct 2026, claims Phase One 70% — social only).",
-    "Delivery conflicts between sources."
+    "Construction percentage not published on priority sources (developer Facebook post, Oct 2026, claims Phase One 70% — social only)."
    ],
    "pin": {
     "x": 43.4,
@@ -878,8 +907,8 @@ window.RADAR_DATA = {
    "instYears": 7,
    "delivery": "Ready",
    "deliverySort": "2026-01",
-   "maintenance": "⚠️ 8% / 900 EGP/m²",
-   "cash": "⚠️ 14–22% / 38%",
+   "maintenance": "— ⚠️",
+   "cash": "— ⚠️",
    "source": "Masharf, Oct 2026",
    "brief": "25-feddan Beta Egypt compound that is ready and delivered, with ready flats on sale through Masharf. One-bedroom units are fully finished; larger units offer a choice of finishing levels.",
    "units": [
@@ -908,8 +937,7 @@ window.RADAR_DATA = {
     "⚠️ Developer shop (betadevelopments.com) lists individual ready units at different prices with 50% down, e.g. a fully finished 1BR 83 m² at EGP 5,067,400.",
     "⚠️ Maintenance: percentage not published on Masharf; secondary sources conflict (8% vs 10%).",
     "⚠️ Cash: not published on priority sources; secondary claims conflict (14–22% / 38% / 40%).",
-    "Current starting prices for villas/townhouses are not published. Project is ready/delivered; construction percentage not published.",
-    "The developer's own shop lists different prices with 50% down. ⚠️ Area 84.7 feddans parent plan vs 25 feddans phase on map; maintenance/cash unresolved, no developer source."
+    "Current starting prices for villas/townhouses are not published. Project is ready/delivered; construction percentage not published."
    ],
    "pin": {
     "x": 42.4,
@@ -982,8 +1010,7 @@ window.RADAR_DATA = {
     "⚠️ Other sources put apartment entry at ~EGP 8,000,000 and ~104,000/m² (RealEstate-Capsule/WestCapital) vs EGP 7,206,000 and 72,060/m² on mostakbal-city.com.",
     "⚠️ Finishing varies by phase/plan; core & shell with a developer full-finishing option per JRE.",
     "⚠️ Installments: up to 12 years (mostakbal-city.com) vs 9 years, or 8 years with 4% discount (WestCapital/Capsule).",
-    "Delivery is 2–4 years from contract by phase; phases run 2025–2028 (JRE). Construction percentage not published.",
-    "Total area: 130 feddans per the owner's map; one source states 268 — discrepancy flagged. ⚠️ Resale-only (Touchit) — Aug 2026 developer prices may not be a current developer offer; area 268 vs 130 on map."
+    "Delivery is 2–4 years from contract by phase; phases run 2025–2028 (JRE). Construction percentage not published."
    ],
    "pin": {
     "x": 47.3,
@@ -1039,8 +1066,7 @@ window.RADAR_DATA = {
     "⚠️ Down payment/installments: 1.5%/12 years may be a limited earlier offer; current plan stated as 5%/8 years (WestCapital).",
     "⚠️ Delivery: 2027 for released phases (mostakbal-city.com) vs 2029 for phases on offer (WestCapital).",
     "⚠️ Maintenance: not published on mostakbal-city.com; one unit offer (Sesto Estate, Nov 2026) states 8%.",
-    "Construction percentage not published.",
-    "The 1.5% / 12-year plan was a limited earlier offer; current plan 5% / 8 years."
+    "Construction percentage not published."
    ],
    "pin": {
     "x": 51.8,
@@ -1106,8 +1132,7 @@ window.RADAR_DATA = {
     "⚠️ WestCapital (Oct 2026) differs: apartments/studios 40–164 m² from EGP 3,500,000; S-Villas EGP 19.5–25.2M; townhouses EGP 20.8–23M.",
     "⚠️ Finishing: fully finished (mostakbal-city.com) vs apartments semi-finished and villas core & shell (WestCapital).",
     "⚠️ Cash discount: up to 42% limited (mostakbal-city.com) vs up to 54% (WestCapital).",
-    "Delivery 2028 (mostakbal-city.com); WestCapital states Oct 2028 for villas and ~4.5 years for apartments. Construction percentage not published.",
-    "Finishing and starting prices conflict between sources (WestCapital basis differs). ⚠️ Area 187 acres (Madinet Masr official 2024) vs 238 feddans on map/file."
+    "Delivery 2028 (mostakbal-city.com); WestCapital states Oct 2028 for villas and ~4.5 years for apartments. Construction percentage not published."
    ],
    "pin": {
     "x": 56.8,
@@ -1166,11 +1191,10 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ WestCapital (Oct 2026) is higher: 1BR from EGP 4,070,000; 2BR EGP 6,680,000; 3BR EGP 9,200,000; townhouse EGP 11,220,000; twin EGP 17,100,000; standalone EGP 40,900,000.",
     "⚠️ Delivery: 2027 (mostakbal-city.com) vs Dec 2028 (WestCapital).",
-    "Construction percentage not published.",
-    "Delivery conflicts between sources."
+    "Construction percentage not published."
    ],
    "pin": {
-    "x": 57.0,
+    "x": 57,
     "y": 52.2
    },
    "map": "mostakbal"
@@ -1219,8 +1243,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "⚠️ Major conflict: Masharf and others state developer units are sold out, the project is fully delivered and only resale is available — contradicting mostakbal-city.com's active-sale presentation.",
-    "Delivery stated as 2028 in batches with some units ready (mostakbal-city.com); described as delivered/ready by Masharf (Oct 2026). Construction percentage not published.",
-    "Masharf states developer units are sold out (resale only) — conflicts with the active-sale listing. ⚠️ Sold out / resale only (WestCapital/Capsule/Nawy/aleqaria 2024) vs active-sale row figures — not resolved."
+    "Delivery stated as 2028 in batches with some units ready (mostakbal-city.com); described as delivered/ready by Masharf (Oct 2026). Construction percentage not published."
    ],
    "pin": {
     "x": 22.8,
@@ -1284,8 +1307,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "⚠️ Down payment/installments: 5–20% over 5–8 years (mostakbal-city.com) vs 10% up to 7 years (West Capital, Oct 2026).",
-    "Phase One handed over; newer phases deliver 2026–2028. Construction percentage not published.",
-    "Maintenance and cash discount explicitly not published. ⚠️ Resale-only evidence (Touchit/Ahlan) vs active developer sale in file; area 108 feddans vs 50 on map."
+    "Phase One handed over; newer phases deliver 2026–2028. Construction percentage not published."
    ],
    "pin": {
     "x": 19.5,
@@ -1357,8 +1379,7 @@ window.RADAR_DATA = {
     "Map label: \"Paragon\" — no project literally named Paragon exists in Mostakbal City; Paragon is the developer and its project is Sumou Boulevard.",
     "⚠️ Price/m²: residential 76,364–100,000 (mostakbal-city.com) vs from 55,000/m² (realestate.eg).",
     "⚠️ Finishing: fully finished with AC and furnished studios (mostakbal-city.com) vs semi-finished (realestate.eg).",
-    "Construction percentage not published; launched Apr 2026 and under construction.",
-    "Listed as \"Paragon\" on the owner's map — Paragon is the developer; the project is Sumou Boulevard. ⚠️ Area 70 feddans (map) vs ~119 press vs ~59.5 Masharf."
+    "Construction percentage not published; launched Apr 2026 and under construction."
    ],
    "pin": {
     "x": 21.5,
@@ -1372,44 +1393,44 @@ window.RADAR_DATA = {
    "destination": "Mostakbal City",
    "area": 35,
    "areaNote": "",
-   "start": 12220000,
-   "ppm": 193000,
-   "ppmNote": "Studios/apartments 193,000–212,000/m² (Masharf, updated 22 Oct 2026) ⚠️",
+   "start": 24000000,
+   "ppm": 124309,
+   "ppmNote": "124,309–160,000 (mostakbal-city.com)",
    "finishing": "Fully finished with AC + fitted kitchens",
    "down": "5–10%",
    "downPct": 5,
    "inst": "Up to 8 years",
    "instYears": 8,
-   "delivery": "Sep–Oct 2029 ⚠️",
-   "deliverySort": "2029-09",
+   "delivery": "Q4 2027 ⚠️",
+   "deliverySort": "2027-10",
    "maintenance": "10%",
-   "cash": "Up to 30%",
-   "source": "Masharf — updated 22 Oct 2026",
+   "cash": "— ⚠️",
+   "source": "mostakbal-city.com, Aug 2026",
    "brief": "35-feddan villas-only project by Margins Developments and El Rabwa Group, fully finished with AC and fitted kitchens. Construction started in March 2023.",
    "units": [
     {
-     "t": "Studio",
-     "a": "60–62 m²",
-     "p": 12220000,
-     "pn": "From"
-    },
-    {
-     "t": "Apartment",
-     "a": "132–217 m²",
-     "p": 27970000,
+     "t": "Z/I villa",
+     "a": "150–220 m²",
+     "p": 24000000,
      "pn": "From"
     },
     {
      "t": "Townhouse",
-     "a": "190 m²",
-     "p": 38700000,
-     "pn": ""
+     "a": "From 362 m²",
+     "p": 45000000,
+     "pn": "From"
     },
     {
-     "t": "Villa",
-     "a": "295 m²",
-     "p": 61470000,
-     "pn": ""
+     "t": "Twin house",
+     "a": "From 440 m²",
+     "p": 56317119,
+     "pn": "From"
+    },
+    {
+     "t": "Standalone villa",
+     "a": "482–500 m²",
+     "p": 75331843,
+     "pn": "From"
     }
    ],
    "payment": "5–10% down payment across four plans, installments up to 8 years. Maintenance 10%. Cash discount not published numerically (realestate-capsule claims up to 30%, undated — flagged, not adopted).",
@@ -1419,9 +1440,7 @@ window.RADAR_DATA = {
     "⚠️ Delivery: Q4 2027 (mostakbal-city.com) vs Jan 2029 (Property Finder Egypt).",
     "⚠️ Cash: not published numerically; realestate-capsule claims up to 30% (undated, not adopted).",
     "⚠️ Some portals list studios/apartments from 62 m² from EGP 12,222,000, contradicting the villas-only launch.",
-    "Construction percentage not published; construction started 1 Mar 2023 (Property Finder Egypt).",
-    "Villas only. One source states delivery Jan 2029. ⚠️ Studios/apts from 12,220,000 (Masharf/WestCapital/Capsule) supersede villas-only baseline; delivery 2029 vs Q4 2027.",
-    "⚠️ Studios/apartments from EGP 12,220,000 (Masharf/WestCapital/Capsule) supersede villas-only baseline; delivery 2029 vs Q4 2027 — not resolved."
+    "Construction percentage not published; construction started 1 Mar 2023 (Property Finder Egypt)."
    ],
    "pin": {
     "x": 18.9,
@@ -1435,47 +1454,46 @@ window.RADAR_DATA = {
    "destination": "Mostakbal City",
    "area": 70,
    "areaNote": "",
-   "start": 3832608,
-   "ppm": 38000,
-   "ppmNote": "38,000–41,000/m² (Deedgate, 2026)",
-   "finishing": "⚠️",
-   "down": "10% (5% large units) ⚠️",
-   "downPct": 10,
-   "inst": "10 Years (to 12 large units) ⚠️",
-   "instYears": 10,
-   "delivery": "⚠️ 2028 / 2029",
-   "deliverySort": "2028-01",
+   "start": null,
+   "ppm": null,
+   "ppmNote": "",
+   "finishing": "—",
+   "down": "—",
+   "downPct": null,
+   "inst": "—",
+   "instYears": null,
+   "delivery": "—",
+   "deliverySort": null,
    "maintenance": "—",
    "cash": "—",
-   "source": "Deedgate — 2026 (13 Dec 2026 round)",
-   "brief": "70-feddan ARDIC compound of apartments, I-villas and sky-roof units. Priced in the 13 Dec 2026 round from EGP 3,832,608; plans and delivery conflict between sources ⚠️; maintenance still unpublished.",
+   "source": "Masharf, Oct 2026",
+   "brief": "70-feddan ARDIC compound of apartments, duplexes and sky-roof units with no current prices or payment plan on offer. All commercial terms are unpublished.",
    "units": [
     {
-     "t": "Apartments",
-     "a": "96–176 m²",
-     "p": 3832608,
-     "pn": "Up to EGP 6,821,760"
+     "t": "Apartment / duplex / sky-roof",
+     "a": "100–450 m²",
+     "p": null,
+     "pn": "No prices published"
     },
     {
-     "t": "I-Villa",
-     "a": "from 331 m²",
-     "p": 8998599,
-     "pn": "From"
+     "t": "Apartment",
+     "a": "85–205 m²",
+     "p": null,
+     "pn": "Aqarmap areas; no starting price"
     },
     {
-     "t": "Sky Roof",
-     "a": "from 398 m² + 221 roof",
-     "p": 14259804,
-     "pn": "From"
+     "t": "Penthouse",
+     "a": "Up to 360 m²",
+     "p": null,
+     "pn": "Aqarmap areas; no starting price"
     }
    ],
-   "payment": "10% down / 10 years main plan; 5% / up to 12 years large units (Deedgate) ⚠️ WestCapital lists 5% / up to 8 years. Maintenance unpublished.",
+   "payment": "No prices or payment plan on offer yet (Masharf, 21 Oct 2026). Down payment, installments, maintenance and cash discount are all unpublished.",
    "construction": null,
    "notes": [
     "Price/m², finishing, down payment, installments, delivery, maintenance and cash are all not published in current data; no ARDIC official page with these fields was found.",
     "⚠️ A stale Masharf page (Jan 2019: 11,875–12,500/m², 5%/7 years, delivery 2020) exists and must not be used.",
-    "Construction percentage not published (\"under construction\" only — Aqarmap, upd 1 Nov 2025).",
-    "No current prices or payment plan published anywhere. Priced in 13 Dec 2026 round (Deedgate/WestCapital cluster 3,832,608–3,900,000); plans/delivery conflict ⚠️; maintenance still unpublished; FlatandVilla AI-forecast prices excluded."
+    "Construction percentage not published (\"under construction\" only — Aqarmap, upd 1 Nov 2025)."
    ],
    "pin": {
     "x": 24.7,
@@ -1490,8 +1508,8 @@ window.RADAR_DATA = {
    "area": 101,
    "areaNote": "",
    "start": 2500000,
-   "ppm": 67600,
-   "ppmNote": "Motion Collection rate; compound villas higher ⚠️",
+   "ppm": 101000,
+   "ppmNote": "Townhouse rate (Masharf)",
    "finishing": "Varies by unit/phase ⚠️",
    "down": "5%",
    "downPct": 5,
@@ -1549,8 +1567,7 @@ window.RADAR_DATA = {
     "⚠️ Installments conflict: 5% up to 10 years (Masharf) vs 5%/8 years (realestate.eg) vs 10%/7 years (Aqarmap); Motion Collection is stated at up to 10 years.",
     "⚠️ Construction: over 20% per developer statement (Apr 2026) vs 5% on a Biography event slide the same week — unresolved.",
     "⚠️ Delivery: villa May 2028 and townhouse Sep 2028 (Masharf) vs 2029 (realestate.eg card); Motion Collection Apr 2029.",
-    "Masharf: the developer currently offers townhouses and villas only; apartments are resale only. Earlier phases (2025): Phase 1 villas from 170 m² / EGP 16,000,000; Phase 2 apartments and duplexes from 61 m² / EGP 5,600,000.",
-    "Construction exceeded 20% (developer statement, Apr 2026); an event slide showed 5% — unresolved. Motion Collection payment: 5% down + 5% after 3 months. ⚠️ Motion delivery Apr 2029 (SIVA) vs 2029 brokers vs handovers within 4y / open 2030 (developer Nov 2026)."
+    "Masharf: the developer currently offers townhouses and villas only; apartments are resale only. Earlier phases (2025): Phase 1 villas from 170 m² / EGP 16,000,000; Phase 2 apartments and duplexes from 61 m² / EGP 5,600,000."
    ],
    "pin": {
     "x": 24.9,
@@ -1633,8 +1650,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Starting price: EGP 4,746,328 (mostakbal-city.com) vs EGP 5,794,040 (realestate.eg).",
     "⚠️ Down payment/installments: official 10% up to 10 years vs realestate.eg index 15% down / 9 years.",
-    "Finishing confirmed fully finished, ultra super lux, on Reportage's official page (upd 19 Oct 2026).",
-    "Construction 43%."
+    "Finishing confirmed fully finished, ultra super lux, on Reportage's official page (upd 19 Oct 2026)."
    ],
    "pin": {
     "x": 30.4,
@@ -1648,47 +1664,52 @@ window.RADAR_DATA = {
    "destination": "Mostakbal City",
    "area": 80,
    "areaNote": "",
-   "start": 4100000,
-   "ppm": 30370,
-   "ppmNote": "From 30,370/m² (resale)",
+   "start": null,
+   "ppm": null,
+   "ppmNote": "",
    "finishing": "Semi-finished for most types ⚠️",
-   "down": "— (resale)",
+   "down": "—",
    "downPct": null,
-   "inst": "— (resale)",
+   "inst": "—",
    "instYears": null,
-   "delivery": "Delivered / Ready",
+   "delivery": "Ready",
    "deliverySort": "2026-01",
    "maintenance": "—",
    "cash": "—",
-   "source": "Touchit / Ahlan Homes — Nov–Dec 2026 (resale)",
-   "brief": "80-feddan Al Ahly Sabbour compound, delivered and ready. Developer has no priced units on offer; starting price shown is resale from EGP 4,100,000 ⚠️.",
+   "source": "Masharf, Nov 2026",
+   "brief": "80-feddan Al Ahly Sabbour compound that is finished with all units past handover and ready to move. The developer has no priced units on offer.",
    "units": [
     {
-     "t": "Apartments (resale)",
-     "a": "130–225 m²",
-     "p": 4100000,
-     "pn": "Up to EGP 8,500,000 (resale)"
+     "t": "2-bed apartment",
+     "a": "130–135 m²",
+     "p": null,
+     "pn": "Area only; no developer price on offer"
     },
     {
-     "t": "Duplexes (resale)",
+     "t": "3-bed apartment",
+     "a": "165–225 m²",
+     "p": null,
+     "pn": "Area only; no developer price on offer"
+    },
+    {
+     "t": "Duplex",
      "a": "200–224 m²",
-     "p": 8850000,
-     "pn": "From (resale)"
+     "p": null,
+     "pn": "Area only; no developer price on offer"
     },
     {
-     "t": "Townhouses (resale)",
+     "t": "Townhouse",
      "a": "264–275 m²",
-     "p": 14000000,
-     "pn": "Up to EGP 18,500,000 (resale)"
+     "p": null,
+     "pn": "Area only; no developer price on offer"
     }
    ],
-   "payment": "Resale only in current data: no developer down payment/installments on offer. Resale figures labelled resale; WestCapital developer-from-9,300,000 claim unresolved ⚠️.",
+   "payment": "No current developer offer: down payment, installments, maintenance and cash discount are all unpublished. The developer's official page lists types only.",
    "construction": null,
    "notes": [
     "⚠️ Finishing: semi-finished for most types; some units stated as \"differs by unit\".",
     "⚠️ The realestate.eg index line (15% down / 5 years) is a 2020 legacy listing, not current.",
-    "Project finished, all units past handover, ready to move (Masharf, upd 3 Nov 2026); no delivery year published and no construction percentage published.",
-    "The developer has no priced units on offer; project delivered. ⚠️ Resale-only (Touchit/Ahlan/Nawy Sold Out) vs WestCapital developer-from-9,300,000 claim — not resolved; resale figures labelled resale."
+    "Project finished, all units past handover, ready to move (Masharf, upd 3 Nov 2026); no delivery year published and no construction percentage published."
    ],
    "pin": {
     "x": 30.1,
@@ -1746,8 +1767,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "⚠️ Masharf states the developer is \"not releasing units now, no price on offer\", conflicting with mostakbal-city.com's priced listing.",
-    "Some phases delivered; remaining phases deliver 2028–2030. Construction percentage not published.",
-    "Masharf states the developer is not releasing units now. ⚠️ Resale-only (Touchit/Broker Dec 2026) vs active developer pricing in file; area 528–580 vs 160 on map."
+    "Some phases delivered; remaining phases deliver 2028–2030. Construction percentage not published."
    ],
    "pin": {
     "x": 34.8,
@@ -1824,8 +1844,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Masharf (upd 24 Oct 2026) differs: starting price EGP 12,000,000, from 5% down up to 8 years, handover 2028.",
     "⚠️ An old Aqarmap listing (40% cash / delivery 2026) is superseded.",
-    "The developer's official page lists types and areas only. Construction percentage not published (two phases completed qualitatively).",
-    "Masharf lists different starting figures and 2028 handover."
+    "The developer's official page lists types and areas only. Construction percentage not published (two phases completed qualitatively)."
    ],
    "pin": {
     "x": 35.1,
@@ -1849,7 +1868,7 @@ window.RADAR_DATA = {
    "instYears": 10,
    "delivery": "2028 ⚠️",
    "deliverySort": "2028-06",
-   "maintenance": "⚠️ 10% (broker site only)",
+   "maintenance": "— ⚠️",
    "cash": "—",
    "source": "mostakbal-city.com, Aug 2026",
    "brief": "100-feddan Tatweer Misr compound of fully finished townhouses, twins and standalone villas with roof terraces. The new phase delivers within two years of contracting.",
@@ -1878,8 +1897,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Delivery: 2028, within 2 years of contracting (mostakbal-city.com), vs Sep 2030 (Masharf); a broker site using the developer's name states Nov 2027, core & shell, with 10% maintenance — flagged, not adopted.",
     "⚠️ Starting price varies by source/date: EGP 14.8M (mostakbal-city.com, Aug 2026), EGP 15,158,000 (Aqarmap, 11 Oct 2026), EGP 16,066,000 (Masharf), EGP 16.5M (realestate.eg, Bayut).",
-    "The developer's official page confirms types/areas (165–210 m²) with no starting price. Construction percentage not published (\"works underway\").",
-    "Starting price varies by source (14.8M–16.5M). ⚠️ Finishing fully (file/Ahram 2025) vs core & shell new phase (Aqarland)."
+    "The developer's official page confirms types/areas (165–210 m²) with no starting price. Construction percentage not published (\"works underway\")."
    ],
    "pin": {
     "x": 39.4,
@@ -1893,7 +1911,7 @@ window.RADAR_DATA = {
    "destination": "Mostakbal City",
    "area": 110,
    "areaNote": "",
-   "start": 25200000,
+   "start": 27800000,
    "ppm": 142500,
    "ppmNote": "Townhouse ~142,500 to villa ~204,000 (Masharf)",
    "finishing": "Fully finished",
@@ -1901,8 +1919,8 @@ window.RADAR_DATA = {
    "downPct": 5,
    "inst": "Up to 10 years ⚠️",
    "instYears": 10,
-   "delivery": "Nov 2030 ⚠️",
-   "deliverySort": "2030-11",
+   "delivery": "Sep 2030 ⚠️",
+   "deliverySort": "2030-09",
    "maintenance": "10%",
    "cash": "Up to 37%",
    "source": "Masharf, Nov 2026",
@@ -1951,8 +1969,7 @@ window.RADAR_DATA = {
     "⚠️ mostakbal-city.com (Aug 2026) is lower/earlier, with townhouses from EGP 21,800,000.",
     "⚠️ Installments: 9 years (Masharf) vs up to 10 years (mostakbal-city.com) vs 8 years (Aqarmap, 12 Apr 2026).",
     "⚠️ Delivery: Sep 2030 (Masharf) vs Q4 2029 (mostakbal-city.com).",
-    "Finishing fully finished per a Bayut listing (24 Sep 2026). Construction percentage not published; under construction since May 2025.",
-    "Installment term and delivery conflict between sources. Start from 3 Dec 2026 developer list (165 m² townhouse); delivery Nov 2030 vs Sep 2030/Q4 2029."
+    "Finishing fully finished per a Bayut listing (24 Sep 2026). Construction percentage not published; under construction since May 2025."
    ],
    "pin": {
     "x": 43.6,
@@ -1976,7 +1993,7 @@ window.RADAR_DATA = {
    "instYears": 9,
    "delivery": "From 2026 by phase",
    "deliverySort": "2026-06",
-   "maintenance": "10%",
+   "maintenance": "—",
    "cash": "Up to 30%",
    "source": "mostakbal-city.com, Aug 2026",
    "brief": "250-feddan Hassan Allam compound with handovers already begun in earlier neighbourhoods in 2026. Semi-finished apartments and townhouses are priced; twins and standalone villas are priced per unit.",
@@ -2017,8 +2034,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Masharf (upd 2 Dec 2026) publishes no residential developer prices — only an 88 m² office at EGP 10,560,000.",
     "⚠️ Finishing: semi-finished (mostakbal-city.com) vs core & shell on a Nawy resale listing (Park 226).",
-    "Delivery is phased: Park View from 2026, Seasons 2027, Park 226 up to 2029. Construction percentage not published.",
-    "Masharf publishes no residential developer prices for this project. Maintenance 10% corroborated (WestCapital + Property Finder office). ⚠️ Finishing core & shell / semi / fully by phase."
+    "Delivery is phased: Park View from 2026, Seasons 2027, Park 226 up to 2029. Construction percentage not published."
    ],
    "pin": {
     "x": 43.6,
@@ -2040,7 +2056,7 @@ window.RADAR_DATA = {
    "downPct": 5,
    "inst": "10 years",
    "instYears": 10,
-   "delivery": "⚠️ Oct 2030 / Q2 2029",
+   "delivery": "Oct 2030 ⚠️",
    "deliverySort": "2030-10",
    "maintenance": "10% (Villas phase)",
    "cash": "—",
@@ -2102,8 +2118,7 @@ window.RADAR_DATA = {
     "⚠️ mostakbal-city.com (Aug 2026) shows an earlier/lower set: 1BR from EGP 7,500,000; penthouse 172–262 m² at EGP 17,500,000; duplex EGP 27,000,000; plus The Signatures villas phase with townhouses from EGP 23,100,000 and standalone from EGP 38,600,000.",
     "⚠️ Duplex price conflict: EGP 14.9M (Masharf) vs EGP 27.0M (mostakbal-city.com).",
     "⚠️ Delivery: Oct 2030 (Masharf) vs Q2 2029 (mostakbal-city.com); the villas phase delivers within 4 years of contract.",
-    "Construction percentage not published; construction started May 2025.",
-    "Delivery conflicts between sources. ⚠️ Starting 7,300,000 (FLD/realestate.eg) vs 7,800,000 Masharf factsheet."
+    "Construction percentage not published; construction started May 2025."
    ],
    "pin": {
     "x": 56.8,
@@ -2180,8 +2195,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Area: 360 feddans (Masharf, Nov 2026) vs 380 (6thsettlement.com, Oct 2026) and 400 (realestate-capsule).",
     "Maintenance 7.5–10% is from secondary sources only; not published on priority sources.",
-    "Overall construction % not published; phase-level only (Sage handing over, external works 70% — Invest-Gate, Apr 2026).",
-    "Total area conflicts: 360 vs 380 vs 400 feddans across sources. New Levora Tower phase (Nawy): serviced residences from 13,500,000."
+    "Overall construction % not published; phase-level only (Sage handing over, external works 70% — Invest-Gate, Apr 2026)."
    ],
    "pin": {
     "x": 56.5,
@@ -2196,7 +2210,7 @@ window.RADAR_DATA = {
    "area": 220,
    "areaNote": "",
    "start": 6410000,
-   "ppm": 101700,
+   "ppm": 86400,
    "ppmNote": "Range ~86,400–101,700/m² by type (Masharf workings)",
    "finishing": "Core & shell",
    "down": "5% (+5% after 3 months)",
@@ -2251,8 +2265,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "Finishing (core & shell), maintenance (8%) and cash discount (25%) are from secondary sources only.",
-    "A newer Central Water phase (Aug 2026) lists 1BR units from EGP 5,900,000, below the main table's starting price.",
-    "Maintenance and cash discount from secondary sources. ⚠️ Area 215/220/250 feddans by source; finishing by phase unresolved."
+    "A newer Central Water phase (Aug 2026) lists 1BR units from EGP 5,900,000, below the main table's starting price."
    ],
    "pin": {
     "x": 57.5,
@@ -2277,7 +2290,7 @@ window.RADAR_DATA = {
    "delivery": "Dec 2029",
    "deliverySort": "2029-12",
    "maintenance": "10%",
-   "cash": "37% ⚠️ (listing)",
+   "cash": "—",
    "source": "Masharf, Oct 2026",
    "brief": "One of One's ~50-feddan compound of apartments, duplexes and penthouses. Delivery is scheduled for Dec 2029.",
    "units": [
@@ -2315,8 +2328,7 @@ window.RADAR_DATA = {
    "payment": "Down payment from 0%, installments up to 12 years. Cash discount not published.",
    "construction": null,
    "notes": [
-    "Finishing (core & shell) and maintenance (10%) are from secondary sources only.",
-    "Finishing and maintenance from secondary sources. Cash 37% from single Aqarlar listing (CloserONspot arithmetic agrees) — not developer-confirmed; maintenance 10% corroborated."
+    "Finishing (core & shell) and maintenance (10%) are from secondary sources only."
    ],
    "pin": {
     "x": 49.3,
@@ -2338,7 +2350,7 @@ window.RADAR_DATA = {
    "downPct": 10,
    "inst": "7 years",
    "instYears": 7,
-   "delivery": "Ready ⚠️ / 2027",
+   "delivery": "Ready ⚠️",
    "deliverySort": "2026-01",
    "maintenance": "10%",
    "cash": "Up to 30% ⚠️",
@@ -2374,8 +2386,7 @@ window.RADAR_DATA = {
    "construction": "Over 90% (2026)",
    "notes": [
     "⚠️ Delivery: units described as ready (Masharf) vs a 2027 delivery date in another source.",
-    "⚠️ Cash discount: up to 30% vs 38% in an Oct 2026 offer (6thsettlement.com).",
-    "Construction over 90%. Delivery: ready per Masharf vs 2027 elsewhere. ⚠️ Two price/plan sets co-exist (5,500,000/7y vs 7,738,000/10y, cash 30% vs 38%) — not merged."
+    "⚠️ Cash discount: up to 30% vs 38% in an Oct 2026 offer (6thsettlement.com)."
    ],
    "pin": {
     "x": 54.1,
@@ -2428,8 +2439,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Delivery: Aug 2029 (La Vista official) vs Oct 2029 (Masharf).",
     "⚠️ Area: 51 feddans (Masharf/Nawy, Nov 2026) vs 66 in an older realestate.eg listing.",
-    "Maintenance (8%) is from secondary sources only; the 25% full-cash discount appears only on broker listings, not priority sources.",
-    "Maintenance from secondary sources."
+    "Maintenance (8%) is from secondary sources only; the 25% full-cash discount appears only on broker listings, not priority sources."
    ],
    "pin": {
     "x": 52.5,
@@ -2495,8 +2505,7 @@ window.RADAR_DATA = {
     "⚠️ Price/m²: ~65,200–85,200 by type (Masharf calc) vs 57,700–63,200 (RealEstate-Capsule).",
     "⚠️ Payment terms: from 4% down / up to 8 years (Masharf) vs 5% down / 7–10 years elsewhere.",
     "⚠️ Delivery: Dec 2029 (Masharf) vs a 2028–2030 range elsewhere.",
-    "Maintenance (8%) is from secondary sources only; cash discount not published on priority sources.",
-    "Delivery ranges 2028–2030 across sources. Plan-linked discounts only; no straight cash %; standing plan unresolved ⚠️."
+    "Maintenance (8%) is from secondary sources only; cash discount not published on priority sources."
    ],
    "pin": {
     "x": 56.5,
@@ -2521,7 +2530,7 @@ window.RADAR_DATA = {
    "delivery": "Dec 2029–Dec 2030",
    "deliverySort": "2029-12",
    "maintenance": "8%",
-   "cash": "⚠️ 10% plan-linked / 28% listing",
+   "cash": "—",
    "source": "Masharf, Nov 2026",
    "brief": "SED's 104-feddan compound of apartments and duplexes, with villa types reported sold out. Delivery runs Dec 2029 to Dec 2030 by type.",
    "units": [
@@ -2554,8 +2563,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "⚠️ Down payment: conflicting plans of 0–5% across sources; Masharf lists 2.5%.",
-    "Villa types were sold out per the Oct 2026 table; no clean cash-discount figure published.",
-    "Down payment plans conflict (0–5%). Villa types sold out."
+    "Villa types were sold out per the Oct 2026 table; no clean cash-discount figure published."
    ],
    "pin": {
     "x": 60.1,
@@ -2618,8 +2626,7 @@ window.RADAR_DATA = {
    "payment": "5% down payment plus 5% after 3 months, installments up to 10–11 years.",
    "construction": null,
    "notes": [
-    "Cash discount (35%) is from RealEstate-Capsule (Oct 2026); not listed on Masharf.",
-    "Cash discount not on Masharf. ⚠️ Finishing core & shell (GPR) vs semi-finished; two price inventories."
+    "Cash discount (35%) is from RealEstate-Capsule (Oct 2026); not listed on Masharf."
    ],
    "pin": {
     "x": 63.3,
@@ -2684,8 +2691,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Down payment: 5% + 5% after 3 months vs a newer 2.5% down / 10-year plan listed Dec 2026.",
     "Construction ~70% was stated at launch (Feb 2026) and has not been updated since.",
-    "Maintenance (8%) appears on listing sites only.",
-    "Construction ~70% at launch (Feb 2026), not updated since. Construction ~70% is Feb 2026 launch figure, not updated."
+    "Maintenance (8%) appears on listing sites only."
    ],
    "pin": {
     "x": 63.7,
@@ -2710,7 +2716,7 @@ window.RADAR_DATA = {
    "delivery": "Q4 2028–Oct 2030",
    "deliverySort": "2028-10",
    "maintenance": "—",
-   "cash": "⚠️ ~35% (listing-implied)",
+   "cash": "—",
    "source": "Masharf, Dec 2026",
    "brief": "Il Cazar's 200-feddan compound of apartments, penthouses and villas. Villas deliver Q4 2028 and G-Haus apartments in Oct 2030.",
    "units": [
@@ -2756,8 +2762,7 @@ window.RADAR_DATA = {
    "notes": [
     "Villa-type prices are not published on Masharf; a secondary source (Aqarland) lists from EGP 17M/18M/24M, uncorroborated.",
     "Finishing (core & shell) is from secondary sources only.",
-    "Delivery differs by type: villas Q4 2028, G-Haus apartments Oct 2030.",
-    "Villa prices not published on Masharf."
+    "Delivery differs by type: villas Q4 2028, G-Haus apartments Oct 2030."
    ],
    "pin": {
     "x": 65.3,
@@ -2810,8 +2815,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Delivery month in 2030 is disputed (Jan–Apr).",
     "A 1BR 85 m² unit at EGP 5,945,000 appears in Oct 2026 launch data and a Nawy listing, but not in Masharf's priced table.",
-    "Optional full finishing is offered at EGP 15,000/m²; maintenance (8%) is from secondary sources citing developer availability (Nov 2026).",
-    "Delivery month disputed (Jan–Apr 2030). Maintenance 8% (6thsettlement.com + Capsule); 1BR launch 5,945,000, current availability from 8,830,000 (Touchit)."
+    "Optional full finishing is offered at EGP 15,000/m²; maintenance (8%) is from secondary sources citing developer availability (Nov 2026)."
    ],
    "pin": {
     "x": 61.8,
@@ -2836,7 +2840,7 @@ window.RADAR_DATA = {
    "delivery": "Feb 2028–Dec 2030",
    "deliverySort": "2028-02",
    "maintenance": "8%",
-   "cash": "⚠️ 40–45% (listing claims)",
+   "cash": "—",
    "source": "Masharf, Nov 2026",
    "brief": "Cred's 128.8-feddan compound spanning apartments to standalone villas. Delivery runs from Feb 2028, with most units in Dec 2030.",
    "units": [
@@ -2877,8 +2881,7 @@ window.RADAR_DATA = {
     "⚠️ Apartment finishing: fully finished vs semi-finished by source; villas are core & shell.",
     "⚠️ Terms vary by type/phase: 5% down standard, 0% options published, newest phase 12 years at 0% down.",
     "A 62% phase-1 construction claim appears only via a social repost and is unconfirmed.",
-    "No straight cash discount published; discounts are plan-linked only. Maintenance (8%) per RealEstate-Capsule, Dec 2026.",
-    "Finishing conflicts (fully vs semi for apartments). Cash claims are resale/broker listings, not developer policy."
+    "No straight cash discount published; discounts are plan-linked only. Maintenance (8%) per RealEstate-Capsule, Dec 2026."
    ],
    "pin": {
     "x": 53.5,
@@ -2942,8 +2945,7 @@ window.RADAR_DATA = {
    "construction": null,
    "notes": [
     "⚠️ Finishing: apartments/penthouses fully finished and villas semi-finished, but some sources say all units are semi-finished.",
-    "Maintenance (9%) and cash discount (up to 40.1%) are from secondary sources only.",
-    "Maintenance and cash discount from secondary sources. Maintenance 9% corroborated; ⚠️ cash 35–41% by source; finishing fully vs semi unresolved."
+    "Maintenance (9%) and cash discount (up to 40.1%) are from secondary sources only."
    ],
    "pin": {
     "x": 56.4,
@@ -2997,8 +2999,7 @@ window.RADAR_DATA = {
     "⚠️ Finishing: fully finished (Masharf) vs semi-finished residential (RealEstate-Capsule).",
     "⚠️ Down payment: 10–15% on the current offer vs broader plans from 5%.",
     "A broader range including 1BR 70–78 m² at ~EGP 4,200,000–4,468,000 appears in Sep/Nov 2026 sources, outside Masharf's current-offer table.",
-    "Maintenance (10%) is from secondary sources only; cash discount (35%) from broker listings only.",
-    "Finishing conflicts (fully vs semi). Down is the current offer; broader plans from 5%."
+    "Maintenance (10%) is from secondary sources only; cash discount (35%) from broker listings only."
    ],
    "pin": {
     "x": 62.7,
@@ -3012,9 +3013,9 @@ window.RADAR_DATA = {
    "destination": "Sixth Settlement",
    "area": 18.1,
    "areaNote": "",
-   "start": 3240000,
+   "start": 2708000,
    "ppm": 39600,
-   "ppmNote": "⚠️ 39,600–59,000/m² by source",
+   "ppmNote": "Range 39,600–59,000/m² by source/type ⚠️",
    "finishing": "Fully finished ⚠️",
    "down": "From 5%",
    "downPct": 5,
@@ -3070,8 +3071,7 @@ window.RADAR_DATA = {
     "⚠️ Major finishing conflict: fully finished (Aqarmap) vs core & shell (realestate.eg).",
     "⚠️ Price/m² conflicts widely: 39,600–59,000 by source and type.",
     "⚠️ Headline starting price is unsettled (EGP 1.95M–3.24M across sources); no developer or Masharf price list exists.",
-    "Maintenance (8%) per a Bayut listing; cash discount (20%) per realestate.eg.",
-    "Starting price and finishing directly contradicted across sources; no developer or Masharf price list exists. ⚠️ Masharf page exists (start 5,200,000) contradicting earlier no-list note; delivery 2028/2029/2030; start unsettled by unit type."
+    "Maintenance (8%) per a Bayut listing; cash discount (20%) per realestate.eg."
    ],
    "pin": {
     "x": 60.3,
@@ -3135,8 +3135,7 @@ window.RADAR_DATA = {
     "⚠️ Down payment: 2.5%/10% by type (Masharf) vs from 3% (6thsettlement.com) and 5% (Shary/West Capital).",
     "⚠️ Installments: 8/10 years by type (Masharf) vs up to 12 years (6thsettlement.com, West Capital).",
     "⚠️ Delivery: Oct 2030 (Masharf, TouchitProperty) vs 2029 (Shary).",
-    "⚠️ Cash discount: up to 40% (6thsettlement.com) vs 35% (Facebook sales post); Masharf shows none. Maintenance (8%) appears only in a Facebook sales post (Jan 2026).",
-    "Finishing and down payment conflict between sources. Maintenance 8% corroborated (Shary); Phase 2 Eleve found (New Heights) — separate phase, verify."
+    "⚠️ Cash discount: up to 40% (6thsettlement.com) vs 35% (Facebook sales post); Masharf shows none. Maintenance (8%) appears only in a Facebook sales post (Jan 2026)."
    ],
    "pin": {
     "x": 57.6,
@@ -3160,7 +3159,7 @@ window.RADAR_DATA = {
    "instYears": 10,
    "delivery": "Jul 2030 ⚠️",
    "deliverySort": "2029-06",
-   "maintenance": "⚠️ 8% / 10%",
+   "maintenance": "10%",
    "cash": "36%",
    "source": "Masharf, Oct 2026",
    "brief": "Concrete's ~20-feddan semi-finished compound of 1–4BR apartments and duplexes. Masharf lists delivery in Jul 2030.",
@@ -3210,8 +3209,7 @@ window.RADAR_DATA = {
     "⚠️ Down payment: 10% (Masharf) vs from 5% (6thsettlement.com, RealEstate-Capsule).",
     "⚠️ Installments: 8 years (Masharf) vs up to 10 years (6thsettlement.com).",
     "⚠️ Delivery: Jul 2030 (Masharf) vs 2029 (R1 Properties) and 'within 4 years' (Bayut).",
-    "Plan discounts of 15/10/5% on 8/9/10-year plans are listed by 6thsettlement.com; cash discount (36%) per RealEstate-Capsule fact sheet.",
-    "Price/m² conflicts across sources (38,900–54,000). ⚠️ Starts 2,911,000–3,834,000 by source/date/plan basis; maintenance 8% (Capsule/Shary) vs 10% (Bayut)."
+    "Plan discounts of 15/10/5% on 8/9/10-year plans are listed by 6thsettlement.com; cash discount (36%) per RealEstate-Capsule fact sheet."
    ],
    "pin": {
     "x": 60.5,
@@ -3273,8 +3271,7 @@ window.RADAR_DATA = {
     "The official site (najm-royaldev.com) publishes types/areas only, no prices: 'Studios' 75 m², 2BR 105–115 m², 3BR 140–240 m², Sky Villas & Sky Houses, Green Valley Homes.",
     "Maintenance and cash discount are not published in market sources.",
     "Plan discounts published: 20% on the 12%/6-year plan, 5% on the 5%/8- and 9-year plans (TouchitProperty); 'up to 29% Golden Plan' (Nile Estate, 9 Dec 2026).",
-    "Official correction by Royal sales management, 10 Dec 2026: cash discount 50%; payment systems include 10% down with installments over 10 years. Earlier market-source cash/down-payment figures are superseded.",
-    "Maintenance not published. Royal payment terms corrected 10 Dec 2026: 50% cash discount; payment plans include 10% down with installments over 10 years. Royal official cash 50% governs over broker 40% headline. ⚠️ Finishing core & shell most (Touchit) vs fully finished (Masharf)."
+    "Official correction by Royal sales management, 10 Dec 2026: cash discount 50%; payment systems include 10% down with installments over 10 years. Earlier market-source cash/down-payment figures are superseded."
    ],
    "pin": {
     "x": 57.7,
@@ -3332,8 +3329,7 @@ window.RADAR_DATA = {
     "⚠️ Down payment: 5% (Masharf; plans also from 0%) vs 10% + 10% after 36 months (realestate.eg).",
     "⚠️ Installments: 8 years (Masharf unit terms) / up to 10 (Masharf plans, realestate.eg) / up to 15 (6thsettlement.com, Nile Estate).",
     "⚠️ Delivery: Sep 2029 (Masharf) vs Q4 2029 (6thsettlement.com); realestate.eg says 'within 3.5 years'.",
-    "Cash discount 30% announced (realestate.eg); worked examples imply 30–35%.",
-    "Area, down payment, installment term and finishing all conflict between sources; launch prices superseded. ⚠️ Area 28/42/43/45 feddans unresolved; studio 3,333,000 vs 4,300,000 current-phase price unresolved."
+    "Cash discount 30% announced (realestate.eg); worked examples imply 30–35%."
    ],
    "pin": {
     "x": 63.7,
@@ -3348,7 +3344,7 @@ window.RADAR_DATA = {
    "area": 66,
    "areaNote": "12% footprint, 88% green/water",
    "start": 7676000,
-   "ppm": 105000,
+   "ppm": 99000,
    "ppmNote": "Approx. 99,000–105,000/m² by type (Deedgate)",
    "finishing": "Fully finished",
    "down": "From 0% ⚠️",
@@ -3357,7 +3353,7 @@ window.RADAR_DATA = {
    "instYears": 9,
    "delivery": "Within 4 years (2030) ⚠️",
    "deliverySort": "2028-06",
-   "maintenance": "10% ⚠️ (single listing)",
+   "maintenance": "—",
    "cash": "Up to 40%",
    "source": "Deedgate, Dec 2026",
    "brief": "Horizon Egypt's 66-feddan fully finished compound (12% footprint, 88% green/water) from apartments to large villas.",
@@ -3442,8 +3438,7 @@ window.RADAR_DATA = {
     "⚠️ Installments: up to 9 years (Masharf, 6thsettlement.com) vs up to 8 years for townhouses and family homes (Egyprop).",
     "⚠️ Delivery: 'within 4 years (2030)' (6thsettlement.com) vs 'within 3 years, by 2028' (Select House/Egyprop).",
     "Developer offers (Masharf, Oct–Nov 2026): apartments from EGP 7,600,000; villas 210–380 m² at EGP 38,600,000–63,600,000; 'Millennial Villa' 4BR 270 m² at EGP 38,238,000.",
-    "Maintenance not published.",
-    "Delivery conflicts (2030 vs 2028). Maintenance 10% derived from one Shary listing — needs developer confirmation."
+    "Maintenance not published."
    ],
    "pin": {
     "x": 59.8,
@@ -3457,7 +3452,7 @@ window.RADAR_DATA = {
    "destination": "Sixth Settlement",
    "area": 75,
    "areaNote": "⚠️ 74 feddans in another source",
-   "start": 3641000,
+   "start": 3700000,
    "ppm": 56000,
    "ppmNote": "From ~56,000/m²",
    "finishing": "Core & shell ⚠️",
@@ -3467,8 +3462,8 @@ window.RADAR_DATA = {
    "instYears": 10,
    "delivery": "2030 ⚠️",
    "deliverySort": "2030-06",
-   "maintenance": "8%",
-   "cash": "27% ⚠️ (single listing)",
+   "maintenance": "—",
+   "cash": "—",
    "source": "Deedgate, 2026",
    "brief": "Sky AD's 75-feddan compound of apartments, penthouses, duplexes, townhouses and villas, begun May 2026. Delivery is scheduled for 2030.",
    "units": [
@@ -3509,8 +3504,7 @@ window.RADAR_DATA = {
     "⚠️ Area: 75 feddans vs 74 (Aqarland).",
     "⚠️ Entry prices conflict: apartments from EGP 3,700,000 vs EGP 3,600,000/3,641,000 (IPG, West Capital, Capsule); penthouses from EGP 4,300,000 vs EGP 5,300,000 (IPG) and ~EGP 5,000,000 (West Capital).",
     "⚠️ Finishing: core & shell for all units (realestate.eg) vs semi-finished (RealEstate Capsule).",
-    "⚠️ Delivery in 2030: Dec 2030 (West Capital) vs Jun 2030 (As-home, Nov 2026).",
-    "Finishing conflict: core & shell vs semi-finished. Penthouse entry price conflicts (4.3M vs 5.3M). Maintenance 8% (6thsettlement.com); cash 27% single listing only."
+    "⚠️ Delivery in 2030: Dec 2030 (West Capital) vs Jun 2030 (As-home, Nov 2026)."
    ],
    "pin": {
     "x": 41.6,
@@ -3563,8 +3557,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ Area: ~58 feddans (Masharf) vs 60 (6thsettlement.com, Shary).",
     "⚠️ Finishing is not published by the developer (Masharf); secondary listings say core & shell / not finished.",
-    "Maintenance (10%) and cash discount (up to 49%) per Realestate-Capsule (~Nov 2026).",
-    "Finishing not published by the developer. ⚠️ Townhouse 18,963,500 (Touchit Dec) vs 23,656,869 (Masharf Oct) — price basis unreconciled."
+    "Maintenance (10%) and cash discount (up to 49%) per Realestate-Capsule (~Nov 2026)."
    ],
    "pin": {
     "x": 46.4,
@@ -3578,9 +3571,9 @@ window.RADAR_DATA = {
    "destination": "Sixth Settlement",
    "area": 16,
    "areaNote": "",
-   "start": 8217000,
+   "start": null,
    "ppm": 60792,
-   "ppmNote": "Approx. (Realestate-Capsule, secondary); start is whole-compound range start",
+   "ppmNote": "Approx. (Realestate-Capsule, secondary)",
    "finishing": "Core & shell ⚠️",
    "down": "5% (+5% after 3 months)",
    "downPct": 5,
@@ -3594,34 +3587,28 @@ window.RADAR_DATA = {
    "brief": "Dar Al Alamia's 16-feddan compound of apartments, duplexes and townhouses, with commencement announced May 2026. Delivery is scheduled for Oct 2029.",
    "units": [
     {
-     "t": "2-Bed Apt",
+     "t": "2BR apartment",
      "a": "130 m²",
      "p": null,
-     "pn": "Price in compound range"
+     "pn": "Per-type price not published"
     },
     {
-     "t": "Duplex",
+     "t": "3BR duplex",
      "a": "247–255 m²",
      "p": null,
-     "pn": "Price in range"
+     "pn": "Per-type price not published"
     },
     {
-     "t": "Townhouse",
+     "t": "3BR townhouse",
      "a": "187–204 m²",
      "p": null,
-     "pn": "Price in range"
+     "pn": "Per-type price not published"
     },
     {
-     "t": "Townhouse",
+     "t": "4BR townhouse",
      "a": "256–287 m²",
      "p": null,
-     "pn": "Price in range"
-    },
-    {
-     "t": "Compound range",
-     "a": "—",
-     "p": 8217000,
-     "pn": "Up to EGP 24,250,000"
+     "pn": "Per-type price not published"
     }
    ],
    "payment": "5% down payment plus 5% after 3 months, installments over 10 years (Nov 2026 developer offer).",
@@ -3631,9 +3618,7 @@ window.RADAR_DATA = {
     "⚠️ Secondary per-type starts (Realestate-Capsule, ~Oct 2026): Studio 50 m² EGP 3,039,600; 1BR 80 m² EGP 5,075,000; 2BR 130 m² EGP 8,251,000; Sky Duplex 247 m² EGP 13,700,000; Ground Duplex 255 m² EGP 14,500,000; Townhouse 187 m² EGP 14,600,000, 204 m² EGP 17,952,000, 256 m² EGP 19,700,000, 287 m² EGP 23,650,000 — the studio/1BR entries conflict with Masharf's table.",
     "⚠️ Finishing is not published in the Nov 2026 offer; core & shell appears in secondary broker listings only.",
     "⚠️ Cash discount (35% paying in full) appears in broker listings only, not in the offer; maintenance not published.",
-    "A 70% construction figure in the developer's release refers to Acasa Mia, not Alma.",
-    "Per-type prices not published in the developer offer (whole-compound range only). Starting price published: 8,217,000 (Masharf Nov 2026) / 8,054,000 (Aqarmap Oct 2026); per-type developer prices still unpublished; studio existence unresolved ⚠️.",
-    "Starting price published: EGP 8,217,000 whole-compound range start (Masharf, Nov 2026) / EGP 8,054,000 (Aqarmap, Oct 2026) ⚠️."
+    "A 70% construction figure in the developer's release refers to Acasa Mia, not Alma."
    ],
    "pin": {
     "x": 45.8,
@@ -3711,8 +3696,7 @@ window.RADAR_DATA = {
     "⚠️ Realestate-Capsule lists slightly different starts (e.g. 1BR 80–120 m² from EGP 5,582,000).",
     "⚠️ Price/m²: ~60,900–66,400 by type (Masharf) vs ~56,500–74,900 (Realestate-Capsule).",
     "⚠️ Delivery: Jul 2029 (Masharf) vs 'within 3 years' (Realestate-Capsule) and 2028 (GPR).",
-    "⚠️ The highest published discount (35%) applies to the 30%-down/3-year plan; other plans carry 3–20% and the 12-year plan 0% — these are plan discounts, with no standalone cash figure.",
-    "Discounts are plan-linked; no standalone cash figure."
+    "⚠️ The highest published discount (35%) applies to the 30%-down/3-year plan; other plans carry 3–20% and the 12-year plan 0% — these are plan discounts, with no standalone cash figure."
    ],
    "pin": {
     "x": 40.7,
@@ -3783,8 +3767,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ 6thsettlement.com (Sep 2026) lists higher starts on the 8-year plan: 1BR EGP 4,900,000; 2BR EGP 6,000,000; 3BR EGP 8,300,000; townhouse EGP 13,900,000; villa EGP 28,000,000.",
     "⚠️ Price/m²: 48,291 (Masharf) vs 72,000 (realestate-capsule).",
-    "Maintenance (8%) is not on Masharf; cash discount (35% paying in full) is from a single broker listing only.",
-    "Cash discount from a single broker listing. Cash 35% corroborated by realestate.eg + CloserONspot."
+    "Maintenance (8%) is not on Masharf; cash discount (35% paying in full) is from a single broker listing only."
    ],
    "pin": {
     "x": 44.7,
@@ -3808,7 +3791,7 @@ window.RADAR_DATA = {
    "instYears": 10,
    "delivery": "2030",
    "deliverySort": "2030-06",
-   "maintenance": "⚠️ 8% / 10%",
+   "maintenance": "8% ⚠️",
    "cash": "40%",
    "source": "GPR Property, Dec 2026",
    "brief": "Winvestor's 19-feddan semi-finished compound of apartments, duplexes and penthouses, started Jun 2026. Delivery is within 4 years of contract (2030).",
@@ -3856,8 +3839,7 @@ window.RADAR_DATA = {
     "⚠️ touchitproperty (developer price list, Oct 2026) lists much lower starts (1BR from EGP 1,672,380; 2BR EGP 2,688,000; 3BR EGP 4,004,640; duplex 205 m² EGP 6,261,800) — apparently discounted/cash-basis, unreconciled.",
     "⚠️ Price/m²: from 42,000 (GPR) vs from 48,000 (compoundgate.com).",
     "⚠️ Maintenance: 8% of unit price (realestate.eg) vs 10% deposit (GPR); touchitproperty says it is set in the contract with no %.",
-    "The official Winvestor page publishes only the area (19 feddans).",
-    "Maintenance conflicts (8% vs 10%). ⚠️ Maintenance 8% vs 10%; possible WV Community rebrand unverified."
+    "The official Winvestor page publishes only the area (19 feddans)."
    ],
    "pin": {
     "x": 40.6,
@@ -3916,8 +3898,7 @@ window.RADAR_DATA = {
    "notes": [
     "⚠️ touchitproperty (developer price list) lists lower starts (~EGP 4,530,500 / ~9.1M / ~11.9M / ~15.2M at ~55,000/m²); the 1BR figure equals the 15%-cash-discount price per realestate-capsule.",
     "⚠️ Price/m²: from 65,000, range 65,000–85,000 (6thsettlement.com; realestate-capsule) vs ~55,000 (touchitproperty).",
-    "⚠️ Down payment: 10% (6thsettlement.com, Jul 2026) vs an alternative 30% over 4 years (shary, gprproperty).",
-    "One source lists lower (cash-basis) starting prices. ⚠️ Down 1% (Touchit) vs 10% baseline — basis confusion likely."
+    "⚠️ Down payment: 10% (6thsettlement.com, Jul 2026) vs an alternative 30% over 4 years (shary, gprproperty)."
    ],
    "pin": {
     "x": 37.2,
@@ -3931,8 +3912,8 @@ window.RADAR_DATA = {
    "destination": "Sixth Settlement",
    "area": null,
    "areaNote": "Not published; built-up area ~24,000 m² ⚠️",
-   "start": 4551375,
-   "ppm": 105329,
+   "start": 3250000,
+   "ppm": 100000,
    "ppmNote": "Range ~100,000–113,000/m², furniture included",
    "finishing": "Fully finished + fully furnished",
    "down": "10%",
@@ -3941,7 +3922,7 @@ window.RADAR_DATA = {
    "instYears": 12,
    "delivery": "Q4 2029 ⚠️",
    "deliverySort": "2029-10",
-   "maintenance": "12%",
+   "maintenance": "—",
    "cash": "30% ⚠️",
    "source": "Touchit, Nov 2026",
    "brief": "Wajha's fully finished and furnished hotel/residential compound, started Oct 2025, with land area not announced. Delivery is scheduled for Q4 2029.",
@@ -3978,8 +3959,7 @@ window.RADAR_DATA = {
     "⚠️ Mee Glow price discrepancy on the same Touchit page: EGP 4,551,375 vs EGP 3,250,000, unresolved; a 37.5 m² hotel studio at EGP 3,750,000 is listed on Bayut (2 Dec 2026).",
     "⚠️ Installments: 10 years vs up to 12 on some broker pages (not priority sources).",
     "⚠️ Delivery: Q4 2029, with some offers stating 2030.",
-    "Maintenance is not published (Touchit's calculation explicitly excludes it); the 30% full-cash discount appears on broker unit pages only.",
-    "Total land area not announced by the developer. The Glow starting price is internally inconsistent on the source page (also listed 3,250,000). Maintenance 12% (Shary + Aqarlar); cash 30% corroborated."
+    "Maintenance is not published (Touchit's calculation explicitly excludes it); the 30% full-cash discount appears on broker unit pages only."
    ],
    "pin": {
     "x": 30.8,
@@ -4060,8 +4040,7 @@ window.RADAR_DATA = {
     "⚠️ Installments: 10 years on the table, up to 11 in Masharf's plan summary, up to 12 at 15% down.",
     "⚠️ Delivery: Aug 2030 (Masharf) vs 'within 4 years, late 2029–2030' and Dec 2029 (Property Finder).",
     "⚠️ Price/m²: from 50,798 (Masharf) vs from 53,300 (realestate-capsule) and from 54,000 (GPR).",
-    "⚠️ Cash discount (35%) appears on broker unit pages only; priority sources publish plan discounts instead (10% on the 8-year plan, 5% on the 10-year semi-annual plan).",
-    "Finishing conflicts between sources. ⚠️ Unexplained 2,100,000 start (The Point Property) vs 3,393,250 current."
+    "⚠️ Cash discount (35%) appears on broker unit pages only; priority sources publish plan discounts instead (10% on the 8-year plan, 5% on the 10-year semi-annual plan)."
    ],
    "pin": {
     "x": 32.5,
