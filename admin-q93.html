@@ -819,6 +819,39 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .sr-name-btn{display:block;text-align:left;padding:2px 0;min-height:0;font:inherit;font-weight:800;color:var(--navy-2);font-size:15.5px;line-height:1.3}
 .sr-name-btn .sr-chev{color:#b9975b;font-weight:800;margin-left:5px}
 .sr-name-btn:hover{text-decoration:underline;text-underline-offset:3px}
+.sr-name-row{display:flex;align-items:center;gap:2px}
+.loc-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;text-decoration:none;margin-left:2px;font-size:16px;vertical-align:middle;flex:0 0 auto}
+.sheet-row .sr-source{color:var(--muted);font-size:12px;font-weight:700;margin-top:3px;line-height:1.45}
+.sheet .cmp-loc-title{font-size:21px;margin:0 0 12px;color:var(--navy-2)}
+.cmp-map-figure{margin:0 0 18px}
+.cmp-map-viewport{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;position:relative;
+  border:1px solid var(--line-soft);background:#eef3f6;cursor:zoom-in;min-height:0}
+.cmp-map-inner{display:block;position:relative;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
+.cmp-map-inner img{display:block;width:100%;height:auto}
+.cmp-map-viewport.zoomed{cursor:zoom-out}
+.cmp-map-viewport.zoomed .cmp-map-inner{transform:scale(2.6)}
+.cmp-map-pin{position:absolute;transform:translate(-50%,-100%);pointer-events:none;text-align:center;z-index:2}
+.cmp-map-pin .pin-label{position:static;transform:none;display:block;width:max-content;max-width:150px;margin:0 auto;
+  background:var(--navy-2);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;
+  box-shadow:0 4px 12px rgba(2,10,20,.35);white-space:normal}
+.cmp-map-pin .pin-emoji{display:block;font-size:26px;line-height:1.1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}
+.cmp-map-viewport.zoomed .cmp-map-pin .pin-emoji{font-size:15px}
+.cmp-map-viewport.zoomed .cmp-map-pin .pin-label{font-size:7px;padding:2px 6px}
+.cmp-map-hint{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(16,42,67,.85);color:#fff;
+  font-size:12.5px;font-weight:800;border-radius:999px;padding:7px 13px;pointer-events:none}
+.cmp-map-caption{margin-top:10px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.6}
+.cmp-map-caption b{color:var(--navy-2)}
+@media (prefers-reduced-motion:reduce){.cmp-map-inner{transition:none}}
+.sheet .cmp-src-title{font-size:21px;margin:18px 0 6px;color:var(--navy-2)}
+.cmp-src-count{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px;line-height:1.55}
+.cmp-src-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.cmp-src-list li{background:var(--panel-3);border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px}
+.cmp-src-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmp-src-name{font-weight:800;color:var(--navy-2);font-size:14.5px}
+.cmp-src-primary{background:var(--navy-2);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.cmp-src-date{color:var(--muted);font-size:12.5px;font-weight:700}
+.cmp-src-fields{color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.55;margin-top:4px}
+.cmp-src-conflict{color:#7a4d08;font-size:13px;font-weight:700;line-height:1.55;margin-top:5px}
 .sheet-row .sr-dev{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:1px}
 .sheet-row .sr-cell{font-size:13.5px;font-weight:700;color:var(--ink)}
 .sheet-row .sr-cell small{display:block;color:var(--muted-2);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
@@ -3335,7 +3368,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
           </button>
         </div>
         <p class="sheet-scope" id="sheetScope"></p>
-        <p class="sheet-hint">Tap a project name for its details. Use Compare on 2 to 4 projects, then open the side-by-side comparison.</p>
+        <p class="sheet-hint">Tap a project name for its details, or 📌 to see it on the map. Use Compare on 2 to 4 projects, then open the side-by-side comparison.</p>
         <div class="compare-bar" id="compareBar" hidden>
           <span class="cb-count" id="compareCount" role="status"></span>
           <span class="spacer"></span>
@@ -4284,7 +4317,21 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="projectDetailTitle">Project</h3>
   <p class="sheet-sub" id="projectDetailSub"></p>
+  <h3 class="cmp-loc-title" id="cmpLocTitle">Location</h3>
+  <figure class="cmp-map-figure" id="cmpMapFigure">
+    <button class="cmp-map-viewport" id="cmpMapViewport" type="button">
+      <span class="cmp-map-inner" id="cmpMapInner">
+        <img id="cmpMapImg" alt="">
+        <span class="cmp-map-pin" id="cmpMapPin" aria-hidden="true"><span class="pin-label" id="cmpPinLabel"></span><span class="pin-emoji">📌</span></span>
+      </span>
+      <span class="cmp-map-hint" id="cmpMapHint">Tap map to zoom to pin</span>
+    </button>
+    <figcaption class="cmp-map-caption" id="cmpMapCaption"></figcaption>
+  </figure>
   <div class="detail-grid" id="projectDetailBody"></div>
+  <h3 class="cmp-src-title">Sources</h3>
+  <p class="cmp-src-count" id="projectDetailSrcCount"></p>
+  <ul class="cmp-src-list" id="projectDetailSources"></ul>
   <button class="btn full" id="detailCompareBtn" type="button" aria-pressed="false">Add to Compare</button>
 </section>
 
@@ -4349,7 +4396,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v12: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v14: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -8117,7 +8164,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v12: comparison rows come from assets/radar-data.js when present;
+  /* live-v14: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -8126,6 +8173,117 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         p.cash||'', p.finishing||'', p.source||''];
     });
   }
+
+    /* Location pins on Ahmed's destination maps — same coordinates
+       as the Team version; pin tip lands on the project name/plot
+       printed on the map. */
+    var PINS = {
+    'Neopolis': [25.1, 55.5], 'At East': [30.0, 55.6], 'Monark': [32.2, 49.4],
+    'Rosail': [34.9, 49.4], 'Cityzen': [34.5, 53.9], 'Bloomfields': [38.6, 53.0],
+    'La Mirada': [42.0, 49.3], 'Kukun': [43.8, 49.3], 'Talda': [43.2, 51.4],
+    'Red': [43.4, 53.5], 'Beta Greens': [42.4, 55.4], 'Il Bosco City': [47.3, 51.5],
+    'Aliva': [51.8, 52.8], 'The Butterfly': [56.8, 45.5], 'Nyoum': [57.0, 52.2],
+    "L'Avenir": [22.8, 63.3], 'Aria': [19.5, 65.9], 'Sumou Boulevard': [21.5, 65.4],
+    'Sheraton Residences': [18.9, 69.4], 'Zizinia': [24.7, 68.2], 'The 101': [24.9, 71.2],
+    'Montenapoleone': [30.4, 68.2], 'Green Square': [30.1, 70.9],
+    'The City of Odyssia': [34.8, 64.6], 'The Wonder Marq': [35.1, 70.8],
+    'Scenes': [39.4, 62.7], 'The Valleys': [43.6, 64.5], 'Haptown': [43.6, 70.5],
+    'Park Central': [56.8, 65.9],
+    'ZED East': [56.5, 33.3], 'Hyde Park Central': [57.5, 39.3], 'Grounds': [49.3, 41.8],
+    'Alca': [54.1, 43.5], 'Patio Vida': [52.5, 46.6], 'Nest': [56.5, 46.8],
+    'Tierra': [60.1, 44.2], 'Illume': [63.3, 47.5], 'Vea': [63.7, 43.1],
+    'Glen': [65.3, 57.2], 'Patio Riva': [61.8, 63.8], 'Ever East': [53.5, 60.3],
+    'Crescent Walk': [56.4, 67.6], 'Lusail': [62.7, 69.4], 'Cairova': [60.3, 72.3],
+    'Home Residence': [57.6, 72.3], 'Jiwar': [60.5, 75.9], 'Najm': [57.7, 76.7],
+    'Golf Town': [63.7, 79.4], "Sa'ada Boutique": [59.8, 81.5], 'Vallis': [41.6, 65.2],
+    'Midtown East': [46.4, 68.1], 'Acasa Alma': [45.8, 71.3], 'Noll': [40.7, 68.8],
+    'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
+    'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
+    };
+    var MAPS = {
+      'Mostakbal City': 'assets/mostakbal-city-map.jpg',
+      'Sixth Settlement': 'assets/sixth-settlement-map.jpg'
+    };
+    /* Structured sources per project, transcribed from the recorded
+       comparison data (collected 10 Dec 2026) — the same granular
+       all-recorded-sources list as the Team version, entry for entry.
+       Each entry:
+       [name, date as recorded, fields supplied, primary, conflict].
+       Nothing invented; unnamed secondary/broker sources are labelled
+       as recorded, and ⚠️ conflicts are preserved. */
+    var SOURCES = {
+    "Neopolis": [["Masharf", "Oct 2026 (updated 30 Oct 2026)", "Units & prices (Neo Lakes phase); price/m²; down payment & installments; delivery", 1, ""], ["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; delivery; cash discount", "", "⚠️ Unit table, price/m² and delivery (2028–2029) differ from Masharf"], ["Platform Real Estate", "~Oct 2026", "Construction (>50% of master plan)", "", ""], ["RealEstate-Capsule", "~Oct 2026", "Construction (>50% of master plan)", "", ""]],
+    "At East": [["Masharf", "Nov 2026 (updated 3 Nov 2026)", "Units & prices; price/m²; finishing (4/5BR villas); down payment & installments; delivery", 1, ""], ["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; down payment & installments; delivery; cash / plan discount", "", "⚠️ Prices, price/m², installment term and delivery differ from Masharf"], ["Estate-View", "Date not recorded", "Finishing; maintenance (10%)", "", "⚠️ Core-and-shell finishing vs fully finished 4/5BR villas on Masharf"]],
+    "Monark": [["Masharf", "Oct 2026", "Units & prices; price/m²; finishing (flats & duplexes); down payment & installments; delivery by type", 1, ""], ["mostakbal-city.com", "Aug 2026", "Units & prices; price/m² range; finishing; payment plans; maintenance (8%); cash discount", "", "⚠️ Units/prices, payment plans and cash (20–25%) differ from Masharf and the official correction"], ["Daily News Egypt", "29 Nov 2026", "Construction (Phase 1 ~85% complete); Phase 1 delivery (Jul 2027)", "", ""], ["Invest-Gate", "29 Nov 2026", "Construction (Phase 1 ~85% complete); Phase 1 delivery (Jul 2027)", "", ""], ["WestCapital", "Oct 2026", "Construction (overall >80%); maintenance (~7%)", "", "⚠️ Maintenance ~7% vs 8% on mostakbal-city.com"], ["RealEstate-Capsule", "Oct–Dec 2026", "Construction (overall >80%); cash discount (40–50% by delivery)", "", "⚠️ Cash figures differ from mostakbal-city.com; superseded by the official correction"], ["Royal correction (official)", "10 Dec 2026", "Cash discount (50%); payment systems (incl. 10% down / 10 years)", "", "⚠️ Official figures correct the market-source cash/down figures above"]],
+    "Rosail": [["Masharf", "Nov 2026 (updated 28 Nov 2026)", "Units & prices; price/m²; finishing (apartments); down payment & installments; delivery", 1, ""], ["mostakbal-city.com", "Date not recorded", "Unit types & prices; price/m²; delivery; maintenance (8%); announced discount", "", "⚠️ Extra unit types and far lower 3BR+maid price vs Masharf; delivery differs"], ["WestCapital", "Oct 2026", "Construction (passed 50%); delivery; cash on Waterside villas", "", "⚠️ Overall delivery Dec 2029 and up to 50% cash vs Masharf / mostakbal-city.com"]],
+    "Cityzen": [["Masharf", "Nov 2026 (updated 3 Nov 2026)", "Units & prices; price/m²; down payment & installments; delivery", 1, ""], ["mostakbal-city.com", "Date not recorded", "Standalone villas & prices; price/m²; finishing; installments; maintenance (10%, also recorded from 2 unnamed sources)", "", "⚠️ Fully finished vs core & shell elsewhere; installments up to 10 years vs 8.5 on Masharf"], ["WestCapital", "Date not recorded", "Construction timeline; finishing", "", "⚠️ Core & shell vs fully finished on mostakbal-city.com"], ["FLD.eg", "Date not recorded", "Finishing (conflict warning)", "", "⚠️ Warns of conflicting finishing information"], ["AlQamzi official page", "Date not recorded", "Unit types only; prices not published there", "", ""]],
+    "Bloomfields": [["Masharf", "Oct 2026", "Anchor unit price; price/m²; finishing; down payment & installments; delivery; maintenance not announced", 1, ""], ["mostakbal-city.com", "Oct 2026", "Anchor unit price; price/m²; finishing; down payment & installments; delivery", "", ""], ["Bayut", "Date not recorded", "Unit types & areas", "", ""], ["Developer-release site (unnamed in record)", "Date not recorded", "Phase entry prices & delivery windows; plan discounts (not published as cash)", "", ""]],
+    "La Mirada": [["mostakbal-city.com", "Aug 2026 (updated 15 Aug 2026)", "Construction; units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (7%); cash not published", 1, ""]],
+    "Kukun": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (8%); cash not published", 1, "⚠️ Payment (from 2% / up to 10.5 years) and delivery (Q4 2028) differ from Masharf"], ["Masharf", "Nov 2026 (updated 16 Nov 2026)", "Units & prices (TLD Oct 2026 offer); down payment & installments; delivery", "", "⚠️ Larger twin/villa areas and prices; 0% / 10 years; delivery Jan 2030"], ["Secondary claims (unnamed in record)", "Date not recorded", "Cash discount claim (45%, unconfirmed)", "", "⚠️ Unconfirmed — not adopted"]],
+    "Talda": [["Masharf", "Nov 2026 (updated 16 Nov 2026)", "Units & prices (Nov 2026, 4-year plan basis); price/m²; finishing; down payment & installments (incl. HDP Jul 2026 plans); delivery; maintenance (8%); cash not published; construction not published on priority sources", 1, ""]],
+    "Red": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (8%); cash discount", 1, "⚠️ Delivery 2029 vs Sep 2030 on Masharf"], ["Masharf", "Nov 2026 (updated 3 Nov 2026)", "Units & prices; price/m²; priced offer payment terms; delivery", "", "⚠️ Higher starting prices and later delivery vs mostakbal-city.com"], ["Cornerstone Facebook post", "Oct 2026", "Construction (Phase One 70%, social only)", "", ""]],
+    "Beta Greens": [["Masharf", "Oct 2026 (updated 30 Oct 2026)", "Units & prices (developer Oct 2026 prices); price/m²; finishing; down payment & installments; delivery (ready); maintenance % not published; construction not published", 1, "⚠️ Also recorded: the developer shop (betadevelopments.com, date not recorded) lists different ready-unit prices at 50% down, and unnamed secondary sources conflict on maintenance (8% vs 10%) and cash claims"]],
+    "Il Bosco City": [["mostakbal-city.com", "Aug 2026 (updated 15 Aug 2026)", "Total area; units & prices; price/m²; down payment & installments; plan discounts", 1, "⚠️ Total area 268 feddans vs 130 on the owner's map"], ["JRE", "~Nov 2026", "Twin-house price; finishing; delivery; maintenance not published", "", "⚠️ Finishing varies by phase/plan"], ["RealEstate-Capsule", "Date not recorded", "Apartment entry price & price/m²; payment terms", "", "⚠️ ~8,000,000 entry / ~104,000 per m² and shorter plans vs mostakbal-city.com"], ["WestCapital", "Date not recorded", "Apartment entry price & price/m²; payment terms", "", "⚠️ Same conflicts as RealEstate-Capsule vs mostakbal-city.com"]],
+    "Aliva": [["mostakbal-city.com", "Aug 2026 (updated 15 Aug 2026)", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published; cash not published", 1, "⚠️ Delivery 2027 for released phases vs 2029 phases on WestCapital"], ["WestCapital", "Nov 2026", "Units & prices; price/m²; current payment plan; delivery", "", "⚠️ Higher apartment entry; 1.5%/12-year plan was a limited earlier offer"], ["Sesto Estate", "Nov 2026", "Maintenance (8%, one unit offer)", "", ""]],
+    "The Butterfly": [["mostakbal-city.com", "Dec 2026", "Units & prices; price/m²; finishing; payment plans; delivery; maintenance not published; cash discount", 1, "⚠️ Fully finished and up to 42% cash vs WestCapital"], ["WestCapital", "Oct 2026", "Units & prices; finishing; payment terms by type; delivery; cash discount", "", "⚠️ Lower studio/apartment entry, semi/core-and-shell finishing, up to 54% cash"]],
+    "Nyoum": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; payment plans; delivery; maintenance (10%); cash discount", 1, "⚠️ Delivery 2027 vs Dec 2028 on WestCapital"], ["WestCapital", "Oct 2026", "Units & prices; finishing; delivery; cash discount", "", "⚠️ Higher unit prices vs mostakbal-city.com"]],
+    "L'Avenir": [["mostakbal-city.com", "Oct 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance & cash not published", 1, "⚠️ Active-sale presentation vs sold-out/resale-only elsewhere"], ["Masharf", "Oct 2026", "Construction / delivery status (delivered, ready); availability", "", "⚠️ Developer units sold out, resale only (also stated by unnamed others)"], ["Al Ahly Sabbour official page", "Date not recorded", "Unit types only", "", ""]],
+    "Aria": [["mostakbal-city.com", "Date not published", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance & cash explicitly not published; construction not published", 1, ""], ["West Capital", "Oct 2026", "Down payment & installments", "", "⚠️ 10% / up to 7 years vs from 5% / 5–8 years on mostakbal-city.com"]],
+    "Sumou Boulevard": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (10%); cash discount", 1, ""], ["realestate.eg", "Date not recorded", "Price/m²; finishing", "", "⚠️ From 55,000/m² and semi-finished vs mostakbal-city.com"], ["realestate-capsule", "Date not recorded", "Down payment detail (+5% after 3 months)", "", ""]],
+    "Sheraton Residences": [["mostakbal-city.com", "Aug 2026", "Units & prices (villas only); price/m²; finishing; down payment & installments; delivery; maintenance (10%); cash not published numerically", 1, ""], ["Property Finder Egypt", "Date not recorded", "Construction start (1 Mar 2023); delivery", "", "⚠️ Delivery Jan 2029 vs Q4 2027 on mostakbal-city.com"], ["realestate-capsule", "Date not recorded", "Cash discount claim (up to 30%, flagged, not adopted)", "", "⚠️ Undated claim — not adopted"], ["Some portals (unnamed in record)", "Date not recorded", "Studios/apartments listing", "", "⚠️ Contradicts the villas-only launch"]],
+    "Zizinia": [["Masharf", "Oct 2026 (21 Oct 2026)", "Unit types & areas; no prices or payment plan on offer yet", 1, "⚠️ A stale Masharf page (Jan 2019) exists and must not be used"], ["Aqarmap", "Nov 2025 (updated 1 Nov 2025)", "Construction status; unit areas; no starting price", "", ""]],
+    "The 101": [["Masharf", "Nov 2026 (updated 4 Nov 2026)", "Motion Collection units, prices, payment, maintenance & delivery; current townhouse/villa units & prices; price/m²; down payment & installments; delivery by type", 1, ""], ["realestate.eg", "Oct–Nov 2026", "Motion Collection units, prices, payment, maintenance & delivery; payment terms; delivery", "", "⚠️ 5%/8 years and 2029 delivery vs Masharf"], ["Diarna", "Oct–Nov 2026", "Motion Collection units, prices, payment, maintenance & delivery", "", ""], ["Ahlan Homes", "Oct–Nov 2026", "Motion Collection units, prices, payment, maintenance & delivery", "", ""], ["Daily News Egypt", "20 Apr 2026", "Construction (exceeded 20%, developer statement)", "", "⚠️ A Biography event slide the same week showed 5% — unresolved"], ["Zawya", "20 Apr 2026", "Construction (exceeded 20%, developer statement)", "", "⚠️ Same 5% event-slide conflict"], ["Invest-Gate", "20 Apr 2026", "Construction (exceeded 20%, developer statement)", "", "⚠️ Same 5% event-slide conflict"], ["Aqarmap", "Date not recorded", "Down payment & installments", "", "⚠️ 10% / 7 years vs 5% / up to 10 years on Masharf"]],
+    "Montenapoleone": [["mostakbal-city.com", "2026", "Construction (43%); units & prices; price/m²; finishing; delivery; maintenance (~10%)", 1, "⚠️ Starting price differs from realestate.eg"], ["Reportage official", "Oct 2026 (updated 19 Oct 2026)", "Finishing; down payment & installments; cash discount (10% offer)", "", ""], ["realestate.eg", "Date not recorded", "Starting price; down payment & installments", "", "⚠️ 5,794,040 start and 15% / 9 years vs official terms"]],
+    "Green Square": [["Masharf", "Nov 2026 (updated 3 Nov 2026)", "Construction / delivery status (finished, ready); unit areas; no developer prices on offer; finishing; payment, maintenance & cash not published", 1, ""], ["Al Ahly Sabbour official page", "Date not recorded", "Unit types only", "", ""], ["realestate.eg", "2020 (legacy listing)", "Down payment & installments", "", "⚠️ 2020 legacy line — not current"]],
+    "The City of Odyssia": [["mostakbal-city.com", "Aug 2026 (updated 15 Aug 2026)", "Units & prices (apartments priced); price/m²; finishing; down payment & installments; delivery; maintenance not published; cash not published", 1, "⚠️ Priced listing vs Masharf availability note"], ["Masharf", "Date not recorded", "Availability (developer not releasing units now, no price on offer)", "", "⚠️ Conflicts with mostakbal-city.com's priced listing"], ["Al Ahly Sabbour official page", "Date not recorded", "No commercial terms published", "", ""]],
+    "The Wonder Marq": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; payment plans; delivery; maintenance (10%); cash discount", 1, ""], ["Masharf", "Oct 2026 (updated 24 Oct 2026)", "Starting price; down payment & installments; handover", "", "⚠️ 12,000,000 start, from 5% / up to 8 years, handover 2028 vs mostakbal-city.com"], ["The Marq official page", "Date not recorded", "Unit types & areas only", "", ""], ["Aqarmap", "Date not recorded (old listing)", "Cash discount; delivery", "", "⚠️ Old 40% cash / 2026 delivery — superseded"]],
+    "Scenes": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published; plan discount", 1, ""], ["tatweermisr.com (official)", "Date not recorded", "Unit types & areas; down payment & installments confirmation", "", ""], ["Masharf", "Date not recorded", "Starting price; delivery", "", "⚠️ Delivery Sep 2030 vs 2028 on mostakbal-city.com"], ["Aqarmap", "11 Oct 2026", "Starting price", "", ""], ["realestate.eg", "Date not recorded", "Starting price", "", ""], ["Bayut", "Date not recorded", "Starting price", "", ""], ["Broker site using developer's name (unnamed in record)", "Date not recorded", "Delivery; finishing; maintenance", "", "⚠️ Flagged, not adopted"]],
+    "The Valleys": [["Masharf", "Nov 2026 (3 Nov 2026)", "Units & prices; price/m²; down payment; installments; delivery", 1, "⚠️ Installments 9 years and delivery Sep 2030 vs other sources"], ["mostakbal-city.com", "Aug 2026", "Units & prices (earlier/lower); installments; delivery", "", "⚠️ Up to 10 years and Q4 2029 vs Masharf"], ["Bayut", "24 Sep 2026", "Finishing (fully finished)", "", ""], ["Aqarmap", "12 Apr 2026", "Installments", "", "⚠️ 8 years vs Masharf / mostakbal-city.com"], ["Recorded without named attribution", "Date not recorded", "Maintenance (10%); cash discount (up to 37%)", "", ""]],
+    "Haptown": [["mostakbal-city.com", "Aug 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published; cash discount", 1, ""], ["Masharf", "Dec 2026 (updated 2 Dec 2026)", "Availability & prices (no residential developer prices; office price only)", "", "⚠️ No residential prices vs mostakbal-city.com's priced listing"], ["Nawy", "Date not recorded", "Finishing (resale unit)", "", "⚠️ Core & shell resale vs semi-finished on mostakbal-city.com"]],
+    "Park Central": [["Masharf", "Nov 2026 (updated 3 Nov 2026)", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (Villas/Signatures phase); cash not published", 1, "⚠️ Delivery Oct 2030 and duplex price differ from mostakbal-city.com"], ["mostakbal-city.com", "Aug 2026", "Units & prices (earlier/lower, incl. The Signatures villas phase); payment terms; delivery", "", "⚠️ Q2 2029 delivery and 27,000,000 duplex vs Masharf"]],
+    "ZED East": [["Masharf", "Nov 2026", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; cash not published", 1, ""], ["6thsettlement.com", "Oct 2026", "Total area", "", "⚠️ 380 feddans vs 360 on Masharf"], ["realestate-capsule", "Date not recorded", "Total area", "", "⚠️ 400 feddans vs Masharf / 6thsettlement.com"], ["Invest-Gate", "Apr 2026", "Construction (phase-level: Sage handing over, external works 70%)", "", ""], ["Secondary sources (unnamed in record)", "Date not recorded", "Maintenance", "", "⚠️ Secondary range 7.5–10%; not on priority sources"]],
+    "Hyde Park Central": [["Masharf", "Nov 2026", "Total area; units & prices (incl. Central Water phase, Aug 2026); price/m²; down payment & installments; delivery; construction not published", 1, "⚠️ Finishing (core & shell), maintenance (8%) and cash discount (25%) are recorded from secondary sources unnamed in the record"]],
+    "Grounds": [["Masharf", "Oct 2026 (28 Oct 2026)", "Total area; units & prices; price/m²; down payment & installments; delivery; cash not published; construction not published", 1, "⚠️ Finishing (core & shell) and maintenance (10%) are recorded from secondary sources unnamed in the record"]],
+    "Alca": [["RealEstate-Capsule", "Nov 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (10%); cash discount", 1, "⚠️ Delivery 2027 vs ready on Masharf"], ["Masharf", "Nov 2026 (1 Nov 2026)", "Total area; construction (over 90% / ready); delivery", "", "⚠️ Ready vs 2027 elsewhere"], ["6thsettlement.com", "Oct 2026", "Cash discount (Oct 2026 offer)", "", "⚠️ 38% in the Oct offer vs up to 30% elsewhere"]],
+    "Patio Vida": [["La Vista official", "Dec 2026 (crawled 10 Dec 2026)", "Units & prices; down payment & installments; delivery", 1, "⚠️ Delivery Aug 2029 vs Oct 2029 on Masharf"], ["Masharf", "Nov 2026", "Total area; price/m² (calculation); delivery", "", "⚠️ Oct 2029 delivery vs official Aug 2029"], ["Nawy", "Nov 2026", "Total area; finishing", "", ""], ["Aqarmap", "Date not recorded", "Finishing", "", ""], ["realestate.eg", "Date not recorded (older)", "Total area", "", "⚠️ Older 66 feddans vs 51 on Masharf/Nawy"], ["Secondary sources (unnamed in record)", "Date not recorded", "Maintenance (8%)", "", ""], ["Broker listings (unnamed in record)", "Date not recorded", "Cash discount (25% full-cash)", "", ""]],
+    "Nest": [["Masharf", "Oct 2026 (16 Oct 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; cash not published on priority sources", 1, "⚠️ Payment and delivery differ elsewhere (2028–2030 range)"], ["RealEstate-Capsule", "Date not recorded", "Price/m²", "", "⚠️ 57,700–63,200 vs Masharf's range"], ["Secondary sources (unnamed in record)", "Date not recorded", "Maintenance (8%)", "", ""]],
+    "Tierra": [["Masharf", "Nov 2026 (3 Nov 2026)", "Units & prices; down payment; installments; delivery; maintenance (8%); cash not published as a clean figure", 1, "⚠️ Down payment plans conflict (0–5%)"], ["6thsettlement.com", "Oct 2026", "Total area; price/m²; finishing; sold-out villa types (Oct 2026 table)", "", ""]],
+    "Illume": [["Touchit Property", "Nov–Dec 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (10%)", 1, ""], ["GPR", "Nov–Dec 2026", "Units & prices", "", ""], ["Masharf", "Jun 2026 (developer announcement)", "Total area; construction start; cash not on Masharf", "", ""], ["RealEstate-Capsule", "Oct 2026", "Cash discount (35%)", "", ""]],
+    "Vea": [["Il Cazar official", "Dec 2026", "Total area; villa count", 1, ""], ["Zawya (Il Cazar press release)", "Feb 2026", "Construction (~70% at launch, not updated since)", "", ""], ["6thsettlement.com", "Sep–Dec 2026", "Units & prices; price/m²; finishing; down payment & installments; delivery; cash discount", "", ""], ["Touchit Property", "Sep–Dec 2026", "Units & prices", "", ""], ["Listing sites (unnamed in record)", "Date not recorded", "Maintenance (8%)", "", ""]],
+    "Glen": [["Masharf", "Dec 2026 (updated 1 Dec 2026)", "Total area; priced units & prices; villa areas (no price); price/m² (calculation); down payment & installments; delivery; maintenance & cash not published", 1, ""], ["Aqarmap", "Date not recorded", "Total area", "", ""], ["Nawy", "Date not recorded", "Total area", "", ""], ["Secondary sources (unnamed in record)", "Date not recorded", "Finishing (core & shell)", "", ""], ["Aqarland (secondary)", "Date not recorded", "Villa prices (uncorroborated)", "", "⚠️ Uncorroborated secondary prices"]],
+    "Patio Riva": [["Masharf", "Nov 2026 (3 Nov 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; cash not published", 1, "⚠️ Delivery month disputed (Jan–Apr 2030)"], ["Nawy", "Date not recorded", "1BR listing", "", ""], ["Oct 2026 launch data (unnamed in record)", "Oct 2026", "1BR price (not in Masharf's priced table)", "", ""], ["Secondary sources (unnamed in record)", "Nov 2026 (citing developer availability)", "Maintenance (8%)", "", ""]],
+    "Ever East": [["Masharf", "Nov 2026 (3 Nov 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; cash (plan-linked only)", 1, "⚠️ Apartment finishing fully vs semi by source"], ["RealEstate-Capsule", "Dec 2026", "Maintenance (8%)", "", ""], ["Social repost (unnamed in record)", "Date not recorded", "Construction claim (62% phase 1, unconfirmed)", "", "⚠️ Unconfirmed — not on priority sources"]],
+    "Crescent Walk": [["Masharf", "Nov 2026 (28 Nov 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; construction not published", 1, "⚠️ Maintenance (9%) and cash discount (up to 40.1%) are recorded from a secondary fact sheet unnamed in the record; some unnamed sources say all semi-finished"]],
+    "Lusail": [["Masharf", "Oct 2026", "Total area; units & prices (current offer); price/m²; finishing; down payment & installments; delivery", 1, "⚠️ Fully finished vs semi-finished residential on RealEstate-Capsule"], ["Margins official", "Oct 2026", "Total area", "", ""], ["RealEstate-Capsule", "Date not recorded", "Finishing", "", "⚠️ Semi-finished residential vs Masharf"], ["Secondary sources (unnamed in record)", "Date not recorded", "Maintenance (10%)", "", ""], ["Broker listings (unnamed in record)", "Date not recorded", "Cash discount (35%)", "", ""], ["Sep/Nov 2026 sources (unnamed in record)", "Sep–Nov 2026", "Broader unit range incl. 1BR prices", "", ""]],
+    "Cairova": [["Aqarmap", "Nov 2026 (2 Nov 2026)", "Total area; unit areas; finishing; down payment & installment tiers; delivery", 1, "⚠️ Fully finished vs core & shell on realestate.eg"], ["Deedgate", "2026", "Unit prices", "", ""], ["Listing prices (unnamed in record)", "2026", "Unit prices", "", "⚠️ Starting price unsettled across sources (1.95M–3.24M)"], ["realestate.eg", "Date not recorded", "Finishing; cash discount (20%)", "", "⚠️ Core & shell vs Aqarmap"], ["Bayut listing", "Date not recorded", "Maintenance (8%)", "", ""]],
+    "Home Residence": [["Masharf", "Dec 2026 (accessed Dec 2026)", "Units & prices; finishing; down payment & installments; delivery; cash not shown", 1, "⚠️ Finishing and payment terms conflict with other sources"], ["6thsettlement.com", "Sep 2026", "Total area; units & prices; down payment & installments; cash discount", "", "⚠️ Different unit starts; up to 12 years vs Masharf"], ["Shary", "Date not recorded", "Total area; finishing; down payment; delivery", "", "⚠️ Core & shell and 2029 delivery vs Masharf"], ["TouchitProperty", "Oct 2026 (developer price list)", "Total area; price/m²; finishing detail; delivery", "", ""], ["RealEstate-Capsule", "Date not recorded", "Total area", "", "⚠️ 22 feddans vs 23 elsewhere"], ["ElBadr", "Date not recorded", "Total area", "", "⚠️ 25 feddans vs 23 elsewhere"], ["West Capital", "Nov 2026", "Price/m²; down payment & installments", "", "⚠️ ~46,000/m² vs TouchitProperty"], ["Facebook sales post", "14 Jan 2026", "Maintenance (8%); cash discount", "", "⚠️ Cash 35% vs up to 40% on 6thsettlement.com"]],
+    "Jiwar": [["Masharf", "Oct 2026 (updated 16 Oct 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery", 1, "⚠️ Price/m², payment and delivery conflict with other sources"], ["6thsettlement.com", "Date not recorded", "Total area; price/m²; down payment & installments; plan discounts", "", "⚠️ 54,000/m² and from 5% / up to 10 years vs Masharf"], ["Bayut", "1 Dec 2026", "Total area; delivery; maintenance (10%)", "", "⚠️ 'Within 4 years' delivery vs Jul 2030 on Masharf"], ["RealEstate-Capsule", "Date not recorded", "Total area; price/m²; down payment; cash discount (36%)", "", "⚠️ 19.2 feddans and 41,000/m² vs Masharf"], ["Ahlan", "Date not recorded", "Price/m²", "", "⚠️ 54,000/m² vs Masharf"], ["Brokers (unnamed in record)", "Date not recorded (older)", "Total area; price/m²", "", "⚠️ Older 38,900/m²"], ["R1 Properties", "Date not recorded", "Delivery", "", "⚠️ 2029 vs Jul 2030 on Masharf"]],
+    "Najm": [["Masharf", "Dec 2026 (updated 2 Dec 2026)", "Total area; units & prices; price/m²; finishing; down payment & installments; delivery; maintenance & cash not published", 1, ""], ["TouchitProperty", "Date not recorded (from Royal price list)", "Total area; payment plans; delivery; plan discounts", "", ""], ["Nile Estate", "9 Dec 2026", "Total area; Golden Plan discount (up to 29%)", "", ""], ["najm-royaldev.com (official)", "Date not recorded", "Unit types & areas only; no prices", "", ""], ["Grandeur Spaces", "Date not recorded", "Finishing (75 m² unit)", "", "⚠️ 'Semi Finished' vs fully finished on Masharf"], ["West Capital", "Date not recorded", "Delivery", "", "⚠️ Q4 2029 vs Oct 2030 on Masharf/TouchitProperty"], ["Royal correction (official)", "10 Dec 2026", "Cash discount (50%); payment systems (incl. 10% down / 10 years)", "", "⚠️ Official figures correct the market-source terms above"]],
+    "Golf Town": [["Masharf", "Nov 2026 (updated 29 Nov 2026)", "Units & prices; price/m²; finishing not published; down payment & installments; delivery", 1, "⚠️ Area, payment, term and finishing all conflict between sources"], ["6thsettlement.com", "Sep 2026", "Detailed units & prices; price/m² range; down payment & installments; delivery; golf-course area note", "", "⚠️ Installments up to 15 years vs Masharf"], ["Enjaz Property", "Jan 2026", "Total area; maintenance (10%); older launch prices", "", "⚠️ 43 feddans vs 28 on realestate.eg; launch prices superseded"], ["realestate.eg", "Aug 2026", "Total area; finishing; down payment & installments; delivery; cash discount (30%)", "", "⚠️ 28 feddans and 10%+10% down vs Masharf"], ["Nile Estate", "~Jan 2026", "Older launch prices; installments", "", "⚠️ Superseded launch prices"], ["GPM", "~Jan 2026", "Older launch prices; down payment", "", "⚠️ Superseded launch prices"]],
+    "Sa'ada Boutique": [["Deedgate", "Dec 2026 (crawled Dec 2026)", "Units & prices (price table); price/m²", 1, ""], ["6thsettlement.com", "Sep 2026", "Total area; unit starting prices (confirmation); finishing; down payment & installments; delivery; cash discount (up to 40%)", "", "⚠️ Delivery within 4 years (2030) vs 2028 elsewhere"], ["Masharf", "Oct–Nov 2026 (developer offers)", "Apartment & villa offers & prices; finishing; down payment (villas); installments", "", "⚠️ Villas at 0% down in developer offers"], ["Egyprop", "Date not recorded", "Installments; delivery", "", "⚠️ Up to 8 years for townhouses/family homes; delivery by 2028"], ["Select House", "Date not recorded", "Delivery", "", "⚠️ Within 3 years, by 2028 vs 2030 on 6thsettlement.com"]],
+    "Vallis": [["realestate.eg", "Jun 2026", "Total area; units & prices; finishing; down payment & installments; delivery; maintenance & cash not published", 1, "⚠️ Core & shell for all vs semi-finished on RealEstate Capsule"], ["Deedgate", "Date not recorded (launch table)", "Units & prices (launch table)", "", ""], ["IPG", "Date not recorded", "Total area; entry prices", "", "⚠️ Penthouse entry 5,300,000 vs 4,300,000 elsewhere"], ["West Capital", "Oct 2026", "Total area; construction start; units & prices; entry prices; price/m² (calculation); delivery", "", "⚠️ Entry prices and Dec 2030 delivery differ"], ["RealEstate Capsule", "Date not recorded", "Total area; entry prices; price/m²; finishing", "", "⚠️ Semi-finished vs realestate.eg"], ["Aqarland", "Date not recorded", "Total area", "", "⚠️ 74 feddans vs 75 elsewhere"], ["As-home", "Nov 2026", "Delivery", "", "⚠️ Jun 2030 vs Dec 2030 on West Capital"]],
+    "Midtown East": [["Masharf", "Oct 2026 (updated 16 Oct 2026)", "Total area; units & prices; price/m²; finishing not published by developer; down payment & installments; delivery", 1, ""], ["6thsettlement.com", "Date not recorded", "Total area", "", "⚠️ 60 feddans vs ~58 on Masharf"], ["Shary", "Date not recorded", "Total area", "", "⚠️ 60 feddans vs Masharf"], ["Aqarmap", "Date not recorded", "Construction status (under construction only)", "", ""], ["Realestate-Capsule", "~Nov 2026", "Maintenance (10%); cash discount (up to 49%)", "", ""], ["URE", "Date not recorded", "Maintenance (10%)", "", ""], ["Secondary listings (unnamed in record)", "Date not recorded", "Finishing", "", "⚠️ Core & shell / not finished vs not published on Masharf"]],
+    "Acasa Alma": [["Masharf", "Dec 2026 (updated 1 Dec 2026)", "Total area; unit types; whole-compound price range; down payment & installments; delivery; finishing, maintenance & cash not published in the offer", 1, ""], ["Dar Al Alamia official site", "Sep 2025 (launch statement, cited by Masharf)", "Total area (16 acres)", "", ""], ["Realestate-Capsule", "~Oct 2026", "Per-type starting prices; price/m²", "", "⚠️ Studio/1-bed entries conflict with Masharf's table"], ["Broker listings (unnamed in record)", "Date not recorded", "Finishing; cash discount (35% paying in full)", "", ""]],
+    "Noll": [["Masharf", "Nov 2026 (updated 30 Nov 2026)", "Total area; units & prices; price/m²; finishing; down payment examples & installments; delivery", 1, "⚠️ Delivery Jul 2029 vs other sources"], ["Realestate-Capsule", "Date not recorded", "Total area; units & prices; price/m²; payment plans; delivery; maintenance (8%); plan discounts", "", "⚠️ Different starts and 'within 3 years' delivery"], ["Aqarlar", "25 Nov 2026", "Maintenance (8%)", "", ""], ["GPR", "Date not recorded", "Delivery", "", "⚠️ 2028 vs Jul 2029 on Masharf"]],
+    "Grand Lane": [["Masharf", "Nov 2026 (updated 16 Nov 2026)", "Total area; units & prices; price/m²; finishing; payment plans; delivery", 1, ""], ["Nawy", "Date not recorded", "Total area (corroboration)", "", ""], ["Property Finder", "Date not recorded", "Construction start (12 Jan 2026)", "", ""], ["6thsettlement.com", "Sep 2026", "Units & prices; maintenance (8%)", "", "⚠️ Higher starts on the 8-year plan vs Masharf"], ["realestate-capsule", "Date not recorded", "Price/m²; maintenance (8%)", "", "⚠️ 72,000/m² vs 48,291 on Masharf"], ["jre-eg.com", "Date not recorded", "Maintenance (8%)", "", ""], ["Estavo (broker listing)", "Date not recorded", "Cash discount (35% paying in full)", "", ""]],
+    "Aurevia": [["GPR Property", "Dec 2026 (accessed Dec 2026, undated)", "Units & prices; price/m²; finishing; payment plans; delivery; maintenance; cash discount (40%); launch discount", 1, "⚠️ Maintenance 10% deposit vs 8% on realestate.eg"], ["Winvestor official", "May–Jun 2026 (published 24 May, updated 29 Jun 2026)", "Total area only", "", ""], ["Aqarmap", "Oct 2026 (updated 29 Oct 2026)", "Construction status (under construction)", "", ""], ["realestate.eg", "Date not recorded", "Duplex & penthouse prices; maintenance; cash discount corroboration; launch discount", "", "⚠️ Maintenance 8% vs GPR"], ["touchitproperty", "Oct 2026 (developer price list)", "Unit starting prices; maintenance (set in contract, no %)", "", "⚠️ Lower starts, apparently discounted/cash-basis — unreconciled"], ["compoundgate.com", "Date not recorded", "Price/m²", "", "⚠️ From 48,000/m² vs GPR"]],
+    "Waterway East": [["jre-eg.com", "Dec 2026 (accessed Dec 2026)", "Units & prices (installment prices)", 1, ""], ["touchitproperty", "Date not recorded (developer price list)", "Unit starting prices; price/m²", "", "⚠️ Lower (cash-basis) starts vs jre-eg.com"], ["6thsettlement.com", "Jul 2026 (updated Jul 2026)", "Total area; price/m²; finishing; down payment & installments; delivery; maintenance (8%); cash discount (15%)", "", "⚠️ 10% down vs 30%/4-year alternative elsewhere"], ["realestate-capsule", "Date not recorded", "Total area; price/m²; cash-basis price explanation", "", ""], ["shary", "Date not recorded", "Payment terms", "", "⚠️ Alternative 30% / 4 years"], ["gprproperty", "Date not recorded", "Payment terms", "", "⚠️ Alternative 30% / 4 years"], ["Property Finder", "Date not recorded", "Construction start (8 Dec 2025); delivery (Dec 2029)", "", ""]],
+    "Mee": [["Touchit Property", "Nov 2026 (Wajha price list)", "Total area not announced; units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published", 1, "⚠️ Glow starting price internally inconsistent on the source page"], ["Al Mal News", "~Nov 2026 (cited by Touchit)", "Built-up area (~24,000 m²)", "", ""], ["Abyat", "Date not recorded", "Land area figure (6,000 m²)", "", "⚠️ m²-only figures conflict; no feddan area published"], ["El Badr", "Date not recorded", "Land area figure (6,000 m²)", "", "⚠️ Same conflict"], ["IPG", "Date not recorded", "Land area figure (8,000 m²)", "", "⚠️ Same conflict"], ["realestate.eg", "Date not recorded", "Land area figure (8,000 m²)", "", "⚠️ Same conflict"], ["Bayut", "2 Dec 2026", "Hotel studio price (corroboration)", "", ""], ["Benaya", "Date not recorded", "Price/m² (from 105,329)", "", ""], ["Broker unit pages (unnamed in record)", "Date not recorded", "Cash discount (30% full cash); installments", "", "⚠️ Some broker pages up to 12 years — not priority sources"]],
+    "Maliv": [["Masharf", "Dec 2026 (published Oct 2026, updated 3 Dec 2026)", "Total area; units & prices; price/m²; finishing (developer offers); down payment & installments; delivery", 1, "⚠️ Finishing, down payment and delivery conflict with other sources"], ["realestate.eg", "Date not recorded", "Total area", "", ""], ["Kulture official site", "Oct 2026 (launch notice 31 Oct 2026)", "Total area", "", "⚠️ 62 acres vs 60 feddans on Masharf"], ["Nawy", "Date not recorded", "Total area", "", "⚠️ 62 acres vs Masharf"], ["realestate-capsule", "Date not recorded", "Total area; price/m²; finishing; down payment & installments", "", "⚠️ 61 feddans; residential unfinished; 5% down vs Masharf"], ["GPR", "Date not recorded", "Price/m²", "", "⚠️ From 54,000/m² vs Masharf"], ["6thsettlement.com", "Date not recorded", "Finishing by use; down payment; maintenance (8% residential / 10% commercial)", "", "⚠️ Finishing and 5% down vs Masharf"], ["The Point Property", "Date not recorded", "Maintenance", "", ""], ["Property Finder", "Date not recorded", "Construction start & expected completion; delivery", "", "⚠️ Dec 2029 completion vs Aug 2030 delivery on Masharf"], ["Broker unit pages (unnamed in record)", "Date not recorded", "Cash discount (35% on cash)", "", ""]]
+    };
+    function sourcesOf(r){return SOURCES[r[0]]||[];}
+    function primarySource(r){var list=sourcesOf(r);for(var i=0;i<list.length;i++){if(list[i][3])return list[i];}return list[0]||null;}
+    function sourceLine(r){
+      var list=sourcesOf(r), prim=primarySource(r);
+      if(!prim)return '';
+      return 'Source: '+prim[0]+(prim[1]?' · '+prim[1]:'')
+        +(list.length>1?' · +'+(list.length-1)+' more source'+(list.length>2?'s':''):' · only source recorded');
+    }
+    function sourcesSummary(r){
+      return sourcesOf(r).map(function(src){
+        return src[0]+(src[1]?' ('+src[1]+')':'')+(src[4]?' ⚠️':'');
+      }).join(' · ');
+    }
     var area='all';
     function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
     function money(v){return v?('EGP '+Number(v).toLocaleString('en-US')):'—';}
@@ -8145,6 +8303,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     var FIELDS=[
       ['Developer',function(r){return r[1];}],
       ['Destination',function(r){return r[2];}],
+      ['Sources',function(r){return sourcesSummary(r);}],
       ['Starting Price',function(r){return money(r[3]);},3],
       ['Price per m\u00B2',function(r){return r[4]?('EGP '+Number(r[4]).toLocaleString('en-US')):'—';},4],
       ['Down Payment',function(r){return r[5]||'—';}],
@@ -8152,8 +8311,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       ['Delivery',function(r){return r[7]||'—';}],
       ['Maintenance',function(r){return r[8]||'—';}],
       ['Cash Discount',function(r){return r[9]||'—';}],
-      ['Finishing',function(r){return r[10]||'—';}],
-      ['Source',function(r){return r[11]||'—';}]
+      ['Finishing',function(r){return r[10]||'—';}]
     ];
     function isPicked(idx){return selected.indexOf(idx)>=0;}
     function updateBar(){
@@ -8171,8 +8329,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       list.innerHTML=rows.map(function(r){
         var idx=ROWS.indexOf(r), picked=isPicked(idx);
         return '<div class="sheet-row'+(picked?' picked':'')+'"><div>'
-          +'<button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">&rsaquo;</span></button>'
-          +'<div class="sr-dev">'+esc(r[1])+'</div></div>'
+          +'<div class="sr-name-row"><button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">&rsaquo;</span></button>'
+          +'<button type="button" class="loc-link" data-location="'+idx+'" aria-haspopup="dialog" title="Location" aria-label="Location of '+esc(r[0])+'">📌</button></div>'
+          +'<div class="sr-dev">'+esc(r[1])+'</div>'
+          +'<div class="sr-source">'+esc(sourceLine(r))+'</div></div>'
           +'<div class="sr-cell"><small>Starting Price</small>'+money(r[3])+'</div>'
           +'<div class="sr-cell"><small>Payment</small>'+esc(r[5]||'—')+' down · '+esc(r[6]||'—')+'</div>'
           +'<div class="sr-side"><span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span>'
@@ -8180,7 +8340,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       }).join('');
       list.scrollTop=st;
       list.querySelectorAll('[data-detail]').forEach(function(b){
-        b.addEventListener('click',function(){openDetail(+b.getAttribute('data-detail'));});
+        b.addEventListener('click',function(){openDetail(+b.getAttribute('data-detail'),false);});
+      });
+      list.querySelectorAll('[data-location]').forEach(function(b){
+        b.addEventListener('click',function(){openDetail(+b.getAttribute('data-location'),true);});
       });
       list.querySelectorAll('[data-compare]').forEach(function(b){
         b.addEventListener('click',function(){toggleCompare(+b.getAttribute('data-compare'));});
@@ -8200,18 +8363,53 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       btn.setAttribute('aria-pressed',picked?'true':'false');
       btn.textContent=picked?'✓ In Comparison — Tap to Remove':'Add to Compare';
     }
-    function openDetail(idx){
+    function openDetail(idx,focusLocation){
       var r=ROWS[idx]; if(!r)return;
       detailIdx=idx;
       $('projectDetailTitle').textContent=r[0];
       $('projectDetailSub').textContent=r[1]+' · '+r[2];
-      $('projectDetailBody').innerHTML=FIELDS.map(function(f){
-        return '<div'+(f[0]==='Source'||f[0]==='Finishing'?' class="wide-cell"':'')
+      var pin=PINS[r[0]]||[50,50];
+      var viewport=$('cmpMapViewport');
+      viewport.classList.remove('zoomed');
+      $('cmpMapHint').textContent='Tap map to zoom to pin';
+      var img=$('cmpMapImg');
+      img.src=MAPS[r[2]];
+      img.alt=r[2]+' map with a pin marking '+r[0];
+      viewport.setAttribute('aria-label','Location of '+r[0]+' on the '+r[2]+' map — tap to zoom to the pin');
+      var pinEl=$('cmpMapPin');
+      pinEl.style.left=pin[0]+'%';
+      pinEl.style.top=pin[1]+'%';
+      $('cmpMapInner').style.transformOrigin=pin[0]+'% '+pin[1]+'%';
+      $('cmpPinLabel').textContent=r[0];
+      $('cmpMapCaption').innerHTML='📌 <b>'+esc(r[0])+'</b> — '+esc(r[2])
+        +' map. The pin marks the project plot as drawn on the map.';
+      $('projectDetailBody').innerHTML=FIELDS.filter(function(f){return f[0]!=='Sources';}).map(function(f){
+        return '<div'+(f[0]==='Finishing'?' class="wide-cell"':'')
           +'><small>'+esc(f[0])+'</small><b>'+esc(f[1](r))+'</b></div>';
+      }).join('');
+      var srcList=sourcesOf(r);
+      $('projectDetailSrcCount').textContent=srcList.length===1
+        ? 'Only 1 source recorded for this project.'
+        : srcList.length+' sources recorded for this project.';
+      $('projectDetailSources').innerHTML=srcList.map(function(src){
+        return '<li><div class="cmp-src-head"><span class="cmp-src-name">'+esc(src[0])+'</span>'
+          +(src[3]?'<span class="cmp-src-primary">Primary</span>':'')
+          +'<span class="cmp-src-date">'+esc(src[1]||'Date not recorded')+'</span></div>'
+          +'<div class="cmp-src-fields">'+esc(src[2])+'</div>'
+          +(src[4]?'<div class="cmp-src-conflict">'+esc(src[4])+'</div>':'')
+          +'</li>';
       }).join('');
       refreshDetailBtn();
       openSheet('projectDetailSheet');
+      var sheet=$('projectDetailSheet');
+      requestAnimationFrame(function(){
+        sheet.scrollTop=focusLocation?Math.max(0,$('cmpLocTitle').offsetTop-16):0;
+      });
     }
+    $('cmpMapViewport').addEventListener('click',function(){
+      var zoomed=this.classList.toggle('zoomed');
+      $('cmpMapHint').textContent=zoomed?'Tap map to zoom out':'Tap map to zoom to pin';
+    });
     $('detailCompareBtn').addEventListener('click',function(){
       if(detailIdx==null)return;
       if(toggleCompare(detailIdx))refreshDetailBtn();
@@ -8249,11 +8447,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       });
     });
     function tableHtml(){
-      var head=['Project','Developer','Destination','Starting Price (EGP)','Price per m\u00B2 (EGP)','Down Payment','Installments','Delivery','Maintenance','Cash Discount','Finishing','Source'];
+      var head=['Project','Developer','Destination','Starting Price (EGP)','Price per m\u00B2 (EGP)','Down Payment','Installments','Delivery','Maintenance','Cash Discount','Finishing','Sources'];
       var rows=filtered();
       var h='<table class="print-table"><thead><tr>'+head.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
       rows.forEach(function(r){
-        var cells=[r[0],r[1],r[2],r[3]?Number(r[3]).toLocaleString('en-US'):'—',r[4]?Number(r[4]).toLocaleString('en-US'):'—',r[5],r[6],r[7],r[8],r[9],r[10],r[11]];
+        var cells=[r[0],r[1],r[2],r[3]?Number(r[3]).toLocaleString('en-US'):'—',r[4]?Number(r[4]).toLocaleString('en-US'):'—',r[5],r[6],r[7],r[8],r[9],r[10],sourcesOf(r).map(function(src){return src[0]+(src[1]?' — '+src[1]:'')+': '+src[2]+(src[4]?' '+src[4]:'');}).join(' | ')];
         h+='<tr>'+cells.map(function(c){return '<td>'+esc(c||'—')+'</td>';}).join('')+'</tr>';
       });
       return h+'</tbody></table>';
@@ -8686,7 +8884,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v12): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v14): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -8887,7 +9085,7 @@ if(btn) btn.addEventListener("click",function(){
   </div>
 </div>
 <script>
-/* ===== Admin PIN gate for Settings (live-v12) =====
+/* ===== Admin PIN gate for Settings (live-v14) =====
    Same gate as the current live admin: only the SHA-256 hash of the PIN
    is stored here, never the PIN itself; a correct entry unlocks
    Settings for this browser session only (sessionStorage payAdmin.v1).
