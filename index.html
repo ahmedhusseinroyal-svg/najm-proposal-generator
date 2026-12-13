@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v35">
+<meta name="hub-build" content="live-v36">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -645,30 +645,17 @@ body.day-evening .home-note{color:#c9d8e6}
 .conn-list span{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.55}
 .social-note{margin:16px 0 0;padding:14px 16px;border-radius:14px;font-size:14px;font-weight:600;
   line-height:1.6;color:var(--navy-2);background:rgba(185,151,91,.12);border:1px solid rgba(185,151,91,.45)}
-.content-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.content-list li{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:rgba(16,42,67,.045);
-  border:1px solid var(--line-soft);border-radius:14px;padding:13px 16px}
-.content-list .c-title{font-weight:800;font-size:15px;color:var(--navy-2)}
-.content-list .c-meta{font-size:13px;font-weight:600;color:var(--muted)}
-.c-status{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
-  border-radius:999px;padding:5px 11px;white-space:nowrap;border:1px solid var(--line);color:var(--navy-2);background:#fff}
-.c-status.wait{border-color:rgba(217,138,31,.55);background:var(--amber-soft)}
-.c-status.done{border-color:rgba(30,138,95,.5);background:var(--green-soft)}
 .social-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .social-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .social-actions .btn{padding:12px 22px;font-size:14.5px}
-.char-count{font-size:12.5px;font-weight:700;color:var(--muted-2)}
 .broadcast-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .broadcast-img{width:100%;border-radius:16px;border:1px solid var(--line-soft);display:block;background:rgba(16,42,67,.05)}
 .broadcast-img[hidden]{display:none}
 #broadcastText{min-height:260px;font-size:15px}
-#composerText{min-height:150px}
-.session-draft{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;font-weight:600;line-height:1.6;color:var(--ink)}
 @media(max-width:760px){
   .social-cols,.broadcast-grid{grid-template-columns:1fr}
   .social-switch{display:flex;width:100%}
-  .social-switch button{flex:1 1 40%;padding:10px 4px;font-size:13px}
-  .c-status{margin-left:0}
+  .social-switch button{flex:1 1 0;padding:10px 4px;font-size:13px}
 }
 .campaign-thumb{width:84px;height:84px;flex:0 0 84px;object-fit:cover;border-radius:14px;
   border:1px solid var(--line-soft);background:rgba(16,42,67,.06)}
@@ -3328,7 +3315,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </button>
         <button type="button" class="launcher wide" data-goto="social-media">
           <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg></span>
-          <span><b>Social Media</b><small>WhatsApp · Facebook · LinkedIn — content, drafts, Society Ads and broadcast</small></span>
+          <span><b>Social Media</b><small>WhatsApp · Facebook · LinkedIn — Society Ads and broadcast</small></span>
           <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
         </button>
       </div>
@@ -3797,7 +3784,8 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <!-- ============ SOCIAL MEDIA (Ahmed, 2026-12-13): WhatsApp,
          Facebook and LinkedIn in one centre. Every
          number is real or an honest zero with its connection
-         status. The system prepares and tracks content; it does
+         status. The system tracks Society Ads and prepares
+         WhatsApp broadcast; it does
          NOT auto-post to Facebook Groups and does NOT auto-send
          WhatsApp Broadcast — group posting runs on the manager's
          daily schedule, and broadcast sending needs the official
@@ -3806,20 +3794,17 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Social Media</h1>
-        <p>WhatsApp · Facebook · LinkedIn — content, drafts, Society Ads and broadcast in one place</p>
+        <p>WhatsApp · Facebook · LinkedIn — Society Ads and broadcast in one place</p>
       </div>
       <div class="project-switch social-switch" role="tablist" aria-label="Social Media sections">
         <button type="button" role="tab" class="active" data-social-tab="overview" aria-selected="true">Overview</button>
-        <button type="button" role="tab" data-social-tab="content" aria-selected="false">Content</button>
         <button type="button" role="tab" data-social-tab="society" aria-selected="false">Society Ads</button>
         <button type="button" role="tab" data-social-tab="whatsapp" aria-selected="false">WhatsApp</button>
       </div>
 
       <!-- Overview -->
       <div class="social-panel" data-social-panel="overview">
-        <section class="card social-panel"><div class="society-stats progress" style="margin:0">
-          <div><strong>3</strong><span>Drafts awaiting approval</span></div>
-          <div><strong>4</strong><span>Posts published</span></div>
+        <section class="card social-panel"><div class="society-stats progress" style="margin:0;grid-template-columns:1fr">
           <div><strong id="socialStatGroups">—</strong><span>Society groups reached</span></div>
         </div></section>
         <section class="card social-panel">
@@ -3831,63 +3816,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
             <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>WhatsApp official link — not connected yet</b><span>The system prepares broadcast content now. Sending to a broadcast list is manual, or automatic only through the official WhatsApp Business Platform.</span></div></li>
           </ul>
           <p class="social-note">Straight talk: this tab prepares, organises and tracks everything, but it does not auto-post to Facebook Groups and does not auto-send WhatsApp Broadcast. Facebook group posting runs on the manager&rsquo;s daily schedule (24 groups a day), and WhatsApp broadcast sending is manual until the official link is connected.</p>
-        </section>
-      </div>
-
-      <!-- Content -->
-      <div class="social-panel" data-social-panel="content" hidden inert aria-hidden="true">
-        <section class="card social-panel">
-          <div class="card-head"><h2>Publishing schedule</h2><span class="spacer"></span><span class="tag">Updated 13 Dec 2026</span></div>
-          <ul class="conn-list">
-            <li><span class="conn-dot on" aria-hidden="true"></span><div><b>LinkedIn posts — 10:00–11:00 AM</b><span>Approval is taken the day before, so publishing day needs no approvals.</span></div></li>
-            <li><span class="conn-dot on" aria-hidden="true"></span><div><b>Society Ads — 24 Facebook groups a day</b><span>461 groups over a 20-day cycle, posted on the daily schedule. Progress is live in the Society Ads section.</span></div></li>
-          </ul>
-        </section>
-        <div class="social-cols">
-          <section class="card social-panel">
-            <div class="card-head"><h2>Awaiting approval</h2><span class="spacer"></span><span class="tag">3 drafts</span></div>
-            <ul class="content-list">
-              <li><span class="c-title" dir="auto">القائد آخر واحد يتكلم</span><span class="c-meta">LinkedIn · draft ready</span><span class="c-status wait">Awaiting approval</span></li>
-              <li><span class="c-title" dir="auto">قبل ما تفرح بالكاش باك… اسأل: الكاش باك ده من جيب مين؟</span><span class="c-meta">LinkedIn · draft ready</span><span class="c-status wait">Awaiting approval</span></li>
-              <li><span class="c-title" dir="auto">نسبة التحميل</span><span class="c-meta">LinkedIn · draft ready</span><span class="c-status wait">Awaiting approval</span></li>
-            </ul>
-            <div class="card-head" style="margin-top:22px"><h2>Upcoming topics</h2></div>
-            <ul class="content-list">
-              <li><span class="c-title" dir="auto">إزاي تقرأ خطة سداد</span><span class="c-status">Planned</span></li>
-              <li><span class="c-title" dir="auto">الشرط الجزائي في العقد</span><span class="c-status">Planned</span></li>
-              <li><span class="c-title" dir="auto">استلام فوري ولا قيد إنشاء</span><span class="c-status">Planned</span></li>
-              <li><span class="c-title" dir="auto">التأمين التكافلي</span><span class="c-status">Planned</span></li>
-              <li><span class="c-title" dir="auto">أتمتة عروض الأسعار</span><span class="c-status">Planned</span></li>
-            </ul>
-          </section>
-          <section class="card social-panel">
-            <div class="card-head"><h2>Published</h2><span class="spacer"></span><span class="tag">4 posts</span></div>
-            <ul class="content-list">
-              <li><span class="c-title" dir="auto">حرب المقدمات</span><span class="c-meta">LinkedIn · 11 Dec 2026</span><span class="c-status done">Published</span></li>
-              <li><span class="c-title" dir="auto">محتاج أفكر</span><span class="c-meta">LinkedIn</span><span class="c-status done">Published</span></li>
-              <li><span class="c-title" dir="auto">Capital Prime</span><span class="c-meta">LinkedIn</span><span class="c-status done">Published</span></li>
-              <li><span class="c-title" dir="auto">معلومة الصيانة</span><span class="c-meta">LinkedIn</span><span class="c-status done">Published</span></li>
-            </ul>
-            <p class="social-note">Personal posts never name competitor developers or their offers — market commentary stays as unnamed trends, and Royal projects are the showcase.</p>
-          </section>
-        </div>
-        <section class="card social-panel">
-          <div class="card-head"><h2>Write a draft</h2><span class="spacer"></span><span class="char-count" id="composerCount">0 characters</span></div>
-          <div class="social-cols">
-            <div class="field"><label for="composerPlatform">Platform</label>
-              <select id="composerPlatform"><option>LinkedIn</option><option>Facebook</option><option>WhatsApp</option></select></div>
-            <div class="field"><label for="composerTitle">Title</label>
-              <input id="composerTitle" type="text" placeholder="Draft title" autocomplete="off"></div>
-          </div>
-          <div class="field" style="margin-top:14px"><label for="composerText">Post text</label>
-            <textarea id="composerText" dir="auto" placeholder="Write the post here…"></textarea></div>
-          <div class="social-actions">
-            <button type="button" class="btn" id="composerAdd">Add to drafts</button>
-            <button type="button" class="btn ghost" id="composerCopy">Copy text</button>
-            <button type="button" class="btn ghost" id="composerDownload">Download .txt</button>
-          </div>
-          <p class="social-note">Drafts added here live in this session only — copy or download to keep them. Saving drafts on the server is not connected yet, so nothing here pretends to be saved.</p>
-          <ul class="content-list" id="sessionDrafts" style="margin-top:16px"></ul>
         </section>
       </div>
 
@@ -4139,7 +4067,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v35: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v36: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4495,7 +4423,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v35: central notifications come from assets/radar-data.js;
+  /* live-v36: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5523,8 +5451,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     });
 
   /* ---- Social Media tab (Ahmed, 2026-12-13): sub-sections,
-     live Society Ads progress mirrored from the server data,
-     draft composer (session-only, copy/download to keep) and
+     live Society Ads progress mirrored from the server data and
      WhatsApp Broadcast content prepared from the real unit
      inventory. No auto-posting to Facebook Groups and no
      auto-send WhatsApp Broadcast is claimed anywhere here. ---- */
@@ -5639,73 +5566,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); },fallback);
     }else fallback();
   }
-  function downloadText(filename,text){
-    var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(blob); a.download=filename;
-    document.body.appendChild(a); a.click();
-    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
-  }
-
-  /* draft composer: session-only list, copy/download to keep */
-  var sessionDrafts=[];
-  function renderSessionDrafts(){
-    var list=$('sessionDrafts');
-    if(!list)return;
-    list.innerHTML='';
-    sessionDrafts.forEach(function(draft,i){
-      var li=document.createElement('li');
-      li.style.alignItems='flex-start';
-      var main=societyEl('div','');
-      main.style.flex='1'; main.style.minWidth='0';
-      main.appendChild(societyEl('div','c-title',draft.title||'Untitled draft'));
-      main.appendChild(societyEl('div','c-meta',draft.platform+' · this session only'));
-      var text=societyEl('div','session-draft',draft.text);
-      text.setAttribute('dir','auto');
-      main.appendChild(text);
-      li.appendChild(main);
-      var copy=societyEl('button','society-refresh','Copy');
-      copy.type='button';
-      copy.addEventListener('click',function(){ copyText(draft.text,'Draft copied.'); });
-      li.appendChild(copy);
-      var del=societyEl('button','society-refresh','Remove');
-      del.type='button';
-      del.addEventListener('click',function(){
-        sessionDrafts.splice(i,1); renderSessionDrafts(); toast('Draft removed.');
-      });
-      li.appendChild(del);
-      list.appendChild(li);
-    });
-  }
-  if($('composerText')){
-    $('composerText').addEventListener('input',function(){
-      $('composerCount').textContent=this.value.length+' characters';
-    });
-    $('composerAdd').addEventListener('click',function(){
-      var text=$('composerText').value.trim();
-      if(!text){ toast('Write the post text first.'); $('composerText').focus(); return; }
-      sessionDrafts.unshift({platform:$('composerPlatform').value,
-        title:$('composerTitle').value.trim(),text:text});
-      renderSessionDrafts();
-      toast('Draft added for this session — copy or download to keep it.');
-    });
-    $('composerCopy').addEventListener('click',function(){
-      var text=$('composerText').value.trim();
-      if(!text){ toast('Write the post text first.'); return; }
-      copyText(text,'Post text copied.');
-    });
-    $('composerDownload').addEventListener('click',function(){
-      var text=$('composerText').value.trim();
-      if(!text){ toast('Write the post text first.'); return; }
-      var title=($('composerTitle').value.trim()||'social-draft')
-        .replace(/[\\/:*?"<>|]+/g,'-').slice(0,60);
-      downloadText(title+'.txt',
-        ($('composerTitle').value.trim()?$('composerTitle').value.trim()+'\n':'')
-        +$('composerPlatform').value+'\n\n'+text+'\n');
-      toast('Draft downloaded.');
-    });
-  }
-
   /* WhatsApp Broadcast: message prepared from the real unit */
   function fillBroadcastCodes(){
     var list=$('broadcastCodes'), project=$('broadcastProject');
@@ -9336,7 +9196,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v35: comparison rows come from assets/radar-data.js when present;
+    /* live-v36: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9846,7 +9706,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v35): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v36): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
