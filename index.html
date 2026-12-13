@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v31">
+<meta name="hub-build" content="live-v32">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2480,15 +2480,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .pr-a
 #view-proposals .pr-actions .btn.wa[disabled]{background:var(--wa);color:#fff;opacity:.55}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .pr-actions .btn[disabled]:not(.wa){
   color:#fff;text-shadow:0 1px 8px rgba(2,10,20,.55)}
-/* WhatsApp sequence (Ahmed, 2026-12-13): one tap on WhatsApp —
-   the PDF downloads first, then WhatsApp opens. While the PDF is
-   finishing, every WhatsApp button for that unit shows this calm
-   preparing state and ignores repeat taps; WhatsApp itself never
-   opens before the PDF is ready, and never on its own. */
-.btn.wa.wa-preparing{opacity:.72;cursor:wait}
-.btn.wa.wa-preparing svg{animation:wa-preparing-pulse 1s ease-in-out infinite}
-@keyframes wa-preparing-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
-@media (prefers-reduced-motion:reduce){.btn.wa.wa-preparing svg{animation:none}}
 /* sidebar open on a laptop: Best Unit goes two-across earlier so
    each card (and its Generate Proposal + WhatsApp row) keeps a
    readable width instead of three squeezed columns */
@@ -4137,7 +4128,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v31: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v32: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4493,7 +4484,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v31: central notifications come from assets/radar-data.js;
+  /* live-v32: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -6378,18 +6369,7 @@ const fmtArea = n => n == null || isNaN(n) ? "-" : fmtNum(n) + " m²";
    Access-Control-Allow-Origin: * — crossOrigin keeps the canvas
    untainted so the PDF can be assembled in the browser. */
 const ASSET_BASE = "https://ahmedhusseinroyal-svg.github.io/najm-proposal-generator/";
-/* Template/page images are cached by URL for the session, so the
-   PDF preload on unit selection — and every unit after the first —
-   reuses the pages already fetched instead of downloading the same
-   templates again. A failed load is evicted so a retry can refetch. */
-const imgCache = {};
-const loadImg = src => {
-  if (!imgCache[src]) {
-    imgCache[src] = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = ASSET_BASE + src; });
-    imgCache[src].catch(() => { delete imgCache[src]; });
-  }
-  return imgCache[src];
-};
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = ASSET_BASE + src; });
 const SANS = 'Arial, Helvetica, sans-serif';
 const SERIF = 'Georgia, "Times New Roman", serif';
 
@@ -6661,23 +6641,14 @@ async function composePages(code, u, step){
   const hasLayout = !(LAYOUTS.missing || []).includes(code);
   const pages = [];
   const total = G.pages + 1;
-  /* every page image starts loading at once (the preload on unit
-     selection must be fast) — pages are still composed in order */
-  const baseImgs = {}, extraImgs = {};
-  for (let n = 1; n <= G.pages; n++){
-    baseImgs[n] = loadImg(`${folder}/p${n}.jpg`);
-    baseImgs[n].catch(() => {});
-  }
-  extraImgs.pinned = pinnedPicture(u); extraImgs.pinned.catch(() => {});
-  if (hasLayout){ extraImgs.layout = loadImg("assets/layouts/" + code + ".jpg"); extraImgs.layout.catch(() => {}); }
   for (let n = 1; n <= G.pages; n++){
     step(`Page ${pages.length + 1} of ${total}`, pages.length / total);
-    const base = await baseImgs[n];
+    const base = await loadImg(`${folder}/p${n}.jpg`);
     if (n !== 5 && n !== 6 && n !== 7){ pages.push(base); continue; }
     const c = newPageCanvas(), x = c.getContext("2d");
     x.drawImage(base, 0, 0, PW, PH);
     if (n === 5){
-      const { canvas } = await extraImgs.pinned;
+      const { canvas } = await pinnedPicture(u);
       drawCoverFit(x, canvas, G.p5box);
     } else if (n === 6){
       if (!hasLayout) continue;
@@ -6686,7 +6657,7 @@ async function composePages(code, u, step){
       x.fillText(FLOOR_TITLES[u.floor], PW / 2, 462);
       const [bx, by, bw, bh] = G.p6box;
       x.fillStyle = "#fff"; x.fillRect(bx, by, bw, bh);
-      const lay = await extraImgs.layout;
+      const lay = await loadImg("assets/layouts/" + code + ".jpg");
       x.drawImage(lay, bx, by, bw, bh);
     } else if (n === 7){
       const [bx, by, bw, bh] = G.p7box;
@@ -6906,26 +6877,16 @@ async function composeMkPages(code, u, step){
   const tpl = `assets/mk/templates/${u.deck}`;
   const pages = [];
   const total = 11;
-  /* every page image — and the payment page — starts at once
-     (the preload on unit selection must be fast); the pages are
-     still assembled in their official order */
-  const imgs = {};
-  [2, 3, 4, 5, 9, 10].forEach(n => { imgs[n] = loadImg(`${tpl}/s${n}.jpg`); imgs[n].catch(() => {}); });
-  imgs.loc = loadImg(`assets/mk/loc/${code}.jpg`); imgs.loc.catch(() => {});
-  imgs.lay = loadImg(`assets/mk/lay/${code}.jpg`); imgs.lay.catch(() => {});
-  imgs.bc = loadImg(`${tpl}/bc.jpg`); imgs.bc.catch(() => {});
-  const payment = u.twoYear ? (u.deck === "q" ? drawMkPaymentQ(code, u) : drawMkPayment2(code, u)) : drawMkPayment4(code, u);
-  payment.catch(() => {});
   const add = async (p, label) => { step(label, pages.length / total); pages.push(await p); };
-  for (const n of [2, 3, 4, 5]) await add(imgs[n], `Page ${pages.length + 1} of ${total}`);
-  await add(imgs.loc, "Location page");
-  await add(imgs.lay, "Layout page");
+  for (const n of [2, 3, 4, 5]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
+  await add(loadImg(`assets/mk/loc/${code}.jpg`), "Location page");
+  await add(loadImg(`assets/mk/lay/${code}.jpg`), "Layout page");
   step("Payment page", pages.length / total);
-  pages.push(await payment);
+  pages.push(u.twoYear ? (u.deck === "q" ? await drawMkPaymentQ(code, u) : await drawMkPayment2(code, u)) : await drawMkPayment4(code, u));
   step("Data page", pages.length / total);
   pages.push(drawMkDataPage(code, u));
-  for (const n of [9, 10]) await add(imgs[n], `Page ${pages.length + 1} of ${total}`);
-  await add(imgs.bc, `Page ${pages.length + 1} of ${total}`);
+  for (const n of [9, 10]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
+  await add(loadImg(`${tpl}/bc.jpg`), `Page ${pages.length + 1} of ${total}`);
   return pages;
 }
 
@@ -6934,13 +6895,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   const enc = new TextEncoder();
   const parts = []; let len = 0;
   const push = b => { parts.push(b); len += typeof b === "string" ? enc.encode(b).length : b.byteLength; };
-  /* all pages encode at once — assembling the PDF is the last
-     step of the preload, so it must not crawl page by page */
-  const blobs = await Promise.all(pages.map(p => {
+  const blobs = [];
+  for (const p of pages){
     const cv = p instanceof HTMLCanvasElement ? p : (() => { const c = document.createElement("canvas"); c.width = PWpx; c.height = PHpx; c.getContext("2d").drawImage(p, 0, 0, PWpx, PHpx); return c; })();
-    return new Promise(r => cv.toBlob(r, "image/jpeg", 0.88));
-  }));
-  const bufs = await Promise.all(blobs.map(async b => new Uint8Array(await b.arrayBuffer())));
+    blobs.push(await new Promise(r => cv.toBlob(r, "image/jpeg", 0.88)));
+  }
+  const bufs = [];
+  for (const b of blobs) bufs.push(new Uint8Array(await b.arrayBuffer()));
   const N = bufs.length, W = Wpt, H = Hpt;
   const offsets = []; let head = "%PDF-1.4\n";
   push(head);
@@ -7064,14 +7025,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   var currentProposal=null;
   var currentPdf=null;        /* {code, blob, filename, pageCount, thumbs} */
-  /* PDF preload cache (Ahmed, 2026-12-13): selecting a unit —
-     in Inventory, in Proposals or on a Best Unit card — starts
-     building its official PDF at once, so the WhatsApp tap finds
-     it ready: PDF downloads, then WhatsApp opens, no long wait.
-     The last few units stay cached; a build already running for
-     a unit is shared, never duplicated. */
-  var pdfCache={}, pdfCacheOrder=[], pdfInflight={}, pdfFailedAt={};
-  var waPendingCode=null, waPendingSeq=0, waBusyButtons=[];
+  var pdfPromise=null, pdfPromiseCode=null, pdfSeq=0;
   function allUnits(project){
     var key=project==='Monark'?'monark':'najm', out=[];
     if(typeof REAL_UNITS==='undefined'||!REAL_UNITS[key])return out;
@@ -7163,8 +7117,7 @@ window.OfficialProposalPdf = OfficialPdf;
       $('proposalResult').hidden=true;
       $('proposalResult').innerHTML='';
       currentProposal=null;
-      currentPdf=null;
-      cancelPendingWhatsApp();
+      pdfSeq++; currentPdf=null;
     }
     updateReservedTag();
     renderBestUnits();
@@ -7284,11 +7237,6 @@ window.OfficialProposalPdf = OfficialPdf;
     try{this.setSelectionRange(pos,pos);}catch(e){}
     updateReservedTag();
     renderSuggestions();
-    /* a full exact unit code typed in is a selection: its PDF
-       starts building now, before Generate / WhatsApp is tapped */
-    var exact=findUnit(this.value);
-    if(exact&&normalizeCode(exact.code)===normalizeCode(this.value))
-      preloadProposalPdf(exact);
   });
   $('unitCode').addEventListener('change',updateReservedTag);
   updateReservedTag();
@@ -7318,126 +7266,34 @@ window.OfficialProposalPdf = OfficialPdf;
     }
     setPdfButtons(true);
   }
-  function readyPdfFor(code){
-    var pdf=pdfCache[code];
-    return (pdf&&pdf.blob&&pdf.blob.size>0)?pdf:null;
-  }
-  function cachePdf(pdf){
-    pdfCache[pdf.code]=pdf;
-    pdfCacheOrder=pdfCacheOrder.filter(function(c){return c!==pdf.code;});
-    pdfCacheOrder.push(pdf.code);
-    /* keep only the last few built PDFs in memory */
-    while(pdfCacheOrder.length>3){
-      var idx=-1;
-      for(var i=0;i<pdfCacheOrder.length;i++){
-        var c=pdfCacheOrder[i];
-        if(c!==pdf.code&&c!==waPendingCode
-          &&!(currentProposal&&currentProposal.code===c)){idx=i;break;}
-      }
-      if(idx===-1)break;
-      delete pdfCache[pdfCacheOrder[idx]];
-      pdfCacheOrder.splice(idx,1);
-    }
-  }
-  /* Generate (or reuse) the full official PDF for a unit. A build
-     already running for the same unit — the preload started when
-     the unit was selected — is shared, so a WhatsApp tap moments
-     later simply waits for that same build to finish. Progress is
+  /* Generate (or reuse) the full official PDF for a unit. Progress is
      shown in the result card when the unit is the one on screen. */
   function ensureOfficialPdf(u){
-    var ready=readyPdfFor(u.code);
-    if(ready)return Promise.resolve(ready);
-    if(pdfInflight[u.code])return pdfInflight[u.code];
+    if(currentPdf&&currentPdf.code===u.code)return Promise.resolve(currentPdf);
+    if(pdfPromise&&pdfPromiseCode===u.code)return pdfPromise;
+    var seq=++pdfSeq;
     var onScreen=function(){return currentProposal&&currentProposal.code===u.code;};
     if(onScreen())setPdfStatus('Preparing…',0.02);
-    var promise=OfficialPdf.generate(u.project,u.code,function(text,frac){
-      if(onScreen())setPdfStatus(text,frac);
+    pdfPromiseCode=u.code;
+    pdfPromise=OfficialPdf.generate(u.project,u.code,function(text,frac){
+      if(onScreen()&&seq===pdfSeq)setPdfStatus(text,frac);
     }).then(function(pdf){
       pdf.code=u.code;
-      delete pdfInflight[u.code];
-      delete pdfFailedAt[u.code];
-      cachePdf(pdf);
-      if(onScreen()){currentPdf=pdf;renderPdfReady(pdf);}
+      if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
+      if(seq===pdfSeq||onScreen()){
+        currentPdf=pdf;
+        if(onScreen())renderPdfReady(pdf);
+      }
       return pdf;
     }).catch(function(err){
-      delete pdfInflight[u.code];
-      pdfFailedAt[u.code]=Date.now();
-      if(onScreen()){
+      if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
+      if(onScreen()&&seq===pdfSeq){
         setPdfStatus('Could not build the official PDF. Check the connection and create the proposal again.',null);
         setPdfButtons(true);
       }
       throw err;
     });
-    pdfInflight[u.code]=promise;
-    return promise;
-  }
-  /* Preload on unit selection (Ahmed, 2026-12-13): the moment a
-     unit is chosen — Inventory row or building, Proposals code,
-     Best Unit card — its PDF starts building in the background,
-     so tapping WhatsApp downloads it at once and opens WhatsApp
-     right after, with no long wait. Silent: no toast, no WhatsApp
-     opening on its own, and a recent failure is not retried in a
-     loop (an explicit WhatsApp / Download tap always retries). */
-  function preloadProposalPdf(u){
-    if(!u||!u.code||!u.project)return;
-    if(!canAccessTeam()||isReservedCode(u.code))return;
-    if(readyPdfFor(u.code)||pdfInflight[u.code])return;
-    if(pdfFailedAt[u.code]&&Date.now()-pdfFailedAt[u.code]<30000)return;
-    ensureOfficialPdf(u).catch(function(){});
-  }
-  /* A WhatsApp tap whose PDF is still finishing is cancelled the
-     moment a different unit is selected, so WhatsApp can never
-     pop open later on its own for a unit no longer chosen. */
-  function cancelPendingWhatsApp(exceptCode){
-    if(waPendingCode&&waPendingCode!==exceptCode){
-      waPendingSeq++;
-      setWaBusy(waPendingCode,false);
-      waPendingCode=null;
-    }
-  }
-  function waButtonsFor(code){
-    var out=[];
-    var map=$('mapWaBtn');
-    if(map&&typeof state!=='undefined'&&state.unitCode===code)out.push(map);
-    var pr=$('proposalWaBtn');
-    if(pr&&currentProposal&&currentProposal.code===code)out.push(pr);
-    document.querySelectorAll('[data-best-wa="'+code+'"]').forEach(function(b){out.push(b);});
-    return out;
-  }
-  function setWaBusy(code,busy){
-    /* remember every button put into the preparing state, so it
-       is restored even if the selection moved on meanwhile */
-    var buttons=waButtonsFor(code);
-    if(busy){
-      buttons.forEach(function(b){
-        if(waBusyButtons.indexOf(b)===-1)waBusyButtons.push(b);
-      });
-    }else{
-      waBusyButtons.forEach(function(b){
-        if(buttons.indexOf(b)===-1)buttons.push(b);
-      });
-      waBusyButtons=[];
-    }
-    buttons.forEach(function(b){
-      b.disabled=busy;
-      b.classList.toggle('wa-preparing',busy);
-      b.setAttribute('aria-busy',busy?'true':'false');
-      if(b.id==='mapWaBtn'){
-        b.setAttribute('aria-label',busy
-          ?'Preparing the PDF — WhatsApp opens when it is ready'
-          :'Send offer on WhatsApp');
-      }else{
-        if(!b.dataset.waHtml)b.dataset.waHtml=b.innerHTML;
-        b.innerHTML=busy?'Preparing…':b.dataset.waHtml;
-      }
-    });
-  }
-  function downloadPdfBlob(pdf){
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(pdf.blob);
-    a.download=pdf.filename;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    return pdfPromise;
   }
   function proposalSummary(u){
     var info=OfficialPdf.plansFor(u.project,u.code);
@@ -7468,9 +7324,8 @@ window.OfficialProposalPdf = OfficialPdf;
   function showProposal(u){
     if(!requireTeamAccess())return;
     updateReservedTag();
-    cancelPendingWhatsApp(u.code);
     currentProposal=u;
-    currentPdf=readyPdfFor(u.code);
+    currentPdf=null;
     hideSuggest();
     var summary=proposalSummary(u);
     var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
@@ -7503,12 +7358,9 @@ window.OfficialProposalPdf = OfficialPdf;
       +'<div class="pr-file" id="proposalPdfFile" hidden></div>'
       +'<div class="pr-thumbs" id="proposalThumbs" hidden></div>'
       +'</div>'
-      /* Download / WhatsApp stay tappable while the preload
-         finishes: one tap waits for that same build, downloads
-         the PDF, and only then opens WhatsApp */
       +'<div class="pr-actions">'
-      +'<button class="btn" id="proposalDownloadBtn" type="button">Download PDF</button>'
-      +'<button class="btn wa" id="proposalWaBtn" type="button">WhatsApp</button>'
+      +'<button class="btn" id="proposalDownloadBtn" type="button" disabled>Download PDF</button>'
+      +'<button class="btn wa" id="proposalWaBtn" type="button" disabled>WhatsApp</button>'
       +'</div>';
     $('proposalResult').hidden=false;
     $('proposalDownloadBtn').addEventListener('click',function(){
@@ -7517,13 +7369,10 @@ window.OfficialProposalPdf = OfficialPdf;
     $('proposalWaBtn').addEventListener('click',function(){
       if(currentProposal)shareProposalWhatsApp(currentProposal);
     });
-    if(currentPdf)renderPdfReady(currentPdf);
-    if(waPendingCode===u.code)setWaBusy(u.code,true);
     setTimeout(function(){
       $('proposalResult').scrollIntoView({behavior:'smooth',block:'nearest'});
     },60);
-    /* selecting the unit preloads its PDF right away */
-    if(!currentPdf)ensureOfficialPdf(u).catch(function(){});
+    ensureOfficialPdf(u).catch(function(){});
   }
   function showProposalError(msg){
     var e=$('proposalError'); e.textContent=msg; e.hidden=false;
@@ -7568,66 +7417,35 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function downloadProposal(u){
     if(!requireTeamAccess())return;
-    var dl=$('proposalDownloadBtn');
-    var ready=readyPdfFor(u.code);
-    if(ready){
-      downloadPdfBlob(ready);
-      toast('Proposal downloaded — '+ready.filename+' ('+ready.pageCount+' pages)');
-      return;
-    }
-    if(dl){dl.disabled=true;dl.textContent='Preparing…';}
+    setPdfButtons(false);
     ensureOfficialPdf(u).then(function(pdf){
-      downloadPdfBlob(pdf);
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(pdf.blob);
+      a.download=pdf.filename;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+      setPdfButtons(true);
       toast('Proposal downloaded — '+pdf.filename+' ('+pdf.pageCount+' pages)');
     }).catch(function(){
+      setPdfButtons(true);
       toast('Could not generate the official PDF — check the connection and try again.');
-    }).then(function(){
-      var btn=$('proposalDownloadBtn');
-      if(btn){btn.disabled=false;btn.textContent='Download PDF';}
     });
   }
-  /* WhatsApp sequence (Ahmed, 2026-12-13), both projects, laptop
-     and phone: tap the WhatsApp icon → the PDF downloads quickly
-     → then WhatsApp opens so he can send it. The PDF preloads
-     the moment the unit is selected, so the tap normally finds
-     it ready and both steps happen at once. If it is still
-     finishing, the button shows Preparing… and ignores repeat
-     taps, the PDF downloads the moment it is ready, and only
-     then does WhatsApp open — never before the PDF, and never
-     on its own (selecting another unit cancels the pending
-     open). If the browser blocks that delayed open, the PDF is
-     already downloaded and one more tap opens WhatsApp. */
   function shareProposalWhatsApp(u){
     if(!requireTeamAccess())return;
-    if(waPendingCode===u.code)return;
-    cancelPendingWhatsApp(u.code);
     var text=OfficialPdf.whatsappText(u.project,u.code);
-    var openWhatsApp=function(){
-      return window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
-    };
-    var ready=readyPdfFor(u.code);
-    if(ready){
-      downloadPdfBlob(ready);
-      if(!openWhatsApp())
-        toast('PDF downloaded — tap WhatsApp again to open it.');
-      return;
-    }
-    var seq=++waPendingSeq;
-    waPendingCode=u.code;
-    setWaBusy(u.code,true);
-    toast('Preparing the PDF — WhatsApp opens as soon as it downloads.');
     ensureOfficialPdf(u).then(function(pdf){
-      if(seq!==waPendingSeq||waPendingCode!==u.code)return;
-      waPendingCode=null;
-      setWaBusy(u.code,false);
-      downloadPdfBlob(pdf);
-      if(!openWhatsApp())
-        toast('PDF downloaded — tap WhatsApp again to open it.');
+      var file=null;
+      try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:pdf.filename,text:text}).catch(function(){});
+        return;
+      }
+      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+      toast('WhatsApp opened with the offer text — attach the downloaded PDF there.');
     }).catch(function(){
-      if(seq!==waPendingSeq||waPendingCode!==u.code)return;
-      waPendingCode=null;
-      setWaBusy(u.code,false);
-      toast('Could not generate the official PDF — WhatsApp was not opened. Check the connection and try again.');
+      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+      toast('WhatsApp opened with the offer text — the PDF could not be generated, check the connection.');
     });
   }
   /* --- Best Unit of the Day, as the manager version: one card for
@@ -7771,17 +7589,9 @@ window.OfficialProposalPdf = OfficialPdf;
     }).join('')+'</div>';
     body.querySelectorAll('[data-best-code]').forEach(function(b){
       b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-code'),false);});
-      /* standing on / touching a Best Unit card is choosing it:
-         its PDF preloads before Generate or WhatsApp is tapped */
-      var preloadBest=function(){preloadProposalPdf(findUnit(b.getAttribute('data-best-code')));};
-      b.addEventListener('pointerenter',preloadBest);
-      b.addEventListener('focus',preloadBest);
     });
     body.querySelectorAll('[data-best-wa]').forEach(function(b){
       b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-wa'),true);});
-      var preloadBestWa=function(){preloadProposalPdf(findUnit(b.getAttribute('data-best-wa')));};
-      b.addEventListener('pointerenter',preloadBestWa);
-      b.addEventListener('focus',preloadBestWa);
     });
     body.querySelectorAll('[data-best-layout]').forEach(function(b){
       b.addEventListener('click',function(){
@@ -8342,12 +8152,6 @@ window.OfficialProposalPdf = OfficialPdf;
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
         bubbleDismissedCode=null;bubbleZoom=BUBBLE_BASE_ZOOM;
-        /* choosing the unit preloads its PDF at once, so the
-           WhatsApp icon downloads it and opens WhatsApp with
-           no long wait; a pending WhatsApp open for another
-           unit is cancelled, never left to fire on its own */
-        cancelPendingWhatsApp(u.code);
-        preloadProposalPdf(findUnit(u.code));
         renderPanel();applyMapFocus();
         /* on a phone the list sits below the plan: centre the
            plan stage above the bottom nav so the pin and its
@@ -8360,11 +8164,6 @@ window.OfficialProposalPdf = OfficialPdf;
     if(sel){
       $('selUnitCode').textContent=sel.code;
       $('selUnitPrice').textContent=fmt(sel.price);
-      /* whichever way the unit came to be selected (row tap,
-         building tap opening on its first unit), its PDF
-         preloads now — deduped, so re-renders cost nothing */
-      preloadProposalPdf(findUnit(sel.code));
-      if(waPendingCode===sel.code)setWaBusy(sel.code,true);
     }
   }
   /* Two-level precision: overview shows only the small count badges;
@@ -8730,7 +8529,6 @@ window.OfficialProposalPdf = OfficialPdf;
       return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
     }):[];
     state.unitCode=shown.length?shown[0].code:null;
-    cancelPendingWhatsApp(state.unitCode);
     syncBuildingBadges();renderPanel();applyMapFocus();
     $('unitList').scrollTop=0;
     /* centre the plan stage above the bottom nav on a phone so
@@ -9367,7 +9165,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v31: comparison rows come from assets/radar-data.js when present;
+    /* live-v32: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9877,7 +9675,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v31): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v32): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
