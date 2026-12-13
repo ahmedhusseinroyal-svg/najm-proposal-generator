@@ -44,7 +44,7 @@ body{
   min-height:100vh;
 }
 body::before{
-  content:"R";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
+  content:"R" / "";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
   font-weight:800;font-size:min(94vh,105vw);line-height:1;
   color:rgba(16,42,67,.05);pointer-events:none;z-index:0;user-select:none;
   transition:opacity .6s ease;
@@ -453,11 +453,11 @@ body.day-night .hero-slogan{color:#e8d5a8}
 
 /* today's wins */
 .wins{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;border-radius:24px;padding:30px 32px;margin-bottom:28px;box-shadow:0 14px 34px rgba(16,42,67,.16)}
-.wins::after{content:"R";position:absolute;right:10px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:160px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
+.wins::after{content:"R" / "";position:absolute;right:10px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:160px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
 .wins-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
 .wins-head h2{font-family:"Marcellus",serif;font-weight:400;font-size:25px;margin:0}
 .wins-head span{color:#b9cbdd;font-size:13px;font-weight:700}
-.win-list{display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.win-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;z-index:1}
 .win{display:flex;gap:13px;padding:2px 22px;border-left:1px solid rgba(255,255,255,.15)}
 .win:first-child{padding-left:0;border-left:0}
 .win-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;color:#93e6ba}
@@ -465,7 +465,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .win h3{margin:1px 0 4px;font-size:15.5px;line-height:1.35}
 .win p{margin:0;color:#c3d3e2;font-size:13px;font-weight:600;line-height:1.5}
 @media (max-width:640px){
-  .win-list{grid-template-columns:1fr}
+  .win-list{grid-template-columns:minmax(0,1fr)}
   .win{padding:13px 0;border-left:0;border-top:1px solid rgba(255,255,255,.13)}
   .win:first-child{padding-top:0;border-top:0}
   .win:last-child{padding-bottom:0}
@@ -493,14 +493,14 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .view-head p strong{color:var(--ink)}
 
 /* KPIs + actions */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:28px;background:rgba(255,255,255,.88);border:1px solid var(--line-soft);border-radius:24px;padding:8px 0;box-shadow:0 8px 24px rgba(16,42,67,.05)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px;background:rgba(255,255,255,.88);border:1px solid var(--line-soft);border-radius:24px;padding:8px 0;box-shadow:0 8px 24px rgba(16,42,67,.05)}
 .kpi{padding:22px 28px 20px;position:relative}
 .kpi + .kpi{border-left:1px solid var(--line-soft)}
 .kpi-num{font-family:"Marcellus",serif;font-size:46px;line-height:1}
 .kpi-num.navy{color:var(--navy-2)}
 .kpi-label{margin-top:9px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .kpi-sub{margin-top:5px;font-size:13px;color:var(--muted-2);font-weight:600}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:26px}
 .action{display:flex;align-items:center;gap:13px;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(22,50,79,.07);font-weight:800;font-size:15px;line-height:1.25;transition:background .18s,border-color .18s,transform .18s}
 .action:hover{background:rgba(22,50,79,.14);border-color:rgba(22,50,79,.55)}
 .action:active{transform:scale(.985)}
@@ -511,8 +511,8 @@ body.day-night .hero-slogan{color:#e8d5a8}
 /* Tools + Outlook quick apps on Overview: Tools carries a small
    combined picture of its four app logos; Outlook carries its own
    notification badge (honest zero until a real count arrives) */
-.quick-apps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
-.app-tile{position:relative;display:flex;align-items:center;gap:16px;text-align:left;
+.quick-apps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:26px}
+.app-tile{position:relative;display:flex;align-items:center;gap:16px;text-align:left;min-width:0;
   padding:18px 20px;min-height:94px;border-radius:20px;border:1px solid var(--line-soft);
   background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));
   box-shadow:0 8px 24px rgba(16,42,67,.05);text-decoration:none;color:inherit;
@@ -521,9 +521,10 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .app-tile:active{transform:scale(.99)}
 .app-tile-ico{position:relative;width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center}
 .app-tile-ico>svg{width:54px;height:54px;display:block}
-.tools-combo{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:62px;height:56px;
+.tools-combo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:62px;height:56px;
   padding:5px;border-radius:16px;background:rgba(16,42,67,.06);border:1px solid var(--line-soft)}
 .tools-combo svg{width:100%;height:100%;display:block}
+.app-tile>span{min-width:0}
 .app-tile b{font-family:"Marcellus",serif;font-weight:400;font-size:24px;line-height:1.15;color:var(--navy-2);display:block}
 .app-tile small{color:var(--muted);font-size:13px;font-weight:700;line-height:1.4}
 .app-tile .app-open{margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:50%;
@@ -531,7 +532,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .app-tile .app-open svg{width:15px;height:15px}
 .app-tile .icon-badge{top:-3px;right:-3px;min-width:22px;height:22px;font-size:12px}
 .view.active .app-tile{animation:rise .55s cubic-bezier(.22,.61,.36,1) .44s both}
-.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tools-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .tool-app{display:flex;flex-direction:column;align-items:center;gap:9px;padding:22px 12px 18px;
   border-radius:18px;border:1px solid var(--line-soft);background:#fff;text-decoration:none;
   color:var(--navy-2);font-weight:800;font-size:15.5px;text-align:center;
@@ -555,9 +556,9 @@ body.day-night .hero-slogan{color:#e8d5a8}
 @media (prefers-reduced-motion:reduce){.app-tile,.tool-app{transition:none}.view.active .app-tile{animation:none}}
 
 /* cards */
-.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:start}
-.grid-even{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-.overview-lower{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.grid-even{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.overview-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:stretch}
 .overview-lower .card{padding:30px 32px;border-radius:24px;box-shadow:0 8px 24px rgba(16,42,67,.05);display:flex;flex-direction:column}
 .overview-lower .card-head{margin-bottom:20px}
 .overview-lower .brief-ar{background:none;border:0;padding:0;font-size:21px;line-height:1.85}
@@ -619,7 +620,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .empty .dot-ok{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
 
 /* team */
-.team-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.team-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .team-slot{border:1px dashed rgba(16,42,67,.16);border-radius:14px;padding:18px 14px;text-align:center;color:var(--muted-2)}
 .team-slot .avatar{width:42px;height:42px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(16,42,67,.18);display:grid;place-items:center}
 .team-slot .avatar svg{width:20px;height:20px}
@@ -628,7 +629,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 
 /* attendance (Paynas blocks embedding, so it opens in its own tab) */
 .attendance-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;border-radius:24px;padding:30px 32px 24px;margin-bottom:14px;box-shadow:0 14px 34px rgba(16,42,67,.16)}
-.attendance-card::after{content:"R";position:absolute;left:-14px;bottom:-58px;font-family:"Marcellus",serif;font-size:190px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
+.attendance-card::after{content:"R" / "";position:absolute;left:-14px;bottom:-58px;font-family:"Marcellus",serif;font-size:190px;line-height:1;color:rgba(255,255,255,.05);pointer-events:none;user-select:none}
 .view.active .attendance-card{animation:rise .55s cubic-bezier(.22,.61,.36,1) .12s both}
 .att-head{position:relative;z-index:1;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .att-main{flex:1;min-width:min(320px,100%)}
@@ -661,7 +662,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
    company ad intake, Facebook Society groups publishing queue,
    and a separate WhatsApp Groups section for sharing ---------- */
 .ads-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;border-radius:24px;padding:30px 32px;margin-bottom:14px;box-shadow:0 14px 34px rgba(16,42,67,.16)}
-.ads-hero::after{content:"R";position:absolute;right:6px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
+.ads-hero::after{content:"R" / "";position:absolute;right:6px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
 .view.active .ads-hero{animation:rise .55s cubic-bezier(.22,.61,.36,1) .12s both}
 .ads-hero-in{position:relative;z-index:1;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .ads-main{flex:1;min-width:min(320px,100%)}
@@ -693,7 +694,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .channel-chip i{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
 .channel-chip .fb-dot{background:#1877f2}
 .channel-chip .wa-dot{background:#1faa55}
-.ads-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start;margin-bottom:14px}
+.ads-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:14px}
 .upload-zone{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:30px 20px;border:2px dashed rgba(22,50,79,.35);border-radius:18px;background:rgba(22,50,79,.045);cursor:pointer;transition:border-color .18s,background .18s}
 .upload-zone:hover,.upload-zone.drag{border-color:#1877f2;background:rgba(24,119,242,.07)}
 .upload-zone input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
@@ -725,7 +726,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .cycle-bar{height:10px;border-radius:99px;background:rgba(16,42,67,.10);margin:16px 0 8px;overflow:hidden}
 .cycle-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1877f2,#35d07f);transition:width .6s ease}
 .cycle-scale{display:flex;justify-content:space-between;color:var(--muted-2);font-size:12px;font-weight:800}
-.queue-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.queue-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
 .queue-stats div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
 .queue-stats strong{font-family:"Marcellus",serif;font-weight:400;font-size:26px;display:block;color:var(--navy-2)}
 .queue-stats span{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
@@ -749,26 +750,26 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .batch-group small{display:block;color:var(--muted-2);font-size:12px;font-weight:700;margin-top:1px}
 .batch-more{text-align:center;color:var(--muted);font-weight:700;font-size:13.5px;padding:13px 0 3px}
 .status-legend{display:flex;gap:8px;flex-wrap:wrap}
-.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .how-step{padding:18px;border-radius:16px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
 .how-step i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;font-style:normal;font-weight:800;font-size:15px;margin-bottom:12px}
 .how-step h3{margin:0 0 5px;font-size:15.5px;color:var(--navy-2)}
 .how-step p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
-@media (max-width:1020px){.ads-grid{grid-template-columns:1fr}.how-steps{grid-template-columns:1fr 1fr}}
+@media (max-width:1020px){.ads-grid{grid-template-columns:minmax(0,1fr)}.how-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:640px){
   .ads-hero{padding:24px 18px;border-radius:20px}
   .ads-main h2{font-size:27px}
   .channel-btns{width:100%}
   .fb-open{width:100%;justify-content:center}
-  .how-steps{grid-template-columns:1fr}
-  .queue-stats{grid-template-columns:repeat(3,1fr)}
+  .how-steps{grid-template-columns:minmax(0,1fr)}
+  .queue-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .queue-stats strong{font-size:21px}
   .batch-row{gap:8px 12px}
 }
 
 /* acceptance analytics: donut + bars + daily progress + top groups.
    All zero until the first cycle actually publishes. */
-.accept-grid{display:grid;grid-template-columns:250px 1fr 260px;gap:30px;align-items:start}
+.accept-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;gap:30px;align-items:start}
 .donut-wrap{text-align:center}
 .donut{width:min(210px,60vw);height:auto}
 .donut-num{font-family:"Marcellus",serif;font-size:40px;fill:var(--navy-2)}
@@ -786,9 +787,9 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .daily-bars i{flex:1;min-height:5px;border-radius:4px 4px 2px 2px;background:#d7e1e9;transition:height .5s ease}
 .daily-bars i.done{background:linear-gradient(180deg,#35d07f,#1e8a5f)}
 .top-groups h3{margin:4px 0 13px;font-size:16px;color:var(--navy-2)}
-@media (max-width:1020px){.accept-grid{grid-template-columns:230px 1fr}.top-groups{grid-column:1/-1}}
+@media (max-width:1020px){.accept-grid{grid-template-columns:230px minmax(0,1fr)}.top-groups{grid-column:1/-1}}
 @media (max-width:640px){
-  .accept-grid{grid-template-columns:1fr;gap:22px}
+  .accept-grid{grid-template-columns:minmax(0,1fr);gap:22px}
   .accept-name{flex-basis:118px;font-size:13.5px}
   .daily-bars{height:60px;gap:3px}
 }
@@ -870,7 +871,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .cmp-go[disabled]{background:rgba(255,255,255,.22);color:rgba(255,255,255,.75);cursor:not-allowed}
 .cmp-clear{min-height:44px;padding:11px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.5);color:#fff;font-weight:800;font-size:14px}
 .sheet.wide{width:min(880px,calc(100vw - 32px))}
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
 .detail-grid>div{background:var(--panel-3);border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px;min-width:0}
 .detail-grid>div.wide-cell{grid-column:1/-1}
 .detail-grid small{display:block;color:var(--muted-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
@@ -889,13 +890,13 @@ body.day-night .hero-slogan{color:#e8d5a8}
   .sheet-row{grid-template-columns:minmax(0,1fr) auto}
   .sheet-row .sr-cell{grid-column:1/-1;display:flex;gap:8px;align-items:baseline}
   .download-btn{width:100%;justify-content:center}
-  .detail-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .detail-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .cmp-row{grid-template-columns:70px repeat(var(--cmp-n,2),minmax(0,1fr))}
   .cmp-row>div{padding:8px 7px;font-size:11.5px}
   .cmp-row.cmp-head>div{font-size:13.5px}
   .cmp-row .cmp-label{font-size:9.5px}
 }
-.format-choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.format-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:6px}
 .format-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 14px;border-radius:18px;border:1.5px solid var(--line-soft);background:rgba(16,42,67,.04);font-weight:800;font-size:17px;color:var(--navy-2);transition:border-color .18s,background .18s,transform .18s}
 .format-btn:hover{border-color:rgba(22,50,79,.55);background:rgba(22,50,79,.08)}
 .format-btn:active{transform:scale(.98)}
@@ -937,14 +938,14 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .visits-head .spacer{flex:1}
 .visits-sub{margin:0 0 18px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.55;max-width:760px}
 .visits-sub b{color:var(--navy-2)}
-.visits-kpis{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line-soft);border-radius:20px;background:rgba(255,255,255,.88);padding:6px 0;margin-bottom:14px}
+.visits-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line-soft);border-radius:20px;background:rgba(255,255,255,.88);padding:6px 0;margin-bottom:14px}
 .visits-kpis .kpi{padding:18px 24px 16px}
 .visits-kpis .kpi-num{font-size:40px}
 .kpi-num.green{color:var(--green)}
 .kpi-num.amber{color:var(--amber)}
-@media (max-width:900px){.visits-kpis{grid-template-columns:1fr 1fr}.visits-kpis .kpi:nth-child(3){border-left:0;border-top:1px solid var(--line-soft);grid-column:1/-1}}
-.visits-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
-@media (max-width:1020px){.visits-grid{grid-template-columns:1fr}}
+@media (max-width:900px){.visits-kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.visits-kpis .kpi:nth-child(3){border-left:0;border-top:1px solid var(--line-soft);grid-column:1/-1}}
+.visits-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:1020px){.visits-grid{grid-template-columns:minmax(0,1fr)}}
 .visits-panel{border:1px solid var(--line-soft);border-radius:18px;background:#fbfcfc;padding:20px}
 .visits-panel h3{margin:0 0 4px;font-size:17px;color:var(--navy-2)}
 .visits-panel .panel-sub{margin:0 0 16px;color:var(--muted);font-size:13px;font-weight:600;line-height:1.5}
@@ -969,13 +970,13 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .month-col.peak i{background:linear-gradient(180deg,#35d07f,#1e8a5f)}
 .month-col span{font-size:12.5px;font-weight:800;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.month-col i,.visits-bars .accept-track i{transition:none}}
-.visit-form{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.visit-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .visit-form .field.full{grid-column:1/-1}
 .visit-form select,.visit-form textarea{width:100%;border:1px solid var(--line-soft);border-radius:13px;background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:12px 14px}
 .visit-form select{min-height:50px}
 .visit-form textarea{min-height:76px;resize:vertical;font-weight:600;line-height:1.5}
-@media (max-width:900px){.visit-form{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.visit-form{grid-template-columns:1fr}.visits-bars .accept-name{flex-basis:96px;font-size:13px}.closed-wrap{justify-content:center}}
+@media (max-width:900px){.visit-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:560px){.visit-form{grid-template-columns:minmax(0,1fr)}.visits-bars .accept-name{flex-basis:96px;font-size:13px}.closed-wrap{justify-content:center}}
 .pending-visits{display:none;margin-top:16px;border:1px solid rgba(30,138,95,.4);background:var(--green-soft);border-radius:16px;padding:16px 18px}
 .pending-visits.show{display:block}
 .pending-visits h4{margin:0 0 8px;font-size:15px;color:#116b3f}
@@ -1000,7 +1001,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
   .orient-table-wrap{max-height:600px}
   .orient-table thead{display:none}
   .orient-table,.orient-table tbody{display:block}
-  .orient-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;padding:15px 16px;border-bottom:1px solid rgba(16,42,67,.09);background:#fff}
+  .orient-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 16px;padding:15px 16px;border-bottom:1px solid rgba(16,42,67,.09);background:#fff}
   .orient-table tbody tr:nth-child(even){background:#f7fafb}
   .orient-table tbody tr.orient-new{background:var(--green-soft)}
   .orient-table td{display:block;padding:0;border-bottom:0;font-size:14.5px}
@@ -1046,7 +1047,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 @media (prefers-reduced-motion:reduce){.orient-launcher{transition:none}}
 /* Society Ads home: each thing its own icon tile, opening its own
    full page (New Ad / Publishing Queue / Published / Feedback) */
-.society-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.society-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .society-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
   text-align:left;padding:22px;min-height:176px;border-radius:20px;
   background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));
@@ -1153,14 +1154,14 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .campaign-form-card{margin-bottom:14px}
 .campaign-form-card[hidden]{display:none}
 .campaign-form-card h2:focus{outline:none}
-.campaign-schedule{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:4px 0 2px}
+.campaign-schedule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 2px}
 .campaign-schedule div{text-align:center;padding:14px 6px;border-radius:14px;
   background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
 .campaign-schedule strong{font-family:"Marcellus",serif;font-weight:400;font-size:24px;
   display:block;color:var(--navy-2)}
 .campaign-schedule span{font-size:11.5px;font-weight:700;color:var(--muted);
   line-height:1.35;display:block;margin-top:3px}
-.campaign-form-grid{display:grid;grid-template-columns:1fr 240px;gap:14px;align-items:end}
+.campaign-form-grid{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:end}
 .campaign-media-note{margin:9px 0 0;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.5}
 .campaign-server-status{margin:0 0 14px}
 .campaign-thumb{display:block;width:100%;max-height:280px;object-fit:cover;border-radius:14px;margin-top:14px}
@@ -1175,8 +1176,8 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .campaign-local-head p{margin:6px 0 0;font-size:13.5px;font-weight:700;line-height:1.55;color:#6d4708}
 @media (max-width:760px){
   .campaign-card{padding:17px 16px}
-  .campaign-schedule{grid-template-columns:1fr 1fr}
-  .campaign-form-grid{grid-template-columns:1fr}
+  .campaign-schedule{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .campaign-form-grid{grid-template-columns:minmax(0,1fr)}
   .campaign-actions .btn{flex:1 1 auto}
   .campaign-actions .spacer{display:none}
   .campaign-toolbar .btn{width:100%}
@@ -1435,7 +1436,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .map-stage.coming .map-soon{display:grid}
 .map-stage.coming .plan-image-btn{display:none}
 /* NAJM floor tabs: each floor shows its own numbered 3D image */
-.floor-tabs{display:none;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:#fbfcfc}
+.floor-tabs{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 14px;border-bottom:1px solid var(--line-soft);background:#fbfcfc}
 .floor-tabs.show{display:grid}
 .floor-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--line-soft);border-radius:13px;padding:9px 6px;min-height:56px;font-weight:800;font-size:13px;line-height:1.2;color:var(--muted);background:var(--panel-3);text-align:center;transition:background .18s,color .18s,border-color .18s}
 .floor-tab small{font-size:11px;font-weight:700;color:var(--muted-2)}
@@ -1484,7 +1485,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
   color:#fff;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);
   font-size:22px;font-weight:800;line-height:1}
 @media (max-width:560px){
-  .floor-tabs{grid-template-columns:1fr 1fr;padding:10px 12px}
+  .floor-tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:10px 12px}
   .floor-tab{min-height:52px;font-size:12.5px}
   .zoom-head span{display:none}
   .zoom-head h3{font-size:18px}
@@ -1717,7 +1718,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .proposal-result .pr-sub{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55;margin-top:4px}
 .proposal-result .pr-price{font-size:19px;font-weight:900;color:var(--navy-2);margin-top:6px}
 .proposal-result .pr-price small{color:var(--muted);font-size:12px}
-.pr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.pr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
 .pr-grid div{background:#f7fafb;border:1px solid rgba(16,42,67,.08);border-radius:12px;padding:10px}
 .pr-grid small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
 .pr-grid b{color:var(--navy-2);font-size:14px}
@@ -1742,9 +1743,9 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .pr-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy-soft),var(--navy-2));transition:width .35s ease}
 body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#083329)}
 .pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
-.pr-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:12px}
+.pr-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:12px}
 .pr-thumbs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid rgba(16,42,67,.14);background:#fff}
-@media (max-width:560px){.pr-thumbs{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.pr-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .best-unit-body{margin-top:6px}
 /* The unit-code suggestions drop down over the Best Unit card.
    Both cards are glass (backdrop-filter) stacking contexts, so the
@@ -1804,11 +1805,11 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .best-note{color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.6;margin:14px 0 0}
 body.identity-monark .best-cat,body.identity-monark .best-ppm{color:#0d6e52}
 @media (max-width:1020px){.best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.best-grid{grid-template-columns:1fr}.best-thumb{width:72px;height:96px;flex-basis:72px}}
+@media (max-width:640px){.best-grid{grid-template-columns:minmax(0,1fr)}.best-thumb{width:72px;height:96px;flex-basis:72px}}
 @media (max-width:560px){
   .proposal-result .pr-head{flex-direction:column}
   .proposal-result .pr-img{width:100%;height:180px;flex:none}
-  .pr-grid{grid-template-columns:1fr 1fr}
+  .pr-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .pr-actions{flex-direction:column}
   .pr-plans{font-size:12.5px}
 }
@@ -1828,7 +1829,7 @@ body.identity-monark .head-logo .logo-najm{display:none}
 body.identity-capital .head-logo{background:linear-gradient(150deg,#343945,var(--capital-2));border-color:rgba(232,213,168,.55);box-shadow:0 8px 22px rgba(20,23,28,.45)}
 body.identity-capital .head-logo .logo-capital{display:block}
 body.identity-capital .head-logo .logo-najm{display:none}
-#pageProjectSeg,#projectSeg{grid-template-columns:1fr 1fr 1fr}
+#pageProjectSeg,#projectSeg{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 #pageProjectSeg button,#projectSeg button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 8px;min-height:58px}
 .seg .p-logo{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center}
 .seg .p-logo svg{width:21px;height:21px}
@@ -2780,7 +2781,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-proposals .prop
 
 /* forms / sheets */
 .field label{display:block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:16px}
 .seg button{padding:13px;border-radius:13px;border:1px solid var(--line-soft);font-weight:800;font-size:15px;color:var(--muted);background:rgba(16,42,67,.045)}
 .seg button.sel{color:var(--navy-2);border-color:rgba(22,50,79,.6);background:rgba(22,50,79,.12)}
 .field input{width:100%;padding:14px 16px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:16px;letter-spacing:.04em}
@@ -2808,7 +2809,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.45)}
 body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#proposalSheet) .field label{
   color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.compare-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:18px}
+.compare-stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:18px}
 .compare-stats div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
 .compare-stats strong{font-family:"Marcellus",serif;font-weight:400;font-size:28px;display:block;color:var(--navy-2)}
 .compare-stats span{font-size:11.5px;font-weight:700;color:var(--muted)}
@@ -2840,15 +2841,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .sidebar{display:none}
   body::before{transform:translate(-50%,-50%);font-size:min(78vh,125vw)}
   main{padding:18px 16px calc(190px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .grid,.grid-even,.overview-lower{grid-template-columns:1fr}
+  .grid,.grid-even,.overview-lower{grid-template-columns:minmax(0,1fr)}
   .overview-lower{gap:20px}
-  .kpis{grid-template-columns:1fr 1fr;padding:4px 0}
+  .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:4px 0}
   .kpi{padding:18px 20px 16px}
   .kpi:nth-child(3){border-left:0}
   .kpi:nth-child(n+3){border-top:1px solid var(--line-soft)}
   .wins{padding:24px 22px;margin-bottom:20px}
   .kpis{margin-bottom:20px}
-  .actions{grid-template-columns:1fr 1fr}
+  .actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .hero{margin:16px 0 26px;gap:20px}
   .hero-portrait{width:132px;padding:5px;border-radius:22px}
   .hero-portrait img{border-radius:17px}
@@ -2863,7 +2864,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
      Society Ads, WhatsApp Groups) wrap to two centered lines instead
      of overflowing their eighth of the bar */
   .bottom-nav button{font-size:8.5px;letter-spacing:-.02em;padding:7px 0;min-height:60px}
-  .bottom-nav button span{white-space:nowrap}
+  .bottom-nav button span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span{white-space:normal;line-height:1.12}
   .bottom-nav button svg{width:21px;height:21px;flex:0 0 21px;stroke-width:2.2}
   .bottom-nav button.active{color:#fff;background:#102a43;box-shadow:0 6px 14px rgba(16,42,67,.30)}
@@ -2883,7 +2884,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .hero-portrait{width:110px;border-radius:19px}
   .hero-portrait img{border-radius:14px}
   .p-btns{width:100%}.p-btns .btn{flex:1}
-  .team-rows{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .team-rows{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
   .card{padding:18px}.kpi{padding:16px}.kpi-num{font-size:38px}.action{padding:14px}
   .unit-actions .btn:first-child{flex:1}
 }
@@ -2930,7 +2931,7 @@ button[disabled]{opacity:.55;cursor:not-allowed}
 }
 @media (max-width:414px){
   .bottom-nav button{font-size:8px;padding:7px 0}
-  .bottom-nav button span{white-space:normal;overflow-wrap:anywhere;line-height:1.08}
+  .bottom-nav button span{white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.08}
 }
 @media (max-width:900px) and (max-height:500px){
   /* landscape phones: slimmer bar, content still clears it */
@@ -3445,7 +3446,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
              script re-renders this with the day's rotation and
              the selected project's units on load, on every entry
              to Proposals, and on every project switch. -->
-        <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 m²</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 m²</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 m²</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 m²</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 m²</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 m² + 57 m² Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-BL2" aria-label="Enlarge the building image of unit NJ-C08-BL2"><img class="best-thumb best-thumb-photo" src="assets/najm-type-c-building.jpg" alt="NAJM Type C building" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2">WhatsApp</button></div></article></div></div>
+        <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 m²</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23" aria-label="Generate Proposal for unit NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23" aria-label="WhatsApp — share unit NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 m²</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14" aria-label="Generate Proposal for unit NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14" aria-label="WhatsApp — share unit NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 m²</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15" aria-label="Generate Proposal for unit NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15" aria-label="WhatsApp — share unit NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 m²</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02" aria-label="Generate Proposal for unit NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02" aria-label="WhatsApp — share unit NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 m²</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81" aria-label="Generate Proposal for unit NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81" aria-label="WhatsApp — share unit NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 m² + 57 m² Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-BL2" aria-label="Enlarge the building image of unit NJ-C08-BL2"><img class="best-thumb best-thumb-photo" src="assets/najm-type-c-building.jpg" alt="NAJM Type C building" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Generate Proposal for unit NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2" aria-label="WhatsApp — share unit NJ-C08-BL2">WhatsApp</button></div></article></div></div>
         <p class="best-note">Value = lowest price per m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
       </section>
     </section>
@@ -3799,7 +3800,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           <h2>Visits Analysis</h2>
           <span class="tag">Team Visits</span>
           <span class="spacer"></span>
-          <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1ONA89q_DASiqP_b39joMWLv-bbpmXIYDit_TWYF_5LQ/edit?gid=1987938683#gid=1987938683" target="_blank" rel="noopener noreferrer">Open Sheet
+          <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1ONA89q_DASiqP_b39joMWLv-bbpmXIYDit_TWYF_5LQ/edit?gid=1987938683#gid=1987938683" target="_blank" rel="noopener noreferrer" aria-label="Open Sheet — Visits Analysis">Open Sheet
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </a>
         </div>
@@ -3862,7 +3863,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           <h2>Record Visit</h2>
           <span class="tag">Meeting · Team</span>
           <span class="spacer"></span>
-          <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1ONA89q_DASiqP_b39joMWLv-bbpmXIYDit_TWYF_5LQ/edit?gid=1987938683#gid=1987938683" target="_blank" rel="noopener noreferrer">Open Sheet
+          <a class="btn ghost" href="https://docs.google.com/spreadsheets/d/1ONA89q_DASiqP_b39joMWLv-bbpmXIYDit_TWYF_5LQ/edit?gid=1987938683#gid=1987938683" target="_blank" rel="noopener noreferrer" aria-label="Open Sheet — Record Visit">Open Sheet
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </a>
         </div>
@@ -4489,7 +4490,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         <div class="admin-locked" id="adminLockedPanel">
           <h3>Admin sections are locked</h3>
           <p id="adminLockedText">Sign in with an active Admin profile to open Team Access, Audit Log, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.</p>
-          <button class="btn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
+          <button class="btn" type="button" data-auth-open aria-haspopup="dialog" aria-label="Sign in as Admin">Sign in</button>
         </div>
 
         <div class="admin-panel" id="adminPanel" hidden>
@@ -4575,11 +4576,11 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         <div class="rows">
           <div class="row">
             <div class="r-body"><div class="r-name">Payment Systems</div><div class="r-sub">NAJM · Monark</div></div>
-            <button class="btn ghost" data-setting="Payment Systems">Open</button>
+            <button class="btn ghost" data-setting="Payment Systems" aria-label="Open Payment Systems">Open</button>
           </div>
           <div class="row">
             <div class="r-body"><div class="r-name">Notifications</div><div class="r-sub">Inventory · Radar · Comparison</div></div>
-            <button class="btn ghost" data-setting="Notifications">Open</button>
+            <button class="btn ghost" data-setting="Notifications" aria-label="Open Notifications">Open</button>
           </div>
           <div class="row">
             <div class="r-body"><div class="r-name">Hub System Sales</div><div class="r-sub">Ahmed&rsquo;s full system</div></div>
@@ -4601,7 +4602,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           </div>
           <div class="row">
             <div class="r-body"><div class="r-name">Team Access</div><div class="r-sub">Royal Winners &middot; Sales team accounts &middot; Admin review and profile control</div></div>
-            <button class="btn ghost" id="teamAccessBtn" type="button">Open</button>
+            <button class="btn ghost" id="teamAccessBtn" type="button" aria-label="Open Team Access">Open</button>
           </div>
         </div>
       </section>
@@ -4841,7 +4842,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v20: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v21: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4849,15 +4850,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
 (function(){
   "use strict";
   var ICONS = {
-    overview:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
-    proposals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>',
-    inventory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
-    market:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.6" cy="14.8" r="1.3" fill="currentColor" stroke="none"/></svg>',
-    crm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 2.9-6 6.5-6 1.5 0 2.9.4 4 1.2"/><path d="m15.5 19.5 2 2 4-4.5"/></svg>',
-    'society-ads':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
-    'whatsapp-groups':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>',
-    team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1"/><path d="M18.6 14.6c1.7.8 2.9 2.6 2.9 5.4"/></svg>',
-    settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'
+    overview:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+    proposals:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>',
+    inventory:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    market:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.4 5.6"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.6" cy="14.8" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    crm:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 2.9-6 6.5-6 1.5 0 2.9.4 4 1.2"/><path d="m15.5 19.5 2 2 4-4.5"/></svg>',
+    'society-ads':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+    'whatsapp-groups':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>',
+    team:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1"/><path d="M18.6 14.6c1.7.8 2.9 2.6 2.9 5.4"/></svg>',
+    settings:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'
   };
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
@@ -7817,8 +7818,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           +'</button>':'')
         +'</div>'
         +'<div class="best-actions">'
-        +'<button class="btn" type="button" data-best-code="'+u.code+'">Generate Proposal</button>'
-        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'">WhatsApp</button>'
+        +'<button class="btn" type="button" data-best-code="'+u.code+'" aria-label="Generate Proposal for unit '+u.code+'">Generate Proposal</button>'
+        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'" aria-label="WhatsApp — share unit '+u.code+'">WhatsApp</button>'
         +'</div></article>';
     }).join('')+'</div>';
     $('bestUnitBody').querySelectorAll('[data-best-code]').forEach(function(b){
@@ -8951,7 +8952,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v20: comparison rows come from assets/radar-data.js when present;
+  /* live-v21: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11189,7 +11190,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v20): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v21): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

@@ -39,7 +39,7 @@ body{
   min-height:100vh;
 }
 body::before{
-  content:"R";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
+  content:"R" / "";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
   font-weight:800;font-size:min(94vh,105vw);line-height:1;
   color:rgba(16,42,67,.05);pointer-events:none;z-index:0;user-select:none;
 }
@@ -344,7 +344,7 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
 /* profile */
 .profile{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;
   border-radius:24px;padding:30px 32px;margin-bottom:22px;box-shadow:0 14px 34px rgba(16,42,67,.22)}
-.profile::after{content:"R";position:absolute;right:14px;top:50%;transform:translateY(-54%);
+.profile::after{content:"R" / "";position:absolute;right:14px;top:50%;transform:translateY(-54%);
   font-family:"Marcellus",serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
 .profile-in{position:relative;z-index:1;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .winners-photo{position:relative;width:112px;height:112px;flex:0 0 112px;border-radius:50%;cursor:pointer;
@@ -474,7 +474,7 @@ body.day-evening .home-note{color:#c9d8e6}
 
 /* overview — same Today's Wins / KPIs / feed as Royal Command Center */
 .wins{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;border-radius:24px;padding:30px 32px;margin-bottom:22px;box-shadow:0 14px 34px rgba(16,42,67,.22)}
-.wins::after{content:"R";position:absolute;right:10px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:160px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
+.wins::after{content:"R" / "";position:absolute;right:10px;top:50%;transform:translateY(-54%);font-family:"Marcellus",serif;font-size:160px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
 .wins-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
 .wins-head h2{font-family:"Marcellus",serif;font-weight:400;font-size:25px;margin:0}
 .wins-head span{color:#b9cbdd;font-size:13px;font-weight:700}
@@ -484,7 +484,7 @@ body.day-evening .home-note{color:#c9d8e6}
 .win:hover h3{text-decoration:underline;text-underline-offset:3px}
 .win-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);display:grid;place-items:center;color:#93e6ba}
 .win-ico svg{width:19px;height:19px}
-.win h3{margin:1px 0 4px;font-size:15.5px;line-height:1.35}
+.win .win-title{display:block;margin:1px 0 4px;font-size:15.5px;font-weight:700;line-height:1.35}
 .win p{margin:0;color:#c3d3e2;font-size:13px;font-weight:600;line-height:1.5}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:22px;background:rgba(255,255,255,.92);border:1px solid var(--line-soft);border-radius:24px;padding:8px 0;box-shadow:0 14px 34px rgba(16,42,67,.10)}
 .kpi{padding:22px 28px 20px;position:relative;text-align:left;color:var(--ink)}
@@ -2766,7 +2766,7 @@ main :is(p,li,td,th,h1,h2,h3,span,b,strong,small,a,button,label){overflow-wrap:b
   .bottom-nav{left:8px;right:8px;max-width:calc(100vw - 16px);
     bottom:calc(var(--bottom-nav-offset) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .bottom-nav button{padding:7px 0;min-height:60px}
-  .bottom-nav{grid-template-columns:minmax(0,.95fr) minmax(0,.95fr) minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
+  .bottom-nav{grid-template-columns:minmax(0,1.02fr) minmax(0,1.05fr) minmax(0,1.07fr) minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.9fr) minmax(0,1fr)}
   .bottom-nav button>span:not(.nav-notif-badge){display:block;max-width:100%;
     overflow-wrap:normal;word-break:normal;text-align:center}
   .toast{bottom:calc(var(--bottom-clearance) + 6px);width:max-content}
@@ -2788,6 +2788,11 @@ main :is(p,li,td,th,h1,h2,h3,span,b,strong,small,a,button,label){overflow-wrap:b
 }
 @media (max-width:430px){
   .bottom-nav button{font-size:8.5px}
+}
+@media (max-width:400px){
+  /* 320-400px: labels must fit inside their own buttons
+     (measured scrollWidth > clientWidth at 320px) */
+  .bottom-nav button{font-size:7.9px}
 }
 @media (max-width:400px){
   .bottom-nav{gap:2px;padding:6px 4px}
@@ -2918,9 +2923,9 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 </style>
 </head>
 <body>
-<div class="daylight" aria-hidden="true"><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-evening"></i></div>
+<div class="daylight" aria-hidden="true" inert><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-evening"></i></div>
 
-<div class="identity-bg" aria-hidden="true">
+<div class="identity-bg" aria-hidden="true" inert>
   <div class="id-bg id-bg-najm"></div>
   <div class="id-video id-video-najm">
     <video id="najmBgVideo" muted loop playsinline preload="none" poster="assets/najm-bg-poster.jpg" tabindex="-1"><source src="assets/najm-bg-full.mp4" type="video/mp4"></video>
@@ -2993,7 +2998,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         Society Ads
       </button>
     </nav>
-    <div class="side-foot">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting · Society Ads</div>
+    <div class="side-foot" aria-hidden="true">Overview · Proposals<br>Inventory · Radar &amp; Compare<br>Orientation · Meeting · Society Ads</div>
   </aside>
 
   <main>
@@ -3007,16 +3012,16 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <span class="preview-pill">Hub System Sales</span>
       <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog" aria-label="Sign in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-        <span id="authBtnLabel">Sign in</span>
+        <span id="authBtnLabel" aria-hidden="true">Sign in</span>
       </button>
       <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="dialog" aria-label="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        Notifications <span class="notif-count" id="notifCount">0</span>
+        <span aria-hidden="true">Notifications</span> <span class="notif-count" id="notifCount" aria-hidden="true">0</span>
       </button>
     </div>
 
     <!-- ============ OVERVIEW (profile + work summary, merged) ============ -->
-    <section class="view active" id="view-overview" aria-label="Overview">
+    <section class="view active" id="view-overview">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="hero">
         <p class="greet-date" id="greetDate"></p>
@@ -3028,7 +3033,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </a>
       </div>
 
-      <section class="faith" lang="ar" dir="rtl" aria-label="تذكرة اليوم">
+      <section class="faith" lang="ar" dir="rtl">
         <div class="faith-head">
           <span class="faith-title">تذكرة اليوم</span>
           <span class="faith-kind" id="faithKind">آية كريمة</span>
@@ -3072,7 +3077,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           </div>
         </div>
         <div class="quick-row">
-          <button type="button" class="quick-tile" id="toolsBtn" aria-haspopup="dialog" aria-label="Open Tools — Google Maps, Google Earth, Wikimapia, Zoom and Google Meet" title="Tools">
+          <button type="button" class="quick-tile" id="toolsBtn" aria-haspopup="dialog" title="Tools">
             <span class="q-logo" aria-hidden="true"><span class="tools-combined">
               <img src="assets/logo-google-maps.png" alt="" aria-hidden="true">
               <img src="assets/logo-google-earth.png" alt="" aria-hidden="true">
@@ -3093,7 +3098,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 
 
 
-      <section class="card data-status" aria-label="Data Status">
+      <section class="card data-status">
         <div class="data-status-head">
           <div>
             <h2>Data Status</h2>
@@ -3122,20 +3127,20 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
       </section>
 
-      <section class="wins" aria-label="Today's wins">
+      <section class="wins">
         <div class="wins-head"><h2>Today&rsquo;s Wins</h2><span>Good news first</span></div>
         <div class="win-list">
           <button type="button" class="win" data-goto="market">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <span><h3>Market brief is ready</h3><p>Daily Radar brief for East Cairo</p></span>
+            <span><span class="win-title">Market brief is ready</span><p>Daily Radar brief for East Cairo</p></span>
           </button>
           <button type="button" class="win" data-goto="inventory">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-            <span><h3>287 units available</h3><p>NAJM 193 &middot; Monark 94 — shared-source snapshot</p></span>
+            <span><span class="win-title">287 units available</span><p>NAJM 193 &middot; Monark 94 — shared-source snapshot</p></span>
           </button>
           <button type="button" class="win" data-goto="market">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-            <span><h3>58-project comparison updated</h3><p>Mostakbal City &middot; Sixth Settlement</p></span>
+            <span><span class="win-title">58-project comparison updated</span><p>Mostakbal City &middot; Sixth Settlement</p></span>
           </button>
         </div>
       </section>
@@ -3148,7 +3153,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       </section>
 
       <div class="grid-even">
-        <section class="card" aria-label="What changed today">
+        <section class="card">
           <div class="card-head"><h2>What changed today</h2></div>
           <ul class="feed">
             <li><span class="f-tag">Real Estate Radar</span><div class="f-text">Daily brief is ready in Real Estate Radar</div></li>
@@ -3157,7 +3162,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           </ul>
         </section>
 
-        <section class="card" aria-label="Market brief">
+        <section class="card">
           <div class="card-head"><h2>Market Brief</h2><span class="tag">Real Estate Radar</span></div>
           <p class="brief-ar" lang="ar" dir="rtl">الموجز اليومي — الخميس 10 ديسمبر 2026: استحواذات المطورين على الأراضي والمشروعات، ومهلة إقرارات الضريبة العقارية.</p>
           <div class="brief-foot"><span class="date">Thursday, 10 December 2026</span><span class="spacer"></span><button class="btn ghost" type="button" data-goto="market">Open Radar</button></div>
@@ -3220,7 +3225,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     </section>
 
     <!-- ============ PROPOSALS ============ -->
-    <section class="view" id="view-proposals" data-project="NAJM" aria-label="Proposals" hidden inert aria-hidden="true">
+    <section class="view" id="view-proposals" data-project="NAJM" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head proposals-head">
         <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
@@ -3229,7 +3234,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <img class="logo-capital" src="assets/capital-prime-mark.png" alt="" aria-hidden="true">
         </span>
         <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
-        <div class="najm-brand" aria-hidden="true">
+        <div class="najm-brand">
           <div class="najm-logo"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/></svg>NAJM</div>
           <div class="najm-by">BY <b>ROYAL DEVELOPMENTS</b></div>
           <div class="najm-slogan">LIFE FROM ABOVE</div>
@@ -3252,7 +3257,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </div>
       </div>
       <div class="grid">
-        <section class="card proposal-create-card" aria-label="Creation Proposal">
+        <section class="card proposal-create-card">
           <div class="card-head"><h2>Creation Proposal</h2></div>
           <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="projectSeg" role="group" aria-label="Project">
@@ -3280,7 +3285,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </section>
 
         <div class="col">
-          <section class="card" aria-label="Unit Status">
+          <section class="card">
             <div class="card-head"><h2>Unit Status</h2><span class="tag">Reserved</span></div>
             <div class="empty"><span class="dot-ok" aria-hidden="true"></span>No reserved units.</div>
             <button class="btn ghost" id="pickLivePlanBtn" style="width:100%;padding:13px;margin-top:14px">Pick from Live Plan</button>
@@ -3288,7 +3293,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </div>
       </div>
 
-      <section class="card best-unit-section" aria-label="Best Unit of the Day">
+      <section class="card best-unit-section">
         <div class="card-head"><h2>Best Unit of the Day</h2></div>
         <p class="best-date" id="bestDate"></p>
         <div class="best-unit-body" id="bestUnitBody"></div>
@@ -3297,7 +3302,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     </section>
 
     <!-- ============ INVENTORY / AVAILABLE UNITS ============ -->
-    <section class="view" id="view-inventory" aria-label="Inventory" hidden inert aria-hidden="true">
+    <section class="view" id="view-inventory" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
 
@@ -3422,7 +3427,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
             </div>
           </section>
 
-          <section class="card" aria-label="Status summary">
+          <section class="card">
             <div class="card-head"><h2>Status Summary</h2></div>
             <div class="status-grid">
               <div class="status-stat available"><small><i></i>Available</small><b id="statAvailable">94</b></div>
@@ -3430,7 +3435,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
               <div class="status-stat sold"><small><i></i>Sold</small><b id="statSold">0</b></div>
             </div>
           </section>
-          <section class="card" aria-label="Unit Status">
+          <section class="card">
             <div class="card-head"><h2>Unit Status</h2><span class="tag">Reserved</span></div>
             <div class="empty"><span class="dot-ok" aria-hidden="true"></span>No reserved units.</div>
           </section>
@@ -3439,11 +3444,11 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     </section>
 
     <!-- ============ RADAR & COMPARE ============ -->
-    <section class="view" id="view-market" aria-label="Radar &amp; Compare" hidden inert aria-hidden="true">
+    <section class="view" id="view-market" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked &middot; Mostakbal City &middot; Sixth Settlement</p></div>
       <div class="grid-even">
-        <section class="card" aria-label="Market brief">
+        <section class="card">
           <div class="card-head"><h2>Market Brief</h2><span class="tag">Real Estate Radar</span></div>
           <p class="brief-ar" lang="ar" dir="rtl">الموجز اليومي — الخميس 10 ديسمبر 2026: استحواذات المطورين على الأراضي والمشروعات، ومهلة إقرارات الضريبة العقارية.</p>
           <div class="brief-digest" id="briefDigest" lang="ar" dir="rtl" hidden>
@@ -3463,7 +3468,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           </div>
           <div class="brief-foot"><span class="date">Thursday, 10 December 2026</span><span class="spacer"></span><button class="btn ghost" id="openRadarBtn" type="button" aria-expanded="false">Open Radar</button></div>
         </section>
-        <section class="card" aria-label="Compare Projects">
+        <section class="card">
           <div class="card-head"><h2>Compare Projects</h2><span class="tag">Up to 4</span></div>
           <div class="compare-stats">
             <div><strong>58</strong><span>Projects Tracked</span></div>
@@ -3474,7 +3479,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </section>
       </div>
 
-      <section class="card compare-sheet-card" id="comparisonSheetCard" aria-label="Comparison sheet" hidden>
+      <section class="card compare-sheet-card" id="comparisonSheetCard" hidden>
         <div class="card-head"><h2>Comparison Sheet</h2><span class="tag" id="compareTag">58 Projects</span></div>
         <div class="sheet-tools">
           <div class="area-filter" role="group" aria-label="Filter by destination">
@@ -3504,7 +3509,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <p class="coverage-line"><b>58 projects</b> — Mostakbal City 29 · Sixth Settlement 29 · Updated 13 Dec 2026 (all-sources round; some figures originate from earlier dated sources) from diversified sources; conflicts flagged ⚠️, never hidden. Tick Compare for up to 4 projects, tap a project name for details, or 📌 for its location.</p>
       </section>
 
-      <section class="card cmp-subpanel" id="cmpDetailPanel" aria-label="Project details" hidden>
+      <section class="card cmp-subpanel" id="cmpDetailPanel" hidden>
         <button class="back-link" type="button" id="cmpDetailBack">← Back to Sheet</button>
         <div class="detail-head"><h2 id="cmpDetailTitle"></h2><span class="tag" id="cmpDetailCity"></span></div>
         <p class="detail-brief" id="cmpDetailBrief"></p>
@@ -3532,7 +3537,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <p class="detail-source" id="cmpDetailSource"></p>
       </section>
 
-      <section class="card cmp-subpanel" id="cmpVersusPanel" aria-label="Side-by-side comparison" hidden>
+      <section class="card cmp-subpanel" id="cmpVersusPanel" hidden>
         <button class="back-link" type="button" id="cmpVersusBack">← Back to Sheet</button>
         <div class="detail-head"><h2>Side-by-Side Comparison</h2></div>
         <p class="versus-sub">Gold marker = best value in the row: lowest starting price, lowest price per m², lowest down payment, earliest delivery.</p>
@@ -3542,7 +3547,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     </section>
 
     <!-- ============ ORIENTATION ============ -->
-    <section class="view" id="view-orientation" aria-label="Orientation" hidden inert aria-hidden="true">
+    <section class="view" id="view-orientation" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Orientation</h1>
@@ -3561,7 +3566,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <button type="button" class="btn ghost" id="orientAgain">Add another orientation</button>
       </div>
 
-      <section class="card" aria-label="Add orientation">
+      <section class="card">
         <div class="form-head">
           <h2>Add Orientation</h2>
           <span class="tag">Orientation</span>
@@ -3585,7 +3590,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     </section>
 
     <!-- ============ MEETING ============ -->
-    <section class="view" id="view-meeting" aria-label="Meeting" hidden inert aria-hidden="true">
+    <section class="view" id="view-meeting" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Meeting</h1>
@@ -3604,7 +3609,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <button type="button" class="btn ghost" id="visitAgain">Record another visit</button>
       </div>
 
-      <section class="card" aria-label="Record visit">
+      <section class="card">
         <div class="form-head">
           <h2>Record Visit</h2>
         </div>
@@ -3634,7 +3639,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <!-- ============ SOCIETY ADS (Team: read-only, server-backed;
          campaigns load from Supabase public.society_campaigns and
          publishing controls are manager-only) ============ -->
-    <section class="view" id="view-society-ads" aria-label="Society Ads" hidden inert aria-hidden="true">
+    <section class="view" id="view-society-ads" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Society Ads</h1>
@@ -3644,7 +3649,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <button type="button" role="tab" id="societyTabCampaigns" class="active" data-society-tab="campaigns" aria-selected="true" aria-controls="societyCampaignsPanel">Campaigns</button>
         <button type="button" role="tab" id="societyTabSchedule" data-society-tab="schedule" aria-selected="false" aria-controls="societySchedulePanel">Schedule</button>
       </div>
-      <section class="card society-panel" id="societyCampaignsPanel" role="tabpanel" aria-labelledby="societyTabCampaigns" aria-label="Society Ads campaigns">
+      <section class="card society-panel" id="societyCampaignsPanel" role="tabpanel" aria-labelledby="societyTabCampaigns">
         <div class="card-head"><h2>Campaigns</h2><span class="spacer"></span><span class="tag" id="societyCampaignsTag">Read-only</span><button type="button" class="society-refresh" id="societyRefresh" hidden>Refresh</button></div>
         <div class="society-state" id="societyCampaignState" role="status" aria-live="polite">
           <h3>Checking sign-in…</h3>
@@ -3653,7 +3658,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <ul class="campaign-list" id="societyCampaignList"></ul>
         <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. Campaigns are created and managed by the manager and saved on the server.</p>
       </section>
-      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" aria-label="Society Ads schedule" hidden inert aria-hidden="true">
+      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
         <div class="society-state" id="societyScheduleState" role="status" aria-live="polite">
           <h3>Checking sign-in…</h3>
@@ -3796,19 +3801,19 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   <p>Tap an app to open it.</p>
   <div class="tools-grid">
     <a class="tool-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">
-      <img src="assets/logo-google-maps.png" alt="Google Maps logo">Google Maps
+      <img src="assets/logo-google-maps.png" alt="" aria-hidden="true">Google Maps
     </a>
     <a class="tool-link" href="https://earth.google.com/web/" target="_blank" rel="noopener noreferrer">
-      <img src="assets/logo-google-earth.png" alt="Google Earth logo">Google Earth
+      <img src="assets/logo-google-earth.png" alt="" aria-hidden="true">Google Earth
     </a>
     <a class="tool-link" href="https://zoom.us/" target="_blank" rel="noopener noreferrer">
-      <img src="assets/logo-zoom.png" alt="Zoom logo">Zoom
+      <img src="assets/logo-zoom.png" alt="" aria-hidden="true">Zoom
     </a>
     <a class="tool-link" href="https://meet.google.com/" target="_blank" rel="noopener noreferrer">
-      <img src="assets/logo-google-meet.png" alt="Google Meet logo">Google Meet
+      <img src="assets/logo-google-meet.png" alt="" aria-hidden="true">Google Meet
     </a>
     <a class="tool-link wide" href="https://wikimapia.org/" target="_blank" rel="noopener noreferrer">
-      <img src="assets/logo-wikimapia.png" alt="Wikimapia logo">Wikimapia
+      <img src="assets/logo-wikimapia.png" alt="" aria-hidden="true">Wikimapia
     </a>
   </div>
 </section>
@@ -3859,11 +3864,11 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   <p id="downloadScope"></p>
   <div class="format-choice">
     <button class="format-btn" type="button" id="downloadPdfBtn">
-      <span class="fmt-ico pdf">PDF</span>PDF
+      <span class="fmt-ico pdf" aria-hidden="true">PDF</span>PDF
       <small>Ready-to-share PDF file</small>
     </button>
     <button class="format-btn" type="button" id="downloadExcelBtn">
-      <span class="fmt-ico xls">XLS</span>Excel
+      <span class="fmt-ico xls" aria-hidden="true">XLS</span>Excel
       <small>Opens in Excel / Sheets</small>
     </button>
   </div>
@@ -3875,7 +3880,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v20: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v21: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3889,6 +3894,62 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){t.classList.remove('show');},3200);
   }
+
+  /* ---- modal dialogs (sheets, zoom, layout viewer): while one is
+     open the page behind it is inert, so the accessibility tree
+     and keyboard focus contain only the dialog (aria-modal).
+     Sheets open with .show, zoom/layout with .open; releasing on
+     class removal keeps focus-return working during fade-out. ---- */
+  var modalDialogs=Array.prototype.slice.call(
+    document.querySelectorAll('[role="dialog"]'));
+  var modalBackground=[document.querySelector('.shell'),
+    document.querySelector('.bottom-nav'),$('cmpTray'),$('mapReset')]
+    .filter(function(el){return !!el;});
+  function openModalDialog(){
+    for(var i=0;i<modalDialogs.length;i++){
+      var d=modalDialogs[i];
+      if(!d.hidden&&(d.classList.contains('show')
+          ||d.classList.contains('open')))return d;
+    }
+    return null;
+  }
+  function syncModalBackground(){
+    var d=openModalDialog();
+    modalBackground.forEach(function(el){
+      if(d){el.setAttribute('inert','');el.setAttribute('aria-hidden','true');}
+      else{el.removeAttribute('inert');el.removeAttribute('aria-hidden');}
+    });
+    if(d&&!d.contains(document.activeElement)){
+      var f=d.querySelector('input,select,textarea,button,a[href]');
+      if(f)f.focus();
+    }
+  }
+  if(window.MutationObserver){
+    var modalObserver=new MutationObserver(syncModalBackground);
+    modalDialogs.forEach(function(d){
+      modalObserver.observe(d,{attributes:true,
+        attributeFilter:['hidden','class']});
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab')return;
+    var d=openModalDialog();
+    if(!d)return;
+    var items=Array.prototype.slice.call(d.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),'
+      +'select:not([disabled]),textarea:not([disabled]),'
+      +'[tabindex]:not([tabindex="-1"])'))
+      .filter(function(el){return el.getClientRects().length>0;});
+    if(!items.length){e.preventDefault();return;}
+    var first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&document.activeElement===first){
+      e.preventDefault();last.focus();
+    }else if(!e.shiftKey&&document.activeElement===last){
+      e.preventDefault();first.focus();
+    }else if(!d.contains(document.activeElement)){
+      e.preventDefault();first.focus();
+    }
+  });
 
   /* ---- time of day: the day in exactly 3 steps, real clock ----
      1) 05-12 morning   — Good morning,   light at its highest
@@ -4175,7 +4236,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v20: central notifications come from assets/radar-data.js;
+  /* live-v21: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4332,7 +4393,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     toolsCloseTimer=setTimeout(function(){ $('toolsSheet').hidden=true; }, 260);
   }
   $('toolsBtn').addEventListener('click', openTools);
-  $('toolsClose').addEventListener('click', function(){ closeTools(); $('toolsBtn').focus(); });
+  $('toolsClose').addEventListener('click', function(){ closeTools(); requestAnimationFrame(function(){ $('toolsBtn').focus(); }); });
   $('notifBtn').addEventListener('click', openNotifications);
   $('notifClose').addEventListener('click', closeNotifications);
   $('accountClose').addEventListener('click', closeAccount);
@@ -5223,7 +5284,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     authCloseTimer=setTimeout(function(){ $('authSheet').hidden=true; }, 260);
   }
   $('authBtn').addEventListener('click', openAuth);
-  $('authClose').addEventListener('click', function(){ closeAuth(); $('authBtn').focus(); });
+  $('authClose').addEventListener('click', function(){ closeAuth(); requestAnimationFrame(function(){ $('authBtn').focus(); }); });
   $('overlay').addEventListener('click', closeAuth);
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'&&!$('authSheet').hidden)closeAuth();
@@ -6995,8 +7056,8 @@ window.OfficialProposalPdf = OfficialPdf;
           +'</button>':'')
         +'</div>'
         +'<div class="best-actions">'
-        +'<button class="btn" type="button" data-best-code="'+u.code+'">Generate Proposal</button>'
-        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'">WhatsApp</button>'
+        +'<button class="btn" type="button" data-best-code="'+u.code+'" aria-label="Generate Proposal for unit '+u.code+'">Generate Proposal</button>'
+        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'" aria-label="WhatsApp proposal for unit '+u.code+'">WhatsApp</button>'
         +'</div></article>';
     }).join('')+'</div>';
     body.querySelectorAll('[data-best-code]').forEach(function(b){
@@ -8577,7 +8638,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v20: comparison rows come from assets/radar-data.js when present;
+    /* live-v21: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -8850,7 +8911,7 @@ window.OfficialProposalPdf = OfficialPdf;
       var i=Number(box.getAttribute('data-compare'));
       if(box.checked){
         if(cmpState.selected.length>=4){box.checked=false;toast('Maximum 4 projects to compare.');return;}
-        cmpState.selected.push(i);
+        if(cmpState.selected.indexOf(i)===-1)cmpState.selected.push(i);
       }else{
         cmpState.selected=cmpState.selected.filter(function(x){return x!==i;});
       }
@@ -9087,7 +9148,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v20): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v21): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
