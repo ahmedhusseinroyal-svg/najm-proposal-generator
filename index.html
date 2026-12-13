@@ -2864,6 +2864,44 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
   .auth-btn{padding:10px 14px;font-size:14px}
 }
 
+/* ===== Team access + shared-data status (2026-12-13) =====
+   The Team version is read-only for inventory/pricing and has no
+   Settings, admin, audit, export, or price/inventory editing.
+   Protected sections stay visible in navigation, but opening one
+   without an active sales/admin Supabase profile prompts for
+   sign-in instead of exposing the section. */
+body.access-locked [data-nav]:not([data-nav="overview"]),
+body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
+.download-btn[hidden]{display:none !important}
+.data-status{margin:18px 0;padding:20px}
+.data-status-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.data-status-head h2{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:24px;color:var(--navy-2)}
+.data-status-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.5}
+.data-status-refresh{margin-left:auto;min-height:42px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.86);font-weight:900;color:var(--navy-2)}
+.data-status-refresh:hover{border-color:rgba(22,50,79,.55)}
+.data-status-refresh[disabled]{opacity:.58;cursor:wait}
+.data-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.data-status-item{padding:13px 14px;border-radius:14px;background:var(--panel-3);border:1px solid var(--line-soft);min-width:0}
+.data-status-item small{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.data-status-item b{display:block;margin-top:5px;color:var(--navy-2);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.data-status-pill{display:inline-flex;align-items:center;gap:7px}
+.data-status-pill i{width:9px;height:9px;border-radius:50%;background:var(--gray);flex:0 0 9px}
+.data-status-pill[data-state="synced"] i{background:var(--green)}
+.data-status-pill[data-state="checking"] i{background:var(--amber)}
+.data-status-pill[data-state="failed"] i,
+.data-status-pill[data-state="locked"] i{background:var(--red)}
+.data-status-note{margin:12px 0 0;color:var(--muted);font-size:13px;font-weight:700;line-height:1.55}
+.auth-session-expiry{margin:12px 0 0;text-align:center;color:var(--muted);font-size:13px;font-weight:800;line-height:1.5}
+@media (max-width:760px){
+  .data-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .data-status-refresh{margin-left:0}
+}
+@media (max-width:430px){
+  .data-status{padding:17px}
+  .data-status-grid{grid-template-columns:1fr}
+}
+
 </style>
 
 <style>
@@ -3055,6 +3093,35 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
 
 
 
+      <section class="card data-status" aria-label="Data Status">
+        <div class="data-status-head">
+          <div>
+            <h2>Data Status</h2>
+            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by the Manager version. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+          </div>
+          <button class="data-status-refresh" id="dataStatusRefresh" type="button">Refresh</button>
+        </div>
+        <div class="data-status-grid">
+          <div class="data-status-item">
+            <small>Last updated</small>
+            <b id="dataLastUpdated">11 Dec 2026</b>
+          </div>
+          <div class="data-status-item">
+            <small>Updated by</small>
+            <b id="dataUpdatedBy">Official Sheets Sync</b>
+          </div>
+          <div class="data-status-item">
+            <small>Data source</small>
+            <b>Official NAJM/Monark sheets + Supabase</b>
+          </div>
+          <div class="data-status-item">
+            <small>Sync status</small>
+            <b><span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span></b>
+          </div>
+        </div>
+        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
+      </section>
+
       <section class="wins" aria-label="Today's wins">
         <div class="wins-head"><h2>Today&rsquo;s Wins</h2><span>Good news first</span></div>
         <div class="win-list">
@@ -3064,7 +3131,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
           </button>
           <button type="button" class="win" data-goto="inventory">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-            <span><h3>287 units available</h3><p>NAJM 193 &middot; Monark 94 — inventory in sync</p></span>
+            <span><h3>287 units available</h3><p>NAJM 193 &middot; Monark 94 — shared-source snapshot</p></span>
           </button>
           <button type="button" class="win" data-goto="market">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
@@ -3225,7 +3292,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
         <div class="card-head"><h2>Best Unit of the Day</h2></div>
         <p class="best-date" id="bestDate"></p>
         <div class="best-unit-body" id="bestUnitBody"></div>
-        <p class="best-note">Value = lowest price per Meter among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal — tap its layout design to enlarge it.</p>
+        <p class="best-note">Value = lowest EGP/m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal — tap its layout design to enlarge it.</p>
       </section>
     </section>
 
@@ -3416,7 +3483,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
             <button type="button" data-area="Sixth Settlement" aria-pressed="false">Sixth Settlement</button>
           </div>
           <input class="cmp-search" id="cmpSearch" type="search" placeholder="Search project or developer…" aria-label="Search project or developer" autocomplete="off">
-          <button class="download-btn" id="downloadCompareBtn" type="button">
+          <button class="download-btn" id="downloadCompareBtn" type="button" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
             Download
           </button>
@@ -3506,7 +3573,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
           <div class="field half"><label for="orientDate">Date</label><input id="orientDate" type="date" required aria-required="true"></div>
           <div class="field"><label for="orientAgent">Agent</label><input id="orientAgent" type="text" placeholder="Sign in first" autocomplete="name" required aria-required="true" readonly title="Stamped from your signed-in profile"></div>
           <div class="field"><label for="orientCompany">Company Name</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="organization" required aria-required="true"></div>
-          <div class="field"><label for="orientNotas">Notes</label><input id="orientNotas" type="text" placeholder="Notes" autocomplete="off"></div>
+          <div class="field"><label for="orientNotes">Notes</label><input id="orientNotes" type="text" placeholder="Notes" autocomplete="off"></div>
           <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off" required aria-required="true"></div>
           <div class="field half"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time" required aria-required="true"></div>
           <div class="field half"><label for="orientTimeOut">Time Out</label><input id="orientTimeOut" type="time"></div>
@@ -3707,7 +3774,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
       <span id="authProfileMeta"></span>
     </div>
     <p class="auth-status" id="authSignedInStatus" role="status" aria-live="polite" data-state="idle"></p>
-    <button class="btn ghost" type="button" id="authSignOut">Sign out</button>
+    <p class="auth-session-expiry" id="authSessionExpiry"></p>
+    <button class="btn ghost" type="button" id="authSignOut">Logout</button>
   </div>
 </section>
 
@@ -3807,7 +3875,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v19: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v20: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3979,6 +4047,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function goto(id){
     if(VIEW_IDS.indexOf(id)===-1)id='overview';
+    /* Team access guard: protected sections require an active
+       Supabase sales/admin profile. The auth block installs this
+       check; Overview remains available for the daily reminder,
+       market summary, sign-in, and Data Status. */
+    if(id!=='overview'&&typeof window.__hubRequireAccess==='function'
+        &&!window.__hubRequireAccess(id))return;
     if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview'){
       state.mapFocus='overview';syncBuildingBadges();applyMapFocus();
     }
@@ -4101,7 +4175,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v19: central notifications come from assets/radar-data.js;
+  /* live-v20: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4331,10 +4405,29 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var pendingPasswordSetup=null; /* 'invite' | 'recovery' */
   var passwordSetupBusy=false;
   var authLinkError='';
+  var sessionFirstSeenAt=0;
+  var sessionExpiryTimer=null;
+  var sessionExpiring=false;
+  var auditLoginKey='';
+  var dataStatus={
+    lastUpdated:'2026-12-11', updatedBy:'Official Sheets Sync',
+    state:'checking', text:'Checking…',
+    note:'Sign in to verify the shared inventory and pricing source.',
+    refreshing:false, checkedForUserId:''
+  };
+  var SESSION_LIMIT_MS=8*60*60*1000;
+  var PROTECTED_VIEWS=['proposals','inventory','market','orientation','meeting','society-ads'];
 
+  function hasTeamRole(){
+    return !!(authProfile&&(authProfile.role==='sales'||authProfile.role==='admin'));
+  }
   function canSave(){
     return !!(!pendingPasswordSetup&&authSession&&authSession.access_token&&authProfile
-      &&authProfile.active&&authProfile.display_name);
+      &&authProfile.active&&authProfile.display_name&&hasTeamRole());
+  }
+  function canAccessTeam(){ return canSave(); }
+  function canExportComparison(){
+    return !!(canAccessTeam()&&authProfile&&authProfile.role==='admin');
   }
   function roleLabel(role){
     return role==='admin' ? 'Admin' : role==='sales' ? 'Sales Agent' : (role||'Sales Agent');
@@ -4343,11 +4436,169 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(authLoadError)return 'Sign-in could not load — check your connection and refresh the page.';
     if(!authReady)return 'Checking sign-in…';
     if(pendingPasswordSetup)return 'Set your password first — then saving is enabled with your Royal account.';
-    if(!authSession)return 'Sign in first — saving is enabled only with your Royal account.';
+    if(!authSession)return 'Sign in first — this section is available only with your Royal account.';
     if(authProfileError)return authProfileError;
     if(!authProfile)return 'This account has no profile yet — ask your manager to activate it.';
     if(!authProfile.active)return 'This account is not active — ask your manager to activate it.';
-    return 'Sign in first — saving is enabled only with your Royal account.';
+    if(!hasTeamRole())return 'This account does not have Team access — ask your manager to check its role.';
+    return 'Sign in first — this section is available only with your Royal account.';
+  }
+  function sessionDeadline(){
+    if(!authSession||!authSession.user)return 0;
+    var signedInAt=Date.parse(authSession.user.last_sign_in_at||'');
+    var startedAt=isFinite(signedInAt)&&signedInAt>0 ? signedInAt : sessionFirstSeenAt;
+    return startedAt ? startedAt+SESSION_LIMIT_MS : 0;
+  }
+  function sessionExpiryText(){
+    var deadline=sessionDeadline();
+    if(!deadline)return '';
+    var when=new Date(deadline);
+    return 'Session expires '+when.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+      +' · '+when.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+      +' — you will be signed out automatically.';
+  }
+  function requireTeamAccess(){
+    if(canAccessTeam())return true;
+    toast(authBlockReason());
+    openAuth();
+    return false;
+  }
+  window.__hubRequireAccess=function(viewId){
+    return PROTECTED_VIEWS.indexOf(viewId)===-1||requireTeamAccess();
+  };
+
+  /* Audit trail: insert only the signed-in user's own actor_id.
+     The table is optional in this preview, so every failure is
+     silent and never blocks login, logout, or a confirmed save.
+     Progressively smaller payloads tolerate schema differences
+     while keeping the operation, role, entity, and source when
+     those columns exist. */
+  function auditPayloads(action,details){
+    details=details||{};
+    var actorId=authSession&&authSession.user ? authSession.user.id : '';
+    if(!actorId)return [];
+    var role=authProfile?authProfile.role:'';
+    return [
+      {
+        actor_id:actorId, actor_role:role, action:action,
+        entity_type:details.entityType||null,
+        entity_id:details.entityId||null,
+        project:details.project||null,
+        unit_code:details.unitCode||null,
+        old_value:details.oldValue==null?null:details.oldValue,
+        new_value:details.newValue==null?null:details.newValue,
+        source:'Hub System Sales Team',
+        metadata:details.metadata||{}
+      },
+      {
+        actor_id:actorId, actor_role:role, action:action,
+        entity_type:details.entityType||null,
+        entity_id:details.entityId||null,
+        source:'Hub System Sales Team'
+      },
+      {actor_id:actorId, action:action},
+      {actor_id:actorId, event_type:action}
+    ];
+  }
+  function logAudit(action,details){
+    if(!supabaseClient||!authSession||!authSession.user)return Promise.resolve(false);
+    var payloads=auditPayloads(action,details);
+    function attempt(index){
+      if(index>=payloads.length)return Promise.resolve(false);
+      return supabaseClient.from('audit_log').insert(payloads[index])
+        .then(function(res){
+          if(res&&res.error)return attempt(index+1);
+          return true;
+        })
+        .catch(function(){ return attempt(index+1); });
+    }
+    return attempt(0).catch(function(){ return false; });
+  }
+  function logLoginOnce(){
+    if(!canAccessTeam()||!authSession||!authSession.user)return;
+    var key=authSession.user.id+'|'+(authSession.user.last_sign_in_at||sessionFirstSeenAt||'');
+    if(auditLoginKey===key)return;
+    auditLoginKey=key;
+    logAudit('login',{entityType:'session',metadata:{role:authProfile.role}});
+  }
+  function clearSensitiveUi(){
+    ['authPassword','authNewPassword','authConfirmPassword','unitCode','accountInput']
+      .forEach(function(id){ var el=$(id); if(el)el.value=''; });
+    var suggest=$('unitSuggest');
+    if(suggest){ suggest.hidden=true; suggest.innerHTML=''; }
+    var proposalResult=$('proposalResult');
+    if(proposalResult){ proposalResult.hidden=true; proposalResult.innerHTML=''; }
+    var proposalError=$('proposalError');
+    if(proposalError){ proposalError.hidden=true; proposalError.textContent=''; }
+    ['orientForm','visitForm'].forEach(function(id){
+      var form=$(id); if(form)form.reset();
+    });
+    if(typeof setDefaults==='function')setDefaults();
+    ['orientReceipt','visitReceipt'].forEach(function(id){
+      var receipt=$(id);
+      if(receipt){ receipt.hidden=true; receipt.classList.remove('show'); }
+    });
+    var photo=$('winnersPhoto'), photoImg=$('winnersPhotoImg'), photoInput=$('winnersPhotoInput');
+    if(photo)photo.classList.remove('has-photo');
+    if(photoImg)photoImg.removeAttribute('src');
+    if(photoInput)photoInput.value='';
+    societyCampaigns=null;
+    societyCampaignsUserId=null;
+    societyCampaignsError=false;
+    societyCampaignsLoadedAt=0;
+    societyRenderedKey='';
+  }
+  function finishSignOut(message,openSignIn){
+    authBusy=false;
+    sessionFirstSeenAt=0;
+    auditLoginKey='';
+    clearSensitiveUi();
+    handleSession(null);
+    if(openSignIn)openAuth(); else closeAuth();
+    if(message)toast(message);
+  }
+  function signOutCurrent(action,metadata,message,openSignIn){
+    if(authBusy||!supabaseClient||!authSession)return Promise.resolve(false);
+    authBusy=true; applyAuthUI();
+    var audit=logAudit(action||'logout',{
+      entityType:'session', metadata:metadata||{}
+    });
+    var auditWait=Promise.race([
+      audit,
+      new Promise(function(resolve){ setTimeout(resolve,1200); })
+    ]);
+    return auditWait.then(function(){
+      return supabaseClient.auth.signOut();
+    }).then(function(res){
+      if(res&&res.error)throw res.error;
+      finishSignOut(message,openSignIn);
+      return true;
+    }).catch(function(){
+      /* Even if the network is unavailable, clear this device's
+         persisted session and all sensitive on-screen entries. */
+      return supabaseClient.auth.signOut({scope:'local'})
+        .catch(function(){})
+        .then(function(){
+          finishSignOut(message,openSignIn);
+          return true;
+        });
+    });
+  }
+  function scheduleSessionExpiry(){
+    clearTimeout(sessionExpiryTimer);
+    sessionExpiryTimer=null;
+    if(!authSession||pendingPasswordSetup||sessionExpiring)return;
+    var deadline=sessionDeadline();
+    if(!deadline)return;
+    var remaining=deadline-Date.now();
+    if(remaining<=0){
+      sessionExpiring=true;
+      signOutCurrent('logout',{reason:'session_expired'},
+        'Your session expired — sign in again.',true)
+        .then(function(){ sessionExpiring=false; });
+      return;
+    }
+    sessionExpiryTimer=setTimeout(scheduleSessionExpiry,Math.min(remaining,30000));
   }
   function refreshSaveForms(){
     saveControllers.forEach(function(c){ c.refreshAuth(); });
@@ -4356,10 +4607,127 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var el=$('authStatus');
     el.dataset.state=state; el.textContent=text;
   }
+  function formatDataDate(value){
+    if(!value)return '';
+    var d=new Date(value);
+    if(isNaN(d.getTime()))return String(value);
+    var date=d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+    if(/^\d{4}-\d{2}-\d{2}$/.test(String(value)))return date;
+    return date+' · '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  }
+  function renderDataStatus(){
+    var last=$('dataLastUpdated'), updatedBy=$('dataUpdatedBy');
+    var pill=$('dataSyncStatus'), pillText=$('dataSyncStatusText');
+    var note=$('dataStatusNote'), refresh=$('dataStatusRefresh');
+    if(!last||!updatedBy||!pill||!pillText||!note||!refresh)return;
+    last.textContent=dataStatus.lastUpdated
+      ? formatDataDate(dataStatus.lastUpdated)
+      : (authReady&&!canAccessTeam() ? 'Sign in to verify' : 'Not confirmed yet');
+    updatedBy.textContent=dataStatus.updatedBy||'Official Sheets Sync';
+    pill.dataset.state=dataStatus.state;
+    pillText.textContent=dataStatus.text;
+    note.textContent=dataStatus.note;
+    refresh.disabled=dataStatus.refreshing||!authReady;
+    refresh.textContent=dataStatus.refreshing?'Refreshing…':'Refresh';
+    refresh.setAttribute('aria-label',canAccessTeam()
+      ? 'Refresh shared inventory and pricing sync status'
+      : 'Sign in to refresh shared inventory and pricing sync status');
+  }
+  function setDataStatus(state,text,note){
+    dataStatus.state=state;
+    dataStatus.text=text;
+    dataStatus.note=note;
+    renderDataStatus();
+  }
+  function refreshDataStatus(manual){
+    if(!canAccessTeam()){
+      dataStatus.refreshing=false;
+      setDataStatus('locked','Sign in required',
+        'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+      if(manual)requireTeamAccess();
+      return Promise.resolve(false);
+    }
+    if(dataStatus.refreshing)return Promise.resolve(false);
+    var userId=authSession.user.id;
+    dataStatus.checkedForUserId=userId;
+    dataStatus.refreshing=true;
+    setDataStatus('checking','Refreshing…',
+      'Checking the shared Official Sheets + Supabase source…');
+    syncSocietyCampaigns(true);
+    return fetchProfile(userId).then(function(profile){
+      if(!authSession||!authSession.user||authSession.user.id!==userId)
+        throw new Error('session changed');
+      authProfile=profile?Object.assign({_userId:userId},profile):null;
+      authProfileError=profile?'':'This account has no profile yet — ask your manager to activate it.';
+      authReady=true;
+      if(!canAccessTeam())throw new Error('not authorized');
+      return supabaseClient.from('data_sync_status')
+        .select('*')
+        .order('updated_at',{ascending:false})
+        .limit(1)
+        .maybeSingle()
+        .then(function(res){
+          if(res&&res.error){
+            return supabaseClient.from('data_sync_status')
+              .select('*').limit(1).maybeSingle();
+          }
+          return res;
+        });
+    }).then(function(res){
+      if(!authSession||!authSession.user||authSession.user.id!==userId)return false;
+      if(res&&res.error)throw res.error;
+      var row=res&&res.data ? res.data : null;
+      if(!row)throw new Error('sync status unavailable');
+      dataStatus.lastUpdated=row.last_updated_at||row.last_synced_at
+        ||row.synced_at||row.updated_at||row.created_at||dataStatus.lastUpdated;
+      dataStatus.updatedBy=row.updated_by||row.updatedBy||'Official Sheets Sync';
+      var rawStatus=String(row.sync_status||row.status||row.state||'synced');
+      var failed=/fail|error|stale|offline/i.test(rawStatus);
+      dataStatus.refreshing=false;
+      setDataStatus(failed?'failed':'synced',
+        failed?'Sync needs attention':'Synced',
+        failed
+          ? 'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
+          : 'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.');
+      applyAuthUI();
+      return !failed;
+    }).catch(function(){
+      if(authSession&&authSession.user&&authSession.user.id===userId){
+        dataStatus.refreshing=false;
+        setDataStatus(canAccessTeam()?'failed':'locked',
+          canAccessTeam()?'Could not verify':'Sign in required',
+          canAccessTeam()
+            ? 'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
+            : authBlockReason());
+        applyAuthUI();
+      }
+      return false;
+    });
+  }
   function applyAuthUI(){
     var signedIn=!!authSession;
     var name=authProfile&&authProfile.display_name ? authProfile.display_name : '';
     var email=authSession&&authSession.user ? (authSession.user.email||'') : '';
+    document.body.classList.toggle('access-locked',authReady&&!canAccessTeam());
+    document.querySelectorAll('[data-nav]').forEach(function(btn){
+      var view=btn.getAttribute('data-nav');
+      var locked=authReady&&PROTECTED_VIEWS.indexOf(view)!==-1&&!canAccessTeam();
+      var label=btn.textContent.replace(/\s+/g,' ').trim();
+      btn.dataset.locked=locked?'true':'false';
+      if(locked)btn.setAttribute('aria-label',label+' — sign in required');
+      else btn.removeAttribute('aria-label');
+      btn.removeAttribute('aria-disabled');
+      btn.removeAttribute('title');
+    });
+    if(authReady&&!canAccessTeam()){
+      var activeView=document.querySelector('.view.active');
+      var activeId=activeView?activeView.id.replace(/^view-/,''):'overview';
+      if(PROTECTED_VIEWS.indexOf(activeId)!==-1){
+        syncViews('overview');
+        updateIdentity();
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+    }
     /* topbar button */
     $('authBtnLabel').textContent=!authReady ? 'Checking…'
       : pendingPasswordSetup ? 'Set password'
@@ -4377,13 +4745,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('profileRole').textContent=(authProfile?roleLabel(authProfile.role):'Sales Agent')
       +' · Royal Developments';
     $('profileHint').textContent=canSave()
-      ? 'Signed in as '+name+' ('+roleLabel(authProfile.role)+'). Orientation and Meeting entries save under your name. Tap the circle to add your photo.'
+      ? 'Signed in as '+name+' ('+roleLabel(authProfile.role)+'). Proposals, available units, Orientation, Meeting, and your Society Ads campaigns are available. Tap the circle to add your photo.'
       : (signedIn||pendingPasswordSetup)
         ? authBlockReason()
-        : 'Sign in with your Royal account to save Orientation and Meeting entries. Tap the circle to add your photo.';
+        : 'Sign in with your Royal account to open Proposals, Inventory, Orientation, Meeting, and Society Ads. Tap the circle to add your photo.';
     $('authHomeNote').textContent=canSave()
-      ? 'Signed in as '+name+' — Orientation and Meeting entries save under your name.'
-      : 'Sign in with your Royal account to save Orientation and Meeting entries.';
+      ? 'Signed in as '+name+' — '+sessionExpiryText()
+      : 'Sign in with your Royal account to open the protected Team sections.';
     /* stamped agent fields */
     lastName=name;
     ['orientAgent','visitAgent'].forEach(function(id){
@@ -4394,6 +4762,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     document.querySelectorAll('[data-auth-open]').forEach(function(btn){
       btn.hidden=canSave();
     });
+    var downloadCompareBtn=$('downloadCompareBtn');
+    if(downloadCompareBtn)downloadCompareBtn.hidden=!canExportComparison();
+    if(!canExportComparison()){
+      var downloadSheet=$('downloadSheet');
+      if(downloadSheet){ downloadSheet.hidden=true; downloadSheet.classList.remove('show'); }
+    }
     /* auth sheet */
     $('authSignedOut').hidden=signedIn||!!pendingPasswordSetup;
     $('authSetPassword').hidden=!pendingPasswordSetup;
@@ -4406,9 +4780,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
           : 'Welcome to Hub System Sales. Choose a password for your Royal account'+(email?' ('+email+')':'')+' to finish setting it up.')
       : signedIn
       ? (canSave()
-          ? 'You are signed in. Orientation and Meeting entries save under your name.'
+          ? 'You are signed in. Team access includes Proposals, available units, Orientation, Meeting, and your Society Ads campaigns.'
           : authBlockReason())
-      : 'Use your Royal account to save Orientation and Meeting entries. Accounts are created by your manager — there is no public sign-up.';
+      : 'Use your Royal account to open the protected Team sections. Accounts are created by your manager — there is no public sign-up.';
     if(signedIn){
       $('authProfileName').textContent=name||email||'Royal account';
       $('authProfileMeta').textContent=[
@@ -4418,7 +4792,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       ].filter(Boolean).join(' · ');
       var st=$('authSignedInStatus');
       st.dataset.state=canSave()?'saved':'failed';
-      st.textContent=canSave() ? 'Ready to save Orientation and Meeting entries.' : authBlockReason();
+      st.textContent=canSave() ? 'Team access is active.' : authBlockReason();
+      $('authSessionExpiry').textContent=sessionExpiryText();
+    }else{
+      $('authSessionExpiry').textContent='';
     }
     if(authLoadError)setAuthStatus('failed','Sign-in could not load — check your connection and refresh the page.');
     else if(!authReady&&!signedIn)setAuthStatus('idle','Checking sign-in…');
@@ -4426,9 +4803,24 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('authSubmit').textContent=authBusy ? 'Signing in…' : 'Sign in';
     $('authSetPasswordSubmit').disabled=passwordSetupBusy||authLoadError||!authReady||!signedIn;
     $('authSetPasswordSubmit').textContent=passwordSetupBusy ? 'Setting password…' : 'Set password';
-    $('authSignOut').disabled=authBusy;
+    $('authSignOut').disabled=authBusy||!signedIn;
+    $('authSignOut').textContent=authBusy?'Logging out…':'Logout';
     refreshSaveForms();
     syncSocietyCampaigns(false);
+    scheduleSessionExpiry();
+    if(!authReady){
+      if(!dataStatus.refreshing)
+        setDataStatus('checking','Checking…','Checking your Royal account and the shared data source…');
+    }else if(!canAccessTeam()){
+      dataStatus.checkedForUserId='';
+      if(!dataStatus.refreshing)
+        setDataStatus('locked','Sign in required',
+          'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+    }else{
+      renderDataStatus();
+      if(dataStatus.checkedForUserId!==authSession.user.id&&!dataStatus.refreshing)
+        refreshDataStatus(false);
+    }
   }
 
   function fetchProfile(userId){
@@ -4446,10 +4838,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(!authSession){
       authProfile=null; authProfileError=''; authReady=true;
       authLoadPromise=null; authLoadUserId=null;
+      sessionFirstSeenAt=0;
+      clearTimeout(sessionExpiryTimer); sessionExpiryTimer=null;
       applyAuthUI();
       return Promise.resolve(null);
     }
+    if(!sessionFirstSeenAt)sessionFirstSeenAt=Date.now();
     var userId=authSession.user&&authSession.user.id;
+    if(authProfile&&authProfile._userId!==userId)authProfile=null;
     if(authProfile&&authProfile._userId===userId){
       authReady=true; applyAuthUI();
       return Promise.resolve(authProfile);
@@ -4675,7 +5071,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function renderSocietyCampaigns(){
     var refresh=$('societyRefresh');
-    refresh.hidden=!authSession||!!pendingPasswordSetup;
+    refresh.hidden=!canAccessTeam();
     refresh.disabled=societyCampaignsLoading;
     refresh.textContent=societyCampaignsLoading?'Refreshing…':'Refresh';
     $('societyCampaignsTag').textContent=societyCampaignsLoading&&societyCampaigns
@@ -4683,6 +5079,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
 
     var key=[authReady,authLoadError,pendingPasswordSetup||'',
       authSession&&authSession.user?authSession.user.id:'',
+      canAccessTeam(),authProfile?authProfile.role:'',authProfile?authProfile.active:'',
       societyCampaignsLoading,societyCampaignsError,
       societyCampaigns?JSON.stringify(societyCampaigns):''].join('|');
     if(key===societyRenderedKey)return;
@@ -4719,6 +5116,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         'Sign in',openAuth);
       return;
     }
+    if(!canAccessTeam()){
+      bothStates('Team access is not active',authBlockReason(),'Your account',openAuth);
+      return;
+    }
     if(societyCampaignsLoading&&!societyCampaigns){
       bothStates('Loading campaigns…','Loading the campaigns saved on the server.');
       return;
@@ -4746,8 +5147,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function syncSocietyCampaigns(force){
     var userId=authSession&&authSession.user ? authSession.user.id : null;
-    if(!userId||pendingPasswordSetup||authLoadError||!authReady){
-      if(!userId){ societyCampaigns=null; societyCampaignsUserId=null; societyCampaignsError=false; }
+    if(!userId||pendingPasswordSetup||authLoadError||!authReady||!canAccessTeam()){
+      if(!userId||!canAccessTeam()){
+        societyCampaigns=null; societyCampaignsUserId=null; societyCampaignsError=false;
+      }
       renderSocietyCampaigns();
       return;
     }
@@ -4785,7 +5188,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         renderSocietyCampaigns();
       });
   }
-  $('societyRefresh').addEventListener('click',function(){ syncSocietyCampaigns(true); });
+  $('societyRefresh').addEventListener('click',function(){
+    if(requireTeamAccess())syncSocietyCampaigns(true);
+  });
+  $('dataStatusRefresh').addEventListener('click',function(){ refreshDataStatus(true); });
   /* entering the tab re-checks the server (at most every 30s), so
      progress updated by the manager shows without a page reload */
   document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab]')
@@ -4857,6 +5263,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       .then(function(){
         authBusy=false; applyAuthUI();
         if(canSave()){
+          logLoginOnce();
           setAuthStatus('saved','Signed in successfully');
           closeAuth();
           toast('Welcome, '+authProfile.display_name);
@@ -4913,10 +5320,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       })
       .then(function(){
         applyAuthUI();
+        if(canSave())logLoginOnce();
         var st=$('authSignedInStatus');
         st.dataset.state=canSave()?'saved':'failed';
         st.textContent=canSave()
-          ? 'Password set successfully — you are signed in and ready to save Orientation and Meeting entries.'
+          ? 'Password set successfully — Team access is active.'
           : 'Password set successfully. '+authBlockReason();
         toast('Password set successfully');
         $('authClose').focus();
@@ -4931,20 +5339,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       });
   });
   $('authSignOut').addEventListener('click', function(){
-    if(authBusy||!supabaseClient)return;
-    authBusy=true; applyAuthUI();
-    supabaseClient.auth.signOut().then(function(){
-      authBusy=false;
-      $('authPassword').value='';
-      handleSession(null);
-      closeAuth();
-      toast('Signed out.');
-    }).catch(function(){
-      authBusy=false; applyAuthUI();
-      var st=$('authSignedInStatus');
-      st.dataset.state='failed';
-      st.textContent='Sign-out failed — try again.';
-    });
+    signOutCurrent('logout',{reason:'manual'},'Logged out.',false);
   });
 
   /* ---- invite / recovery link in the URL hash ---- */
@@ -5052,13 +5447,24 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
   }
   function freshAccessToken(){
-    if(!supabaseClient||!authSession)return Promise.reject(new Error('not signed in'));
+    if(!supabaseClient||!authSession||!canAccessTeam())
+      return Promise.reject(new Error('not signed in'));
+    if(sessionDeadline()&&Date.now()>=sessionDeadline()){
+      signOutCurrent('logout',{reason:'session_expired'},
+        'Your session expired — sign in again.',true);
+      return Promise.reject(new Error('session expired'));
+    }
     var expiresAt=authSession.expires_at?authSession.expires_at*1000:0;
     if(expiresAt&&expiresAt-Date.now()>60000)
       return Promise.resolve(authSession.access_token);
     return supabaseClient.auth.refreshSession().then(function(res){
-      if(res.error||!res.data||!res.data.session)throw new Error('session expired');
+      if(res.error||!res.data||!res.data.session){
+        signOutCurrent('logout',{reason:'session_expired'},
+          'Your session expired — sign in again.',true);
+        throw new Error('session expired');
+      }
       authSession=res.data.session;
+      applyAuthUI();
       return authSession.access_token;
     });
   }
@@ -5091,8 +5497,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function saveRecord(type, fields, attempt){
     if(!canSave())return Promise.reject(new Error('not signed in'));
     var sendFields=Object.assign({},fields);
-    /* the sheet column is "notas"; send the same value under both
-       keys so the note is never dropped */
+    /* Keep the legacy sheet-column mapping internal; the visible
+       field is Notes and the same value is sent under both keys. */
     if(type==='orientation')sendFields.notas=sendFields.notes||'';
     var payload={
       type:type,
@@ -5106,8 +5512,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
            clientId, so it still cannot duplicate the record */
         if(!err||err.status!==401||!supabaseClient)throw err;
         return supabaseClient.auth.refreshSession().then(function(res){
-          if(res.error||!res.data||!res.data.session)throw err;
+          if(res.error||!res.data||!res.data.session){
+            signOutCurrent('logout',{reason:'session_expired'},
+              'Your session expired — sign in again.',true);
+            throw err;
+          }
           authSession=res.data.session;
+          applyAuthUI();
           return postRecord(payload,authSession.access_token);
         });
       });
@@ -5211,9 +5622,19 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       }
       saving=true; syncButton();
       setStatus('saving','Saving…');
+      var submittedAttempt=attempt;
       saveRecord(cfg.type,fields,attempt).then(function(){
         saving=false; attempt=null; syncButton();
         setStatus('saved','Saved successfully');
+        logAudit(cfg.type+'_submit',{
+          entityType:cfg.type,
+          entityId:submittedAttempt?submittedAttempt.clientId:null,
+          project:fields.project||null,
+          metadata:{
+            companyName:fields.companyName||'',
+            location:fields.location||''
+          }
+        });
         cfg.onSaved(fields);
         toast(cfg.savedToast);
       }).catch(function(){
@@ -5248,7 +5669,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         date:val('orientDate'),
         agent:val('orientAgent'),
         companyName:val('orientCompany'),
-        notes:val('orientNotas'),
+        notes:val('orientNotes'),
         location:val('orientLocation'),
         timeIn:val('orientTimeIn'),
         timeOut:val('orientTimeOut')
@@ -5352,9 +5773,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      ============================================================ */
   var OfficialPdf = (function(){
 const rhu = x => Math.floor(x + 0.5);
-const fmtNum = n => Math.round(n).toLocaleString("en-US");
+const fmtNum = n => n == null || isNaN(n) ? "-" : Math.round(n).toLocaleString("en-US");
 const fmtMoney = n => n == null ? "-" : "EGP " + fmtNum(n);
-const fmtArea = n => n == null ? "-" : fmtNum(n) + " Meter";
+const fmtArea = n => n == null || isNaN(n) ? "-" : fmtNum(n) + " m²";
 /* Official proposal assets (templates, layouts, location pages, pin)
    are served from the live Creation Proposal link, which sends
    Access-Control-Allow-Origin: * — crossOrigin keeps the canvas
@@ -5523,7 +5944,7 @@ function drawSheet(u){
   const cell = (cx, cy, cw, ch, fill) => { x.fillStyle = fill; x.fillRect(cx, cy, cw, ch); x.strokeStyle = DARK; x.lineWidth = 1; x.strokeRect(cx, cy, cw, ch); };
   const txt = (t, cx, cy, opt = {}) => { x.fillStyle = opt.color || INK; x.font = (opt.bold ? "bold " : "") + (opt.size || 19) + "px Arial"; x.textAlign = opt.align || "center"; x.textBaseline = "middle"; x.fillText(t, cx, cy + 1); };
   const RH = 27;
-  const rows = [["Area", P.area, "c"], ["Original Price", P.original, "r"], ["Price", P.basis, "r"]];
+  const rows = [["Area (m²)", P.area, "c"], ["Original Price", P.original, "r"], ["Price", P.basis, "r"]];
   rows.forEach((r, i) => { const ry = 57 + i * RH;
     cell(72, ry, 428, RH, DARK); txt(r[0], 286, ry + RH/2, { color: "#fff", bold: true });
     cell(500, ry, 307, RH, LIGHT); txt(fmtNum(r[1]), r[2] === "c" ? 653 : 797, ry + RH/2, { bold: true, align: r[2] === "c" ? "center" : "right" });
@@ -5551,7 +5972,7 @@ function drawSheet(u){
   }
   const planRows = (pi, priceRowLabel) => {
     const p = P.plans[pi];
-    return [["Area", P.area], [priceRowLabel, p.price]].concat(p.rows.map(r => [r.pct, r.label, r.value]));
+    return [["Area (m²)", P.area], [priceRowLabel, p.price]].concat(p.rows.map(r => [r.pct, r.label, r.value]));
   };
   block(72, 190, P.plans[0].title.split("|"), planRows(0, "Price"));
   block(565, 190, P.plans[1].title.split("|"), planRows(1, "Price"));
@@ -5575,12 +5996,12 @@ function drawDataPage(code, u){
   x.fillText(code, 60 * S, 230 * S);
   const floorTxt = u.floor === "L" ? "Lower Ground" : String(u.floor);
   x.fillStyle = "rgb(60,60,60)"; x.font = `bold ${30 * S}px Arial`;
-  x.fillText(`Building ${u.building}  •  Entrance ${u.entrance}  •  Floor ${floorTxt}  •  Unit ${u.unit}`, 60 * S, 300 * S);
+  x.fillText(`Building ${u.building || "-"}  •  Entrance ${u.entrance || "-"}  •  Floor ${floorTxt}  •  Unit ${u.unit || "-"}`, 60 * S, 300 * S);
   const finTxt = u.finishing == null ? "-" : `${fmtMoney(u.finishing)}  •  Installment up to 10 years`;
   const rows = [
-    ["Type", u.type], ["Bedrooms", u.beds],
-    ["Sellable Area", fmtArea(u.sellable)], ["Garden Area", fmtArea(u.garden)],
-    ["Terrace Area", fmtArea(u.terrace)], ["Total Area", fmtArea(u.total)],
+    ["Type", u.type || "-"], ["Bedrooms", u.beds || "-"],
+    ["Sellable Area (m²)", fmtArea(u.sellable)], ["Garden Area (m²)", fmtArea(u.garden)],
+    ["Terrace Area (m²)", fmtArea(u.terrace)], ["Total Area (m²)", fmtArea(u.total)],
     ["Original Price", fmtMoney(u.price)], ["Price after 5% Discount", fmtMoney(Math.round(u.price * 0.95))],
     ["Finishing (Optional)", finTxt], ["Garage", fmtMoney(u.garage)], ["Clubhouse", fmtMoney(u.clubhouse)]
   ];
@@ -5725,7 +6146,7 @@ function mkFeeRows(sysKey, R, u){
 }
 function mkPlanRows(sysKey, R, u, p, withArea){
   const rows = [];
-  if (withArea) rows.push({ pct: null, label: "Area", value: u.total + "M" });
+  if (withArea) rows.push({ pct: null, label: "Area (m²)", value: fmtNum(u.total) });
   rows.push({ pct: null, label: p.priceLabel, value: fmtNum(p.price) });
   p.rows.forEach(r => rows.push({ pct: r.pct, label: r.label, value: fmtNum(r.value) }));
   return rows.concat(mkFeeRows(sysKey, R, u));
@@ -5831,16 +6252,16 @@ function drawMkDataPage(code, u){
   x.fillStyle = TEAL_C; textLeft(x, 115, 545, code);
   let sub;
   if (u.letter === "T" || u.letter === "Q")
-    sub = `Building ${u.building}  •  Entrance ${u.entrance}  •  Unit ${u.unit}`;
+    sub = `Building ${u.building || "-"}  •  Entrance ${u.entrance || "-"}  •  Unit ${u.unit || "-"}`;
   else
-    sub = `Building ${u.building}  •  Entrance ${u.entrance}  •  ${FLOOR_NAMES[u.floor]} Floor  •  Unit ${u.unit}`;
+    sub = `Building ${u.building || "-"}  •  Entrance ${u.entrance || "-"}  •  ${FLOOR_NAMES[u.floor] || "-"} Floor  •  Unit ${u.unit || "-"}`;
   fitCaph(x, SANS, false, 48);
   x.fillStyle = "rgb(70,70,70)"; textLeft(x, 115, 690, sub);
   const bedsTxt = u.beds ? u.beds.replace("BR", "") : "—";
   const rows = [
-    ["Type", u.type], ["Bedrooms", bedsTxt],
-    ["Sellable Area", fmtArea(u.sellable)], ["Garden Area", fmtArea(u.garden)],
-    ["Terrace Area", u.letter === "T" ? "-" : fmtArea(u.terrace)], ["Total Area", fmtArea(u.total)],
+    ["Type", u.type || "-"], ["Bedrooms", bedsTxt],
+    ["Sellable Area (m²)", fmtArea(u.sellable)], ["Garden Area (m²)", fmtArea(u.garden)],
+    ["Terrace Area (m²)", u.letter === "T" ? "-" : fmtArea(u.terrace)], ["Total Area (m²)", fmtArea(u.total)],
     ["Original Price", fmtMoney(u.price)]
   ];
   if (u.finishing != null && u.letter !== "T" && u.letter !== "Q")
@@ -5938,7 +6359,8 @@ function whatsappText(project, code){
   const u = info.unit;
   const lines = [project + " — Unit " + code];
   if (u.type) lines.push("Type: " + u.type + (u.beds ? " (" + u.beds + ")" : ""));
-  if (u.total != null) lines.push("Area: " + u.total + " Meter");
+  if (u.total != null) lines.push("Area: " + fmtNum(u.total) + " m²");
+  if (u.garden) lines.push("Garden area: " + fmtNum(u.garden) + " m²");
   if (u.price != null) lines.push("Price: " + fmtMoney(u.price));
   lines.push("Delivery: " + (project === "Monark" && u.twoYear ? "2 Years" : "4 Years"));
   lines.push("Payment systems:");
@@ -6046,7 +6468,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function areaText(u){
     if(!u||u.area==null)return '—';
-    return u.area+' Meter'+(u.garden?' + '+u.garden+' Meter Garden':'');
+    return u.area+' m²'+(u.garden?' + Garden area '+u.garden+' m²':'');
   }
   /* Payment systems exactly as the official PDF calculates them
      (NAJM 5%-discount basis; Monark 4-year / 2-year systems). */
@@ -6184,7 +6606,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   function renderSuggestions(){
     var box=$('unitSuggest'), input=$('unitCode');
-    if(proposalProject==='Capital Prime'){hideSuggest();return;}
+    if(!canAccessTeam()||proposalProject==='Capital Prime'){hideSuggest();return;}
     var q=normalizeCode(input.value);
     if(q.length<1){hideSuggest();return;}
     var hits=allUnits('NAJM').concat(allUnits('Monark')).filter(function(u){
@@ -6312,6 +6734,7 @@ window.OfficialProposalPdf = OfficialPdf;
       parkingLabel:garage?'Parking + Clubhouse':'Clubhouse'};
   }
   function showProposal(u){
+    if(!requireTeamAccess())return;
     updateReservedTag();
     currentProposal=u;
     currentPdf=null;
@@ -6333,8 +6756,8 @@ window.OfficialProposalPdf = OfficialPdf;
       +'<div class="pr-grid">'
       +'<div><small>Area</small><b>'+areaText(u)+'</b></div>'
       +'<div><small>Floor</small><b>'+floorName(u.floor)+'</b></div>'
-      +'<div><small>Delivery</small><b>'+u.delivery+'</b></div>'
-      +'<div><small>Price / Meter</small><b>EGP '+Math.round(u.price/u.area).toLocaleString('en-US')+'</b></div>'
+      +'<div><small>Delivery</small><b>'+escHtml(u.delivery||'—')+'</b></div>'
+      +'<div><small>Price</small><b>'+Math.round(u.price/u.area).toLocaleString('en-US')+' EGP/m²</b></div>'
       +'</div>'
       +'<table class="pr-plans"><thead><tr><th>Payment Plan</th><th>Down Payment</th><th>Quarterly</th></tr></thead>'
       +'<tbody>'+rows+'</tbody></table>'
@@ -6368,6 +6791,7 @@ window.OfficialProposalPdf = OfficialPdf;
     $('proposalResult').hidden=true; currentProposal=null;
   }
   function createFromCode(raw){
+    if(!requireTeamAccess())return null;
     updateReservedTag();
     var code=String(raw||'').trim();
     $('proposalError').hidden=true;
@@ -6404,6 +6828,7 @@ window.OfficialProposalPdf = OfficialPdf;
     return u.code+' ('+u.price.toLocaleString('en-US')+') Delivery '+years+'.pdf';
   }
   function downloadProposal(u){
+    if(!requireTeamAccess())return;
     setPdfButtons(false);
     ensureOfficialPdf(u).then(function(pdf){
       var a=document.createElement('a');
@@ -6419,6 +6844,7 @@ window.OfficialProposalPdf = OfficialPdf;
     });
   }
   function shareProposalWhatsApp(u){
+    if(!requireTeamAccess())return;
     var text=OfficialPdf.whatsappText(u.project,u.code);
     ensureOfficialPdf(u).then(function(pdf){
       var file=null;
@@ -6436,7 +6862,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   /* --- Best Unit of the Day, as the manager version: one card for
      every type category in the selected project (apartments split
-     by bedrooms), ranked by the lowest real price per Meter, with
+     by bedrooms), ranked by the lowest real EGP/m², with
      the daily pick rotating among each category's top 3. --- */
   function bestHash(s){
     var h=5381;
@@ -6458,6 +6884,7 @@ window.OfficialProposalPdf = OfficialPdf;
     return order[key]||99;
   }
   function openBestUnit(code,whatsapp){
+    if(!requireTeamAccess())return;
     var u=findUnit(code);
     if(!u)return;
     if(u.project!==proposalProject)selectProposalProject(u.project);
@@ -6548,7 +6975,7 @@ window.OfficialProposalPdf = OfficialPdf;
         +'<span class="best-code">'+u.code+'</span>'
         +'<span class="best-fig">Area <b>'+areaText(u)+'</b><br>Price <b>EGP '
         +u.price.toLocaleString('en-US')+'</b></span>'
-        +'<span class="best-ppm">EGP '+Math.round(u.price/u.area).toLocaleString('en-US')+' / Meter</span></span>'
+        +'<span class="best-ppm">'+Math.round(u.price/u.area).toLocaleString('en-US')+' EGP/m²</span></span>'
         +'</button>'
         /* the design itself enlarges (Ahmed, 2026-12-11): hover
            lifts it with a magnifier badge, tap opens the
@@ -7131,8 +7558,8 @@ window.OfficialProposalPdf = OfficialPdf;
       row.innerHTML='<span class="u-code">'+u.code
         +(active?'<span class="match-tag">Match</span>':'')+'</span>'
         +'<span class="u-meta"><span class="floor-tag">'+floorLabel(u.floor)+'</span>'
-        +u.type+' · '+u.area+' m²'+(u.garden?' + '+u.garden+' m² Garden':'')
-        +' · Delivery '+u.delivery+'</span>'
+        +(u.type||'Unit')+' · '+(u.area==null?'—':u.area+' m²')+(u.garden?' + Garden area '+u.garden+' m²':'')
+        +' · Delivery '+(u.delivery||'—')+'</span>'
         +'<span class="u-price">'+fmt(u.price)+'<small>EGP</small></span>';
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
@@ -7991,6 +8418,7 @@ window.OfficialProposalPdf = OfficialPdf;
     lvZoomAt(pt.x,pt.y,lv.scale*Math.exp(-e.deltaY*0.0016));
   },{passive:false});
   $('mapCreateBtn').addEventListener('click',function(){
+    if(!requireTeamAccess())return;
     var u=selectedUnit(); if(!u)return;
     var proj=state.project==='najm'?'NAJM':'Monark';
     document.querySelector('#projectSeg button[data-project="'+proj+'"]').click();
@@ -7999,6 +8427,7 @@ window.OfficialProposalPdf = OfficialPdf;
     $('createProposalBtn').click();
   });
   $('mapWaBtn').addEventListener('click',function(){
+    if(!requireTeamAccess())return;
     var u=selectedUnit(); if(!u)return;
     var found=findUnit(u.code);
     if(found)shareProposalWhatsApp(found);
@@ -8148,7 +8577,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v19: comparison rows come from assets/radar-data.js when present;
+    /* live-v20: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -8230,11 +8659,17 @@ window.OfficialProposalPdf = OfficialPdf;
     function renderSheet(){
       var rows=visibleProjects();
       $('compareTag').textContent=rows.length+' Projects';
-      $('sheetScope').innerHTML = cmpState.search.trim()
-        ? 'Downloading pulls <b>the '+rows.length+' project'+(rows.length===1?'':'s')+' matching your search</b>. Clear the search for the whole comparison.'
-        : cmpState.area==='all'
-          ? 'Downloading pulls <b>the whole comparison — all '+rows.length+' projects</b>. Pick a destination to download only that part.'
-          : 'Downloading pulls <b>'+rows.length+' '+esc(cmpState.area)+' projects</b> only. Choose All Projects for the whole comparison.';
+      $('sheetScope').innerHTML = canExportComparison()
+        ? (cmpState.search.trim()
+          ? 'Downloading pulls <b>the '+rows.length+' project'+(rows.length===1?'':'s')+' matching your search</b>. Clear the search for the whole comparison.'
+          : cmpState.area==='all'
+            ? 'Downloading pulls <b>the whole comparison — all '+rows.length+' projects</b>. Pick a destination to download only that part.'
+            : 'Downloading pulls <b>'+rows.length+' '+esc(cmpState.area)+' projects</b> only. Choose All Projects for the whole comparison.')
+        : (cmpState.search.trim()
+          ? 'Showing <b>the '+rows.length+' project'+(rows.length===1?'':'s')+' matching your search</b>. Clear the search for the whole comparison.'
+          : cmpState.area==='all'
+            ? 'Showing <b>the whole comparison — all '+rows.length+' projects</b>. Pick a destination to narrow the view.'
+            : 'Showing <b>'+rows.length+' '+esc(cmpState.area)+' projects</b> only. Choose All Projects for the whole comparison.');
       if(!rows.length){
         $('cmpBody').innerHTML='<tr><td colspan="14" style="padding:22px;text-align:center">No projects match this search.</td></tr>';
       }else{
@@ -8485,6 +8920,10 @@ window.OfficialProposalPdf = OfficialPdf;
     }
     var downloadCloseTimer=null;
     function openDownload(){
+      if(!canExportComparison()){
+        toast('Comparison export is available to Admin only.');
+        return;
+      }
       var n=downloadRows().length;
       $('downloadScope').textContent=(cmpState.search.trim()
         ? 'The '+n+' project'+(n===1?'':'s')+' matching your search.'
@@ -8512,6 +8951,11 @@ window.OfficialProposalPdf = OfficialPdf;
       if(e.key==='Escape')closeDownload();
     });
     $('downloadExcelBtn').addEventListener('click',function(){
+      if(!canExportComparison()){
+        closeDownload();
+        toast('Comparison export is available to Admin only.');
+        return;
+      }
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
@@ -8565,6 +9009,11 @@ window.OfficialProposalPdf = OfficialPdf;
       return new Blob([pdf],{type:'application/pdf'});
     }
     $('downloadPdfBtn').addEventListener('click',function(){
+      if(!canExportComparison()){
+        closeDownload();
+        toast('Comparison export is available to Admin only.');
+        return;
+      }
       saveBlob(buildPdf(),fileBase()+'.pdf');
       closeDownload();
       toast('PDF downloaded — '+downloadRows().length+' projects.');
@@ -8638,7 +9087,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v19): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v20): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

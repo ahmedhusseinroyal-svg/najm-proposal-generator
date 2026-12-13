@@ -982,7 +982,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .pending-visits ul{margin:0;padding-left:18px;color:#14532d;font-size:14px;font-weight:700;line-height:1.7}
 
 /* Team > Orientation: broker sheet «12-2026» in its exact column order
-   (# | Day | Date | Agent | Company Name | notas | Location | Time In | Time Out),
+   (# | Day | Date | Agent | Company Name | Notes | Location | Time In | Time Out),
    plus an Add Orientation form with the same fields in the same order */
 .orient-table-wrap{border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc;overflow-y:auto;max-height:540px}
 .orient-table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -3050,6 +3050,48 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
   .account-btn,.auth-strip,.profile-row{transition:none}
 }
 
+/* ---------- Security, data status, audit, backup (Admin) ---------- */
+.session-meta{margin:10px 0 0;color:var(--muted);font-size:13px;font-weight:700;line-height:1.5}
+.settings-logout{margin-top:12px}
+.settings-logout[hidden]{display:none!important}
+.admin-locked{margin-top:20px;padding:18px;border:1px solid rgba(217,138,31,.45);border-radius:16px;background:var(--amber-soft)}
+.admin-locked h3{margin:0 0 6px;font-family:"Marcellus",serif;font-weight:400;font-size:22px;color:var(--navy-2)}
+.admin-locked p{margin:0 0 14px;color:#6d4a0d;font-weight:700;line-height:1.55}
+.admin-locked[hidden],.security-panel[hidden]{display:none!important}
+.data-status-card{margin-bottom:14px}
+.data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.data-item{padding:13px 14px;border:1px solid var(--line-soft);border-radius:14px;background:rgba(16,42,67,.045);min-width:0}
+.data-item small{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.data-item strong{display:block;margin-top:4px;color:var(--navy-2);font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.security-panel{margin-top:22px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.security-panel h3{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:24px;line-height:1.2;color:var(--navy-2)}
+.security-panel>p{margin:6px 0 14px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.55}
+.audit-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.audit-filters label{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:800}
+.audit-filters input,.audit-filters select{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-soft);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px}
+.audit-actions,.export-actions{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 12px}
+.audit-actions .btn,.export-actions .btn{flex:1 1 150px}
+.audit-list{display:grid;gap:9px}
+.audit-row{padding:13px 14px;border:1px solid var(--line-soft);border-radius:14px;background:#fbfcfc;min-width:0}
+.audit-row-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.audit-row-head strong{color:var(--navy-2);font-size:14.5px;overflow-wrap:anywhere}
+.audit-row time{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:700}
+.audit-row p{margin:6px 0 0;color:var(--muted);font-size:13px;font-weight:650;line-height:1.55;overflow-wrap:anywhere}
+.audit-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.audit-values div{padding:9px 10px;border-radius:10px;background:rgba(16,42,67,.05);min-width:0}
+.audit-values small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.audit-values span{display:block;margin-top:3px;color:var(--ink);font-size:12.5px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+.restore-box{margin-top:14px;padding:15px;border:1px dashed var(--line);border-radius:15px;background:rgba(16,42,67,.035)}
+.restore-box label{display:grid;gap:6px;color:var(--navy-2);font-weight:800;font-size:14px}
+.restore-box input[type=file]{width:100%;font:inherit;font-weight:650}
+.restore-confirm{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px!important;margin:13px 0;font-weight:700!important;line-height:1.5}
+.restore-confirm input{width:20px;height:20px;flex:0 0 20px;margin-top:2px}
+@media(max-width:760px){
+  .data-grid,.audit-filters,.audit-values{grid-template-columns:minmax(0,1fr)}
+  .audit-row time{margin-left:0;flex-basis:100%}
+  .audit-actions .btn,.export-actions .btn{flex-basis:100%}
+}
+
 .brief-digest{margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .brief-digest[hidden]{display:none}
 .brief-item{padding:16px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);font-family:"IBM Plex Sans Arabic",sans-serif}
@@ -3403,8 +3445,8 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
              script re-renders this with the day's rotation and
              the selected project's units on load, on every entry
              to Proposals, and on every project switch. -->
-        <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 Meter</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 Meter</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 Meter</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 Meter</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 Meter</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 Meter + 57 Meter Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926 / Meter</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-BL2" aria-label="Enlarge the building image of unit NJ-C08-BL2"><img class="best-thumb best-thumb-photo" src="assets/najm-type-c-building.jpg" alt="NAJM Type C building" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2">WhatsApp</button></div></article></div></div>
-        <p class="best-note">Value = lowest price per Meter among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
+        <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 m²</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 m²</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 m²</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 m²</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 m²</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 m² + 57 m² Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-BL2" aria-label="Enlarge the building image of unit NJ-C08-BL2"><img class="best-thumb best-thumb-photo" src="assets/najm-type-c-building.jpg" alt="NAJM Type C building" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2">WhatsApp</button></div></article></div></div>
+        <p class="best-note">Value = lowest price per m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
       </section>
     </section>
 
@@ -3694,7 +3736,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         <div class="orient-table-wrap" id="orientTableWrap">
           <table class="orient-table" aria-label="Orientation sheet 12-2026">
             <thead>
-              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">notas</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th></tr>
+              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">Notes</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th></tr>
             </thead>
             <tbody id="orientBody"></tbody>
           </table>
@@ -3722,7 +3764,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           <div class="field"><label for="orientDate">Date *</label><input id="orientDate" type="date" required aria-required="true"></div>
           <div class="field"><label for="orientAgent">Agent *</label><input id="orientAgent" type="text" placeholder="Sign in to load your profile" autocomplete="off" readonly aria-readonly="true" required aria-required="true"></div>
           <div class="field"><label for="orientCompany">Company Name *</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="off" required aria-required="true"></div>
-          <div class="field"><label for="orientNotas">notas</label><input id="orientNotas" type="text" placeholder="notas" autocomplete="off"></div>
+          <div class="field"><label for="orientNotes">Notes</label><input id="orientNotes" type="text" placeholder="Notes" autocomplete="off"></div>
           <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off"></div>
           <div class="field"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time"></div>
           <div class="field"><label for="orientTimeOut">Time Out</label><input id="orientTimeOut" type="time"></div>
@@ -4441,6 +4483,14 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             </span>
           </span>
         </div>
+        <p class="session-meta" id="settingsSessionMeta" role="status" aria-live="polite">Session: not signed in.</p>
+        <button class="btn ghost settings-logout" id="settingsLogoutBtn" type="button" hidden>Logout</button>
+
+        <div class="admin-locked" id="adminLockedPanel">
+          <h3>Admin sections are locked</h3>
+          <p id="adminLockedText">Sign in with an active Admin profile to open Team Access, Audit Log, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.</p>
+          <button class="btn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
+        </div>
 
         <div class="admin-panel" id="adminPanel" hidden>
           <div class="admin-head">
@@ -4461,10 +4511,67 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           </div>
           <p class="admin-status" id="adminProfilesStatus" role="status" aria-live="polite">Team profiles will load here.</p>
           <div class="profile-list" id="adminProfileList"></div>
+
+          <div class="security-panel" id="auditPanel" aria-label="Audit Log">
+            <h3>Audit Log</h3>
+            <p>Important changes recorded on the server. Admin-only reading through row-level security; there is no delete control here.</p>
+            <div class="audit-filters">
+              <label>User<input id="auditFilterUser" type="search" placeholder="Name or role" autocomplete="off"></label>
+              <label>Action<input id="auditFilterAction" type="search" placeholder="campaign, profile, export…" autocomplete="off"></label>
+              <label>Project / Unit / Entity<input id="auditFilterEntity" type="search" placeholder="NAJM, Monark, unit code…" autocomplete="off"></label>
+              <label>From date<input id="auditFilterFrom" type="date"></label>
+              <label>To date<input id="auditFilterTo" type="date"></label>
+              <label>Source<input id="auditFilterSource" type="search" placeholder="Hub System…" autocomplete="off"></label>
+            </div>
+            <div class="audit-actions">
+              <button class="btn ghost" id="auditRefreshBtn" type="button">Refresh Audit Log</button>
+              <button class="btn ghost" id="auditExportCsvBtn" type="button">Export Audit CSV</button>
+              <button class="btn ghost" id="auditExportJsonBtn" type="button">Export Audit JSON</button>
+            </div>
+            <p class="admin-status" id="auditStatus" role="status" aria-live="polite">Audit Log will load after Admin sign-in.</p>
+            <div class="audit-list" id="auditList"></div>
+          </div>
+
+          <div class="security-panel" id="backupPanel" aria-label="Export and backup">
+            <h3>Export &amp; Backup</h3>
+            <p>Admin-only downloads. Inventory uses the same NAJM / Monark data shown in both system versions; campaigns and profiles are read fresh from Supabase where your Admin access allows.</p>
+            <div class="export-actions">
+              <button class="btn ghost" id="exportInventoryCsvBtn" type="button">Inventory CSV</button>
+              <button class="btn ghost" id="exportInventoryJsonBtn" type="button">Inventory JSON</button>
+              <button class="btn ghost" id="exportCampaignsCsvBtn" type="button">Campaigns CSV</button>
+              <button class="btn ghost" id="exportProfilesCsvBtn" type="button">Profiles CSV</button>
+              <button class="btn" id="exportBackupJsonBtn" type="button">Full Backup JSON</button>
+            </div>
+            <p class="admin-status" id="backupStatus" role="status" aria-live="polite">Last backup on this device: not recorded yet.</p>
+            <div class="restore-box">
+              <label>Restore from a Full Backup JSON
+                <input id="restoreFileInput" type="file" accept="application/json,.json">
+              </label>
+              <p class="admin-status" id="restoreStatus" role="status" aria-live="polite" style="margin-top:12px">Choose a backup file. Restore first downloads an automatic backup of the current campaigns and profiles, then asks for your confirmation below. Inventory prices stay controlled by the official sheets sync and are not overwritten from a file.</p>
+              <label class="restore-confirm"><input id="restoreConfirmCheck" type="checkbox" disabled><span>I am the Admin and I confirm restoring campaigns and profile role / active settings from this backup.</span></label>
+              <button class="btn" id="restoreBtn" type="button" disabled>Download auto-backup &amp; Restore</button>
+            </div>
+          </div>
         </div>
       </section>
+
+      <section class="card data-status-card" id="dataStatusCard" aria-label="Data status">
+        <div class="card-head">
+          <h2>Data Status</h2>
+          <span class="tag">One source</span>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="dataRefreshBtn" type="button">Refresh</button>
+        </div>
+        <div class="data-grid">
+          <div class="data-item"><small>Last updated</small><strong id="dataLastUpdated">13 Dec 2026 · build sync</strong></div>
+          <div class="data-item"><small>Updated by</small><strong>Official Sheets Sync</strong></div>
+          <div class="data-item"><small>Data source</small><strong>Official NAJM / Monark sheets + Supabase</strong></div>
+          <div class="data-item"><small>Sync status</small><strong id="dataSyncStatus" role="status" aria-live="polite">Checking…</strong></div>
+        </div>
+        <p class="session-meta">Manager and Team read the same Inventory and Pricing source. If Refresh cannot verify the server, the last verified inventory stays shown and is not presented as newly updated.</p>
+      </section>
       <section class="card" aria-label="Settings entries">
-          <p class="preview-note" style="margin:0 0 12px">Settings are PIN-protected. Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
+          <p class="preview-note" style="margin:0 0 12px">Settings are Admin-only (Supabase role check). Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
         <div class="rows">
           <div class="row">
             <div class="r-body"><div class="r-name">Payment Systems</div><div class="r-sub">NAJM · Monark</div></div>
@@ -4583,11 +4690,12 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         </span>
       </span>
     </div>
+    <p class="session-meta" id="authSessionMeta" role="status" aria-live="polite"></p>
     <p class="save-status info" id="authProfileStatus" role="status" aria-live="polite" style="margin-top:14px"></p>
     <div class="account-actions">
       <button class="btn ghost" id="authRetryProfileBtn" type="button" hidden>Retry profile</button>
       <button class="btn ghost" id="authAdminBtn" type="button" hidden>Admin settings</button>
-      <button class="btn" id="authSignOutBtn" type="button">Sign out</button>
+      <button class="btn" id="authSignOutBtn" type="button">Logout</button>
     </div>
   </div>
 </section>
@@ -4733,7 +4841,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v19: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v20: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -6626,7 +6734,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
 const rhu = x => Math.floor(x + 0.5);
 const fmtNum = n => Math.round(n).toLocaleString("en-US");
 const fmtMoney = n => n == null ? "-" : "EGP " + fmtNum(n);
-const fmtArea = n => n == null ? "-" : fmtNum(n) + " Meter";
+const fmtArea = n => n == null ? "-" : fmtNum(n) + " m²";
 const ASSET_BASE = "https://ahmedhusseinroyal-svg.github.io/najm-proposal-generator/";
 const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = src.indexOf("assets/") === 0 ? ASSET_BASE + src : src; });
 const SANS = 'Arial, Helvetica, sans-serif';
@@ -6992,7 +7100,7 @@ function mkFeeRows(sysKey, R, u){
 }
 function mkPlanRows(sysKey, R, u, p, withArea){
   const rows = [];
-  if (withArea) rows.push({ pct: null, label: "Area", value: u.total + "M" });
+  if (withArea) rows.push({ pct: null, label: "Area", value: u.total + " m²" });
   rows.push({ pct: null, label: p.priceLabel, value: fmtNum(p.price) });
   p.rows.forEach(r => rows.push({ pct: r.pct, label: r.label, value: fmtNum(r.value) }));
   return rows.concat(mkFeeRows(sysKey, R, u));
@@ -7231,7 +7339,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     var s = summary(project, code);
     var lines = [project + " — Unit " + code];
     if (u.type) lines.push("Type: " + u.type + (u.beds ? " (" + u.beds + ")" : ""));
-    if (u.total != null) lines.push("Area: " + u.total + " Meter");
+    if (u.total != null) lines.push("Area: " + u.total + " m²");
     if (u.price != null) lines.push("Price: EGP " + fmtNum(u.price));
     lines.push("Delivery: " + (project === "Monark" && u.twoYear ? "2 Years" : "4 Years"));
     if (s && s.plans.length){
@@ -7306,7 +7414,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     return null;
   }
   function unitAreaText(u){
-    return u.area+' Meter'+(u.garden?' + '+u.garden+' Meter Garden':'');
+    return u.area+' m²'+(u.garden?' + '+u.garden+' m² Garden':'');
   }
   function floorText(u,project){
     if(u.floor==='L')return 'Lower Ground';
@@ -7347,7 +7455,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       +'<div><small>Area</small><b>'+unitAreaText(u)+'</b></div>'
       +'<div><small>Floor</small><b>'+floorText(u,hit.project)+'</b></div>'
       +'<div><small>Delivery</small><b>'+u.delivery+'</b></div>'
-      +'<div><small>Price / Meter</small><b>EGP '+fmt(Math.round(u.price/u.area))+'</b></div>'
+      +'<div><small>Price per m²</small><b>EGP '+fmt(Math.round(u.price/u.area))+'/m²</b></div>'
       +'</div>'
       +'<table class="pr-plans"><thead><tr><th>Payment Plan</th><th>Down Payment</th><th>Quarterly</th></tr></thead>'
       +'<tbody>'+rows+'</tbody></table>'
@@ -7604,7 +7712,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   /* --- Best Unit of the Day, restored from the old Creation
          Proposal: one card for every type category in the selected
          project (apartments split by bedrooms), ranked by the
-         lowest real price per Meter, with the daily pick rotating
+         lowest real price per m², with the daily pick rotating
          among each category's top 3 best-value units. --- */
   function bestHash(s){
     var h=5381;
@@ -7698,7 +7806,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         +'<span class="best-code">'+u.code+'</span>'
         +'<span class="best-fig">Area <b>'+unitAreaText(u)+'</b><br>Price <b>EGP '
         +fmt(u.price)+'</b></span>'
-        +'<span class="best-ppm">EGP '+fmt(Math.round(u.price/u.area))+' / Meter</span></span>'
+        +'<span class="best-ppm">EGP '+fmt(Math.round(u.price/u.area))+'/m²</span></span>'
         +'</button>'
         +(thumbSrc?'<button class="best-thumb-btn" type="button" data-best-layout="'
           +u.code+'" aria-label="Enlarge the '
@@ -8185,6 +8293,17 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     }
     window.__societyCampaignsRefresh=function(){loadCampaigns();};
 
+    function auditCampaign(action,oldRow,newRow){
+      try{
+        if(window.__hubAudit)window.__hubAudit(action,'society_campaign',
+          newRow&&newRow.id,oldRow||null,newRow||null);
+      }catch(e){}
+    }
+    function campaignAuditValue(c){
+      if(!c)return null;
+      return {name:c.name,status:c.status,posted_count:c.publishedGroups,
+        total_groups:c.totalGroups,groups_per_day:c.groupsPerDay};
+    }
     async function serverInsert(data,status,posted){
       var payload={
         owner_id:userId(),name:data.name,ad_text:data.text,
@@ -8199,9 +8318,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       if(!res.data)throw new Error('The server did not return the saved campaign.');
       var c=mapRow(res.data);
       campaigns.unshift(c);
+      auditCampaign('campaign.create',null,campaignAuditValue(c));
       return c;
     }
     async function serverUpdate(id,patch){
+      var before=byId(id);
       var res=await client().from(TABLE).update(patch).eq('id',id).select().single();
       if(res.error)throw res.error;
       if(!res.data)throw new Error('The server did not return the saved campaign.');
@@ -8211,6 +8332,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         return x;
       });
       if(!done)campaigns.unshift(c);
+      auditCampaign(patch&&patch.status?'campaign.status':'campaign.update',
+        campaignAuditValue(before),campaignAuditValue(c));
       return c;
     }
     async function withBusy(label,fn){
@@ -8828,7 +8951,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v19: comparison rows come from assets/radar-data.js when present;
+  /* live-v20: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -9547,11 +9670,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       var anySaving=saveForms.some(function(entry){return entry.saving;});
       signOutBtn.disabled=authBusy||anySaving;
       signOutBtn.setAttribute('aria-disabled',signOutBtn.disabled?'true':'false');
-      signOutBtn.textContent=authBusy?'Please wait…':'Sign out';
+      signOutBtn.textContent=authBusy?'Please wait…':'Logout';
     }
 
     var adminPanel=$('adminPanel');
     if(adminPanel)adminPanel.hidden=!admin;
+    var lockedPanel=$('adminLockedPanel');
+    if(lockedPanel)lockedPanel.hidden=admin;
+    var lockedText=$('adminLockedText');
+    if(lockedText&&!admin){
+      lockedText.textContent=user
+        ?'Access denied for this account: Team Access, Audit Log, Export and Restore need an active Admin profile. Your Team Member access stays available for Proposals, Inventory, Orientation and Meeting. Protected records are checked again by Supabase row-level security.'
+        :'Sign in with an active Admin profile to open Team Access, Audit Log, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.';
+    }
+    renderSessionMeta();
+    if(admin)loadAuditLog(false);
     if(!admin&&adminProfilesLoadedFor){
       adminProfiles=[];adminProfilesLoadedFor='';
       var list=$('adminProfileList');if(list)list.innerHTML='';
@@ -9568,6 +9701,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     if(admin)loadAdminProfiles(false);
   }
   function clearAuthState(){
+    auditRows=[];auditLoadedFor='';pendingRestore=null;
     authState.status=supabaseClient?'signed-out':'unavailable';
     authState.session=null;authState.user=null;authState.profile=null;authState.error='';
     authProfileMessageOverride=null;
@@ -9716,6 +9850,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         $('authPassword').value='';
         await handleAuthSession(result.data.session,'SIGNED_IN');
         authBusy=false;renderAuthUI();
+        if(authIsReady())logAudit('auth.login','profile',authState.user.id,null,
+          {role:profileRole(authState.profile),active:true});
         if(authIsReady()){
           closeSheet();returnAuthFocus();
           toast('Signed in as '+authDisplayName()+' · '+roleLabel(profileRole(authState.profile))+'.');
@@ -9840,10 +9976,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       authBusy=true;authProfileMessageOverride=null;renderAuthUI();
       setSaveStatus($('authProfileStatus'),'saving','Signing out…');
       try{
+        if(authIsReady())await logAudit('auth.logout','profile',authState.user.id,
+          {role:profileRole(authState.profile),active:true},null);
         var result=await supabaseClient.auth.signOut();
         if(result.error)throw result.error;
         authBusy=false;clearAuthState();
-        toast('Signed out.');
+        toast('Logged out. Session cleared on this device.');
         setTimeout(function(){var email=$('authEmail');if(email)email.focus();},60);
       }catch(error){
         authBusy=false;
@@ -10001,6 +10139,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           });
           if(index>=0)adminProfiles[index]=updated;
           renderAdminProfiles();
+          logAudit('profile.update','profile',String(updated.id||updated.user_id||''),
+            {name:profileDisplayName(row)||row.email||'',role:originalRole,active:originalActive},
+            {name:profileDisplayName(updated)||updated.email||'',role:profileRole(updated),active:profileIsActive(updated)});
           setAdminStatus('success','Profile updated — '
             +(profileDisplayName(updated)||updated.email||'team member')
             +' · '+roleLabel(profileRole(updated))
@@ -10126,6 +10267,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       error.status=result.response.status;
       throw error;
     }
+    logAudit('record.create',type,clientId,null,{type:type,created_at:createdAt});
     return result.data;
   }
   async function initAuth(){
@@ -10199,6 +10341,460 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       renderAuthUI();
     }
   }
+
+  /* ---------- Security extras: session expiry, Audit Log,
+     Data Status, Export / Backup / Restore. Admin sections are
+     gated by the Supabase session + profiles.role='admin' +
+     active profile, and every server read/write is checked
+     again by row-level security. No PIN, password, service key
+     or secret lives in this page — publishable key only. ----- */
+  var auditRows=[],auditLoadedFor='',auditLoading=false,pendingRestore=null;
+  var sessionExpiryTimer=null,dataRefreshBusy=false,backupBusy=false;
+  var DATA_LAST_UPDATED='13 Dec 2026 · build sync';
+
+  function fmtDateTime(value){
+    if(!value)return '—';
+    var d=new Date(value);
+    if(isNaN(d))return String(value);
+    return d.toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',
+      hour:'2-digit',minute:'2-digit'});
+  }
+  function sessionExpiryDate(){
+    var exp=authState.session&&authState.session.expires_at;
+    return exp?new Date(exp*1000):null;
+  }
+  function renderSessionMeta(){
+    var expiry=sessionExpiryDate();
+    var text=!authState.user?'Session: not signed in.'
+      :expiry&&!isNaN(expiry)
+        ?'Session expires '+fmtDateTime(expiry)+' unless securely refreshed. Logout clears this device session.'
+        :'Signed in. Logout clears this device session.';
+    ['settingsSessionMeta','authSessionMeta'].forEach(function(id){
+      var el=$(id);if(el)el.textContent=text;
+    });
+    var btn=$('settingsLogoutBtn');
+    if(btn){
+      btn.hidden=!authState.user;
+      btn.disabled=authBusy;
+      btn.textContent=authBusy?'Please wait…':'Logout';
+    }
+    scheduleSessionExpiry();
+  }
+  function scheduleSessionExpiry(){
+    if(sessionExpiryTimer){clearTimeout(sessionExpiryTimer);sessionExpiryTimer=null;}
+    var expiry=sessionExpiryDate();
+    if(!authState.user||!expiry||isNaN(expiry)||passwordSetup.pending)return;
+    var wait=Math.max(1000,Math.min(expiry.getTime()-Date.now()+1500,2147483647));
+    sessionExpiryTimer=setTimeout(async function(){
+      if(!supabaseClient||!authState.user)return;
+      try{
+        var refreshed=await supabaseClient.auth.refreshSession();
+        var session=refreshed.data&&refreshed.data.session;
+        if(!refreshed.error&&session&&session.expires_at*1000>Date.now()){
+          authState.session=session;authState.user=session.user;
+          renderAuthUI();return;
+        }
+      }catch(e){}
+      try{await supabaseClient.auth.signOut();}catch(e){}
+      clearAuthState();
+      authMessageOverride={kind:'error',
+        text:'Your session expired and was signed out. Sign in again to continue.'};
+      renderAuthUI();
+      toast('Session expired — signed out. Sign in again.');
+      openAuthSheet($('accountBtn'));
+    },wait);
+  }
+  var settingsLogoutBtn=$('settingsLogoutBtn');
+  if(settingsLogoutBtn){
+    settingsLogoutBtn.addEventListener('click',function(){
+      var btn=$('authSignOutBtn');if(btn)btn.click();
+    });
+  }
+
+  async function logAudit(action,entity,entityId,oldValue,newValue){
+    if(!supabaseClient||!authState.user||!authState.profile)return false;
+    try{
+      var result=await supabaseClient.from('audit_log').insert({
+        actor_id:authState.user.id,
+        actor_name:authDisplayName(),
+        actor_role:profileRole(authState.profile)||'sales',
+        action:String(action||'update'),
+        entity:String(entity||'record'),
+        entity_id:entityId==null?'':String(entityId),
+        old_value:oldValue==null?null:oldValue,
+        new_value:newValue==null?null:newValue,
+        source:'Hub System Sales Manager'
+      });
+      if(result.error)return false;
+      if(authIsAdmin()&&auditLoadedFor===authState.user.id)loadAuditLog(true);
+      return true;
+    }catch(e){return false;}
+  }
+  window.__hubAudit=function(action,entity,entityId,oldValue,newValue){
+    return logAudit(action,entity,entityId,oldValue,newValue);
+  };
+
+  function auditValueText(value){
+    if(value==null||value==='')return '—';
+    if(typeof value==='string')return value;
+    try{return JSON.stringify(value,null,1);}catch(e){return String(value);}
+  }
+  function filteredAuditRows(){
+    var user=($('auditFilterUser').value||'').trim().toLowerCase();
+    var action=($('auditFilterAction').value||'').trim().toLowerCase();
+    var entity=($('auditFilterEntity').value||'').trim().toLowerCase();
+    var source=($('auditFilterSource').value||'').trim().toLowerCase();
+    var from=$('auditFilterFrom').value,to=$('auditFilterTo').value;
+    return auditRows.filter(function(row){
+      if(user&&((row.actor_name||'')+' '+(row.actor_role||'')).toLowerCase().indexOf(user)<0)return false;
+      if(action&&String(row.action||'').toLowerCase().indexOf(action)<0)return false;
+      if(source&&String(row.source||'').toLowerCase().indexOf(source)<0)return false;
+      if(entity){
+        var hay=[row.entity,row.entity_id,auditValueText(row.old_value),
+          auditValueText(row.new_value)].join(' ').toLowerCase();
+        if(hay.indexOf(entity)<0)return false;
+      }
+      var day=String(row.created_at||'').slice(0,10);
+      if(from&&day<from)return false;
+      if(to&&day>to)return false;
+      return true;
+    });
+  }
+  function renderAuditLog(){
+    var list=$('auditList'),status=$('auditStatus');
+    if(!list||!status)return;
+    list.innerHTML='';
+    if(!authIsAdmin()){
+      status.className='admin-status error';
+      status.textContent='Access denied — Audit Log is Admin-only.';
+      return;
+    }
+    var rows=filteredAuditRows();
+    status.className='admin-status'+(auditLoading?'':' success');
+    status.textContent=auditLoading?'Loading Audit Log from the server…'
+      :rows.length+' of '+auditRows.length+' audit record'+(auditRows.length===1?'':'s')+' shown. Newest first; records cannot be deleted here.';
+    if(!rows.length&&!auditLoading){
+      var empty=document.createElement('div');
+      empty.className='profile-empty';
+      empty.textContent=auditRows.length?'No audit records match these filters.'
+        :'No audit records yet. Important actions will appear here.';
+      list.appendChild(empty);return;
+    }
+    rows.forEach(function(row){
+      var item=document.createElement('article');item.className='audit-row';
+      var head=document.createElement('div');head.className='audit-row-head';
+      var title=document.createElement('strong');
+      title.textContent=String(row.action||'update')+' · '+String(row.entity||'record')
+        +(row.entity_id?' · '+row.entity_id:'');
+      var time=document.createElement('time');
+      time.dateTime=row.created_at||'';time.textContent=fmtDateTime(row.created_at);
+      head.appendChild(title);head.appendChild(time);item.appendChild(head);
+      var meta=document.createElement('p');
+      meta.textContent='By '+(row.actor_name||'Unknown')+' · '
+        +roleLabel(String(row.actor_role||''))+' · Source: '+(row.source||'—');
+      item.appendChild(meta);
+      var values=document.createElement('div');values.className='audit-values';
+      [['Old value',row.old_value],['New value',row.new_value]].forEach(function(pair){
+        var box=document.createElement('div');
+        var small=document.createElement('small');small.textContent=pair[0];
+        var span=document.createElement('span');span.textContent=auditValueText(pair[1]);
+        box.appendChild(small);box.appendChild(span);values.appendChild(box);
+      });
+      item.appendChild(values);list.appendChild(item);
+    });
+  }
+  async function loadAuditLog(force){
+    if(!authIsAdmin()||!supabaseClient||auditLoading)return;
+    var userId=authState.user.id;
+    if(!force&&auditLoadedFor===userId){renderAuditLog();return;}
+    auditLoading=true;renderAuditLog();
+    try{
+      var result=await supabaseClient.from('audit_log').select('*')
+        .order('created_at',{ascending:false}).limit(500);
+      if(result.error)throw result.error;
+      if(!authIsAdmin()||!authState.user||authState.user.id!==userId)return;
+      auditRows=result.data||[];auditLoadedFor=userId;
+    }catch(e){
+      if(authIsAdmin()&&authState.user&&authState.user.id===userId){
+        auditRows=[];auditLoadedFor='';
+        var status=$('auditStatus');
+        if(status){status.className='admin-status error';
+          status.textContent='Audit Log could not load. The server table or Admin access may not be ready yet — refresh shortly.';}
+        var list=$('auditList');if(list)list.innerHTML='';
+        auditLoading=false;return;
+      }
+    }
+    auditLoading=false;renderAuditLog();
+  }
+  ['auditFilterUser','auditFilterAction','auditFilterEntity','auditFilterSource',
+   'auditFilterFrom','auditFilterTo'].forEach(function(id){
+    var el=$(id);if(el)el.addEventListener('input',renderAuditLog);
+  });
+  var auditRefreshBtn=$('auditRefreshBtn');
+  if(auditRefreshBtn)auditRefreshBtn.addEventListener('click',function(){loadAuditLog(true);});
+
+  function inventoryRows(){
+    return (typeof ALL_UNITS!=='undefined'?ALL_UNITS:[]).map(function(hit){
+      var u=hit.unit;
+      return {project:hit.project,building:hit.building&&hit.building.id||'',
+        unit_code:u.code,type:u.type,area:u.area,garden:u.garden||0,
+        floor:u.floor,price:u.price,delivery:u.delivery,
+        status:String(u.status||'available')};
+    });
+  }
+  function csvText(rows){
+    if(!rows.length)return '';
+    var keys=Object.keys(rows[0]);
+    function cell(v){
+      var text=v==null?'':(typeof v==='object'?JSON.stringify(v):String(v));
+      return '"'+text.replace(/"/g,'""')+'"';
+    }
+    return keys.map(cell).join(',')+'\n'+rows.map(function(row){
+      return keys.map(function(k){return cell(row[k]);}).join(',');
+    }).join('\n');
+  }
+  function downloadText(name,text,type){
+    var blob=new Blob([text],{type:type||'text/plain;charset=utf-8'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  }
+  function stamp(){
+    return new Date().toISOString().slice(0,19).replace(/[:T]/g,'-');
+  }
+  function setBackupStatus(kind,text){
+    var el=$('backupStatus');if(!el)return;
+    el.className='admin-status'+(kind?' '+kind:'');el.textContent=text;
+  }
+  function lastBackupLabel(){
+    var value='';
+    try{value=window.localStorage.getItem('hub-last-backup-at')||'';}catch(e){}
+    return value?'Last backup on this device: '+fmtDateTime(value)+'.'
+      :'Last backup on this device: not recorded yet.';
+  }
+  function markBackup(){
+    try{window.localStorage.setItem('hub-last-backup-at',new Date().toISOString());}catch(e){}
+  }
+  function requireAdminExport(){
+    if(authIsAdmin())return true;
+    setBackupStatus('error','Access denied — Export and Restore are Admin-only. Nothing was downloaded.');
+    toast('Access denied — Admin only.');
+    return false;
+  }
+  async function fetchServerRows(table){
+    var result=await supabaseClient.from(table).select('*');
+    if(result.error)throw result.error;
+    return result.data||[];
+  }
+  async function buildBackup(){
+    var campaigns=await fetchServerRows('society_campaigns');
+    var profiles=await fetchServerRows('profiles');
+    return {format:'hub-system-sales-backup',version:1,
+      exported_at:new Date().toISOString(),
+      exported_by:authDisplayName(),
+      inventory:inventoryRows(),campaigns:campaigns,profiles:profiles};
+  }
+  async function runExport(kind){
+    if(backupBusy||!requireAdminExport())return;
+    backupBusy=true;setBackupStatus('','Preparing export…');
+    try{
+      if(kind==='inventory-csv'||kind==='inventory-json'){
+        var rows=inventoryRows();
+        if(kind==='inventory-csv')downloadText('hub-inventory-'+stamp()+'.csv','\ufeff'+csvText(rows),'text/csv;charset=utf-8');
+        else downloadText('hub-inventory-'+stamp()+'.json',JSON.stringify(rows,null,2),'application/json');
+        setBackupStatus('success','Inventory exported — '+rows.length+' units. '+lastBackupLabel());
+      }else if(kind==='campaigns-csv'||kind==='profiles-csv'){
+        var table=kind==='campaigns-csv'?'society_campaigns':'profiles';
+        var data=await fetchServerRows(table);
+        downloadText('hub-'+table+'-'+stamp()+'.csv','\ufeff'+csvText(data),'text/csv;charset=utf-8');
+        setBackupStatus('success',(table==='profiles'?'Profiles':'Campaigns')+' exported — '+data.length+' records. '+lastBackupLabel());
+      }else if(kind==='backup-json'){
+        var backup=await buildBackup();
+        downloadText('hub-full-backup-'+stamp()+'.json',JSON.stringify(backup,null,2),'application/json');
+        markBackup();
+        setBackupStatus('success','Full backup downloaded — '+backup.inventory.length+' units, '
+          +backup.campaigns.length+' campaigns, '+backup.profiles.length+' profiles. '+lastBackupLabel());
+      }
+      logAudit('data.export',kind,'',null,{kind:kind});
+      toast('Export downloaded.');
+    }catch(e){
+      setBackupStatus('error','Export failed — nothing was confirmed downloaded. Check the connection and Admin access, then try again. '+lastBackupLabel());
+      toast('Export failed — try again.');
+    }finally{backupBusy=false;}
+  }
+  [['exportInventoryCsvBtn','inventory-csv'],['exportInventoryJsonBtn','inventory-json'],
+   ['exportCampaignsCsvBtn','campaigns-csv'],['exportProfilesCsvBtn','profiles-csv'],
+   ['exportBackupJsonBtn','backup-json']].forEach(function(pair){
+    var btn=$(pair[0]);
+    if(btn)btn.addEventListener('click',function(){runExport(pair[1]);});
+  });
+  function exportAudit(format){
+    if(!requireAdminExport())return;
+    var rows=filteredAuditRows();
+    if(format==='csv')downloadText('hub-audit-log-'+stamp()+'.csv','\ufeff'+csvText(rows),'text/csv;charset=utf-8');
+    else downloadText('hub-audit-log-'+stamp()+'.json',JSON.stringify(rows,null,2),'application/json');
+    logAudit('data.export','audit_log','',null,{format:format,records:rows.length});
+    toast('Audit Log exported — '+rows.length+' records.');
+  }
+  var auditCsvBtn=$('auditExportCsvBtn'),auditJsonBtn=$('auditExportJsonBtn');
+  if(auditCsvBtn)auditCsvBtn.addEventListener('click',function(){exportAudit('csv');});
+  if(auditJsonBtn)auditJsonBtn.addEventListener('click',function(){exportAudit('json');});
+
+  function setRestoreStatus(kind,text){
+    var el=$('restoreStatus');if(!el)return;
+    el.className='admin-status'+(kind?' '+kind:'');el.textContent=text;
+  }
+  var restoreFileInput=$('restoreFileInput');
+  if(restoreFileInput){
+    restoreFileInput.addEventListener('change',function(){
+      pendingRestore=null;
+      var check=$('restoreConfirmCheck'),btn=$('restoreBtn');
+      if(check){check.checked=false;check.disabled=true;}
+      if(btn)btn.disabled=true;
+      var file=restoreFileInput.files&&restoreFileInput.files[0];
+      if(!file)return;
+      if(!requireAdminExport())return;
+      var reader=new FileReader();
+      reader.onload=function(){
+        try{
+          var data=JSON.parse(String(reader.result||''));
+          if(!data||data.format!=='hub-system-sales-backup'
+              ||!Array.isArray(data.campaigns)||!Array.isArray(data.profiles)){
+            throw new Error('bad format');
+          }
+          pendingRestore=data;
+          if(check)check.disabled=false;
+          setRestoreStatus('','Backup ready: '+data.campaigns.length+' campaigns and '
+            +data.profiles.length+' profiles'
+            +(data.exported_at?' · exported '+fmtDateTime(data.exported_at):'')
+            +'. Tick the Admin confirmation, then Restore. An automatic backup of current data downloads first.');
+        }catch(e){
+          setRestoreStatus('error','That file is not a valid Hub Full Backup JSON. Nothing was restored.');
+        }
+      };
+      reader.onerror=function(){setRestoreStatus('error','The backup file could not be read. Nothing was restored.');};
+      reader.readAsText(file);
+    });
+  }
+  var restoreConfirmCheck=$('restoreConfirmCheck');
+  if(restoreConfirmCheck){
+    restoreConfirmCheck.addEventListener('change',function(){
+      var btn=$('restoreBtn');
+      if(btn)btn.disabled=!(pendingRestore&&restoreConfirmCheck.checked&&authIsAdmin());
+    });
+  }
+  var restoreBtn=$('restoreBtn');
+  if(restoreBtn){
+    restoreBtn.addEventListener('click',async function(){
+      if(backupBusy||!pendingRestore||!restoreConfirmCheck.checked)return;
+      if(!requireAdminExport())return;
+      backupBusy=true;restoreBtn.disabled=true;
+      setRestoreStatus('','Downloading automatic backup of current data first…');
+      try{
+        var auto=await buildBackup();
+        downloadText('hub-auto-backup-before-restore-'+stamp()+'.json',
+          JSON.stringify(auto,null,2),'application/json');
+        markBackup();
+        setRestoreStatus('','Automatic backup downloaded. Restoring campaigns and profiles…');
+        var campaignOk=0,campaignFail=0,profileOk=0,profileFail=0,profileSkipped=0;
+        for(var i=0;i<pendingRestore.campaigns.length;i++){
+          var c=pendingRestore.campaigns[i]||{};
+          var payload={owner_id:c.owner_id||authState.user.id,
+            name:String(c.name||'Restored campaign'),ad_text:String(c.ad_text||''),
+            image_url:c.image_url||null,whatsapp_link:c.whatsapp_link||null,
+            status:['draft','approved','running','paused','completed','archived']
+              .indexOf(String(c.status||'draft').toLowerCase())>=0
+              ?String(c.status).toLowerCase():'draft',
+            groups_per_day:parseInt(c.groups_per_day,10)||24,
+            total_groups:parseInt(c.total_groups,10)||461,
+            posted_count:Math.max(0,parseInt(c.posted_count,10)||0)};
+          if(c.id)payload.id=c.id;
+          var res=await supabaseClient.from('society_campaigns')
+            .upsert(payload,{onConflict:'id'});
+          if(res.error)campaignFail++;else campaignOk++;
+        }
+        for(var j=0;j<pendingRestore.profiles.length;j++){
+          var pr=pendingRestore.profiles[j]||{};
+          var id=pr.id||pr.user_id;
+          if(!id||String(id)===String(authState.user.id)){profileSkipped++;continue;}
+          var update={role:['admin','sales'].indexOf(profileRole(pr))>=0?profileRole(pr):'sales'};
+          var activeKey=profileActiveKey(pr);
+          update[activeKey]=activeKey==='status'
+            ?(profileIsActive(pr)?'active':'inactive'):profileIsActive(pr);
+          var pres=await supabaseClient.from('profiles').update(update)
+            .eq(pr.id?'id':'user_id',id);
+          if(pres.error)profileFail++;else profileOk++;
+        }
+        logAudit('data.restore','backup','',null,
+          {campaigns_restored:campaignOk,campaigns_failed:campaignFail,
+           profiles_restored:profileOk,profiles_failed:profileFail,
+           profiles_skipped:profileSkipped});
+        setRestoreStatus(campaignFail||profileFail?'error':'success',
+          'Restore finished. Campaigns restored '+campaignOk
+          +(campaignFail?', failed '+campaignFail:'')
+          +'. Profiles restored '+profileOk
+          +(profileFail?', failed '+profileFail:'')
+          +(profileSkipped?', skipped '+profileSkipped+' (including your own Admin profile)':'')
+          +'. Automatic backup was downloaded before any change. '+lastBackupLabel());
+        toast(campaignFail||profileFail?'Restore finished with failures — see Settings.'
+          :'Restore completed.');
+        pendingRestore=null;restoreConfirmCheck.checked=false;
+        restoreConfirmCheck.disabled=true;restoreFileInput.value='';
+        loadAdminProfiles(true);loadAuditLog(true);
+        if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+      }catch(e){
+        setRestoreStatus('error','Restore stopped — the automatic backup could not be confirmed, so no restore was applied. Check the connection and try again.');
+        toast('Restore stopped — nothing applied.');
+      }finally{
+        backupBusy=false;
+        restoreBtn.disabled=!(pendingRestore&&restoreConfirmCheck.checked&&authIsAdmin());
+      }
+    });
+  }
+
+  function renderDataStatus(message,kind){
+    var rows=inventoryRows();
+    var najm=rows.filter(function(r){return r.project==='NAJM';}).length;
+    var monark=rows.filter(function(r){return r.project==='Monark';}).length;
+    var last=$('dataLastUpdated');if(last)last.textContent=DATA_LAST_UPDATED;
+    var status=$('dataSyncStatus');
+    if(status)status.textContent=message||('Synced · NAJM '+najm+' · Monark '+monark+' · '+rows.length+' units');
+    if(status)status.style.color=kind==='error'?'#8f211d':kind==='success'?'#0e5c3d':'';
+  }
+  async function refreshDataStatus(){
+    if(dataRefreshBusy)return;
+    dataRefreshBusy=true;
+    var btn=$('dataRefreshBtn');if(btn)btn.disabled=true;
+    renderDataStatus('Refreshing…');
+    try{
+      if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+      if(!supabaseClient)throw new Error('unavailable');
+      if(authState.user){
+        var sessionResult=await supabaseClient.auth.getSession();
+        if(sessionResult.error||!sessionResult.data.session)throw new Error('session');
+        authState.session=sessionResult.data.session;
+        authState.user=sessionResult.data.session.user;
+        renderSessionMeta();
+        if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+      }
+      var rows=inventoryRows();
+      renderDataStatus(authState.user
+        ?'Synced · '+rows.length+' units · server session verified '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+        :'Inventory synced · '+rows.length+' units · sign in to verify server records','success');
+      toast('Data refreshed.');
+    }catch(e){
+      renderDataStatus('Sync failed — showing last verified inventory from '+DATA_LAST_UPDATED,'error');
+      toast('Refresh failed — last verified data stays shown.');
+    }finally{
+      dataRefreshBusy=false;if(btn)btn.disabled=false;
+    }
+  }
+  var dataRefreshBtn=$('dataRefreshBtn');
+  if(dataRefreshBtn)dataRefreshBtn.addEventListener('click',refreshDataStatus);
+  renderDataStatus();
+  setBackupStatus('',lastBackupLabel());
+
   initAuth();
 
   /* Team > Meeting (own page from the Team launcher): Visits Analysis +
@@ -10345,13 +10941,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 
   /* Team > Orientation: broker sheet «12-2026» (orientation-broker-2026.xlsx),
      25 rows, 7-31 Dec 2026, exact column order:
-     # | Day | Date | Agent | Company Name | notas | Location | Time In | Time Out.
+     # | Day | Date | Agent | Company Name | Notes | Location | Time In | Time Out.
      Dates shown as in the sheet (d-mmm-yy), times as h:mm.
      Add Orientation saves through Supabase sheet-append, enabled
      only for a signed-in active profile. */
   (function(){
     var form=$('orientForm'); if(!form)return;
-    var labels=['#','Day','Date','Agent','Company Name','notas','Location','Time In','Time Out'];
+    var labels=['#','Day','Date','Agent','Company Name','Notes','Location','Time In','Time Out'];
     var rows=[
       [1,'Mon','2026-12-07','Ahmed Hussien','vip - nooks','','new cairo','2:00','5:30'],
       [2,'Tue','2026-12-08','Ahmed Hussien','shari - okoud - vip','حسام هينزل الخميس يشوف العاصمه','new cairo','3:00','6:15'],
@@ -10363,21 +10959,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       [8,'Mon','2026-12-14','Ahmed Hussien','','','','',''],
       [9,'Tue','2026-12-15','Ahmed Hussien','','','','',''],
       [10,'Wed','2026-12-16','Ahmed Hussien','','','','',''],
-      [11,'Thu','2026-12-17','','','','','','',''],
-      [12,'Fri','2026-12-18','','','','','','',''],
-      [13,'Sat','2026-12-19','','','','','','',''],
-      [14,'Sun','2026-12-20','','','','','','',''],
-      [15,'Mon','2026-12-21','','','','','','',''],
-      [16,'Tue','2026-12-22','','','','','','',''],
-      [17,'Wed','2026-12-23','','','','','','',''],
-      [18,'Thu','2026-12-24','','','','','','',''],
-      [19,'Fri','2026-12-25','','','','','','',''],
-      [20,'Sat','2026-12-26','','','','','','',''],
-      [21,'Sun','2026-12-27','','','','','','',''],
-      [22,'Mon','2026-12-28','','','','','','',''],
-      [23,'Tue','2026-12-29','','','','','','',''],
-      [24,'Wed','2026-12-30','','','','','','',''],
-      [25,'Thu','2026-12-31','','','','','','','']
+      [11,'Thu','2026-12-17','','','','','',''],
+      [12,'Fri','2026-12-18','','','','','',''],
+      [13,'Sat','2026-12-19','','','','','',''],
+      [14,'Sun','2026-12-20','','','','','',''],
+      [15,'Mon','2026-12-21','','','','','',''],
+      [16,'Tue','2026-12-22','','','','','',''],
+      [17,'Wed','2026-12-23','','','','','',''],
+      [18,'Thu','2026-12-24','','','','','',''],
+      [19,'Fri','2026-12-25','','','','','',''],
+      [20,'Sat','2026-12-26','','','','','',''],
+      [21,'Sun','2026-12-27','','','','','',''],
+      [22,'Mon','2026-12-28','','','','','',''],
+      [23,'Tue','2026-12-29','','','','','',''],
+      [24,'Wed','2026-12-30','','','','','',''],
+      [25,'Thu','2026-12-31','','','','','','']
     ];
     var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -10441,13 +11037,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       var day=days[new Date(date+'T00:00:00').getDay()];
       var fields={
         day:day, date:date, agent:agent,
-        companyName:company, notas:$('orientNotas').value.trim(),
+        companyName:company, notas:$('orientNotes').value.trim(),
         location:$('orientLocation').value.trim(),
         timeIn:fmtTime($('orientTimeIn').value), timeOut:fmtTime($('orientTimeOut').value)
       };
       var lengthError=validateFieldLengths(fields,{
         day:'Day',date:'Date',agent:'Agent',companyName:'Company Name',
-        notas:'notas',location:'Location',timeIn:'Time In',timeOut:'Time Out'
+        notas:'Notes',location:'Location',timeIn:'Time In',timeOut:'Time Out'
       });
       if(lengthError){
         setSaveStatus(saveStatus,'error',lengthError);toast(lengthError);return;
@@ -10593,7 +11189,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v19): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v20): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -10767,137 +11363,6 @@ if(btn) btn.addEventListener("click",function(){
   try{ localStorage.setItem(KEY, JSON.stringify(read)); }catch(e){}
   setTimeout(render, 0);
 });
-})();
-</script>
-
-<style>
-#adminPinGate{position:fixed;inset:0;z-index:10000;background:rgba(13,35,56,.55);display:grid;place-items:center;padding:20px}
-#adminPinGate[hidden]{display:none}
-#adminPinGate .gate-card{background:#fff;border-radius:20px;padding:28px;max-width:380px;width:100%;box-shadow:0 24px 60px rgba(16,42,67,.4)}
-#adminPinGate h2{margin:0 0 8px;color:var(--navy-2)}
-#adminPinGate p{margin:0 0 16px;color:var(--muted);font-weight:600;line-height:1.6}
-#adminPinGate input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:18px;text-align:center;letter-spacing:6px}
-#adminPinGate .gate-err{color:var(--red);font-weight:800;margin:10px 0 0}
-#adminPinGate .gate-row{display:flex;gap:10px;margin-top:16px}
-#adminPinGate .gate-row .btn{flex:1}
-</style>
-<div id="adminPinGate" hidden role="dialog" aria-modal="true" aria-labelledby="adminPinTitle">
-  <div class="gate-card">
-    <h2 id="adminPinTitle">Settings — Locked</h2>
-    <p>Enter the admin PIN to open Settings.</p>
-    <input type="password" id="adminPinInp" inputmode="numeric" autocomplete="off" placeholder="••••" aria-label="Admin PIN">
-    <p class="gate-err" id="adminPinErr" hidden>Wrong PIN — access denied.</p>
-    <div class="gate-row">
-      <button class="btn ghost" type="button" id="adminPinCancel">Cancel</button>
-      <button class="btn" type="button" id="adminPinGo">Unlock Settings</button>
-    </div>
-  </div>
-</div>
-<script>
-/* ===== Admin PIN gate for Settings (live-v19) =====
-   Same gate as the current live admin: only the SHA-256 hash of the PIN
-   is stored here, never the PIN itself; a correct entry unlocks
-   Settings for this browser session only (sessionStorage payAdmin.v1).
-   Client-side gate only, exactly like the current live admin. */
-(function(){
-"use strict";
-const ADMIN_PIN_HASH = "fe2592b42a727e977f055947385b709cc82b16b9a87f88c6abf3900d65d0cdc3";
-const ADMIN_SS_KEY = "payAdmin.v1";
-function adminUnlocked(){ try { return sessionStorage.getItem(ADMIN_SS_KEY) === "1"; } catch (e) { return false; } }
-function sha256js(msg){
-  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-  const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-  const bytes = new TextEncoder().encode(msg);
-  const bitLen = bytes.length * 8;
-  const buf = new Uint8Array(((bytes.length + 72) >> 6) << 6);
-  buf.set(bytes); buf[bytes.length] = 0x80;
-  const dv = new DataView(buf.buffer);
-  dv.setUint32(buf.length - 4, bitLen >>> 0);
-  dv.setUint32(buf.length - 8, Math.floor(bitLen / 4294967296));
-  const w = new Uint32Array(64);
-  for (let off = 0; off < buf.length; off += 64){
-    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(off + t * 4);
-    for (let t = 16; t < 64; t++){
-      const s0 = rotr(w[t-15], 7) ^ rotr(w[t-15], 18) ^ (w[t-15] >>> 3);
-      const s1 = rotr(w[t-2], 17) ^ rotr(w[t-2], 19) ^ (w[t-2] >>> 10);
-      w[t] = (w[t-16] + s0 + w[t-7] + s1) | 0;
-    }
-    let a = H[0], b = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
-    for (let t = 0; t < 64; t++){
-      const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-      const ch = (e & f) ^ (~e & g);
-      const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
-      const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-      const maj = (a & b) ^ (a & cc) ^ (b & cc);
-      const t2 = (S0 + maj) | 0;
-      h = g; g = f; f = e; e = (d + t1) | 0; d = cc; cc = b; b = a; a = (t1 + t2) | 0;
-    }
-    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + cc) | 0; H[3] = (H[3] + d) | 0;
-    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-  }
-  return H.map(x => (x >>> 0).toString(16).padStart(8, "0")).join("");
-}
-async function sha256hex(str){
-  if (window.crypto && crypto.subtle) {
-    try {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-    } catch (e) { /* fall through to the JS implementation */ }
-  }
-  return sha256js(str);
-}
-var gate = document.getElementById("adminPinGate");
-var inp = document.getElementById("adminPinInp");
-var err = document.getElementById("adminPinErr");
-var pendingBtn = null;
-function openGate(btn){
-  pendingBtn = btn || null;
-  err.hidden = true; inp.value = "";
-  gate.hidden = false;
-  setTimeout(function(){ inp.focus(); }, 50);
-}
-function closeGate(){ gate.hidden = true; pendingBtn = null; }
-async function tryUnlock(){
-  var hex = await sha256hex(inp.value.trim());
-  if (hex === ADMIN_PIN_HASH){
-    try { sessionStorage.setItem(ADMIN_SS_KEY, "1"); } catch (e) {}
-    var btn = pendingBtn;
-    closeGate();
-    if (btn) btn.click();
-    else {
-      var nav = document.querySelector('[data-nav="settings"]');
-      if (nav) nav.click();
-    }
-  } else {
-    err.hidden = false;
-    inp.select();
-  }
-}
-document.getElementById("adminPinGo").addEventListener("click", tryUnlock);
-document.getElementById("adminPinCancel").addEventListener("click", closeGate);
-inp.addEventListener("keydown", function(e){ if(e.key==="Enter") tryUnlock(); });
-gate.addEventListener("click", function(e){ if(e.target===gate) closeGate(); });
-document.addEventListener("keydown", function(e){
-  if(e.key==="Escape" && !gate.hidden) closeGate();
-});
-/* intercept every route into Settings while locked */
-document.addEventListener("click", function(e){
-  if (adminUnlocked() || !gate.hidden) return;
-  var btn = e.target && e.target.closest
-    ? e.target.closest('[data-nav="settings"], [data-goto="settings"]') : null;
-  if (btn){
-    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-    openGate(btn);
-  }
-}, true);
 })();
 </script>
 </body>
