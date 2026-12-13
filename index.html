@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v36">
+<meta name="hub-build" content="live-v37">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3849,10 +3849,12 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
               <div class="social-actions">
                 <button type="button" class="btn" id="broadcastGenerate">Prepare message</button>
               </div>
-              <p class="form-sub" id="broadcastStatus" role="status" aria-live="polite" style="margin:14px 0 0">Pick a unit and the system builds the message from its real layout, area, price and payment systems.</p>
-              <img class="broadcast-img" id="broadcastImg" alt="Unit layout" hidden style="margin-top:16px">
+              <p class="form-sub" id="broadcastStatus" role="status" aria-live="polite" style="margin:14px 0 0">Pick a unit and the system builds the message plus one combined image: unit layout, its place on the master plan, and the building.</p>
+              <img class="broadcast-img" id="broadcastImg" alt="Combined unit image: layout, master-plan location and building" hidden style="margin-top:16px">
               <div class="social-actions">
-                <a class="btn ghost" id="broadcastImgLink" href="#" download hidden>Download layout image</a>
+                <a class="btn ghost" id="broadcastImgLink" href="#" download hidden>Download combined image</a>
+                <button type="button" class="btn ghost" id="broadcastImgCopy" hidden>Copy image</button>
+                <button type="button" class="btn" id="broadcastImgShare" hidden>Share image + message</button>
               </div>
             </div>
             <div>
@@ -3862,7 +3864,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
                 <button type="button" class="btn" id="broadcastCopy">Copy message</button>
                 <a class="btn ghost" id="broadcastOpen" href="https://wa.me/?text=" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a>
               </div>
-              <p class="social-note">The system prepares the content — layout image, unit details and payment systems. Sending to a broadcast list is manual from WhatsApp Business, or automatic only through the official WhatsApp Business Platform, which is not connected yet. Nothing is auto-sent from here.</p>
+              <p class="social-note">The system prepares the content — one combined image (layout, master-plan location, building), unit details and payment systems. Sending to a broadcast list is manual from WhatsApp Business, or automatic only through the official WhatsApp Business Platform, which is not connected yet. Nothing is auto-sent from here.</p>
             </div>
           </div>
         </section>
@@ -4067,7 +4069,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v36: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v37: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4423,7 +4425,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v36: central notifications come from assets/radar-data.js;
+  /* live-v37: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5625,16 +5627,179 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var msg=lines.join('\n');
     $('broadcastText').value=msg;
     updateBroadcastOpen();
-    var img=$('broadcastImg'), link=$('broadcastImgLink');
-    var src=layoutPath(unit.code);
-    img.onerror=function(){ img.hidden=true; link.hidden=true; };
-    img.onload=function(){ img.hidden=false; link.hidden=false; };
-    img.alt='Layout of unit '+unit.code;
-    img.src=src;
-    link.href=src;
-    link.setAttribute('download',unit.code+'-layout.jpg');
-    status.textContent='Message prepared for '+unit.code+' from the real inventory. Review it, then copy it or open it in WhatsApp — sending to your broadcast list is manual.';
-    toast('Broadcast message prepared for '+unit.code+'.');
+    status.textContent='Message prepared for '+unit.code+'. Building the combined image — layout, master-plan location and building…';
+    buildBroadcastImage(project,unit).then(function(){
+      status.textContent='Ready for '+unit.code+': message + one combined image (layout · master-plan location · building). Copy or share them to your broadcast list — sending stays manual.';
+      toast('Broadcast ready for '+unit.code+' — message and combined image.');
+    }).catch(function(){
+      status.textContent='Message prepared for '+unit.code+', but the combined image could not be built. Try Prepare again.';
+    });
+  }
+  /* ---- WhatsApp Broadcast combined image (Ahmed, 2026-12-13):
+     ONE attractive image per unit — its layout, its exact place
+     on the master plan (pin on the unit's real mapped spot), and
+     its building — composed on a canvas from the system's own
+     images, ready to download, copy or share with the message. */
+  var broadcastImgBlob=null,broadcastImgName='',broadcastSeq=0,broadcastCanvas=null;
+  function loadBroadcastImg(src){
+    return new Promise(function(resolve,reject){
+      var im=new Image();
+      im.onload=function(){ resolve(im); };
+      im.onerror=function(){ reject(new Error(src)); };
+      im.src=src;
+    });
+  }
+  function broadcastPin(project,unit){
+    try{
+      if(project==='Monark')return MONARK_PINS[unit.code]||null;
+      var m=/^NJ-([A-Z]\d+)-([A-Z])(?:L|\d)(\d)$/.exec(unit.code);
+      if(!m)return null;
+      var kind=unit.floor==='L'?'lower':unit.floor===8?'star':unit.floor===0?'ground':'typical';
+      var byB=NAJM_PINS[kind]&&NAJM_PINS[kind][m[1]];
+      var byE=byB&&byB[m[2]];
+      return (byE&&byE[m[3]])||null;
+    }catch(e){ return null; }
+  }
+  function broadcastPlanSrc(project,unit){
+    if(project==='Monark')return 'assets/monark-masterplan-numbered.jpg';
+    if(unit.floor==='L')return 'assets/najm-lower-ground.jpg';
+    if(unit.floor===8)return 'assets/najm-star-house-floor.jpg';
+    if(unit.floor===0)return 'assets/najm-ground-floor.jpg';
+    return 'assets/najm-typical-floor.jpg';
+  }
+  function drawCover(ctx,im,x,y,w,h){
+    var s=Math.max(w/im.naturalWidth,h/im.naturalHeight);
+    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+    ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
+    return {scale:s,ox:x+(w-dw)/2,oy:y+(h-dh)/2};
+  }
+  /* cover-crop centred on a focus point (the unit pin), clamped
+     so the crop never leaves the image — the pin stays visible */
+  function drawCoverFocus(ctx,im,x,y,w,h,fx,fy){
+    var s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*1.25;
+    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+    var ox=x+w/2-fx*dw, oy=y+h/2-fy*dh;
+    ox=Math.min(x,Math.max(x+w-dw,ox));
+    oy=Math.min(y,Math.max(y+h-dh,oy));
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+    ctx.drawImage(im,ox,oy,dw,dh);ctx.restore();
+    return {scale:s,ox:ox,oy:oy};
+  }
+  function drawContain(ctx,im,x,y,w,h){
+    var s=Math.min(w/im.naturalWidth,h/im.naturalHeight);
+    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+    ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+  }
+  function broadcastChip(ctx,text,x,y){
+    ctx.font='600 34px "IBM Plex Sans Arabic",Manrope,sans-serif';
+    var w=ctx.measureText(text).width+44;
+    ctx.fillStyle='rgba(16,42,67,.88)';
+    ctx.beginPath();ctx.roundRect(x,y,w,56,28);ctx.fill();
+    ctx.fillStyle='#e8d5a8';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(text,x+w/2,y+30);
+  }
+  function buildBroadcastImage(project,unit){
+    var seq=++broadcastSeq;
+    var building=(typeof buildingImageForUnit==='function')?buildingImageForUnit(unit):null;
+    var layoutP=loadBroadcastImg(layoutPath(unit.code))
+      .catch(function(){ return loadBroadcastImg(layoutPath(unit.code)); })
+      .catch(function(){ return null; });
+    var planP=loadBroadcastImg(broadcastPlanSrc(project,unit)).catch(function(){ return null; });
+    var bldP=building?loadBroadcastImg(building.src).catch(function(){ return null; }):Promise.resolve(null);
+    var fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    return Promise.all([layoutP,planP,bldP,fonts]).then(function(r){
+      if(seq!==broadcastSeq)return;
+      var layout=r[0],plan=r[1],bld=r[2];
+      var W=1600,H=1790,HEAD=200,FOOT=190,BODY=H-HEAD-FOOT;
+      var canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+      var ctx=canvas.getContext('2d');
+      var navy='#102a43',gold='#b9975b',goldSoft='#e8d5a8';
+      ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+      /* header */
+      ctx.fillStyle=navy;ctx.fillRect(0,0,W,HEAD);
+      ctx.fillStyle=gold;ctx.fillRect(0,HEAD-6,W,6);
+      ctx.textBaseline='middle';
+      ctx.fillStyle='#ffffff';ctx.textAlign='left';
+      ctx.font='700 74px Manrope,sans-serif';
+      ctx.fillText(project,56,HEAD/2-26);
+      ctx.font='600 36px "IBM Plex Sans Arabic",Manrope,sans-serif';
+      ctx.fillStyle=goldSoft;
+      ctx.fillText(project==='NAJM'?'التجمع السادس':'مدينة المستقبل',58,HEAD/2+48);
+      ctx.textAlign='right';ctx.fillStyle='#ffffff';
+      ctx.font='800 64px Manrope,sans-serif';
+      ctx.fillText(unit.code,W-56,HEAD/2-26);
+      ctx.font='600 36px Manrope,sans-serif';ctx.fillStyle=goldSoft;
+      ctx.fillText(unit.sub+' · '+unit.area+' m²'+(unit.garden?' + Garden '+unit.garden+' m²':''),W-56,HEAD/2+48);
+      /* body: building banner on top; layout + master plan below */
+      var BH=520,RY=HEAD+BH,RH=BODY-BH,LW=880,RX=LW,RW=W-LW;
+      if(bld)drawCover(ctx,bld,0,HEAD,W,BH);
+      else{ ctx.fillStyle=navy;ctx.fillRect(0,HEAD,W,BH); }
+      broadcastChip(ctx,'شكل المبنى',28,HEAD+28);
+      ctx.fillStyle='#f7f5f0';ctx.fillRect(0,RY,LW,RH);
+      if(layout)drawContain(ctx,layout,24,RY+24,LW-48,RH-48);
+      else{
+        ctx.fillStyle=navy;ctx.textAlign='center';
+        ctx.font='600 44px "IBM Plex Sans Arabic",sans-serif';
+        ctx.fillText('تقسيمة الوحدة',LW/2,RY+RH/2-40);
+        ctx.font='800 56px Manrope,sans-serif';
+        ctx.fillText(unit.code,LW/2,RY+RH/2+36);
+      }
+      broadcastChip(ctx,'تقسيمة الوحدة',28,RY+28);
+      if(plan){
+        var pin=broadcastPin(project,unit);
+        var t=pin?drawCoverFocus(ctx,plan,RX,RY,RW,RH,pin[0]/100,pin[1]/100)
+                 :drawCover(ctx,plan,RX,RY,RW,RH);
+        if(pin){
+          var px=t.ox+pin[0]/100*plan.naturalWidth*t.scale;
+          var py=t.oy+pin[1]/100*plan.naturalHeight*t.scale;
+          px=Math.max(RX+34,Math.min(RX+RW-34,px));
+          py=Math.max(RY+64,Math.min(RY+RH-20,py));
+          ctx.beginPath();ctx.arc(px,py,34,0,Math.PI*2);
+          ctx.fillStyle='rgba(185,151,91,.4)';ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(px,py);ctx.lineTo(px-22,py-58);
+          ctx.arc(px,py-58,22,Math.PI,0);ctx.closePath();
+          ctx.fillStyle='#c0392b';ctx.fill();
+          ctx.lineWidth=4;ctx.strokeStyle='#ffffff';ctx.stroke();
+          ctx.beginPath();ctx.arc(px,py-58,9,0,Math.PI*2);
+          ctx.fillStyle='#ffffff';ctx.fill();
+        }
+      }else{ ctx.fillStyle=navy;ctx.fillRect(RX,RY,RW,RH); }
+      broadcastChip(ctx,'مكانها على الماستر بلان',RX+28,RY+28);
+      ctx.fillStyle=gold;ctx.fillRect(0,RY-3,W,6);
+      ctx.fillRect(LW-3,RY,6,RH);
+      /* footer */
+      var FY=H-FOOT;
+      ctx.fillStyle=navy;ctx.fillRect(0,FY,W,FOOT);
+      ctx.fillStyle=gold;ctx.fillRect(0,FY,W,6);
+      ctx.textAlign='left';ctx.fillStyle='#ffffff';
+      ctx.font='800 58px Manrope,sans-serif';
+      ctx.fillText('EGP '+Math.round(unit.price).toLocaleString('en-US'),56,FY+FOOT/2-28);
+      ctx.font='600 34px "IBM Plex Sans Arabic",Manrope,sans-serif';ctx.fillStyle=goldSoft;
+      ctx.fillText('الدور: '+broadcastFloorAr(unit.floor)+' · الاستلام: '+(unit.delivery==='2 Years'?'سنتين':'4 سنوات'),58,FY+FOOT/2+44);
+      ctx.textAlign='right';ctx.fillStyle='#ffffff';
+      ctx.font='600 40px Marcellus,serif';
+      ctx.fillText('Royal Developments',W-56,FY+FOOT/2-28);
+      ctx.font='italic 30px Marcellus,serif';ctx.fillStyle=goldSoft;
+      ctx.fillText('Building experiences... Inspiring futures',W-56,FY+FOOT/2+44);
+      return new Promise(function(resolve,reject){
+        canvas.toBlob(function(blob){
+          if(!blob){ reject(new Error('canvas')); return; }
+          if(seq!==broadcastSeq){ resolve(); return; }
+          broadcastImgBlob=blob;broadcastCanvas=canvas;
+          broadcastImgName=unit.code+'-whatsapp.jpg';
+          var url=URL.createObjectURL(blob);
+          var img=$('broadcastImg'),link=$('broadcastImgLink');
+          img.alt='Combined image for unit '+unit.code+': layout, master-plan location and building';
+          img.src=url;img.hidden=false;
+          link.href=url;link.setAttribute('download',broadcastImgName);link.hidden=false;
+          $('broadcastImgCopy').hidden=false;
+          $('broadcastImgShare').hidden=false;
+          resolve();
+        },'image/jpeg',0.92);
+      });
+    });
   }
   function updateBroadcastOpen(){
     var open=$('broadcastOpen');
@@ -5655,6 +5820,29 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var text=$('broadcastText').value.trim();
       if(!text){ toast('Prepare the message first.'); return; }
       copyText(text,'Broadcast message copied.');
+    });
+    $('broadcastImgCopy').addEventListener('click',function(){
+      if(!broadcastImgBlob){ toast('Prepare the unit first.'); return; }
+      if(navigator.clipboard&&window.ClipboardItem&&broadcastCanvas){
+        try{
+          var png=new Promise(function(resolve,reject){
+            broadcastCanvas.toBlob(function(b){ b?resolve(b):reject(new Error('png')); },'image/png');
+          });
+          navigator.clipboard.write([new ClipboardItem({'image/png':png})])
+            .then(function(){ toast('Combined image copied — paste it in WhatsApp.'); })
+            .catch(function(){ toast('Copy was blocked — use Download combined image instead.'); });
+        }catch(e){ toast('Copy was blocked — use Download combined image instead.'); }
+      }else toast('Image copy is not supported here — use Download combined image.');
+    });
+    $('broadcastImgShare').addEventListener('click',function(){
+      if(!broadcastImgBlob){ toast('Prepare the unit first.'); return; }
+      var file=new File([broadcastImgBlob],broadcastImgName,{type:'image/jpeg'});
+      var data={files:[file],text:$('broadcastText').value};
+      if(navigator.canShare&&navigator.canShare(data)){
+        navigator.share(data).catch(function(){});
+      }else{
+        toast('Sharing is not available here — download the image, copy the message, then send both in WhatsApp.');
+      }
     });
     fillBroadcastCodes();
   }
@@ -7285,9 +7473,7 @@ window.OfficialProposalPdf = OfficialPdf;
     updateReservedTag();
     currentProposal=u;
     currentPdf=null;
-    waTextFallbackCode=null;
-    var oldWaFallback=$('proposalWaFallback');
-    if(oldWaFallback)oldWaFallback.remove();
+    clearWhatsAppFallback();
     hideSuggest();
     var summary=proposalSummary(u);
     var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
@@ -7393,91 +7579,89 @@ window.OfficialProposalPdf = OfficialPdf;
       toast('Could not generate the official PDF — check the connection and try again.');
     });
   }
-  /* WhatsApp (fixed 2026-12-13 — the button appeared dead): the
-     share/open used to run only after the PDF promise resolved,
-     outside the tap, so browsers blocked window.open and rejected
-     navigator.share for lost user activation — and the rejection
-     was swallowed silently, so a tap did nothing at all. Now:
-     with the PDF already prepared (the proposal buttons enable
-     only then) the share/open happens synchronously inside the
-     tap, canShare is checked against the exact payload shared,
-     a cancelled share says so, and any block leaves a real
-     "Open WhatsApp" link to tap instead of a false success. */
-  var waTextFallbackCode=null;
-  function whatsappTextUrl(text){
-    return 'https://api.whatsapp.com/send?text='+encodeURIComponent(text);
-  }
-  function showWhatsAppFallback(u,text){
-    waTextFallbackCode=u.code;
-    if(!currentProposal||currentProposal.code!==u.code)return;
+  /* WhatsApp sends the offer as the PDF file itself (Ahmed,
+     2026-12-13, both projects — NAJM and Monark share this path,
+     as do the Best Unit cards and the Live Map unit card):
+     sharing {files, text} together made WhatsApp take the
+     written text and drop the PDF, so the share payload is the
+     PDF file ONLY — no text, no title — and there is no wa.me
+     text fallback. Where the browser cannot share files at all
+     (desktop), the PDF downloads instead so it can be attached
+     in WhatsApp; it never degrades into a written offer. */
+  var waFallbackUrl=null;
+  function clearWhatsAppFallback(){
     var link=$('proposalWaFallback');
-    if(!link){
-      var actions=document.querySelector('#proposalResult .pr-actions');
-      if(!actions)return;
-      link=document.createElement('a');
-      link.id='proposalWaFallback';
-      link.className='pr-wa-fallback';
-      link.target='_blank';
-      link.rel='noopener noreferrer';
-      link.textContent='Open WhatsApp with the offer text';
-      actions.parentNode.insertBefore(link,actions.nextSibling);
-    }
-    link.href=whatsappTextUrl(text);
+    if(link)link.remove();
+    if(waFallbackUrl){URL.revokeObjectURL(waFallbackUrl);waFallbackUrl=null;}
+  }
+  function showPdfDownloadFallback(u,pdf){
+    if(!currentProposal||currentProposal.code!==u.code)return;
+    clearWhatsAppFallback();
+    var actions=document.querySelector('#proposalResult .pr-actions');
+    if(!actions)return;
+    waFallbackUrl=URL.createObjectURL(pdf.blob);
+    var link=document.createElement('a');
+    link.id='proposalWaFallback';
+    link.className='pr-wa-fallback';
+    link.href=waFallbackUrl;
+    link.download=pdf.filename;
+    link.textContent='Download the PDF to attach it in WhatsApp';
+    actions.parentNode.insertBefore(link,actions.nextSibling);
+  }
+  function downloadPdfBlob(pdf){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(pdf.blob);
+    a.download=pdf.filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   }
   function shareProposalWhatsApp(u){
     if(!requireTeamAccess())return;
-    var text=OfficialPdf.whatsappText(u.project,u.code);
     var pdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
     if(!pdf){
-      /* Best Unit / Live Map taps land here before the PDF exists:
-         prepare it, then ask for the tap that can actually share
-         (a share fired seconds later, outside the tap, is blocked). */
+      /* Best Unit / Live Map taps can land here before the PDF
+         exists: prepare it, then ask for the tap that can
+         actually share (a share fired seconds later, outside
+         the tap, is blocked by the browser). */
       toast('Preparing the proposal PDF — tap WhatsApp again when it is ready.');
       ensureOfficialPdf(u).then(function(){
         if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
-        toast('Proposal PDF ready — tap WhatsApp to send it.');
+        toast('Proposal PDF ready — tap WhatsApp to send the PDF.');
       }).catch(function(){
         if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
-        showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
-          'Proposal PDF could not be prepared — ask me and I will send it.'));
-        toast('The PDF could not be prepared — tap WhatsApp again to send the offer text.');
+        toast('The PDF could not be prepared — tap WhatsApp to try again.');
       });
       return;
     }
-    if(waTextFallbackCode!==u.code){
-      var file=null;
-      try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
-      var payload=null;
-      if(file&&navigator.canShare){
-        var withText={files:[file],title:pdf.filename,text:text};
-        try{
-          if(navigator.canShare(withText))payload=withText;
-          else if(navigator.canShare({files:[file]}))payload={files:[file]};
-        }catch(e){payload=null;}
-      }
-      if(payload&&navigator.share){
-        navigator.share(payload).then(function(){
-          waTextFallbackCode=null;
+    var file=null;
+    try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
+    var canShareFile=false;
+    if(file&&navigator.share){
+      if(!navigator.canShare)canShareFile=true;
+      else{try{canShareFile=navigator.canShare({files:[file]});}catch(e){canShareFile=false;}}
+    }
+    if(canShareFile){
+      /* PDF file only — adding text here is what made WhatsApp
+         send the written offer instead of the PDF. */
+      try{
+        navigator.share({files:[file]}).then(function(){
+          clearWhatsAppFallback();
         }).catch(function(err){
           if(err&&err.name==='AbortError'){toast('Sharing cancelled.');return;}
-          showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
-            'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.'));
-          toast('Sharing the PDF was blocked — tap "Open WhatsApp" below, or tap WhatsApp again.');
+          showPdfDownloadFallback(u,pdf);
+          toast('Sharing the PDF was blocked — download the PDF below and attach it in WhatsApp.');
         });
-        return;
+      }catch(e){
+        showPdfDownloadFallback(u,pdf);
+        toast('Sharing the PDF was blocked — download the PDF below and attach it in WhatsApp.');
       }
+      return;
     }
-    waTextFallbackCode=null;
-    var win=window.open(whatsappTextUrl(text.replace('Proposal PDF attached.',
-      'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.')),
-      '_blank','noopener');
-    if(win){
-      toast('WhatsApp opened with the offer text — attach the downloaded PDF there.');
-    }else{
-      showWhatsAppFallback(u,text.replace('Proposal PDF attached.',
-        'Proposal PDF: '+pdf.filename+' — attach the downloaded PDF.'));
-      toast('WhatsApp was blocked by the browser — tap "Open WhatsApp" below.');
-    }
+    /* No file sharing in this browser: hand over the PDF itself
+       to attach in WhatsApp — never a written-text offer. */
+    downloadPdfBlob(pdf);
+    showPdfDownloadFallback(u,pdf);
+    toast('Proposal PDF downloaded — attach it in WhatsApp to send the offer.');
   }
   /* --- Best Unit of the Day, as the manager version: one card for
      every type category in the selected project (apartments split
@@ -9196,7 +9380,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v36: comparison rows come from assets/radar-data.js when present;
+    /* live-v37: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9706,7 +9890,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v36): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v37): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
