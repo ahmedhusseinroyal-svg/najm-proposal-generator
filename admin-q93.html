@@ -986,6 +986,19 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .visits-bars{display:flex;flex-direction:column;gap:13px}
 .visits-bars .accept-name{flex-basis:118px}
 .visits-bars .accept-row b{flex-basis:42px}
+/* Visits by Sales Agent (manager version only, Ahmed 2026-12-13):
+   each sales name with real visits + closed (Contract/Reservation) */
+.sales-bars .accept-name{flex-basis:132px}
+.sales-bars .sales-visits{flex:0 0 74px;text-align:right;font-size:14px;font-weight:800;color:var(--navy-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sales-bars .sales-closed{flex:0 0 118px;text-align:center;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sales-bars .sales-closed.has{background:var(--green-soft);color:#116b3f;border:1px solid rgba(30,138,95,.35)}
+.sales-bars .sales-closed.none{background:rgba(16,42,67,.05);color:var(--muted);border:1px solid var(--line-soft)}
+@media (max-width:560px){
+  .sales-bars .accept-name{flex-basis:104px;font-size:13px}
+  .sales-bars .sales-visits{flex-basis:52px;font-size:13px}
+  .sales-bars .sales-closed{flex-basis:88px;font-size:11.5px;padding:5px 6px}
+  .sales-bars .accept-row{gap:8px}
+}
 .closed-wrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .closed-wrap .donut{width:168px;flex:0 0 auto}
 .closed-legend{display:flex;flex-direction:column;gap:11px;flex:1;min-width:190px}
@@ -1077,6 +1090,11 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .orient-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .orient-back{flex:0 0 auto}
 .orient-back svg{width:16px;height:16px}
+/* Back to Team in white (Ahmed, 2026-12-13): white word + arrow on a
+   navy pill so it stays readable on the light day grounds too */
+.orient-back[data-goto="team"]{color:#fff;background:linear-gradient(160deg,var(--navy-2),var(--navy));
+  border:1px solid rgba(185,151,91,.55);box-shadow:0 8px 20px rgba(16,42,67,.22)}
+.orient-back[data-goto="team"]:hover{filter:brightness(1.12)}
 #view-orientation .orient-table-wrap{max-height:62vh}
 @media (prefers-reduced-motion:reduce){.orient-launcher{transition:none}}
 /* Society Ads home: each thing its own icon tile, opening its own
@@ -2972,7 +2990,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
      its seventh of the bar */
   .bottom-nav button{font-size:8.5px;letter-spacing:-.02em;padding:7px 0;min-height:60px}
   .bottom-nav button span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
-  .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span,.bottom-nav button[data-nav="social-media"] span{white-space:normal;line-height:1.12}
+  .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span,.bottom-nav button[data-nav="social-media"] span,.bottom-nav button[data-nav="team"] span{white-space:normal;line-height:1.12}
   .bottom-nav button svg{width:21px;height:21px;flex:0 0 21px;stroke-width:2.2}
   .bottom-nav button.active{color:#fff;background:#102a43;box-shadow:0 6px 14px rgba(16,42,67,.30)}
   .toast{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -3743,8 +3761,8 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="view" id="view-team" aria-label="Team" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Team</h1><p>Attendance · Orientation · Meeting</p></div>
+    <section class="view" id="view-team" aria-label="Team &amp; Analysis" hidden inert aria-hidden="true">
+      <div class="view-head"><h1>Team &amp; Analysis</h1><p>Attendance · Orientation · Meeting</p></div>
       <section class="attendance-card" aria-label="Attendance in Paynas">
         <div class="att-head">
           <div class="att-main">
@@ -3797,7 +3815,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         </span>
         <span class="orient-launcher-body">
           <b>Meeting</b>
-          <small id="meetingLauncherMeta">139 visits · 10 closed · tap to open &amp; record</small>
+          <small id="meetingLauncherMeta">142 visits · 10 closed · tap to open &amp; record</small>
         </span>
         <span class="orient-launcher-open">Open
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg>
@@ -3900,7 +3918,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         </div>
       </div>
 
-      <!-- Visits Analysis + record actual visit only (no scheduling); reference is the visits sheet (separate from CRM). No per-person/agent analysis. -->
+      <!-- Visits Analysis + record actual visit only (no scheduling); reference is the visits sheet (separate from CRM). Per-sales names are in this manager version only (Ahmed, 2026-12-13). -->
       <section class="card visits-card" aria-label="Visits analysis">
         <div class="visits-head">
           <h2>Visits Analysis</h2>
@@ -3910,12 +3928,12 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </a>
         </div>
-        <p class="visits-sub">Reference: <b>Contact Information (visits)</b> sheet — <span id="visitsRange">139 visits</span> logged by the team. This is the visits log only, separate from CRM.</p>
+        <p class="visits-sub">Reference: <b>Contact Information (visits)</b> sheet — <span id="visitsRange">142 visits</span> logged by the team. This is the visits log only, separate from CRM.</p>
 
         <div class="visits-kpis">
-          <div class="kpi"><div class="kpi-num navy" id="vkTotal">139</div><div class="kpi-label">Total Visits</div><div class="kpi-sub">All logged visits</div></div>
+          <div class="kpi"><div class="kpi-num navy" id="vkTotal">142</div><div class="kpi-label">Total Visits</div><div class="kpi-sub">All logged visits</div></div>
           <div class="kpi"><div class="kpi-num green" id="vkClosed">10</div><div class="kpi-label">Closed</div><div class="kpi-sub" id="vkClosedSub">6 Contract · 4 Reservation</div></div>
-          <div class="kpi"><div class="kpi-num amber" id="vkBlank">95</div><div class="kpi-label">No Situation</div><div class="kpi-sub">Situation left blank in sheet</div></div>
+          <div class="kpi"><div class="kpi-num amber" id="vkBlank">96</div><div class="kpi-label">No Situation</div><div class="kpi-sub">Situation left blank in sheet</div></div>
         </div>
 
         <div class="visits-grid">
@@ -3929,19 +3947,19 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <h3>Closed or Not?</h3>
             <p class="panel-sub">Contract + Reservation count as closed.</p>
             <div class="closed-wrap">
-              <svg class="donut" viewBox="0 0 160 160" role="img" id="closedDonut" aria-label="Closed visits chart: 10 closed of 139 visits">
+              <svg class="donut" viewBox="0 0 160 160" role="img" id="closedDonut" aria-label="Closed visits chart: 10 closed of 142 visits">
                 <circle cx="80" cy="80" r="64" fill="none" stroke="rgba(16,42,67,.10)" stroke-width="24"/>
-                <circle id="closedArc" cx="80" cy="80" r="64" fill="none" stroke="#1e8a5f" stroke-width="24" stroke-dasharray="28.9 373.1" stroke-linecap="round" transform="rotate(-90 80 80)"/>
+                <circle id="closedArc" cx="80" cy="80" r="64" fill="none" stroke="#1e8a5f" stroke-width="24" stroke-dasharray="28.3 373.7" stroke-linecap="round" transform="rotate(-90 80 80)"/>
                 <text x="80" y="78" text-anchor="middle" class="donut-num" id="closedNum">10</text>
-                <text x="80" y="99" text-anchor="middle" class="donut-sub" id="closedOf">closed of 139</text>
+                <text x="80" y="99" text-anchor="middle" class="donut-sub" id="closedOf">closed of 142</text>
               </svg>
               <div class="closed-legend">
                 <div class="cl-row"><i style="background:#1e8a5f"></i>Contract<b id="clContract">6</b></div>
                 <div class="cl-row"><i style="background:#35d07f"></i>Reservation<b id="clReservation">4</b></div>
-                <div class="cl-row"><i style="background:rgba(16,42,67,.22)"></i>Not closed<span>incl. blank</span><b id="clNotClosed">129</b></div>
+                <div class="cl-row"><i style="background:rgba(16,42,67,.22)"></i>Not closed<span>incl. blank</span><b id="clNotClosed">132</b></div>
               </div>
             </div>
-            <p class="data-gap"><b>Data gap:</b> Situation is blank on <span id="gapBlank">95</span> of <span id="gapTotal">139</span> visits. Until the team fills it in, the closed count may be higher than shown.</p>
+            <p class="data-gap"><b>Data gap:</b> Situation is blank on <span id="gapBlank">96</span> of <span id="gapTotal">142</span> visits. Until the team fills it in, the closed count may be higher than shown.</p>
           </div>
 
           <div class="visits-panel">
@@ -3954,6 +3972,12 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <h3>Visits by Location</h3>
             <p class="panel-sub">Where visits happen.</p>
             <div class="visits-bars" id="visitsByLocation"></div>
+          </div>
+
+          <div class="visits-panel" style="grid-column:1/-1">
+            <h3>Visits by Sales Agent</h3>
+            <p class="panel-sub">Each sales agent&rsquo;s visits and how many closed (Contract + Reservation), from the visits sheet.</p>
+            <div class="visits-bars sales-bars" id="visitsBySales"></div>
           </div>
 
           <div class="visits-panel" style="grid-column:1/-1">
@@ -5073,7 +5097,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v28: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v29: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5095,7 +5119,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
     {id:'inventory',label:'Inventory'},{id:'market',label:'Radar &amp; Compare'},
-    {id:'crm',label:'CRM'},{id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team'},{id:'settings',label:'Settings'}
+    {id:'crm',label:'CRM'},{id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team &amp; Analysis'},{id:'settings',label:'Settings'}
   ];
   function $(id){return document.getElementById(id);}
   var toastEl=$('toast'), toastTimer=null;
@@ -9589,7 +9613,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v28: comparison rows come from assets/radar-data.js when present;
+  /* live-v29: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11436,18 +11460,23 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   initAuth();
 
   /* Team > Meeting (own page from the Team launcher): Visits Analysis +
-   record actual visit (no scheduling, no per-person/agent analysis).
+   record actual visit (no scheduling). Per-sales names are shown in
+     this manager version only (Ahmed, 2026-12-13: «ضفها تاني»).
      Aggregates verified from the visits sheet «Contact Information (visits)»
-     (Form Responses 1, 139 visits). Recording a visit saves through
-     Supabase sheet-append, enabled only for a signed-in active profile. */
+     (Form Responses 1, 142 visits, read 2026-12-13). Recording a visit
+     saves through Supabase sheet-append, enabled only for a signed-in
+     active profile. */
   (function(){
     var form=$('visitForm'); if(!form)return;
     var data={
-      total:139, contract:6, reservation:4, blankSituation:95, undated:1,
-      project:[['Monark',94,'#0e7a5f'],['NAJM',37,'#102a43'],['New Cairo',4,'#7a93ad'],['Capital Prime',3,'#b98a2f'],['Not recorded',1,'#c3cfd8']],
-      source:[['Broker',100,'#102a43'],['Direct',26,'#1e8a5f'],['Private',12,'#b98a2f'],['Not recorded',1,'#c3cfd8']],
-      location:[['Outdoor',55,'#0e7a5f'],['Zoom',49,'#2f5d8a'],['Indoor',34,'#b98a2f'],['Not recorded',1,'#c3cfd8']],
-      month:[['Jul',28],['Aug',30],['Sep',20],['Oct',37],['Nov',23]]
+      total:142, contract:6, reservation:4, blankSituation:96, undated:1,
+      project:[['Monark',97,'#0e7a5f'],['NAJM',37,'#102a43'],['New Cairo',4,'#7a93ad'],['Capital Prime',4,'#b98a2f']],
+      source:[['Broker',103,'#102a43'],['Direct',27,'#1e8a5f'],['Private',12,'#b98a2f']],
+      location:[['Outdoor',56,'#0e7a5f'],['Zoom',51,'#2f5d8a'],['Indoor',35,'#b98a2f']],
+      /* [name, visits, contract, reservation, colour] — real counts
+         from the Sales Agent + Situation columns of the visits sheet */
+      sales:[['Omar',51,4,2,'#102a43'],['Farouk',36,1,0,'#0e7a5f'],['Donia',29,0,0,'#2f5d8a'],['Yehia',13,0,2,'#b98a2f'],['Nada',11,1,0,'#7a5aa6'],['Ahmed Hussein',2,0,0,'#93a3ae']],
+      month:[['Jul',28],['Aug',30],['Sep',19],['Oct',39],['Nov',21],['Dec',4]]
     };
     function bars(elId,rows){
       var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1]));
@@ -11456,6 +11485,20 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
           +'<span class="accept-name">'+r[0]+'</span>'
           +'<span class="accept-track"><i style="width:'+Math.max(2,Math.round(r[1]/max*100))+'%;background:'+r[2]+'"></i></span>'
           +'<b>'+r[1]+'</b></div>';
+      }).join('');
+    }
+    function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+    function renderSales(){
+      var rows=data.sales.slice().sort(function(a,b){return b[1]-a[1];});
+      var max=Math.max.apply(null,rows.map(function(r){return r[1];}).concat([1]));
+      $('visitsBySales').innerHTML=rows.map(function(r){
+        var closed=r[2]+r[3];
+        var detail=closed?(closed+' closed · '+r[2]+'C · '+r[3]+'R'):'0 closed';
+        return '<div class="accept-row"><span class="accept-dot" style="background:'+r[4]+'"></span>'
+          +'<span class="accept-name">'+esc(r[0])+'</span>'
+          +'<span class="accept-track"><i style="width:'+Math.max(2,Math.round(r[1]/max*100))+'%;background:'+r[4]+'"></i></span>'
+          +'<span class="sales-visits">'+r[1]+' visits</span>'
+          +'<span class="sales-closed '+(closed?'has':'none')+'" title="'+r[2]+' Contract · '+r[3]+' Reservation">'+detail+'</span></div>';
       }).join('');
     }
     function render(){
@@ -11477,6 +11520,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       $('gapBlank').textContent=data.blankSituation;
       $('gapTotal').textContent=data.total;
       $('undatedNote').textContent=data.undated?(data.undated+(data.undated===1?' visit has':' visits have')+' no date.'):'';
+      renderSales();
       bars('visitsByProject',data.project);
       bars('visitsBySource',data.source);
       bars('visitsByLocation',data.location);
@@ -11536,6 +11580,17 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         if(situation==='Contract')data.contract++;
         else if(situation==='Reservation')data.reservation++;
         else if(!situation)data.blankSituation++;
+        (function(){
+          for(var i=0;i<data.sales.length;i++){
+            if(data.sales[i][0].toLowerCase()===String(agent).trim().toLowerCase()){
+              data.sales[i][1]++;
+              if(situation==='Contract')data.sales[i][2]++;
+              else if(situation==='Reservation')data.sales[i][3]++;
+              return;
+            }
+          }
+          data.sales.push([agent,1,situation==='Contract'?1:0,situation==='Reservation'?1:0,'#7a93ad']);
+        })();
         bump(data.project,project);
         bump(data.source,source||'Not recorded','#c3cfd8');
         bump(data.location,loc||'Not recorded','#c3cfd8');
@@ -11827,7 +11882,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v28): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v29): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
