@@ -580,6 +580,16 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .btn.wa{background:var(--wa);width:54px;padding:11px 0}
 .btn.wa[disabled]{background:rgba(16,42,67,.10);color:var(--muted-2)}
 .btn.wa svg{width:24px;height:24px;fill:#fff}
+/* WhatsApp PDF flow (Ahmed, 2026-12-13): the PDF preloads when a
+   unit is chosen; the button shows a spinner while it prepares and
+   a white dot once it is ready, so one tap downloads the PDF and
+   opens WhatsApp immediately — never by itself. */
+.btn.wa{position:relative}
+.btn.wa.preparing{opacity:.78}
+.btn.wa.preparing::after{content:"";position:absolute;top:6px;right:6px;width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:waSpin .7s linear infinite}
+.btn.wa.pdf-ready::before{content:"";position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+@keyframes waSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn.wa.preparing::after{animation:none}}
 
 /* feed */
 .feed{list-style:none;margin:0;padding:0;position:relative}
@@ -5105,7 +5115,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v23: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v24: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -6135,6 +6145,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         state.unitCode=u.code;state.mapFocus='unit';
         bubbleCollapsed=false;bubbleSizeStep=0; /* deliberate tap brings the card up at 75% */
         renderPanel();applyMapFocus();
+        /* chosen unit: its proposal PDF preloads now, so the
+           WhatsApp icon opens at once when tapped */
+        if(window.__preloadProposalPdf)window.__preloadProposalPdf(u.code);
         /* on a phone the list sits below the plan: bring the plan
            (pin and its card below it) fully back into view for the
            unit just chosen, for NAJM and Monark alike */
@@ -6151,6 +6164,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         +' · '+sel.area+' m²'+(sel.garden?' + '+sel.garden+' m² Garden':'')
         +' · Delivery '+sel.delivery;
     }
+    if(window.__syncMapWaBtn)
+      window.__syncMapWaBtn(sel?sel.code:null);
   }
   /* Two-level precision: overview shows only the small count badges;
      selecting a building zooms the plan to it, and the pin (tip on the
@@ -6559,6 +6574,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     state.unitCode=shown.length?shown[0].code:null;
     bubbleCollapsed=false;bubbleSizeStep=0;
     renderPoints();renderPanel();applyMapFocus();
+    if(state.unitCode&&window.__preloadProposalPdf)
+      window.__preloadProposalPdf(state.unitCode);
     /* the zoom, rectangle and first unit's pin are on the map, so
        keep the WHOLE map in view — the unit list sits below it for
        Ahmed's deliberate tap, never scrolled over the map
@@ -7007,7 +7024,14 @@ const fmtNum = n => Math.round(n).toLocaleString("en-US");
 const fmtMoney = n => n == null ? "-" : "EGP " + fmtNum(n);
 const fmtArea = n => n == null ? "-" : fmtNum(n) + " m²";
 const ASSET_BASE = "https://ahmedhusseinroyal-svg.github.io/najm-proposal-generator/";
-const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = src.indexOf("assets/") === 0 ? ASSET_BASE + src : src; });
+const IMG_CACHE = new Map();
+const loadImg = src => {
+  if (IMG_CACHE.has(src)) return IMG_CACHE.get(src);
+  const p = new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Could not load " + src)); i.src = src.indexOf("assets/") === 0 ? ASSET_BASE + src : src; });
+  IMG_CACHE.set(src, p);
+  p.catch(() => { if (IMG_CACHE.get(src) === p) IMG_CACHE.delete(src); });
+  return p;
+};
 const SANS = 'Arial, Helvetica, sans-serif';
 const SERIF = 'Georgia, "Times New Roman", serif';
 
@@ -7248,8 +7272,7 @@ function newPageCanvas(){ const c = document.createElement("canvas"); c.width = 
 
 async function pinnedPicture(u){
   const kind = u.floor === "L" ? "lg" : u.floor === 8 ? "roof" : u.floor === 0 ? "ground" : "typical";
-  const pic = await loadImg("assets/pics/" + kind + ".jpg");
-  const pin = await loadImg("assets/pin.png");
+  const [pic, pin] = await Promise.all([loadImg("assets/pics/" + kind + ".jpg"), loadImg("assets/pin.png")]);
   const pos = PINMAP[kind][u.building][u.entrance][String(u.unit)];
   const c = document.createElement("canvas"); c.width = pic.naturalWidth; c.height = pic.naturalHeight;
   const x = c.getContext("2d"); x.drawImage(pic, 0, 0);
@@ -7278,14 +7301,21 @@ async function composePages(code, u, step){
   const hasLayout = !(LAYOUTS.missing || []).includes(code);
   const pages = [];
   const total = G.pages + 1;
+  /* fetch every page image in parallel first (Ahmed, 2026-12-13:
+     the PDF must be ready fast) instead of one page at a time */
+  const guard = p => { p.catch(() => {}); return p; };
+  const baseImgs = [];
+  for (let n = 1; n <= G.pages; n++) baseImgs[n] = guard(loadImg(`${folder}/p${n}.jpg`));
+  const pinnedP = guard(pinnedPicture(u));
+  const layoutP = hasLayout ? guard(loadImg("assets/layouts/" + code + ".jpg")) : null;
   for (let n = 1; n <= G.pages; n++){
     step(`Page ${pages.length + 1} of ${total}`, pages.length / total);
-    const base = await loadImg(`${folder}/p${n}.jpg`);
+    const base = await baseImgs[n];
     if (n !== 5 && n !== 6 && n !== 7){ pages.push(base); continue; }
     const c = newPageCanvas(), x = c.getContext("2d");
     x.drawImage(base, 0, 0, PW, PH);
     if (n === 5){
-      const { canvas } = await pinnedPicture(u);
+      const { canvas } = await pinnedP;
       drawCoverFit(x, canvas, G.p5box);
     } else if (n === 6){
       if (!hasLayout) continue;
@@ -7294,7 +7324,7 @@ async function composePages(code, u, step){
       x.fillText(FLOOR_TITLES[u.floor], PW / 2, 462);
       const [bx, by, bw, bh] = G.p6box;
       x.fillStyle = "#fff"; x.fillRect(bx, by, bw, bh);
-      const lay = await loadImg("assets/layouts/" + code + ".jpg");
+      const lay = await layoutP;
       x.drawImage(lay, bx, by, bw, bh);
     } else if (n === 7){
       const [bx, by, bw, bh] = G.p7box;
@@ -7515,15 +7545,26 @@ async function composeMkPages(code, u, step){
   const pages = [];
   const total = 11;
   const add = async (p, label) => { step(label, pages.length / total); pages.push(await p); };
-  for (const n of [2, 3, 4, 5]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
-  await add(loadImg(`assets/mk/loc/${code}.jpg`), "Location page");
-  await add(loadImg(`assets/mk/lay/${code}.jpg`), "Layout page");
+  /* fetch every page image in parallel first (Ahmed, 2026-12-13:
+     the PDF must be ready fast) instead of one page at a time */
+  const guard = p => { p.catch(() => {}); return p; };
+  const pre = {};
+  [2, 3, 4, 5, 9, 10].forEach(n => { pre[n] = guard(loadImg(`${tpl}/s${n}.jpg`)); });
+  pre.loc = guard(loadImg(`assets/mk/loc/${code}.jpg`));
+  pre.lay = guard(loadImg(`assets/mk/lay/${code}.jpg`));
+  pre.bc = guard(loadImg(`${tpl}/bc.jpg`));
+  guard(loadImg(`assets/mk/templates/${u.deck}/pay.jpg`));
+  guard(loadImg("assets/mk/rlogo.jpg"));
+  guard(loadImg("assets/mk/rlogo-q.jpg"));
+  for (const n of [2, 3, 4, 5]) await add(pre[n], `Page ${pages.length + 1} of ${total}`);
+  await add(pre.loc, "Location page");
+  await add(pre.lay, "Layout page");
   step("Payment page", pages.length / total);
   pages.push(u.twoYear ? (u.deck === "q" ? await drawMkPaymentQ(code, u) : await drawMkPayment2(code, u)) : await drawMkPayment4(code, u));
   step("Data page", pages.length / total);
   pages.push(drawMkDataPage(code, u));
-  for (const n of [9, 10]) await add(loadImg(`${tpl}/s${n}.jpg`), `Page ${pages.length + 1} of ${total}`);
-  await add(loadImg(`${tpl}/bc.jpg`), `Page ${pages.length + 1} of ${total}`);
+  for (const n of [9, 10]) await add(pre[n], `Page ${pages.length + 1} of ${total}`);
+  await add(pre.bc, `Page ${pages.length + 1} of ${total}`);
   return pages;
 }
 
@@ -7532,13 +7573,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   const enc = new TextEncoder();
   const parts = []; let len = 0;
   const push = b => { parts.push(b); len += typeof b === "string" ? enc.encode(b).length : b.byteLength; };
-  const blobs = [];
-  for (const p of pages){
+  const blobs = await Promise.all(pages.map(p => {
     const cv = p instanceof HTMLCanvasElement ? p : (() => { const c = document.createElement("canvas"); c.width = PWpx; c.height = PHpx; c.getContext("2d").drawImage(p, 0, 0, PWpx, PHpx); return c; })();
-    blobs.push(await new Promise(r => cv.toBlob(r, "image/jpeg", 0.88)));
-  }
-  const bufs = [];
-  for (const b of blobs) bufs.push(new Uint8Array(await b.arrayBuffer()));
+    return new Promise(r => cv.toBlob(r, "image/jpeg", 0.88));
+  }));
+  const bufs = await Promise.all(blobs.map(async b => new Uint8Array(await b.arrayBuffer())));
   const N = bufs.length, W = Wpt, H = Hpt;
   const offsets = []; let head = "%PDF-1.4\n";
   push(head);
@@ -7740,13 +7779,152 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       +'<div class="pr-thumbs" id="proposalThumbs" hidden></div>'
       +'</div>'
       +'<div class="pr-actions">'
-      +'<button class="btn" id="proposalDownloadBtn" type="button" disabled>Download PDF</button>'
-      +'<button class="btn wa" id="proposalWaBtn" type="button" disabled>WhatsApp</button>'
+      +'<button class="btn" id="proposalDownloadBtn" type="button">Download PDF</button>'
+      +'<button class="btn wa" id="proposalWaBtn" type="button">WhatsApp</button>'
       +'</div>';
     $('proposalResult').hidden=false;
     $('proposalDownloadBtn').addEventListener('click',function(){downloadProposal();});
-    $('proposalWaBtn').addEventListener('click',function(){shareProposalWhatsApp();});
+    $('proposalWaBtn').addEventListener('click',function(){shareProposalWhatsApp(this);});
   }
+  /* ---------- Proposal PDF cache + preload (Ahmed, 2026-12-13) ----------
+     The PDF starts building the moment a unit is chosen (Inventory
+     list, building, proposal, Best Unit, broadcast), so by the time
+     Ahmed taps the WhatsApp icon it is already ready: one tap
+     downloads the PDF and then opens WhatsApp, with no long wait.
+     If it is still preparing, the tap only starts/finishes the
+     build and asks for a second tap — WhatsApp NEVER opens by
+     itself when the build finishes. Both projects share this. */
+  var pdfCache={};
+  var preloadTimer=null,preloadPending=null,preloadActive=null;
+  function pdfEntryFor(hit){
+    var key=hit.project+'|'+hit.unit.code;
+    if(!pdfCache[key])pdfCache[key]={hit:hit,blob:null,
+      fileName:proposalFileName(hit),pageCount:null,thumbs:null,
+      promise:null,failed:false,waWaiting:false,
+      progressLabel:null,progressFrac:0};
+    return pdfCache[key];
+  }
+  function syncMapWaBtn(code){
+    var btn=$('mapWaBtn'); if(!btn)return;
+    var selCode=code!==undefined?code:
+      (selectedUnit()?selectedUnit().code:null);
+    var hit=selCode?findUnit(selCode):null;
+    var entry=hit?pdfCache[hit.project+'|'+hit.unit.code]:null;
+    var preparing=!!(entry&&entry.promise&&!entry.blob);
+    btn.classList.toggle('preparing',preparing);
+    btn.classList.toggle('pdf-ready',!!(entry&&entry.blob));
+    btn.setAttribute('aria-busy',preparing?'true':'false');
+    btn.title=entry&&entry.blob
+      ?'PDF ready — tap to download it and open WhatsApp'
+      :(preparing?'Preparing the PDF…':'Send offer on WhatsApp');
+  }
+  window.__syncMapWaBtn=syncMapWaBtn;
+  function syncWaButtons(entry){
+    syncMapWaBtn();
+    var preparing=!!(entry.promise&&!entry.blob);
+    if(currentProposal===entry){
+      var wa=$('proposalWaBtn'),dl=$('proposalDownloadBtn');
+      if(wa){
+        wa.classList.toggle('preparing',preparing);
+        wa.classList.toggle('pdf-ready',!!entry.blob);
+        wa.setAttribute('aria-busy',preparing?'true':'false');
+        wa.textContent=preparing?'Preparing PDF…':'WhatsApp';
+      }
+      if(dl)dl.textContent=preparing?'Preparing PDF…':'Download PDF';
+    }
+    document.querySelectorAll('[data-best-wa="'+entry.hit.unit.code+'"]')
+      .forEach(function(b){
+        b.classList.toggle('preparing',preparing);
+        b.classList.toggle('pdf-ready',!!entry.blob);
+        b.setAttribute('aria-busy',preparing?'true':'false');
+        b.textContent=preparing?'Preparing PDF…':'WhatsApp';
+      });
+  }
+  function renderProposalPdfReady(entry){
+    var st=$('proposalPdfStatus'),bar=$('proposalPdfBar'),
+        file=$('proposalPdfFile'),thumbs=$('proposalThumbs');
+    if(st)st.textContent='Ready — '+entry.pageCount+' pages';
+    if(bar)bar.style.width='100%';
+    if(file){file.hidden=false;file.textContent=entry.fileName;}
+    if(thumbs&&entry.thumbs&&entry.thumbs.length){
+      thumbs.hidden=false;
+      thumbs.innerHTML=entry.thumbs.map(function(src,i){
+        return '<img src="'+src+'" alt="Proposal page '+(i+1)
+          +' of '+entry.pageCount+'">';
+      }).join('');
+    }
+  }
+  function startPdfBuild(entry){
+    if(entry.blob&&entry.blob.size)return Promise.resolve(entry.blob);
+    if(entry.promise)return entry.promise;
+    entry.failed=false;
+    entry.promise=OfficialPDF.build(entry.hit.project,entry.hit.unit.code,
+      function(label,frac){
+        entry.progressLabel=label;entry.progressFrac=frac||0;
+        if(currentProposal===entry){
+          var st=$('proposalPdfStatus'),bar=$('proposalPdfBar');
+          if(st)st.textContent=label;
+          if(bar)bar.style.width=Math.round((frac||0)*100)+'%';
+        }
+      }).then(function(res){
+        entry.blob=res.blob;entry.fileName=res.fileName;
+        entry.pageCount=res.pageCount;entry.thumbs=res.thumbs;
+        entry.promise=null;
+        if(currentProposal===entry)renderProposalPdfReady(entry);
+        syncWaButtons(entry);
+        return entry.blob;
+      }).catch(function(err){
+        /* clear the failed build so the next tap rebuilds the PDF
+           instead of reusing the rejection */
+        entry.promise=null;entry.failed=true;
+        if(currentProposal===entry){
+          var st=$('proposalPdfStatus');
+          if(st)st.textContent='Could not build the official PDF. Check the connection and create the proposal again.';
+        }
+        syncWaButtons(entry);
+        throw err;
+      });
+    entry.promise.catch(function(){});
+    syncWaButtons(entry);
+    return entry.promise;
+  }
+  function preloadProposalPdf(code){
+    var hit=findUnit(code);
+    if(!hit||isReservedCode(code))return null;
+    var entry=pdfEntryFor(hit);
+    if(entry.blob||entry.promise)return entry;
+    /* one background build at a time; the latest chosen unit wins */
+    if(preloadActive&&preloadActive!==entry){
+      preloadPending=entry;return entry;
+    }
+    preloadActive=entry;
+    startPdfBuild(entry).catch(function(){}).then(function(){
+      if(preloadActive===entry)preloadActive=null;
+      if(preloadPending){
+        var next=preloadPending;preloadPending=null;
+        preloadProposalPdf(next.hit.unit.code);
+      }
+    });
+    return entry;
+  }
+  function scheduleProposalPreload(code){
+    if(preloadTimer)clearTimeout(preloadTimer);
+    /* a short settle so fast browsing taps do not spawn a build
+       for every unit passed over; a WhatsApp tap builds at once */
+    preloadTimer=setTimeout(function(){
+      preloadTimer=null;preloadProposalPdf(code);
+    },250);
+    syncMapWaBtn(code);
+  }
+  window.__preloadProposalPdf=scheduleProposalPreload;
+  window.__proposalPdfState=function(code){
+    var hit=findUnit(code); if(!hit)return null;
+    var entry=pdfCache[hit.project+'|'+hit.unit.code];
+    return {code:hit.unit.code,project:hit.project,
+      ready:!!(entry&&entry.blob),
+      building:!!(entry&&entry.promise),
+      size:entry&&entry.blob?entry.blob.size:null};
+  };
   function showProposalError(msg){
     var e=$('proposalError'); e.textContent=msg; e.hidden=false;
     $('proposalResult').hidden=true; currentProposal=null;
@@ -7780,44 +7958,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     if(selectedProject!==hit.project)selectProject(hit.project);
     $('pageUnitCode').value=hit.unit.code;
     updateReservedTags();
-    currentProposal={hit:hit,blob:null,fileName:proposalFileName(hit),
-      pageCount:null,promise:null};
+    /* reuse the preloaded PDF when the unit was chosen earlier */
+    currentProposal=pdfEntryFor(hit);
     renderProposal(hit);
     var cp=currentProposal;
-    cp.promise=OfficialPDF.build(hit.project,hit.unit.code,function(label,frac){
-      if(currentProposal!==cp)return;
-      var st=$('proposalPdfStatus'),bar=$('proposalPdfBar');
-      if(st)st.textContent=label;
-      if(bar)bar.style.width=Math.round((frac||0)*100)+'%';
-    }).then(function(res){
-      cp.blob=res.blob;cp.fileName=res.fileName;cp.pageCount=res.pageCount;
-      if(currentProposal!==cp)return res;
-      var st=$('proposalPdfStatus'),bar=$('proposalPdfBar'),
-          file=$('proposalPdfFile'),thumbs=$('proposalThumbs');
-      if(st)st.textContent='Ready — '+res.pageCount+' pages';
-      if(bar)bar.style.width='100%';
-      if(file){file.hidden=false;file.textContent=res.fileName;}
-      if(thumbs&&res.thumbs&&res.thumbs.length){
-        thumbs.hidden=false;
-        thumbs.innerHTML=res.thumbs.map(function(src,i){
-          return '<img src="'+src+'" alt="Proposal page '+(i+1)+' of '+res.pageCount+'">';
-        }).join('');
+    if(cp.blob&&cp.blob.size){
+      renderProposalPdfReady(cp);
+    }else{
+      if(cp.progressLabel){
+        var st0=$('proposalPdfStatus'),bar0=$('proposalPdfBar');
+        if(st0)st0.textContent=cp.progressLabel;
+        if(bar0)bar0.style.width=Math.round(cp.progressFrac*100)+'%';
       }
-      var dl=$('proposalDownloadBtn'),wa=$('proposalWaBtn');
-      if(dl)dl.disabled=false;
-      if(wa)wa.disabled=false;
-      return res;
-    }).catch(function(err){
-      /* clear the failed build so the next WhatsApp / Download tap
-         rebuilds the PDF instead of reusing the rejection */
-      if(cp.promise)cp.promise=null;
-      if(currentProposal===cp){
-        var st=$('proposalPdfStatus');
-        if(st)st.textContent='Could not build the official PDF. Check the connection and create the proposal again.';
-      }
-      throw err;
-    });
-    cp.promise.catch(function(){});
+      startPdfBuild(cp);
+    }
+    syncWaButtons(cp);
     setTimeout(function(){
       $('proposalResult').scrollIntoView({behavior:'smooth',block:'nearest'});
     },60);
@@ -7829,74 +7984,58 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      deck, pinned location, layout, payment + data pages) --- */
   function ensureProposalBlob(){
     if(!currentProposal)return Promise.resolve(null);
-    if(currentProposal.blob&&currentProposal.blob.size)
-      return Promise.resolve(currentProposal.blob);
-    var cp=currentProposal;
-    if(cp.promise)return cp.promise.then(function(){return cp.blob;});
-    /* no build running (first try, or a retry after a failure):
-       build now, feeding the same progress UI */
-    cp.promise=OfficialPDF.build(cp.hit.project,cp.hit.unit.code,
-      function(label,frac){
-        if(currentProposal!==cp)return;
-        var st=$('proposalPdfStatus'),bar=$('proposalPdfBar');
-        if(st)st.textContent=label;
-        if(bar)bar.style.width=Math.round((frac||0)*100)+'%';
-      }).then(function(res){
-        cp.blob=res.blob;cp.fileName=res.fileName;
-        cp.pageCount=res.pageCount;
-        if(currentProposal===cp){
-          var st=$('proposalPdfStatus'),bar=$('proposalPdfBar'),
-              file=$('proposalPdfFile'),dl=$('proposalDownloadBtn');
-          if(st)st.textContent='Ready — '+res.pageCount+' pages';
-          if(bar)bar.style.width='100%';
-          if(file){file.hidden=false;file.textContent=res.fileName;}
-          if(dl)dl.disabled=false;
-        }
-        return res;
-      }).catch(function(err){
-        if(cp.promise)cp.promise=null;
-        throw err;
-      });
-    return cp.promise.then(function(){return cp.blob;});
+    return startPdfBuild(currentProposal);
+  }
+  function downloadEntryPdf(entry){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(entry.blob);
+    a.download=entry.fileName;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
   }
   function downloadProposal(){
     if(!currentProposal)return;
-    ensureProposalBlob().then(function(blob){
-      var a=document.createElement('a');
-      a.href=URL.createObjectURL(blob);
-      a.download=currentProposal.fileName;
-      document.body.appendChild(a);a.click();a.remove();
-      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    });
+    var cp=currentProposal;
+    if(cp.blob&&cp.blob.size){downloadEntryPdf(cp);return;}
+    startPdfBuild(cp).then(function(){downloadEntryPdf(cp);})
+      .catch(function(){
+        toast('Could not build the official PDF. Check the connection and try again.');
+      });
   }
   function offerText(hit){
     return OfficialPDF.whatsappMessage(hit.project,hit.unit.code);
   }
-  /* --- WhatsApp share: build the proposal PDF, then share the
-     file with the offer text (phone share sheet); where file
-     sharing is unavailable, download the PDF and open WhatsApp
-     with the offer text ready to send. --- */
-  function shareProposalWhatsApp(){
-    if(!currentProposal)return;
-    var cp=currentProposal,msg=offerText(cp.hit);
-    ensureProposalBlob().then(function(blob){
-      if(!blob||!blob.size)throw new Error('PDF not ready');
-      var file=null;
-      try{file=new File([blob],cp.fileName,{type:'application/pdf'});}catch(e){}
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:cp.hit.project+' '+cp.hit.unit.code,text:msg})
-          .catch(function(err){
-            if(err&&err.name==='AbortError')return;
-            downloadProposal();
-            window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
-          });
-      }else{
-        downloadProposal();
-        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
-      }
+  /* --- WhatsApp (Ahmed, 2026-12-13): tap the icon -> the PDF
+     downloads quickly -> WhatsApp opens with the offer ready to
+     send (attach the downloaded PDF there). The PDF preloads when
+     the unit is chosen, so the tap normally opens at once. If it
+     is still preparing, the tap finishes the build and asks for
+     one more tap — WhatsApp never opens by itself. --- */
+  function openWhatsAppWithPdf(entry){
+    downloadEntryPdf(entry);
+    window.open('https://wa.me/?text='
+      +encodeURIComponent(offerText(entry.hit)),'_blank','noopener');
+  }
+  function shareEntryWhatsApp(entry){
+    if(!entry)return;
+    if(entry.blob&&entry.blob.size){openWhatsAppWithPdf(entry);return;}
+    if(entry.waWaiting){toast('Preparing the PDF…');return;}
+    entry.waWaiting=true;
+    toast('Preparing the PDF — tap WhatsApp again when it is ready.');
+    startPdfBuild(entry).then(function(){
+      entry.waWaiting=false;
+      syncWaButtons(entry);
+      toast('PDF ready — tap WhatsApp to download it and open WhatsApp.');
     }).catch(function(){
+      entry.waWaiting=false;
+      syncWaButtons(entry);
       toast('Could not build the official PDF. Check the connection and try again.');
     });
+    syncWaButtons(entry);
+  }
+  function shareProposalWhatsApp(){
+    if(!currentProposal)return;
+    shareEntryWhatsApp(currentProposal);
   }
   /* --- unit-code search suggestions (real units, both projects) ---
      Typing NJ or MK (even one letter) lists matching available
@@ -7994,6 +8133,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
          (back to the placeholder example) hides it again */
       updateReservedTags();
       showSuggestFor(pair[0],pair[1]);
+      if(findUnit(input.value))scheduleProposalPreload(input.value);
     });
     input.addEventListener('focus',function(){showSuggestFor(pair[0],pair[1]);});
     input.addEventListener('keydown',function(e){
@@ -8058,11 +8198,18 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     });
   }
   function openBestUnit(code,whatsapp){
+    if(whatsapp){
+      /* same sequence as everywhere: ready PDF downloads, then
+         WhatsApp opens; still preparing = one more tap, never
+         an automatic open */
+      var hit=findUnit(code);
+      if(hit&&!isReservedCode(code))shareEntryWhatsApp(pdfEntryFor(hit));
+      return;
+    }
     $('pageUnitCode').value=code;
     $('unitCode').value=code;
     updateReservedTags();
     createProposal(code);
-    if(whatsapp)shareProposalWhatsApp();
   }
   var bestRenderedKey=null;
   function refreshBestUnit(){
@@ -8127,6 +8274,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-code'),false);});
     });
     $('bestUnitBody').querySelectorAll('[data-best-wa]').forEach(function(b){
+      /* hovering / focusing the button already preloads its PDF */
+      b.addEventListener('pointerenter',function(){preloadProposalPdf(b.getAttribute('data-best-wa'));});
+      b.addEventListener('focus',function(){preloadProposalPdf(b.getAttribute('data-best-wa'));});
       b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-wa'),true);});
     });
     /* standing on the unit design and tapping it enlarges the
@@ -8149,8 +8299,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   });
   $('mapWaBtn').addEventListener('click',function(){
     var u=selectedUnit(); if(!u)return;
-    goView('proposals'); createProposal(u.code);
-    shareProposalWhatsApp();
+    if(preloadTimer){clearTimeout(preloadTimer);preloadTimer=null;}
+    var hit=findUnit(u.code); if(!hit)return;
+    shareEntryWhatsApp(pdfEntryFor(hit));
   });
 
   /* tap-to-zoom for the numbered plan / floor images */
@@ -9480,6 +9631,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         img.alt='Layout of unit '+u.code;
         img.onerror=function(){img.hidden=true;};
       }
+      if(window.__preloadProposalPdf)window.__preloadProposalPdf(u.code);
       $('smBroadcastText').value=offerText(hit);
       $('smBroadcastResult').hidden=false;
       $('smBroadcastResult').scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -9513,7 +9665,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v23: comparison rows come from assets/radar-data.js when present;
+  /* live-v24: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11751,7 +11903,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v23): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v24): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
