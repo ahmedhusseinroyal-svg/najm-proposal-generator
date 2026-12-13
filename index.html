@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v41-monark-download-like-najm">
+<meta name="hub-build" content="live-v42-download-samsung-dialog-fix">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2465,13 +2465,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1220px
 #view-proposals .pr-actions{flex-wrap:wrap;justify-content:center}
 #view-proposals .pr-actions .btn{flex:0 1 184px;min-width:min(100%,150px);padding:14px 16px;overflow:visible}
 #view-proposals .pr-actions .btn.wa{flex:0 1 152px;min-width:min(100%,128px);width:auto;padding:14px 16px;color:#fff;white-space:nowrap}
-/* Download PDF is a real download link (armed with the PDF blob
-   URL + filename the moment the PDF is ready), not a button that
-   fires a script-made click after an async wait: Samsung Browser
-   treats that script click as an automatic download and pops its
-   "Download file?" confirmation (seen on Monark, Ahmed
-   2026-12-14), while a link the user taps directly downloads
-   straight away, the way NAJM already behaved for him. */
+/* Download PDF is armed with the ready PDF blob URL. Samsung
+   Browser shows its "Download file?" rename/confirmation sheet
+   for every real browser download in both NAJM and Monark, so
+   there the tap uses the native save/share flow with the same
+   filename instead of invoking Samsung's download manager;
+   other browsers keep the direct download. */
 #proposalDownloadBtn{text-decoration:none;cursor:pointer}
 #proposalDownloadBtn[disabled]{cursor:wait}
 @media (max-width:560px){
@@ -4078,7 +4077,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v41: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v42: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4434,7 +4433,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v41: central notifications come from assets/radar-data.js;
+  /* live-v42: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -7406,6 +7405,7 @@ window.OfficialProposalPdf = OfficialPdf;
     if(bar&&frac!=null)bar.style.width=Math.round(Math.max(0,Math.min(1,frac))*100)+'%';
   }
   var proposalDownloadUrl=null;
+  var isSamsungBrowser=/SamsungBrowser\//i.test(navigator.userAgent||'');
   function setPdfButtons(enabled){
     var dl=$('proposalDownloadBtn'), wa=$('proposalWaBtn');
     /* The download link is only live once it is armed with the
@@ -7425,16 +7425,29 @@ window.OfficialProposalPdf = OfficialPdf;
       }).join('');
     }
     /* Arm the Download PDF link itself with the ready PDF, for
-       NAJM and Monark alike: the user's own tap on the link is
-       the download, so no script-fired click and no Samsung
-       Browser "Download file?" confirmation when the PDF is
-       ready (Ahmed, 2026-12-14 — Monark exactly like NAJM). */
+       NAJM and Monark alike. A direct download link was not
+       enough: Samsung Browser still showed "Download file?" in
+       both projects (Ahmed, 2026-12-14), because that sheet is
+       Samsung's confirmation for a real browser download. On
+       Samsung Browser the link therefore carries no download
+       attribute and the tap saves/shares the ready PDF through
+       the native flow in saveProposalPdfSamsung, so Samsung's
+       download manager — and the sheet — never starts. Other
+       browsers keep the direct download with the filename. */
     var dl=$('proposalDownloadBtn');
     if(dl){
       if(proposalDownloadUrl)URL.revokeObjectURL(proposalDownloadUrl);
       proposalDownloadUrl=URL.createObjectURL(pdf.blob);
       dl.href=proposalDownloadUrl;
-      dl.download=pdf.filename;
+      if(isSamsungBrowser){
+        dl.removeAttribute('download');
+        dl.target='_blank';
+        dl.rel='noopener';
+      }else{
+        dl.download=pdf.filename;
+        dl.removeAttribute('target');
+        dl.removeAttribute('rel');
+      }
       dl.removeAttribute('disabled');
       dl.setAttribute('aria-disabled','false');
     }
@@ -7591,17 +7604,76 @@ window.OfficialProposalPdf = OfficialPdf;
     var years=u.delivery.indexOf('2')===0?'2y':'4y';
     return u.code+' ('+u.price.toLocaleString('en-US')+') Delivery '+years+'.pdf';
   }
+  /* Samsung Browser save flow for the ready PDF, NAJM and Monark
+     alike: a browser download there always brings up Samsung's
+     "Download file?" rename/confirmation sheet, so the file is
+     saved through the native save picker when available (same
+     filename pre-filled), otherwise handed to the native share
+     sheet as a PDF file to save/send, and only opened in a new
+     tab when neither is available. Samsung's download manager
+     is never invoked, so its sheet never appears. */
+  var proposalSaveInProgress=false;
+  async function saveProposalPdfSamsung(pdf,link){
+    if(proposalSaveInProgress)return;
+    proposalSaveInProgress=true;
+    try{
+      if(window.showSaveFilePicker){
+        try{
+          var handle=await window.showSaveFilePicker({
+            suggestedName:pdf.filename,
+            types:[{description:'PDF',accept:{'application/pdf':['.pdf']}}]
+          });
+          var writable=await handle.createWritable();
+          await writable.write(pdf.blob);
+          await writable.close();
+          toast('Proposal PDF saved — '+pdf.filename+' ('+pdf.pageCount+' pages)');
+          return;
+        }catch(err){
+          if(err&&err.name==='AbortError'){toast('Saving cancelled.');return;}
+          /* picker unavailable/blocked here: fall through to share */
+        }
+      }
+      var file=null;
+      try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(err){}
+      var canShareFile=false;
+      if(file&&navigator.share){
+        if(!navigator.canShare)canShareFile=true;
+        else{try{canShareFile=navigator.canShare({files:[file]});}catch(err){canShareFile=false;}}
+      }
+      if(canShareFile){
+        try{
+          await navigator.share({files:[file]});
+          toast('Proposal PDF ready — '+pdf.filename+' ('+pdf.pageCount+' pages)');
+          return;
+        }catch(err){
+          if(err&&err.name==='AbortError'){toast('Saving cancelled.');return;}
+          /* share blocked: fall through to opening the PDF */
+        }
+      }
+      var opened=link&&link.href?window.open(link.href,'_blank'):null;
+      toast(opened
+        ?'Proposal PDF opened — '+pdf.filename+' ('+pdf.pageCount+' pages)'
+        :'Could not open the proposal PDF — allow pop-ups and tap Download PDF again.');
+    }finally{
+      proposalSaveInProgress=false;
+    }
+  }
   /* Download PDF, NAJM and Monark through the exact same path:
-     once the PDF is ready the button IS the download link (armed
-     in renderPdfReady), so the tap downloads directly with no
-     script-fired click for Samsung Browser to confirm with its
-     "Download file?" dialog. A tap that lands before the PDF is
-     ready (or after a failed build) only prepares it and asks
-     for the tap that can download directly, like WhatsApp. */
+     once the PDF is ready the button IS the armed PDF link (see
+     renderPdfReady). Other browsers download it directly; Samsung
+     Browser saves/shares it natively so no "Download file?"
+     sheet appears. A tap that lands before the PDF is ready (or
+     after a failed build) only prepares it and asks for the tap
+     that can save/download it directly, like WhatsApp. */
   function downloadProposal(u,e,link){
     if(!requireTeamAccess()){if(e)e.preventDefault();return;}
     var pdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
     if(pdf&&link&&link.getAttribute('href')){
+      if(isSamsungBrowser){
+        if(e)e.preventDefault();
+        saveProposalPdfSamsung(pdf,link);
+        return;
+      }
       toast('Proposal downloaded — '+pdf.filename+' ('+pdf.pageCount+' pages)');
       return; /* the tapped link itself downloads the PDF */
     }
@@ -9416,7 +9488,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v41: comparison rows come from assets/radar-data.js when present;
+    /* live-v42: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9926,7 +9998,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v41): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v42): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
