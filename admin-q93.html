@@ -1743,6 +1743,106 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .pr-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy-soft),var(--navy-2));transition:width .35s ease}
 body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#083329)}
 .pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
+
+/* ---------- Social Media tab (Ahmed, 2026-12-13): WhatsApp /
+   Facebook / LinkedIn / Instagram in one control centre.
+   Numbers are real system numbers or an honest zero. ---------- */
+.sm-honest{margin:0 0 16px;padding:13px 16px;border-radius:14px;background:#fff8e6;border:1px solid rgba(184,134,11,.4);color:#6b4e08;font-size:13.5px;font-weight:700;line-height:1.6}
+.sm-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sm-platform{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(247,250,252,.96));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;box-shadow:0 12px 32px rgba(16,42,67,.07);display:flex;flex-direction:column}
+.sm-platform-head{display:flex;align-items:center;gap:11px}
+.sm-platform-head h2{font-size:17px;margin:0;color:var(--navy-2)}
+.sm-platform-head small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;line-height:1.4}
+.sm-ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.sm-ico svg{width:24px;height:24px}
+.sm-ico.wa{background:#1faa55}.sm-ico.fb{background:#1877f2}.sm-ico.li{background:#0a66c2}
+.sm-ico.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.sm-count{margin-left:auto;flex:0 0 auto;min-width:34px;height:34px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:rgba(16,42,67,.08);color:var(--muted);font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.sm-count.live{background:#d64541;color:#fff}
+.sm-platform-status{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55;margin:12px 0 14px;flex:1}
+.sm-platform-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sm-platform-actions .btn{flex:1 1 auto;padding:10px 8px;font-size:13px;text-decoration:none;white-space:normal;text-align:center}
+.sm-card{margin-bottom:14px}
+.sm-total{color:var(--navy-2);font-size:14px;font-variant-numeric:tabular-nums}
+.sm-notif-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sm-notif-grid div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
+.sm-notif-grid b{display:block;font-size:26px;color:var(--navy-2);font-variant-numeric:tabular-nums}
+.sm-notif-grid span{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sm-done{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.sm-done li{padding:11px 14px;border-radius:12px;background:rgba(16,42,67,.04);border:1px solid rgba(16,42,67,.07);color:var(--navy-2);font-weight:700;font-size:13.5px;line-height:1.55}
+.sm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.sm-two .sm-card{margin-bottom:14px}
+.sm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sm-form .sm-wide{grid-column:1/-1}
+#view-social-media .field select,#view-social-media .field textarea{width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+#view-social-media .field textarea{resize:vertical;font-weight:600;line-height:1.55}
+.sm-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.sm-actions .btn{text-decoration:none;white-space:normal;text-align:center}
+.sm-actions .btn.wa-share,.sm-prepare{background:linear-gradient(160deg,#22b45e,#178a45);color:#fff;box-shadow:0 10px 22px rgba(31,170,85,.28)}
+.sm-draft-list{margin-top:14px;display:grid;gap:10px}
+.sm-draft{border:1px solid rgba(16,42,67,.10);border-radius:14px;padding:13px 15px;background:rgba(16,42,67,.03)}
+.sm-draft-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.sm-draft-head b{color:var(--navy-2);font-size:14.5px}
+.sm-draft-head small{color:var(--muted);font-weight:700}
+.sm-draft p{margin:8px 0 0;color:var(--ink);font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.sm-draft .sm-actions{margin-top:10px}
+.sm-draft .sm-actions .btn{padding:8px 13px;font-size:13px}
+.sm-subhead{margin:18px 0 10px;color:var(--navy-2);font-size:15px}
+.sm-routine{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.sm-routine li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:11px 14px;border-radius:12px;background:rgba(16,42,67,.04);border:1px solid rgba(16,42,67,.07)}
+.sm-routine b{color:var(--navy-2);font-size:13.5px}
+.sm-routine span{color:var(--muted);font-weight:700;font-size:13px;line-height:1.5;text-align:right}
+.sm-society-name{color:var(--navy-2);font-weight:900;font-size:16px;margin:0 0 10px;overflow-wrap:anywhere}
+.sm-society-stats{margin-top:14px}
+.sm-analytics{display:grid;gap:8px}
+.sm-ana-row{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(16,42,67,.04);border:1px solid rgba(16,42,67,.07)}
+.sm-ana-row span{flex:1;color:var(--navy-2);font-weight:800;font-size:13.5px}
+.sm-ana-row b{font-size:19px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sm-ana-row.live b{color:#116b3f}
+.sm-ana-row small{color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap}
+.sm-broadcast-intro{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.sm-broadcast-form{display:flex;gap:11px;align-items:flex-end;flex-wrap:wrap}
+.sm-broadcast-form .field{flex:1 1 240px}
+.sm-broadcast-form input{text-transform:uppercase}
+.sm-prepare{padding:14px 20px}
+.sm-broadcast-result{display:flex;gap:16px;margin-top:16px;align-items:flex-start}
+.sm-broadcast-result[hidden]{display:none}
+.sm-broadcast-img{flex:0 0 190px;width:190px;height:250px;object-fit:contain;padding:6px;background:#fff;border:1px solid rgba(16,42,67,.12);border-radius:14px}
+.sm-broadcast-body{flex:1;min-width:0}
+.sm-broadcast-body>b{color:var(--navy-2);font-size:17px}
+.sm-broadcast-body>p{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.6;margin:5px 0 12px}
+@media (max-width:1100px){.sm-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.sm-two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .sm-platforms{grid-template-columns:minmax(0,1fr)}
+  .sm-notif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sm-form{grid-template-columns:minmax(0,1fr)}
+  .sm-broadcast-result{flex-direction:column}
+  .sm-broadcast-img{width:100%;flex:none;height:230px}
+  .sm-routine span{text-align:left}
+  .sm-ana-row{flex-wrap:wrap}
+}
+/* WhatsApp delay (Ahmed, 2026-12-13): WhatsApp must never open
+   before the proposal PDF is fully built. While it builds, a
+   clear waiting banner + spinner shows, every WhatsApp button is
+   disabled against repeat taps, and only a fully-ready PDF can
+   open the share sheet / WhatsApp. */
+.pr-wa-wait{display:flex;align-items:center;gap:11px;margin-top:12px;padding:12px 14px;border-radius:12px;background:#e8f7ee;border:1px solid rgba(23,138,69,.45);color:#0d5c2e;font-size:13.5px;font-weight:800;line-height:1.55}
+.pr-wa-wait[hidden]{display:none}
+.pr-wa-wait.is-ready{background:#d3f0dd;border-color:rgba(23,138,69,.65)}
+.pr-wa-wait.is-error{background:#fdecec;border-color:rgba(176,42,42,.35);color:#8c2b2b}
+.pr-wa-wait .wa-spinner{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:3px solid rgba(23,138,69,.25);border-top-color:#178a45;animation:wa-spin .8s linear infinite}
+.pr-wa-wait.is-ready .wa-spinner,.pr-wa-wait.is-error .wa-spinner{display:none}
+@keyframes wa-spin{to{transform:rotate(360deg)}}
+.pr-actions .btn.wa.is-waiting[disabled],.best-actions .btn.wa.is-waiting[disabled]{background:linear-gradient(160deg,#22b45e,#178a45);color:#fff;opacity:.75;cursor:wait}
+.pr-actions .btn.wa{white-space:normal;text-align:center;line-height:1.35}
+.pr-actions .btn.wa.is-ready{animation:wa-ready-pulse 1.1s ease-in-out 6}
+@keyframes wa-ready-pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,180,94,.55)}50%{box-shadow:0 0 0 9px rgba(34,180,94,0)}}
+#mapWaBtn{position:relative}
+#mapWaBtn.is-waiting[disabled]{background:var(--wa);opacity:.75;cursor:wait}
+#mapWaBtn.is-waiting svg{opacity:.35}
+#mapWaBtn.is-waiting::after{content:"";position:absolute;inset:0;margin:auto;width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:wa-spin .8s linear infinite}
+@media (prefers-reduced-motion:reduce){.pr-wa-wait .wa-spinner,#mapWaBtn.is-waiting::after{animation:none}.pr-actions .btn.wa.is-ready{animation:none}}
 .pr-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:12px}
 .pr-thumbs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid rgba(16,42,67,.14);background:#fff}
 @media (max-width:560px){.pr-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -2857,7 +2957,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .settings-btn{display:inline-flex}
   /* floating opaque bar, lifted clear of the home indicator and
      the host app's bottom bar so every icon stays visible */
-  .bottom-nav{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
+  .bottom-nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
   .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 1px;border-radius:14px;color:#334e68;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.1;min-height:58px;min-width:0}
   .bottom-nav button span{max-width:100%;text-align:center;overflow-wrap:normal}
   /* eight sections share the bar: two-word labels (Radar & Compare,
@@ -2865,7 +2965,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
      of overflowing their eighth of the bar */
   .bottom-nav button{font-size:8.5px;letter-spacing:-.02em;padding:7px 0;min-height:60px}
   .bottom-nav button span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
-  .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span{white-space:normal;line-height:1.12}
+  .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span,.bottom-nav button[data-nav="social-media"] span{white-space:normal;line-height:1.12}
   .bottom-nav button svg{width:21px;height:21px;flex:0 0 21px;stroke-width:2.2}
   .bottom-nav button.active{color:#fff;background:#102a43;box-shadow:0 6px 14px rgba(16,42,67,.30)}
   .toast{bottom:calc(156px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -4464,6 +4564,190 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
     </section>
 
     <!-- ============ SETTINGS ============ -->
+    <!-- ============ SOCIAL MEDIA: one control centre for
+         WhatsApp / Facebook / LinkedIn / Instagram. Numbers are
+         real system numbers or an honest zero until a platform
+         sync is connected. This tab prepares and tracks content;
+         it does NOT auto-post Facebook Groups (publishing runs
+         on the daily schedule) and does NOT bulk-send WhatsApp
+         broadcast (that needs the official WhatsApp Business
+         Platform) — Ahmed was told both limits plainly. ============ -->
+    <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
+      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn · Instagram — notifications, content, schedule and analytics in one place</p></div>
+
+      <p class="sm-honest" role="note"><b>Honest numbers:</b> every count below is a real system number, or <b>0</b> until that platform is synced. Facebook Groups publishing runs on the daily schedule — the system itself does not auto-post groups. WhatsApp Broadcast here prepares the content; bulk sending needs the official WhatsApp Business Platform.</p>
+
+      <!-- platforms -->
+      <div class="sm-platforms" aria-label="Platforms">
+        <article class="sm-platform wa">
+          <div class="sm-platform-head"><span class="sm-ico wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg></span>
+          <div><h2>WhatsApp</h2><small>Groups · Broadcast preparation</small></div>
+          <span class="sm-count" id="smCountWhatsapp" aria-label="WhatsApp notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusWhatsapp">0 ads shared · 0 in queue</p>
+          <div class="sm-platform-actions">
+            <button class="btn ghost" type="button" data-goto="whatsapp-groups">WhatsApp Groups</button>
+            <a class="btn ghost" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          </div>
+        </article>
+        <article class="sm-platform fb">
+          <div class="sm-platform-head"><span class="sm-ico fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span>
+          <div><h2>Facebook</h2><small>Society Ads · 461 groups</small></div>
+          <span class="sm-count" id="smCountFacebook" aria-label="Facebook notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusFacebook">Sign in to load Society Ads progress</p>
+          <div class="sm-platform-actions">
+            <button class="btn ghost" type="button" data-goto="society-ads">Society Ads</button>
+            <a class="btn ghost" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
+          </div>
+        </article>
+        <article class="sm-platform li">
+          <div class="sm-platform-head"><span class="sm-ico li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></span>
+          <div><h2>LinkedIn</h2><small>Posts 10–11 AM · daily comments</small></div>
+          <span class="sm-count" id="smCountLinkedin" aria-label="LinkedIn notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusLinkedin">Not synced yet — counts stay 0 · 0 drafts ready</p>
+          <div class="sm-platform-actions">
+            <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+          </div>
+        </article>
+        <article class="sm-platform ig">
+          <div class="sm-platform-head"><span class="sm-ico ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <div><h2>Instagram</h2><small>Reels · posts</small></div>
+          <span class="sm-count" id="smCountInstagram" aria-label="Instagram notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusInstagram">Not connected yet — counts stay 0</p>
+          <div class="sm-platform-actions">
+            <a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Open Instagram</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- notifications: what was done, in numbers -->
+      <section class="card sm-card" aria-label="Notifications — what was done">
+        <div class="card-head"><h2>Notifications</h2><span class="tag">What was done</span><span class="spacer"></span><b class="sm-total"><span id="smNotifTotal">0</span> total</b></div>
+        <div class="sm-notif-grid">
+          <div><b id="smNotifFacebook">0</b><span>Facebook</span></div>
+          <div><b id="smNotifWhatsapp">0</b><span>WhatsApp</span></div>
+          <div><b id="smNotifLinkedin">0</b><span>LinkedIn</span></div>
+          <div><b id="smNotifInstagram">0</b><span>Instagram</span></div>
+        </div>
+        <ul class="sm-done" id="smDoneList">
+          <li>Society Ads: sign in to load published / pending numbers from the server.</li>
+          <li>WhatsApp: 0 ads shared · 0 in queue.</li>
+          <li>Content: 0 drafts ready in this session.</li>
+        </ul>
+      </section>
+
+      <div class="sm-two">
+        <!-- content drafts + schedule -->
+        <section class="card sm-card" aria-label="Content drafts and schedule">
+          <div class="card-head"><h2>Content</h2><span class="tag">Drafts · Schedule</span><span class="spacer"></span><b class="sm-total"><span id="smDraftCount">0</span> drafts</b></div>
+          <div class="sm-form">
+            <div class="field"><label for="smDraftPlatform">Platform</label>
+              <select id="smDraftPlatform"><option>LinkedIn</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option></select></div>
+            <div class="field"><label for="smDraftWhen">Scheduled for</label>
+              <input id="smDraftWhen" type="datetime-local"></div>
+            <div class="field sm-wide"><label for="smDraftTitle">Title</label>
+              <input id="smDraftTitle" type="text" placeholder="Post title…" autocomplete="off"></div>
+            <div class="field sm-wide"><label for="smDraftText">Post text</label>
+              <textarea id="smDraftText" rows="4" placeholder="Write the post exactly as it should appear…"></textarea></div>
+          </div>
+          <div class="sm-actions">
+            <button class="btn" id="smDraftAdd" type="button">Add Draft</button>
+            <button class="btn ghost" id="smDraftDownload" type="button" disabled>Download Drafts</button>
+          </div>
+          <p class="ads-note">Drafts live in this session until server saving for content is connected — copy or download them before closing. Publishing stays after your approval; nothing here posts by itself.</p>
+          <div id="smDraftList" class="sm-draft-list">
+            <div class="panel-empty">No drafts yet.<br>Write the first post above and add it to the schedule.</div>
+          </div>
+          <h3 class="sm-subhead">Publishing routine</h3>
+          <ul class="sm-routine">
+            <li><b>LinkedIn post</b><span>10:00–11:00 AM, after your approval the day before</span></li>
+            <li><b>LinkedIn comments</b><span>3 target posts prepared before each publishing day</span></li>
+            <li><b>Society Ads</b><span>24 Facebook groups / day · 20 days · 461 groups · daily scheduled run</span></li>
+            <li><b>WhatsApp Groups</b><span>Share anytime from the queue — you pick the group in WhatsApp</span></li>
+          </ul>
+        </section>
+
+        <!-- society ads progress -->
+        <section class="card sm-card" aria-label="Society Ads progress">
+          <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
+          <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
+          <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
+          <div class="cycle-bar" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
+          <div class="sm-notif-grid sm-society-stats">
+            <div><b id="smSocietyPublished">0</b><span>Published</span></div>
+            <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
+            <div><b id="smSocietyRunning">0</b><span>Running</span></div>
+            <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+          </div>
+          <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
+          <div class="sm-actions">
+            <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
+            <button class="btn ghost" type="button" data-goto="society-campaigns">Campaigns</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="sm-two">
+        <!-- comments -->
+        <section class="card sm-card" aria-label="LinkedIn comments">
+          <div class="card-head"><h2>Comments</h2><span class="tag">LinkedIn Daily</span><span class="spacer"></span><b class="sm-total"><span id="smCommentCount">0</span> prepared</b></div>
+          <ul class="sm-routine">
+            <li><b>Day 1 — HR</b><span>One HR post from 3 of Mostakbal City / Sixth Settlement / NAC / New Cairo</span></li>
+            <li><b>Day 2 — Owners</b><span>Owners, chairmen and CEOs</span></li>
+            <li><b>Day 3 — Sector heads</b><span>Sales / commercial / development heads, occasionally a market creator</span></li>
+          </ul>
+          <p class="ads-note">Target posts needing a reply: <b>0</b> — LinkedIn is not synced into the system yet, so this stays an honest zero. Prepare the comment text here and copy it.</p>
+          <div class="field"><label for="smCommentText">Comment draft</label>
+            <textarea id="smCommentText" rows="3" placeholder="Write the comment…"></textarea></div>
+          <div class="sm-actions">
+            <button class="btn" id="smCommentCopy" type="button">Copy Comment</button>
+            <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+          </div>
+        </section>
+
+        <!-- analytics -->
+        <section class="card sm-card" aria-label="Analytics">
+          <div class="card-head"><h2>Analytics</h2><span class="tag">Real or Zero</span></div>
+          <div class="sm-analytics" id="smAnalytics">
+            <div class="sm-ana-row"><span>Facebook followers</span><b>0</b><small>Not synced yet</small></div>
+            <div class="sm-ana-row"><span>Instagram followers</span><b>0</b><small>Not connected yet</small></div>
+            <div class="sm-ana-row"><span>LinkedIn followers</span><b>0</b><small>Not synced yet</small></div>
+            <div class="sm-ana-row"><span>Engagement (all platforms)</span><b>0</b><small>Appears after platform sync</small></div>
+            <div class="sm-ana-row live"><span>Society groups published</span><b id="smAnaSociety">0 / 461</b><small>From the server</small></div>
+            <div class="sm-ana-row live"><span>WhatsApp ads shared</span><b id="smAnaWhatsapp">0</b><small>This session</small></div>
+            <div class="sm-ana-row live"><span>Content drafts ready</span><b id="smAnaDrafts">0</b><small>This session</small></div>
+          </div>
+          <p class="ads-note">Followers and engagement become real numbers only after each platform is synced to the server. Until then they stay 0 — never estimated.</p>
+        </section>
+      </div>
+
+      <!-- whatsapp broadcast preparation (the wide rectangle) -->
+      <section class="card sm-card sm-broadcast" aria-label="WhatsApp Broadcast — prepare unit content">
+        <div class="card-head"><h2>WhatsApp Broadcast</h2><span class="tag">Prepare Unit Content</span></div>
+        <p class="sm-broadcast-intro">Pick a unit and the system prepares its broadcast content from real inventory data — layout, area, price and payment systems. Review it, copy it, or share it on WhatsApp. Bulk sending to a client list needs the official WhatsApp Business Platform; this prepares the content only.</p>
+        <div class="sm-broadcast-form">
+          <div class="field"><label for="smBroadcastCode">Unit Code</label>
+            <input id="smBroadcastCode" type="text" placeholder="NJ-A09-A02 or MK-D03-B14" autocomplete="off" list="smBroadcastUnits">
+            <datalist id="smBroadcastUnits"></datalist></div>
+          <button class="btn wa-share sm-prepare" id="smBroadcastPrepare" type="button">Prepare Broadcast</button>
+        </div>
+        <div class="sm-broadcast-result" id="smBroadcastResult" hidden>
+          <img id="smBroadcastImg" class="sm-broadcast-img" alt="" hidden>
+          <div class="sm-broadcast-body">
+            <b id="smBroadcastTitle"></b>
+            <p id="smBroadcastFacts"></p>
+            <div class="field"><label for="smBroadcastText">Broadcast message (editable)</label>
+              <textarea id="smBroadcastText" rows="9"></textarea></div>
+            <div class="sm-actions">
+              <button class="btn" id="smBroadcastCopy" type="button">Copy Message</button>
+              <button class="btn wa-share" id="smBroadcastShare" type="button">Share on WhatsApp</button>
+              <button class="btn ghost" id="smBroadcastPdf" type="button">Proposal PDF</button>
+            </div>
+            <p class="ads-note">Share opens WhatsApp with the message ready and you pick the chat or broadcast list there. For the PDF attachment, use Proposal PDF — WhatsApp there waits until the PDF is fully ready.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
     <section class="view" id="view-settings" aria-label="Settings" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Settings</h1><p>System control</p></div>
       <section class="card account-card" id="accountCard" aria-label="Account and access">
@@ -4842,7 +5126,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v21: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v22: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4857,13 +5141,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     crm:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 2.9-6 6.5-6 1.5 0 2.9.4 4 1.2"/><path d="m15.5 19.5 2 2 4-4.5"/></svg>',
     'society-ads':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
     'whatsapp-groups':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>',
+    'social-media':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>',
     team:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1"/><path d="M18.6 14.6c1.7.8 2.9 2.6 2.9 5.4"/></svg>',
     settings:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'
   };
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
     {id:'inventory',label:'Inventory'},{id:'market',label:'Radar &amp; Compare'},
-    {id:'crm',label:'CRM'},{id:'society-ads',label:'Society Ads',badge:'facebook'},{id:'whatsapp-groups',label:'WhatsApp Groups',badge:'whatsapp'},{id:'team',label:'Team'},{id:'settings',label:'Settings'}
+    {id:'crm',label:'CRM'},{id:'society-ads',label:'Society Ads',short:'Society',badge:'facebook'},{id:'whatsapp-groups',label:'WhatsApp Groups',short:'WhatsApp',badge:'whatsapp'},{id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team'},{id:'settings',label:'Settings'}
   ];
   function $(id){return document.getElementById(id);}
   var toastEl=$('toast'), toastTimer=null;
@@ -4914,6 +5199,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     /* Society Ads campaigns live on the server: opening the tab
        (or Campaigns itself) reloads the list from the table. */
     if((id==='society-ads'||id==='society-campaigns')&&window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+    /* Social Media numbers refresh from the real system state
+       (server campaigns, queues, badges) on every entry */
+    if(id==='social-media'){
+      if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+      if(window.__socialRefresh)window.__socialRefresh();
+    }
     /* truly instant: html{scroll-behavior:smooth} would otherwise
        animate this and fight the next scroll (e.g. Open Comparison
        landing back at the top and looking like it never opened) */
@@ -4928,7 +5219,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       if(sec.id==='overview'){b.className='active';b.setAttribute('aria-current','page');}
       b.innerHTML='<span class="nav-ico">'+ICONS[sec.id]
         +(sec.badge?'<span class="icon-badge" data-icon-badge="'+sec.badge+'" aria-hidden="true">0</span>':'')
-        +'</span><span>'+sec.label+'</span>';
+        +'</span><span>'+(bottom&&sec.short?sec.short:sec.label)+'</span>';
       b.addEventListener('click',function(){goView(sec.id);});
       container.appendChild(b);
     });
@@ -7466,6 +7757,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       +'<div class="pr-official-head"><b>Official Proposal PDF</b>'
       +'<span id="proposalPdfStatus">Preparing…</span></div>'
       +'<div class="pr-progress" aria-hidden="true"><i id="proposalPdfBar"></i></div>'
+      +'<div class="pr-wa-wait" id="proposalWaWait" role="status" aria-live="polite" hidden>'
+      +'<span class="wa-spinner" aria-hidden="true"></span>'
+      +'<span id="proposalWaWaitText"></span></div>'
       +'<div class="pr-file" id="proposalPdfFile" hidden></div>'
       +'<div class="pr-thumbs" id="proposalThumbs" hidden></div>'
       +'</div>'
@@ -7475,9 +7769,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       +'</div>';
     $('proposalResult').hidden=false;
     $('proposalDownloadBtn').addEventListener('click',function(){downloadProposal();});
-    $('proposalWaBtn').addEventListener('click',function(){shareProposalWhatsApp();});
+    $('proposalWaBtn').addEventListener('click',function(e){shareProposalWhatsApp(e.currentTarget);});
   }
   function showProposalError(msg){
+    cancelWaPending();
     var e=$('proposalError'); e.textContent=msg; e.hidden=false;
     $('proposalResult').hidden=true; currentProposal=null;
   }
@@ -7507,6 +7802,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       showProposalError('Unit "'+code.toUpperCase()+'" is not in the available NAJM / Monark inventory. Check the code and try again.');
       $('pageUnitCode').focus(); return null;
     }
+    /* a new proposal cancels any WhatsApp share still waiting on
+       the previous unit — it must never open for the old PDF */
+    cancelWaPending();
     if(selectedProject!==hit.project)selectProject(hit.project);
     $('pageUnitCode').value=hit.unit.code;
     updateReservedTags();
@@ -7519,6 +7817,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       var st=$('proposalPdfStatus'),bar=$('proposalPdfBar');
       if(st)st.textContent=label;
       if(bar)bar.style.width=Math.round((frac||0)*100)+'%';
+      if(waSharePending&&waSharePending.cp===cp)
+        setWaWaitText('Preparing the PDF for '+cp.hit.unit.code+' — '
+          +label+' ('+Math.round((frac||0)*100)+'%). '
+          +'WhatsApp will open only when the PDF is fully ready. Please wait…');
     }).then(function(res){
       cp.blob=res.blob;cp.fileName=res.fileName;cp.pageCount=res.pageCount;
       if(currentProposal!==cp)return res;
@@ -7535,9 +7837,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       }
       var dl=$('proposalDownloadBtn'),wa=$('proposalWaBtn');
       if(dl)dl.disabled=false;
-      if(wa)wa.disabled=false;
+      /* while a WhatsApp share is waiting on this PDF, its button
+         stays disabled — no repeat taps; the waiting share itself
+         opens WhatsApp now that the PDF is fully ready */
+      if(wa&&!(waSharePending&&waSharePending.cp===cp))wa.disabled=false;
       return res;
     }).catch(function(err){
+      /* clear the failed build so the next WhatsApp / Download tap
+         rebuilds the PDF instead of reusing the rejection */
+      if(cp.promise)cp.promise=null;
       if(currentProposal===cp){
         var st=$('proposalPdfStatus');
         if(st)st.textContent='Could not build the official PDF. Check the connection and create the proposal again.';
@@ -7551,17 +7859,43 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     return hit;
   }
   window.__proposalCreate=createProposal;
-  window.__proposalState=function(){return currentProposal?{code:currentProposal.hit.unit.code,project:currentProposal.hit.project,fileName:currentProposal.fileName,pageCount:currentProposal.pageCount,ready:!!currentProposal.blob,size:currentProposal.blob?currentProposal.blob.size:null}:null;};
+  window.__proposalState=function(){return currentProposal?{code:currentProposal.hit.unit.code,project:currentProposal.hit.project,fileName:currentProposal.fileName,pageCount:currentProposal.pageCount,ready:!!currentProposal.blob,size:currentProposal.blob?currentProposal.blob.size:null,waPending:!!waSharePending}:null;};
   /* --- Official PDF: built by OfficialPDF above (full template
      deck, pinned location, layout, payment + data pages) --- */
   function ensureProposalBlob(){
     if(!currentProposal)return Promise.resolve(null);
-    if(currentProposal.blob)return Promise.resolve(currentProposal.blob);
+    if(currentProposal.blob&&currentProposal.blob.size)
+      return Promise.resolve(currentProposal.blob);
     var cp=currentProposal;
     if(cp.promise)return cp.promise.then(function(){return cp.blob;});
-    cp.promise=OfficialPDF.build(cp.hit.project,cp.hit.unit.code)
-      .then(function(res){cp.blob=res.blob;cp.fileName=res.fileName;
-        cp.pageCount=res.pageCount;return res;});
+    /* no build running (first try, or a retry after a failure):
+       build now, feeding the same progress + waiting UI */
+    cp.promise=OfficialPDF.build(cp.hit.project,cp.hit.unit.code,
+      function(label,frac){
+        if(currentProposal!==cp)return;
+        var st=$('proposalPdfStatus'),bar=$('proposalPdfBar');
+        if(st)st.textContent=label;
+        if(bar)bar.style.width=Math.round((frac||0)*100)+'%';
+        if(waSharePending&&waSharePending.cp===cp)
+          setWaWaitText('Preparing the PDF for '+cp.hit.unit.code+' — '
+            +label+' ('+Math.round((frac||0)*100)+'%). '
+            +'WhatsApp will open only when the PDF is fully ready. Please wait…');
+      }).then(function(res){
+        cp.blob=res.blob;cp.fileName=res.fileName;
+        cp.pageCount=res.pageCount;
+        if(currentProposal===cp){
+          var st=$('proposalPdfStatus'),bar=$('proposalPdfBar'),
+              file=$('proposalPdfFile'),dl=$('proposalDownloadBtn');
+          if(st)st.textContent='Ready — '+res.pageCount+' pages';
+          if(bar)bar.style.width='100%';
+          if(file){file.hidden=false;file.textContent=res.fileName;}
+          if(dl)dl.disabled=false;
+        }
+        return res;
+      }).catch(function(err){
+        if(cp.promise)cp.promise=null;
+        throw err;
+      });
     return cp.promise.then(function(){return cp.blob;});
   }
   function downloadProposal(){
@@ -7577,26 +7911,164 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   function offerText(hit){
     return OfficialPDF.whatsappMessage(hit.project,hit.unit.code);
   }
-  function shareProposalWhatsApp(){
+  /* --- WhatsApp delay (Ahmed, 2026-12-13, both versions, NAJM +
+     Monark): tapping WhatsApp in Inventory / Best Unit / the
+     proposal card must NEVER open WhatsApp before the PDF is
+     fully built. On the phone the old flow opened WhatsApp with
+     the unit text only, because the share attempt after the long
+     build lost its user-gesture permission and fell back to a
+     text-only wa.me link. Now: a clear waiting state shows while
+     the PDF builds, every WhatsApp button is disabled against
+     repeat taps, WhatsApp opens only after the finished PDF
+     blob exists, and if the phone then refuses the automatic
+     share (gesture expired during the build) WhatsApp is NOT
+     opened text-only — the ready PDF waits behind one clear
+     "PDF Ready — Tap to Send" tap, which shares the file. --- */
+  var waSharePending=null; /* {cp, originBtn, originLabel} */
+  function setWaWaitText(text){
+    var t=$('proposalWaWaitText');
+    if(t)t.textContent=text;
+  }
+  function showWaWait(kind,text){
+    var box=$('proposalWaWait');
+    if(!box)return;
+    box.hidden=false;
+    box.className='pr-wa-wait'+(kind?' is-'+kind:'');
+    setWaWaitText(text);
+  }
+  function hideWaWait(){
+    var box=$('proposalWaWait');
+    if(box){box.hidden=true;box.className='pr-wa-wait';}
+  }
+  function setAllWaButtonsWaiting(waiting){
+    document.querySelectorAll('#mapWaBtn,[data-best-wa]').forEach(function(b){
+      b.disabled=waiting;
+      if(waiting)b.setAttribute('aria-busy','true');
+      else b.removeAttribute('aria-busy');
+    });
+  }
+  function finishWaPending(keepReadyState){
+    var pending=waSharePending;
+    waSharePending=null;
+    setAllWaButtonsWaiting(false);
+    if(pending&&pending.originBtn){
+      pending.originBtn.classList.remove('is-waiting');
+      if(pending.originLabel!=null)
+        pending.originBtn.textContent=pending.originLabel;
+    }
+    var wa=$('proposalWaBtn');
+    if(wa){
+      wa.classList.remove('is-waiting');
+      wa.removeAttribute('aria-busy');
+      if(!keepReadyState){
+        wa.classList.remove('is-ready');
+        wa.textContent='WhatsApp';
+        if(currentProposal&&currentProposal.blob)wa.disabled=false;
+      }
+    }
+    if(!keepReadyState)hideWaWait();
+  }
+  function cancelWaPending(){
+    if(!waSharePending)return;
+    finishWaPending(false);
+  }
+  function waReadyTapState(cp){
+    /* PDF fully ready, but the phone would not auto-open the
+       share after the long build: keep WhatsApp closed until
+       this one fresh tap, which shares the PDF file itself */
+    finishWaPending(true);
+    var wa=$('proposalWaBtn');
+    if(wa){
+      wa.disabled=false;
+      wa.classList.add('is-ready');
+      wa.textContent='WhatsApp — PDF Ready, Tap to Send';
+    }
+    showWaWait('ready','PDF ready for '+cp.hit.unit.code
+      +' — tap “WhatsApp — PDF Ready, Tap to Send” below and the PDF '
+      +'itself will be attached. WhatsApp was not opened without it.');
+    toast('PDF ready — tap WhatsApp to send it with the PDF attached.');
+    if(wa)wa.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function shareProposalWhatsApp(originBtn){
     if(!currentProposal)return;
+    if(waSharePending){
+      /* repeat taps while the PDF builds do nothing */
+      toast('PDF is still preparing — WhatsApp will open when it is fully ready. Please wait…');
+      return;
+    }
     var cp=currentProposal,msg=offerText(cp.hit);
+    var alreadyReady=!!(cp.blob&&cp.blob.size);
+    waSharePending={cp:cp,originBtn:originBtn||null,
+      originLabel:(originBtn&&originBtn.id!=='mapWaBtn'
+        &&originBtn.id!=='proposalWaBtn')?originBtn.textContent:null};
+    /* clear waiting state + repeat-tap lock, immediately */
+    setAllWaButtonsWaiting(true);
+    if(originBtn){
+      originBtn.disabled=true;
+      originBtn.classList.add('is-waiting');
+      originBtn.setAttribute('aria-busy','true');
+      if(waSharePending.originLabel!=null)
+        originBtn.textContent='Preparing PDF…';
+    }
+    var waBtn=$('proposalWaBtn');
+    if(waBtn){
+      waBtn.disabled=true;
+      waBtn.classList.remove('is-ready');
+      waBtn.classList.add('is-waiting');
+      waBtn.setAttribute('aria-busy','true');
+      waBtn.textContent=alreadyReady?'Opening WhatsApp…':'Preparing PDF…';
+    }
+    showWaWait('',alreadyReady
+      ?'PDF ready for '+cp.hit.unit.code+' — opening WhatsApp…'
+      :'Preparing the PDF for '+cp.hit.unit.code
+        +' — WhatsApp will open only when the PDF is fully ready. Please wait…');
+    if(!alreadyReady)
+      toast('Preparing PDF — WhatsApp will open when it is fully ready.');
+    setTimeout(function(){
+      var box=$('proposalWaWait');
+      if(box&&!box.hidden&&waSharePending&&waSharePending.cp===cp)
+        box.scrollIntoView({behavior:'smooth',block:'center'});
+    },180);
     ensureProposalBlob().then(function(blob){
+      if(currentProposal!==cp){cancelWaPending();return;}
+      if(!blob||!blob.size)throw new Error('PDF not ready');
+      /* the PDF is fully built — only now may WhatsApp open */
       var file=null;
       try{file=new File([blob],cp.fileName,{type:'application/pdf'});}catch(e){}
       if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
         navigator.share({files:[file],title:cp.hit.project+' '+cp.hit.unit.code,text:msg})
+          .then(function(){finishWaPending(false);})
           .catch(function(err){
-            if(err&&err.name==='AbortError')return;
-            window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+            if(err&&err.name==='AbortError'){finishWaPending(false);return;}
+            /* gesture expired during the build (the phone bug):
+               never fall back to text-only WhatsApp */
+            waReadyTapState(cp);
           });
       }else{
-        /* desktop: download the PDF, open WhatsApp with the offer
-           text ready — attach the downloaded PDF in the chat */
+        /* desktop: download the finished PDF, then open WhatsApp
+           with the offer text ready — attach the PDF in the chat */
         downloadProposal();
-        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+        var win=window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
+        if(win)finishWaPending(false);
+        else waReadyTapState(cp);
       }
+    }).catch(function(){
+      if(currentProposal!==cp){cancelWaPending();return;}
+      /* build failed: WhatsApp stays closed, retry is one tap */
+      finishWaPending(true);
+      var wa=$('proposalWaBtn');
+      if(wa){wa.disabled=false;wa.textContent='WhatsApp — Try Again';}
+      showWaWait('error','Could not build the PDF for '+cp.hit.unit.code
+        +' — WhatsApp was not opened. Check the connection, then tap '
+        +'“WhatsApp — Try Again”.');
+      toast('PDF could not be built — WhatsApp was not opened.');
+      if(wa)wa.scrollIntoView({behavior:'smooth',block:'nearest'});
     });
   }
+  window.__waShareState=function(){
+    return {pending:!!waSharePending,
+      code:waSharePending?waSharePending.cp.hit.unit.code:null};
+  };
   /* --- unit-code search suggestions (real units, both projects) ---
      Typing NJ or MK (even one letter) lists matching available
      units; tapping one fills the code and creates the proposal.
@@ -7756,12 +8228,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         hit:top[bestHash(dstr+'|'+selectedProject+'|'+key)%top.length]};
     });
   }
-  function openBestUnit(code,whatsapp){
+  function openBestUnit(code,whatsapp,originBtn){
+    if(whatsapp&&waSharePending){
+      toast('PDF is still preparing — WhatsApp will open when it is fully ready. Please wait…');
+      return;
+    }
     $('pageUnitCode').value=code;
     $('unitCode').value=code;
     updateReservedTags();
     createProposal(code);
-    if(whatsapp)shareProposalWhatsApp();
+    if(whatsapp)shareProposalWhatsApp(originBtn);
   }
   var bestRenderedKey=null;
   function refreshBestUnit(){
@@ -7826,11 +8302,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-code'),false);});
     });
     $('bestUnitBody').querySelectorAll('[data-best-wa]').forEach(function(b){
-      b.addEventListener('click',function(){openBestUnit(b.getAttribute('data-best-wa'),true);});
+      b.addEventListener('click',function(e){openBestUnit(b.getAttribute('data-best-wa'),true,e.currentTarget);});
     });
     /* standing on the unit design and tapping it enlarges the
        layout fullscreen (original resolution, pinch / double-tap
        zoom) instead of opening the proposal */
+    if(waSharePending)setAllWaButtonsWaiting(true);
     $('bestUnitBody').querySelectorAll('[data-best-layout]').forEach(function(b){
       b.addEventListener('click',function(){
         var code=b.getAttribute('data-best-layout');
@@ -7846,9 +8323,14 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     var u=selectedUnit(); if(!u)return;
     goView('proposals'); createProposal(u.code);
   });
-  $('mapWaBtn').addEventListener('click',function(){
+  $('mapWaBtn').addEventListener('click',function(e){
+    if(waSharePending){
+      toast('PDF is still preparing — WhatsApp will open when it is fully ready. Please wait…');
+      return;
+    }
     var u=selectedUnit(); if(!u)return;
-    goView('proposals'); createProposal(u.code); shareProposalWhatsApp();
+    goView('proposals'); createProposal(u.code);
+    shareProposalWhatsApp(e.currentTarget);
   });
 
   /* tap-to-zoom for the numbered plan / floor images */
@@ -8293,6 +8775,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       }
     }
     window.__societyCampaignsRefresh=function(){loadCampaigns();};
+    /* real campaign numbers for the Social Media tab */
+    window.__societySummary=function(){
+      var live=campaigns.filter(function(c){return c.status!=='Archived';});
+      var active=live.filter(function(c){
+        return c.status==='Running'||c.status==='Approved'||c.status==='Paused';
+      }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0]||null;
+      function n(status){return live.filter(function(c){return c.status===status;}).length;}
+      return {loadState:loadState,total:live.length,
+        running:n('Running'),approved:n('Approved'),draft:n('Draft'),
+        paused:n('Paused'),completed:n('Completed'),
+        localOnly:localOnly.length,
+        active:active?{name:active.name,status:active.status,
+          posted:active.publishedGroups||0,totalGroups:active.totalGroups||TOTAL,
+          dayLabel:dayLabel(active)}:null};
+    };
 
     function auditCampaign(action,oldRow,newRow){
       try{
@@ -8588,6 +9085,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     }
     function render(){
       renderFilters();renderList();syncTile();renderStatus();
+      if(window.__socialRefresh)window.__socialRefresh();
       var nb=$('newCampaignBtn');
       if(nb){
         nb.hidden=authReady()&&!authAdmin();
@@ -8947,12 +9445,255 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     refreshSteps();
   })();
 
+  /* ---------- Social Media tab (Ahmed, 2026-12-13) ----------
+     One control centre for WhatsApp / Facebook / LinkedIn /
+     Instagram. Every number is a real system number (server
+     Society campaigns, WhatsApp queue, icon badges, drafts made
+     here) or an honest zero until that platform is synced.
+     Nothing here auto-posts Facebook Groups or bulk-sends
+     WhatsApp broadcast — content is prepared and tracked, and
+     publishing/sending stays on the agreed routes. */
+  (function(){
+    var drafts=[]; /* {platform,when,title,text} this session */
+    var commentsPrepared=0;
+    var broadcastHit=null;
+    function num(id){var el=$(id);return el?parseInt(el.textContent,10)||0:0;}
+    function setText(id,text){var el=$(id);if(el)el.textContent=text;}
+    function copyText(text,okMsg){
+      function done(){toast(okMsg);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text);done();
+        });
+      }else{fallbackCopy(text);done();}
+    }
+    function fallbackCopy(text){
+      var ta=document.createElement('textarea');
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
+      ta.remove();
+    }
+    function refreshSocial(){
+      var badges=window.__iconBadges?window.__iconBadges()
+        :{facebook:0,whatsapp:0};
+      var waShared=num('waStatShared'),waQueued=num('waStatQueued');
+      var soc=window.__societySummary?window.__societySummary():null;
+      var posted=soc&&soc.active?soc.active.posted:0;
+      var totalGroups=soc&&soc.active?soc.active.totalGroups:461;
+      var pendingGroups=Math.max(0,totalGroups-posted);
+      /* platform counts + notifications */
+      [['Facebook',badges.facebook||0],['Whatsapp',badges.whatsapp||0],
+       ['Linkedin',0],['Instagram',0]].forEach(function(pair){
+        setText('smCount'+pair[0],String(pair[1]));
+        setText('smNotif'+pair[0],String(pair[1]));
+        var c=$('smCount'+pair[0]);
+        if(c)c.classList.toggle('live',pair[1]>0);
+      });
+      setText('smNotifTotal',
+        String((badges.facebook||0)+(badges.whatsapp||0)));
+      setText('smStatusWhatsapp',
+        waShared+(waShared===1?' ad':' ads')+' shared · '
+        +waQueued+' in queue · broadcast content prepared below');
+      setText('smStatusLinkedin',
+        'Not synced yet — counts stay 0 · '+drafts.filter(function(d){
+          return d.platform==='LinkedIn';}).length+' LinkedIn drafts ready');
+      /* society ads progress from the server campaigns */
+      if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'){
+        setText('smStatusFacebook','Sign in to load Society Ads progress');
+        setText('smSocietyName','Sign in to load campaigns from the server');
+      }else if(soc.loadState==='loading'){
+        setText('smStatusFacebook','Loading Society Ads progress…');
+        setText('smSocietyName','Loading campaigns from the server…');
+      }else if(soc.active){
+        setText('smStatusFacebook',soc.active.status+' · '+posted+' of '
+          +totalGroups+' groups published · '+pendingGroups+' pending');
+        setText('smSocietyName',soc.active.name+' — '+soc.active.status);
+      }else{
+        setText('smStatusFacebook','No running campaign · 0 of 461 groups published');
+        setText('smSocietyName','No running Society Ads campaign yet');
+      }
+      setText('smSocietyDay',soc&&soc.active?soc.active.dayLabel:'Day 0 · Not started');
+      setText('smSocietyCount',posted+' / '+totalGroups+' groups');
+      var bar=$('smSocietyBar'),fill=$('smSocietyFill');
+      if(bar){bar.setAttribute('aria-valuemax',String(totalGroups));
+        bar.setAttribute('aria-valuenow',String(posted));}
+      if(fill)fill.style.width=Math.min(100,totalGroups?posted/totalGroups*100:0)+'%';
+      setText('smSocietyPublished',String(posted));
+      setText('smSocietyPending',String(pendingGroups));
+      setText('smSocietyRunning',String(soc?soc.running:0));
+      setText('smSocietyDrafts',String(soc?soc.draft+soc.approved:0));
+      /* what was done, in numbers */
+      var done=$('smDoneList');
+      if(done){
+        var items=[];
+        if(soc&&soc.active)items.push('Society Ads: '+posted+' groups published · '
+          +pendingGroups+' pending · campaign '+soc.active.status.toLowerCase()+'.');
+        else if(soc&&(soc.loadState==='signed-out'||soc.loadState==='profile'))
+          items.push('Society Ads: sign in to load published / pending numbers from the server.');
+        else items.push('Society Ads: 0 groups published · 461 pending · no running campaign.');
+        items.push('WhatsApp: '+waShared+(waShared===1?' ad':' ads')
+          +' shared · '+waQueued+' in queue.');
+        items.push('Content: '+drafts.length+(drafts.length===1?' draft':' drafts')
+          +' ready in this session · '+commentsPrepared
+          +(commentsPrepared===1?' comment':' comments')+' prepared.');
+        items.push('LinkedIn / Instagram: 0 notifications — not synced yet.');
+        done.innerHTML='';
+        items.forEach(function(t){
+          var li=document.createElement('li');li.textContent=t;done.appendChild(li);
+        });
+      }
+      /* analytics: real system numbers beside honest zeros */
+      setText('smAnaSociety',posted+' / '+totalGroups);
+      setText('smAnaWhatsapp',String(waShared));
+      setText('smAnaDrafts',String(drafts.length));
+      setText('smDraftCount',String(drafts.length));
+      setText('smCommentCount',String(commentsPrepared));
+    }
+    window.__socialRefresh=refreshSocial;
+
+    /* ----- content drafts + schedule (this session) ----- */
+    function renderDrafts(){
+      var list=$('smDraftList'); if(!list)return;
+      $('smDraftDownload').disabled=!drafts.length;
+      if(!drafts.length){
+        list.innerHTML='<div class="panel-empty">No drafts yet.<br>'
+          +'Write the first post above and add it to the schedule.</div>';
+        refreshSocial();return;
+      }
+      var sorted=drafts.slice().sort(function(a,b){
+        return String(a.when||'9999').localeCompare(String(b.when||'9999'));
+      });
+      list.innerHTML='';
+      sorted.forEach(function(d){
+        var card=document.createElement('article');card.className='sm-draft';
+        var head=document.createElement('div');head.className='sm-draft-head';
+        var title=document.createElement('b');title.textContent=d.title||'(Untitled post)';
+        var meta=document.createElement('small');
+        meta.textContent=d.platform+(d.when?' · '+new Date(d.when).toLocaleString('en-GB',
+          {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})
+          :' · no time set');
+        head.appendChild(title);head.appendChild(meta);
+        var body=document.createElement('p');body.textContent=d.text;
+        var acts=document.createElement('div');acts.className='sm-actions';
+        var copy=document.createElement('button');
+        copy.type='button';copy.className='btn ghost';copy.textContent='Copy Post';
+        copy.addEventListener('click',function(){
+          copyText(d.text,'Post copied — paste it on '+d.platform+'.');
+        });
+        var del=document.createElement('button');
+        del.type='button';del.className='btn ghost';del.textContent='Delete';
+        del.addEventListener('click',function(){
+          drafts=drafts.filter(function(x){return x!==d;});
+          renderDrafts();toast('Draft deleted.');
+        });
+        acts.appendChild(copy);acts.appendChild(del);
+        card.appendChild(head);card.appendChild(body);card.appendChild(acts);
+        list.appendChild(card);
+      });
+      refreshSocial();
+    }
+    $('smDraftAdd').addEventListener('click',function(){
+      var text=$('smDraftText').value.trim();
+      if(!text){toast('Write the post text first.');$('smDraftText').focus();return;}
+      drafts.push({platform:$('smDraftPlatform').value,
+        when:$('smDraftWhen').value,
+        title:$('smDraftTitle').value.trim(),text:text});
+      $('smDraftTitle').value='';$('smDraftText').value='';
+      renderDrafts();
+      toast('Draft added to the schedule — publishing stays after your approval.');
+    });
+    $('smDraftDownload').addEventListener('click',function(){
+      if(!drafts.length)return;
+      var out=drafts.map(function(d){
+        return d.platform+(d.when?' · '+d.when.replace('T',' '):'')
+          +'\n'+(d.title||'(Untitled post)')+'\n\n'+d.text;
+      }).join('\n\n---\n\n');
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([out],{type:'text/plain'}));
+      a.download='social-media-drafts.txt';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+    });
+
+    /* ----- comments ----- */
+    $('smCommentCopy').addEventListener('click',function(){
+      var text=$('smCommentText').value.trim();
+      if(!text){toast('Write the comment first.');$('smCommentText').focus();return;}
+      commentsPrepared++;
+      copyText(text,'Comment copied — paste it on LinkedIn.');
+      refreshSocial();
+    });
+
+    /* ----- WhatsApp Broadcast: prepare unit content ----- */
+    var dl=$('smBroadcastUnits');
+    if(dl&&typeof ALL_UNITS!=='undefined'){
+      dl.innerHTML=ALL_UNITS.map(function(h){
+        return '<option value="'+h.unit.code+'">'+h.project+'</option>';
+      }).join('');
+    }
+    function prepareBroadcast(){
+      var code=$('smBroadcastCode').value.trim();
+      if(!code){toast('Write the unit code first.');$('smBroadcastCode').focus();return;}
+      if(typeof isReservedCode==='function'&&isReservedCode(code)){
+        toast('Unit '+code.toUpperCase()+' is Reserved — broadcast preparation is blocked.');
+        return;
+      }
+      var hit=(typeof findUnit==='function')?findUnit(code):null;
+      if(!hit){
+        toast('Unit "'+code.toUpperCase()+'" is not in the available NAJM / Monark inventory.');
+        $('smBroadcastCode').focus();return;
+      }
+      broadcastHit=hit;
+      var u=hit.unit;
+      $('smBroadcastCode').value=u.code;
+      setText('smBroadcastTitle',hit.project+' — Unit '+u.code);
+      setText('smBroadcastFacts',hit.building.label+' '+hit.building.id
+        +' · '+u.type+' · '+unitAreaText(u)+' · '+floorText(u,hit.project)
+        +' · Delivery '+u.delivery+' · EGP '+fmt(u.price));
+      var img=$('smBroadcastImg');
+      if(typeof NO_LAYOUT!=='undefined'&&NO_LAYOUT[u.code]){
+        img.hidden=true;img.removeAttribute('src');
+      }else{
+        img.hidden=false;
+        img.src=layoutPath(u.code);
+        img.alt='Layout of unit '+u.code;
+        img.onerror=function(){img.hidden=true;};
+      }
+      $('smBroadcastText').value=offerText(hit);
+      $('smBroadcastResult').hidden=false;
+      $('smBroadcastResult').scrollIntoView({behavior:'smooth',block:'nearest'});
+      toast('Broadcast content ready for '+u.code+' — review, copy or share.');
+    }
+    $('smBroadcastPrepare').addEventListener('click',prepareBroadcast);
+    $('smBroadcastCode').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();prepareBroadcast();}
+    });
+    $('smBroadcastCopy').addEventListener('click',function(){
+      copyText($('smBroadcastText').value,'Broadcast message copied.');
+    });
+    $('smBroadcastShare').addEventListener('click',function(){
+      var text=$('smBroadcastText').value.trim();
+      if(!text)return;
+      /* preparation only: WhatsApp opens with the message ready
+         and Ahmed picks the chat / broadcast list there */
+      window.open('https://wa.me/?text='+encodeURIComponent(text),
+        '_blank','noopener');
+    });
+    $('smBroadcastPdf').addEventListener('click',function(){
+      if(!broadcastHit)return;
+      goView('proposals');
+      createProposal(broadcastHit.unit.code);
+    });
+    refreshSocial();
+  })();
+
   /* ---------- Comparison sheet: filter + download PDF / Excel.
      No filter = the whole 58-project comparison; a destination
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v21: comparison rows come from assets/radar-data.js when present;
+  /* live-v22: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11190,7 +11931,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v21): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v22): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
