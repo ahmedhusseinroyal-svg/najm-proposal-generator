@@ -41,7 +41,7 @@ body{
     radial-gradient(900px 520px at 88% -10%, rgba(22,50,79,.08), transparent 60%),
     radial-gradient(760px 560px at -12% 22%, rgba(22,50,79,.05), transparent 62%),
     linear-gradient(180deg,#f0f4f7 0%, var(--bg) 340px);
-  min-height:100vh;overflow-x:hidden;
+  min-height:100vh;
 }
 body::before{
   content:"R";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
@@ -1216,10 +1216,14 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .map-layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:14px;align-items:start}
 .map-side{min-width:0}
 .map-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:0 12px 32px rgba(16,42,67,.07);overflow:hidden}
-.map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
-.map-tag{display:inline-flex;align-items:center;gap:8px;color:var(--navy-2);font-size:13px;font-weight:800}
-.map-tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
-.units-tag{background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+/* one head row only (Ahmed, 2026-12-13): project tag, then the
+   units pill right beside it, Hide card pinned to the right —
+   the pill never drops to a second row, so the menu stays short */
+.map-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
+.map-tag{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--navy-2);font-size:13px;font-weight:800}
+.map-tag i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
+#mapTagText{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.units-tag{flex:0 0 auto;background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 /* --map-scale animates with the viewport zoom, so counter-scaled
    pieces (the selected building's number badge, the unit pin)
    keep their true on-screen size all through the zoom in and
@@ -1232,9 +1236,10 @@ body.day-night .hero-slogan{color:#e8d5a8}
    now repaints nothing over the identity video, so it stands
    perfectly still. Plan size and zoom are untouched. */
 .map-stage{position:relative;background:#dfe9dc;overflow:hidden;isolation:isolate}
-/* at the reduced zoom the scaled plan no longer fills the frame, so a
-   blurred copy of the same plan fills the exposed area behind it —
-   the building and pin stay fully in frame with no blank strip */
+/* when the camera pans past the plan's edge to put an edge unit
+   where its card fits whole inside the frame (Solution 1, Ahmed
+   2026-12-13), a blurred copy of the same plan fills the exposed
+   area behind it — no blank strip, card never clipped */
 .map-stage::before{content:"";position:absolute;inset:-24px;z-index:0;
   background-image:var(--plan-bg,none);background-size:cover;background-position:50% 50%;
   filter:blur(20px) saturate(1.15) brightness(.86) contrast(1.05);opacity:0;pointer-events:none}
@@ -1242,7 +1247,7 @@ body.day-night .hero-slogan{color:#e8d5a8}
 /* transform only: the origin never moves (always 50% 50%), and
    transitioning it alongside the transform made the zoom judder */
 .map-viewport{position:relative;z-index:1;transform-origin:50% 50%;backface-visibility:hidden}
-.map-stage.shrunk .map-viewport{box-shadow:0 18px 44px rgba(16,42,67,.35)}
+.map-stage.shrunk .map-viewport,.map-stage.backdrop .map-viewport{box-shadow:0 18px 44px rgba(16,42,67,.35)}
 /* light red rectangle around the zoomed building so its place on
    the plan is unmistakable (Ahmed, 2026-12-12); it is rotated to
    the building's own angle so it sits exactly on the footprint,
@@ -1278,25 +1283,30 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .map-hide-btn:hover{border-color:rgba(22,50,79,.45)}
 .map-hide-btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
 .map-hide-btn[hidden]{display:none!important}
-.map-head .map-hide-btn{margin-left:auto;min-height:36px;padding:7px 13px}
+.map-head .map-hide-btn{flex:0 0 auto;margin-left:auto;min-height:36px;padding:7px 13px}
 body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-hide-btn{
   background:rgba(255,255,255,.82)}
 @media (max-width:640px){
-  /* tag + Hide card + units count share one compact head row */
-  .map-head{flex-wrap:nowrap;padding:10px 12px;gap:7px}
-  .map-tag{font-size:11.5px;white-space:nowrap}
-  .map-head .map-hide-btn{min-height:32px;padding:6px 10px;font-size:12px}
-  .units-tag{padding:6px 9px;font-size:10px}
+  /* tag + units pill beside it + Hide card share one compact
+     head row; sizes are tight enough that the row holds on
+     phones instead of the pill wrapping underneath */
+  .map-head{flex-wrap:nowrap;padding:10px;gap:6px}
+  .map-tag{font-size:11px;gap:6px;white-space:nowrap}
+  .map-tag i{flex-basis:7px;width:7px;height:7px}
+  .map-head .map-hide-btn{min-height:32px;padding:6px 9px;font-size:11.5px;gap:5px}
+  .map-head .map-hide-btn svg{width:13px;height:13px;flex-basis:13px}
+  .units-tag{padding:5px 8px;font-size:9.5px;letter-spacing:.04em}
 }
 /* No plus/minus on the map or on the building badges (Ahmed
    correction, 2026-12-12): badges are plain numbers, tapping a
    badge or building chip zooms to that building, and the + / -
    zoom controls belong to the selected unit's image viewer. */
-/* exact unit pin: tip lands on the unit's printed number */
-.unit-pin{position:absolute;z-index:7;width:34px;height:46px;margin:0;pointer-events:none;
+/* exact unit pin, smaller (Ahmed, 2026-12-13): the box's bottom
+   centre is the tip, and it lands on the unit's printed number */
+.unit-pin{position:absolute;z-index:7;width:26px;height:35px;margin:0;pointer-events:none;
   transform:translate(-50%,-100%) scale(calc(1/var(--map-scale,1)));transform-origin:50% 100%}
 .unit-pin[hidden]{display:none}
-.unit-pin svg{display:block;width:34px;height:46px}
+.unit-pin svg{display:block;width:26px;height:35px}
 .pin-label{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
   background:var(--navy-2);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;
   padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(16,42,67,.35);
@@ -1309,16 +1319,24 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .pin-label.reopen:active{transform:translateX(-50%) scale(.96)}
 .unit-pin.label-right .pin-label{transform:translateX(-86%)}
 .unit-pin.label-left .pin-label{transform:translateX(-14%)}
+/* pin near the frame top: the code label flips below the tip
+   instead of clipping behind the Building chips/header */
+.unit-pin.label-below .pin-label{bottom:auto;top:calc(100% + 5px)}
+.unit-pin.label-below .pin-label.reopen:active{transform:translateX(-50%) scale(.96)}
+.unit-pin.label-below.label-right .pin-label.reopen:active{transform:translateX(-86%) scale(.96)}
+.unit-pin.label-below.label-left .pin-label.reopen:active{transform:translateX(-14%) scale(.96)}
 .pin-label[hidden]{display:none}
-/* the selected unit's real layout, large and clear in a bubble above
-   the pin: the image fills the bubble edge-to-edge at its natural
-   aspect ratio (object-fit:contain, no max-height cap) with only a
-   slim code strip below, so the FULL layout always shows uncropped.
-   JS sizes the bubble from the image's true aspect ratio (narrowing
-   it for very tall layouts), shifts it sideways inside the map,
-   flips it below the pin tip when that fits, or shifts the zoom
-   origin so the pin sits lower and the whole bubble fits above it —
-   the image is never clipped by the map frame. Tapping the image
+/* the selected unit's real layout, large and clear in a bubble by
+   the pin (Solution 1, Ahmed 2026-12-13): below the pin when there
+   is room, flipped above it for lower-edge units, shifted sideways
+   inside the frame for side-edge units — the camera pans at the
+   same 75% zoom so the whole bubble always fits inside the map
+   frame, never clipped behind the Building chips/header. The image
+   fills the bubble edge-to-edge at its natural aspect ratio
+   (object-fit:contain, no max-height cap) with only a slim code
+   strip below, so the FULL layout always shows uncropped; JS sizes
+   it from the image's true aspect ratio, narrowing very tall
+   layouts. Tapping the image
    (magnifier badge) opens the fullscreen viewer with the
    original-resolution layout for explaining to the client; tapping
    the code strip opens the unit card (Create Proposal / WhatsApp).
@@ -1375,8 +1393,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 @media (prefers-reduced-motion:reduce){.pin-bubble{animation:none}.pin-ring{animation:none}}
 .selected-unit{border-radius:14px;transition:box-shadow .3s ease,background .3s ease}
 .selected-unit.flash{background:rgba(22,50,79,.07);box-shadow:0 0 0 2px rgba(22,50,79,.45)}
-.pin-ring{position:absolute;left:50%;bottom:0;width:30px;height:30px;border-radius:50%;
-  border:3px solid var(--red);transform:translate(-50%,50%);opacity:.55}
+.pin-ring{position:absolute;left:50%;bottom:0;width:22px;height:22px;border-radius:50%;
+  border:2.5px solid var(--red);transform:translate(-50%,50%);opacity:.55}
 @keyframes pin-pulse{0%{transform:translate(-50%,50%) scale(.4);opacity:.95}70%{opacity:.25}100%{transform:translate(-50%,50%) scale(1.25);opacity:0}}
 .plan-image-btn{display:block;width:100%;padding:0;min-height:0;cursor:zoom-in;line-height:0}
 .map-stage.zoomed .plan-image-btn{cursor:zoom-out}
@@ -2847,6 +2865,163 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .bottom-nav button svg{width:20px;height:20px;flex-basis:20px}
 }
 
+/* ---------- Mobile overflow + bottom-nav clearance + save states
+   (2026-12-13): the causes are fixed, not masked — media and
+   long words can never push past the viewport, inactive views
+   are hidden+inert, and content always clears the fixed
+   bottom navigation by its full height plus a margin. */
+img,video{max-width:100%}
+.shell,main,.view,.card{min-width:0}
+p,li,td,th,button,a,.btn{overflow-wrap:break-word}
+.view[hidden]{display:none!important}
+.save-status{grid-column:1/-1;margin:0;padding:13px 16px;border-radius:14px;
+  font-size:14.5px;font-weight:700;line-height:1.5;border:1px solid var(--line-soft)}
+.save-status.info{background:var(--amber-soft);color:#7a4d08;border-color:rgba(217,138,31,.45)}
+.save-status.saving{background:rgba(22,50,79,.07);color:var(--navy-2)}
+.save-status.success{background:var(--green-soft);color:#0e5c3d;border-color:rgba(30,138,95,.45)}
+.save-status.error{background:#fdeceb;color:#8f211d;border-color:rgba(214,69,65,.45)}
+button[disabled]{opacity:.55;cursor:not-allowed}
+@media (max-width:900px){
+  html{scroll-padding-bottom:calc(200px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  main{padding-bottom:calc(200px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet{width:min(520px,calc(100dvw - 24px));
+    max-height:calc(100dvh - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:20px 16px}
+  .sheet.wide{width:min(880px,calc(100dvw - 24px))}
+  .bottom-nav{box-sizing:border-box}
+  .bottom-nav button span{max-width:100%}
+  .cmp-row{grid-template-columns:64px repeat(var(--cmp-n,2),minmax(0,1fr))}
+  .cmp-row>div{min-width:0;overflow-wrap:anywhere}
+  .sheet-row>div{min-width:0}
+  .orient-table{width:100%}
+  input,select,textarea{max-width:100%;min-width:0}
+  /* the map head stays one row (tag + units pill + Hide card);
+     the tag text ellipsizes instead of wrapping the pill down */
+  .map-head{flex-wrap:nowrap}
+  .map-tag{min-width:0}
+}
+@media (max-width:414px){
+  .bottom-nav button{font-size:8px;padding:7px 0}
+  .bottom-nav button span{white-space:normal;overflow-wrap:anywhere;line-height:1.08}
+}
+@media (max-width:900px) and (max-height:500px){
+  /* landscape phones: slimmer bar, content still clears it */
+  .bottom-nav{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:5px 6px}
+  .bottom-nav button{min-height:46px;gap:2px;padding:5px 0}
+  .bottom-nav button svg{width:18px;height:18px;flex-basis:18px}
+  html{scroll-padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  main{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sheet,.sheet.wide{max-height:calc(100dvh - 16px)}
+}
+
+/* ---------- Hub account (Supabase Auth) + secure Orientation /
+   Meeting saving. The account pill reuses .notif-btn so the
+   time-of-day and project-identity treatments already written
+   for the top bar apply to it unchanged. ---------- */
+.account-btn{max-width:min(260px,100%)}
+.account-btn .account-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.account-btn .account-state{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#93a3ae;box-shadow:0 0 0 3px rgba(147,163,174,.18)}
+.account-btn.ready .account-state{background:#35d07f;box-shadow:0 0 0 3px rgba(53,208,127,.20)}
+.account-btn.attention .account-state{background:#d98a1f;box-shadow:0 0 0 3px rgba(217,138,31,.22)}
+.auth-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px;
+  padding:14px 16px;border:1px solid var(--line-soft);border-radius:16px;
+  background:rgba(16,42,67,.045)}
+.auth-strip.ready{background:var(--green-soft);border-color:rgba(30,138,95,.38)}
+.auth-strip.attention{background:var(--amber-soft);border-color:rgba(217,138,31,.42)}
+.auth-strip-ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;
+  border-radius:13px;color:#fff;background:linear-gradient(150deg,var(--navy),var(--navy-2))}
+.auth-strip.ready .auth-strip-ico{background:linear-gradient(150deg,#27a86b,#14663f)}
+.auth-strip.attention .auth-strip-ico{background:linear-gradient(150deg,#e09a2e,#b96f12)}
+.auth-strip-ico svg{width:22px;height:22px}
+.auth-strip-body{flex:1;min-width:min(240px,100%)}
+.auth-strip-body strong{display:block;color:var(--navy-2);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.auth-strip-body small{display:block;margin-top:2px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.auth-strip .btn{flex:0 0 auto}
+.visit-form .field input[readonly]{background:rgba(16,42,67,.10);color:var(--navy-2)}
+.auth-form{display:grid;gap:14px}
+.auth-form .save-status{grid-column:auto}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:78px}
+.password-toggle{position:absolute;top:50%;right:6px;transform:translateY(-50%);
+  min-height:38px;padding:7px 10px;border-radius:10px;color:var(--navy-2);
+  font-size:12.5px;font-weight:800;background:rgba(255,255,255,.78)}
+.password-toggle:hover{background:#fff}
+.auth-note{margin:0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.55}
+.auth-panel[hidden],.admin-panel[hidden],.account-actions[hidden],
+.profile-badges[hidden],#authRetryProfileBtn[hidden],#authAdminBtn[hidden]{display:none!important}
+.profile-summary{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:16px;border:1px solid var(--line-soft);border-radius:17px;background:rgba(16,42,67,.045)}
+.profile-avatar{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+  border-radius:16px;color:#fff;background:linear-gradient(150deg,var(--navy),var(--navy-2));
+  font-family:"Marcellus",serif;font-size:21px;letter-spacing:.03em}
+.profile-main{flex:1;min-width:min(220px,100%)}
+.profile-main strong{display:block;color:var(--navy-2);font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.profile-main small{display:block;margin-top:3px;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.profile-badges{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.profile-badge{display:inline-flex;align-items:center;min-height:27px;padding:4px 10px;
+  border-radius:999px;border:1px solid var(--line);color:var(--navy-2);
+  background:rgba(255,255,255,.82);font-size:12px;font-weight:800}
+.profile-badge.active{background:var(--green-soft);border-color:rgba(30,138,95,.42);color:#0e5c3d}
+.profile-badge.inactive{background:var(--amber-soft);border-color:rgba(217,138,31,.45);color:#7a4d08}
+.account-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.account-actions .btn{flex:1 1 150px}
+.account-card{margin-bottom:14px}
+.account-card .profile-summary{margin-top:2px}
+.admin-panel{margin-top:20px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.admin-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.admin-head h3{flex:1;min-width:min(240px,100%);margin:0;font-family:"Marcellus",serif;
+  font-weight:400;font-size:24px;line-height:1.2;color:var(--navy-2)}
+.admin-head p{flex-basis:100%;margin:-4px 0 0;color:var(--muted);font-size:14px;
+  font-weight:600;line-height:1.55}
+.admin-review-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.admin-review-actions .btn{flex:1 1 150px}
+.admin-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.admin-search{flex:1 1 240px;min-width:min(220px,100%)}
+.admin-search input{width:100%;min-height:46px;padding:11px 14px;border-radius:13px;
+  border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);
+  font:inherit;font-weight:700;font-size:15px}
+.admin-status{margin:0 0 12px;padding:12px 14px;border-radius:13px;border:1px solid var(--line-soft);
+  background:rgba(16,42,67,.045);color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.5}
+.admin-status.error{background:#fdeceb;border-color:rgba(214,69,65,.42);color:#8f211d}
+.admin-status.success{background:var(--green-soft);border-color:rgba(30,138,95,.42);color:#0e5c3d}
+.profile-list{display:grid;gap:10px}
+.profile-row{display:grid;grid-template-columns:minmax(0,1fr) 150px 128px auto;
+  gap:10px;align-items:center;padding:14px;border:1px solid var(--line-soft);
+  border-radius:16px;background:#fbfcfc}
+.profile-row-identity{min-width:0}
+.profile-row-identity strong{display:block;color:var(--navy-2);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.profile-row-identity small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px;
+  font-weight:700;line-height:1.45;overflow-wrap:anywhere}
+.profile-row select,.profile-row .active-toggle{min-height:46px;border-radius:12px;
+  border:1px solid var(--line-soft);background:#fff;color:var(--navy-2);
+  font:inherit;font-weight:800;font-size:13.5px;padding:10px 12px;width:100%}
+.profile-row .active-toggle[aria-pressed="true"]{background:var(--green-soft);
+  border-color:rgba(30,138,95,.45);color:#0e5c3d}
+.profile-row .active-toggle[aria-pressed="false"]{background:var(--amber-soft);
+  border-color:rgba(217,138,31,.45);color:#7a4d08}
+.profile-row .btn{min-height:46px}
+.profile-empty{padding:20px;border:1px dashed var(--line);border-radius:16px;
+  color:var(--muted);font-weight:700;line-height:1.55;text-align:center}
+textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:760px){
+  .profile-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .profile-row-identity{grid-column:1/-1}
+  .profile-row .btn{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .account-btn{width:48px;height:48px;min-height:48px;padding:0;justify-content:center;flex:0 0 48px}
+  .account-btn .account-label,.account-btn .account-state{display:none}
+  .auth-strip{align-items:flex-start}
+  .auth-strip .btn{flex:1 1 100%}
+  .account-actions .btn,.admin-review-actions .btn{flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .account-btn,.auth-strip,.profile-row{transition:none}
+}
+
 .brief-digest{margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .brief-digest[hidden]{display:none}
 .brief-item{padding:16px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);font-family:"IBM Plex Sans Arabic",sans-serif}
@@ -3016,6 +3191,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
       </div>
       <span class="preview-pill">Hub System Sales</span>
       <span class="spacer"></span>
+      <button class="notif-btn account-btn" id="accountBtn" type="button" data-auth-open aria-haspopup="dialog" aria-label="Sign in to Hub System Sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span class="account-label" id="accountBtnLabel">Sign in</span>
+        <span class="account-state" aria-hidden="true"></span>
+      </button>
       <button class="notif-btn" id="notifBtn" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         Notifications <span class="notif-count" id="notifCount">2</span>
@@ -3120,7 +3300,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ PROPOSALS ============ -->
-    <section class="view" id="view-proposals" aria-label="Proposals">
+    <section class="view" id="view-proposals" aria-label="Proposals" hidden inert aria-hidden="true">
       <div class="view-head proposals-head">
         <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
           <svg class="logo-najm" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg>
@@ -3156,8 +3336,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
           <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="pageProjectSeg" role="group" aria-label="Project">
               <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
-              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
-              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
+              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
             </div>
           </div>
           <div class="field"><label for="pageUnitCode">Unit Code</label>
@@ -3201,7 +3381,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ INVENTORY / LIVE MASTER PLAN ============ -->
-    <section class="view" id="view-inventory" aria-label="Inventory">
+    <section class="view" id="view-inventory" aria-label="Inventory" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
 
       <div class="project-switch" role="tablist" aria-label="Project">
@@ -3256,12 +3436,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
         <section class="map-card" aria-label="Compound master plan">
           <div class="map-head">
             <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
+            <span class="units-tag" id="mapUnitTotal">94 units</span>
             <button class="map-tool-btn map-hide-btn" id="mapHideCardBtn" type="button"
               disabled aria-pressed="false" aria-label="Hide the unit card to see its exact place">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
               <span id="mapHideCardText">Hide card</span>
             </button>
-            <span class="units-tag" id="mapUnitTotal">94 units</span>
           </div>
           <div class="building-strip" id="buildingFilterGroup">
             <p class="filter-label">Building</p>
@@ -3336,7 +3516,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ RADAR & COMPARE ============ -->
-    <section class="view" id="view-market" aria-label="Radar &amp; Compare">
+    <section class="view" id="view-market" aria-label="Radar &amp; Compare" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked · Mostakbal City · Sixth Settlement</p></div>
       <div class="grid-even">
         <section class="card" aria-label="Market brief">
@@ -3382,7 +3562,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="view" id="view-team" aria-label="Team">
+    <section class="view" id="view-team" aria-label="Team" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Team</h1><p>Attendance · Orientation · Meeting</p></div>
       <section class="attendance-card" aria-label="Attendance in Paynas">
         <div class="att-head">
@@ -3455,7 +3635,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 
 
     <!-- ============ ORIENTATION (opened from Team) ============ -->
-    <section class="view" id="view-orientation" aria-label="Orientation">
+    <section class="view" id="view-orientation" aria-label="Orientation" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="team">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3494,22 +3674,31 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
           <h2>Add Orientation</h2>
           <span class="tag">12-2026</span>
         </div>
-        <p class="visits-sub">Same fields as the Orientation sheet, in the same order. Sheet saving is paused for now — submitting adds the row to the table here only; entries are not sent yet.</p>
-        <form class="visit-form orient-form" id="orientForm">
+        <p class="visits-sub">Same fields as the Orientation sheet, in the same order. The Agent comes from your signed-in profile, and the record is added only after the sheet confirms it was saved.</p>
+        <div class="auth-strip" id="orientAuthStrip">
+          <span class="auth-strip-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="auth-strip-body">
+            <strong id="orientAuthTitle">Sign in to save Orientation</strong>
+            <small id="orientAuthText">Use your Hub System Sales account. Saving opens when your profile is active.</small>
+          </span>
+          <button class="btn ghost" id="orientAuthBtn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
+        </div>
+        <form class="visit-form orient-form" id="orientForm" novalidate>
           <div class="field"><label for="orientNum">#</label><input id="orientNum" type="text" value="26" readonly aria-readonly="true"></div>
           <div class="field"><label for="orientDay">Day</label>
             <select id="orientDay"><option value="">Select day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></div>
-          <div class="field"><label for="orientDate">Date</label><input id="orientDate" type="date"></div>
-          <div class="field"><label for="orientAgent">Agent</label><input id="orientAgent" type="text" value="Ahmed Hussien" autocomplete="off"></div>
-          <div class="field"><label for="orientCompany">Company Name</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="off"></div>
+          <div class="field"><label for="orientDate">Date *</label><input id="orientDate" type="date" required aria-required="true"></div>
+          <div class="field"><label for="orientAgent">Agent *</label><input id="orientAgent" type="text" placeholder="Sign in to load your profile" autocomplete="off" readonly aria-readonly="true" required aria-required="true"></div>
+          <div class="field"><label for="orientCompany">Company Name *</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="off" required aria-required="true"></div>
           <div class="field"><label for="orientNotas">notas</label><input id="orientNotas" type="text" placeholder="notas" autocomplete="off"></div>
           <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off"></div>
           <div class="field"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time"></div>
           <div class="field"><label for="orientTimeOut">Time Out</label><input id="orientTimeOut" type="time"></div>
-          <button class="btn" type="submit" style="grid-column:1/-1;padding:15px">Add Orientation</button>
+          <p class="save-status info" id="orientSaveStatus" role="status" aria-live="polite">Sign in with an active profile to save this record.</p>
+          <button class="btn" id="orientSubmitBtn" type="submit" style="grid-column:1/-1;padding:15px" disabled aria-disabled="true">Add Orientation</button>
         </form>
         <div class="pending-visits" id="pendingOrient" aria-live="polite">
-          <h4>Added in this preview</h4>
+          <h4>Saved records</h4>
           <ul id="pendingOrientList"></ul>
         </div>
       </section>
@@ -3518,7 +3707,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 
 
     <!-- ============ MEETING (opened from Team) ============ -->
-    <section class="view" id="view-meeting" aria-label="Meeting">
+    <section class="view" id="view-meeting" aria-label="Meeting" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="team">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3603,28 +3792,37 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
           </a>
         </div>
-        <p class="visits-sub">Record the visit when the client actually arrives — no scheduling. Same fields as the visits sheet. Sheet saving is paused for now — submitting adds it here and updates the analysis; entries are not sent yet.</p>
-        <form class="visit-form" id="visitForm">
-          <div class="field"><label for="visitDay">Day</label><input id="visitDay" type="date"></div>
-          <div class="field"><label for="visitAgent">Sales Agent</label>
-            <input id="visitAgent" type="text" placeholder="Write agent name" autocomplete="off"></div>
+        <p class="visits-sub">Record the visit when the client actually arrives — no scheduling. Same fields as the visits sheet. The Sales Agent comes from your signed-in profile, and the visit is counted only after the sheet confirms it was saved.</p>
+        <div class="auth-strip" id="visitAuthStrip">
+          <span class="auth-strip-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="auth-strip-body">
+            <strong id="visitAuthTitle">Sign in to save Meeting</strong>
+            <small id="visitAuthText">Use your Hub System Sales account. Saving opens when your profile is active.</small>
+          </span>
+          <button class="btn ghost" id="visitAuthBtn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
+        </div>
+        <form class="visit-form" id="visitForm" novalidate>
+          <div class="field"><label for="visitDay">Day *</label><input id="visitDay" type="date" required aria-required="true"></div>
+          <div class="field"><label for="visitAgent">Sales Agent *</label>
+            <input id="visitAgent" type="text" placeholder="Sign in to load your profile" autocomplete="off" readonly aria-readonly="true" required aria-required="true"></div>
           <div class="field"><label for="visitCompany">Company Name</label><input id="visitCompany" type="text" placeholder="Company" autocomplete="off"></div>
           <div class="field"><label for="visitSource">Source</label>
             <select id="visitSource"><option value="">Select source</option><option>Broker</option><option>Direct</option><option>Private</option></select></div>
           <div class="field"><label for="visitLocation">Location &amp; visit</label>
             <select id="visitLocation"><option value="">Select location</option><option>Outdoor</option><option>Zoom</option><option>Indoor</option></select></div>
           <div class="field"><label for="visitTimeIn">Time In</label><input id="visitTimeIn" type="time"></div>
-          <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off"></div>
-          <div class="field"><label for="visitProject">Project</label>
-            <select id="visitProject"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
+          <div class="field"><label for="visitClient">Client Name *</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
+          <div class="field"><label for="visitProject">Project *</label>
+            <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
           <div class="field"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
           <div class="field full"><label for="visitNotes">Notes</label><textarea id="visitNotes" placeholder="Visit notes"></textarea></div>
           <div class="field full"><label for="visitComments">Comments</label><textarea id="visitComments" placeholder="Comments"></textarea></div>
-          <button class="btn" type="submit" style="grid-column:1/-1;padding:15px">Record Visit</button>
+          <p class="save-status info" id="visitSaveStatus" role="status" aria-live="polite">Sign in with an active profile to save this record.</p>
+          <button class="btn" id="visitSubmitBtn" type="submit" style="grid-column:1/-1;padding:15px" disabled aria-disabled="true">Record Visit</button>
         </form>
         <div class="pending-visits" id="pendingVisits" aria-live="polite">
-          <h4>Added in this preview</h4>
+          <h4>Saved records</h4>
           <ul id="pendingVisitList"></ul>
         </div>
       </section>
@@ -3633,7 +3831,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 
 
     <!-- ============ CRM ============ -->
-    <section class="view" id="view-crm" aria-label="CRM">
+    <section class="view" id="view-crm" aria-label="CRM" hidden inert aria-hidden="true">
       <div class="view-head"><h1>CRM</h1><p>Royal Developments · <strong>Company system</strong></p></div>
       
       <section class="ads-hero" aria-label="Company CRM">
@@ -3653,7 +3851,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 
     <!-- ============ SOCIETY ADS (Facebook): icon grid, each thing
          its own icon opening its own full page ============ -->
-    <section class="view" id="view-society-ads" aria-label="Society Ads">
+    <section class="view" id="view-society-ads" aria-label="Society Ads" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Society Ads</h1><p>Written company ads for Facebook Society groups · <strong>19 days × 24 groups + 5 groups on day 20</strong> · 461 groups total · 10:00–19:00 EET · <strong>Day 0 · Not started</strong></p></div>
 
       <div class="society-grid">
@@ -3696,7 +3894,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
          saved ad templates, manager-controlled. Preview only:
          records persist on this device until the sheet/server
          phase; nothing here publishes to Facebook. ============ -->
-    <section class="view" id="view-society-campaigns" aria-label="Society Ads — Campaigns">
+    <section class="view" id="view-society-campaigns" aria-label="Society Ads — Campaigns" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="society-ads" aria-label="Back to Society Ads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3740,8 +3938,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             <div class="char-count"><span id="campaignTextCount">0</span> / 2000</div>
           </div>
         </div>
-        <label class="upload-zone ads-media" id="campaignUploadZone">
-          <input type="file" id="campaignFile" accept="image/*,video/*">
+        <label class="upload-zone ads-media" id="campaignUploadZone" for="campaignFile">
+          <input type="file" id="campaignFile" accept="image/*,video/*" aria-label="Ad image or video (optional)">
           <span class="up-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 15-4.5-4.5L9 18"/></svg></span>
           <strong>Ad image or video (optional)</strong>
           <span>Media placeholder — in this preview only the file name is saved with the campaign, not the file itself.</span>
@@ -3770,7 +3968,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ SOCIETY ADS · NEW AD (own page) ============ -->
-    <section class="view" id="view-society-new-ad" aria-label="Society Ads — New Ad">
+    <section class="view" id="view-society-new-ad" aria-label="Society Ads — New Ad" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="society-ads" aria-label="Back to Society Ads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3814,8 +4012,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
               <div class="char-count"><span id="adTextCount">0</span> / 2000</div>
             </div>
           </div>
-          <label class="upload-zone ads-media" id="uploadZone">
-            <input type="file" id="adFile" accept="image/*,video/*">
+          <label class="upload-zone ads-media" id="uploadZone" for="adFile">
+            <input type="file" id="adFile" accept="image/*,video/*" aria-label="Add an ad image or video (optional)">
             <span class="up-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
             <strong>Add an ad image or video (optional)</strong>
             <span>The written ad can go out on its own — attach a photo or video only if the ad has one.</span>
@@ -3839,7 +4037,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ SOCIETY ADS · PUBLISHING QUEUE (own page) ============ -->
-    <section class="view" id="view-society-queue" aria-label="Society Ads — Publishing Queue">
+    <section class="view" id="view-society-queue" aria-label="Society Ads — Publishing Queue" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="society-ads" aria-label="Back to Society Ads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3883,7 +4081,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ SOCIETY ADS · PUBLISHED (own page) ============ -->
-    <section class="view" id="view-society-published" aria-label="Society Ads — Published">
+    <section class="view" id="view-society-published" aria-label="Society Ads — Published" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="society-ads" aria-label="Back to Society Ads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3910,7 +4108,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ SOCIETY ADS · FEEDBACK (own page) ============ -->
-    <section class="view" id="view-society-feedback" aria-label="Society Ads — Feedback">
+    <section class="view" id="view-society-feedback" aria-label="Society Ads — Feedback" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="society-ads" aria-label="Back to Society Ads">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -3962,7 +4160,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 
     <!-- ============ WHATSAPP GROUPS: icon grid like Society Ads,
          each thing its own icon opening its own full page ============ -->
-    <section class="view" id="view-whatsapp-groups" aria-label="WhatsApp Groups">
+    <section class="view" id="view-whatsapp-groups" aria-label="WhatsApp Groups" hidden inert aria-hidden="true">
       <div class="view-head"><h1>WhatsApp Groups</h1><p>Written company ads for your WhatsApp groups · <strong>share anytime</strong></p></div>
 
       <div class="society-grid">
@@ -3994,7 +4192,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ WHATSAPP GROUPS · NEW AD (own page) ============ -->
-    <section class="view" id="view-whatsapp-new-ad" aria-label="WhatsApp Groups — New Ad">
+    <section class="view" id="view-whatsapp-new-ad" aria-label="WhatsApp Groups — New Ad" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="whatsapp-groups" aria-label="Back to WhatsApp Groups">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -4038,8 +4236,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             <div class="char-count"><span id="waAdTextCount">0</span> / 2000</div>
           </div>
         </div>
-        <label class="upload-zone ads-media" id="waUploadZone">
-          <input type="file" id="waAdFile" accept="image/*,video/*">
+        <label class="upload-zone ads-media" id="waUploadZone" for="waAdFile">
+          <input type="file" id="waAdFile" accept="image/*,video/*" aria-label="Add an ad image or video (optional)">
           <span class="up-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg></span>
           <strong>Add an ad image or video (optional)</strong>
           <span>The written ad can go out on its own — attach a photo or video only if the ad has one.</span>
@@ -4062,7 +4260,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ WHATSAPP GROUPS · PUBLISHING QUEUE (own page) ============ -->
-    <section class="view" id="view-whatsapp-queue" aria-label="WhatsApp Groups — Publishing Queue">
+    <section class="view" id="view-whatsapp-queue" aria-label="WhatsApp Groups — Publishing Queue" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="whatsapp-groups" aria-label="Back to WhatsApp Groups">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -4121,7 +4319,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ WHATSAPP GROUPS · PUBLISHED (own page) ============ -->
-    <section class="view" id="view-whatsapp-published" aria-label="WhatsApp Groups — Published">
+    <section class="view" id="view-whatsapp-published" aria-label="WhatsApp Groups — Published" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="whatsapp-groups" aria-label="Back to WhatsApp Groups">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -4148,7 +4346,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ WHATSAPP GROUPS · FEEDBACK (own page) ============ -->
-    <section class="view" id="view-whatsapp-feedback" aria-label="WhatsApp Groups — Feedback">
+    <section class="view" id="view-whatsapp-feedback" aria-label="WhatsApp Groups — Feedback" hidden inert aria-hidden="true">
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="whatsapp-groups" aria-label="Back to WhatsApp Groups">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -4191,8 +4389,48 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
     </section>
 
     <!-- ============ SETTINGS ============ -->
-    <section class="view" id="view-settings" aria-label="Settings">
+    <section class="view" id="view-settings" aria-label="Settings" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Settings</h1><p>System control</p></div>
+      <section class="card account-card" id="accountCard" aria-label="Account and access">
+        <div class="card-head">
+          <h2>Account &amp; Access</h2>
+          <span class="tag">Orientation · Meeting</span>
+          <span class="spacer"></span>
+          <button class="btn ghost" id="settingsAuthBtn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
+        </div>
+        <div class="profile-summary" aria-live="polite">
+          <span class="profile-avatar" id="settingsProfileAvatar" aria-hidden="true">HS</span>
+          <span class="profile-main">
+            <strong id="settingsProfileName">Not signed in</strong>
+            <small id="settingsProfileMeta">Sign in to save Orientation and Meeting records. Accounts are created by the admin; public sign-up is off.</small>
+            <span class="profile-badges" id="settingsProfileBadges" hidden>
+              <span class="profile-badge" id="settingsProfileRole"></span>
+              <span class="profile-badge" id="settingsProfileActive"></span>
+            </span>
+          </span>
+        </div>
+
+        <div class="admin-panel" id="adminPanel" hidden>
+          <div class="admin-head">
+            <h3>Admin Review &amp; Team Access</h3>
+            <span class="tag">Admin</span>
+            <p>Review the saved Orientation and Meeting records, then control each profile&rsquo;s role and whether it can save. New accounts are invited by the admin; public sign-up stays off.</p>
+          </div>
+          <div class="admin-review-actions">
+            <button class="btn ghost" type="button" data-goto="orientation">Review Orientation</button>
+            <button class="btn ghost" type="button" data-goto="meeting">Review Meeting</button>
+          </div>
+          <div class="admin-toolbar">
+            <label class="admin-search">
+              <span class="sr-only">Search team profiles</span>
+              <input id="adminProfileSearch" type="search" placeholder="Search name, email or role" autocomplete="off">
+            </label>
+            <button class="btn ghost" id="adminProfilesRefresh" type="button">Refresh profiles</button>
+          </div>
+          <p class="admin-status" id="adminProfilesStatus" role="status" aria-live="polite">Team profiles will load here.</p>
+          <div class="profile-list" id="adminProfileList"></div>
+        </div>
+      </section>
       <section class="card" aria-label="Settings entries">
           <p class="preview-note" style="margin:0 0 12px">Settings are PIN-protected. Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
         <div class="rows">
@@ -4223,8 +4461,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
             </div>
           </div>
           <div class="row">
-            <div class="r-body"><div class="r-name">Team Access</div><div class="r-sub">Royal Winners &middot; Sales team accounts</div></div>
-            <button class="btn ghost" data-setting="Team Access">Open</button>
+            <div class="r-body"><div class="r-name">Team Access</div><div class="r-sub">Royal Winners &middot; Sales team accounts &middot; Admin review and profile control</div></div>
+            <button class="btn ghost" id="teamAccessBtn" type="button">Open</button>
           </div>
         </div>
       </section>
@@ -4235,7 +4473,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 <nav class="bottom-nav" id="bottomNav" aria-label="System sections"></nav>
 <div class="overlay" id="overlay"></div>
 
-<section class="sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle" hidden>
+<section class="sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-labelledby="toolsTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="toolsTitle">Tools</h3>
   <p class="sheet-sub">Your location and meeting apps.</p>
@@ -4248,7 +4486,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   </div>
 </section>
 
-<section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden>
+<section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="notifTitle">Notifications</h3>
   <p class="sheet-sub">Latest events across the system.</p>
@@ -4258,15 +4496,79 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   </ul>
 </section>
 
-<section class="sheet" id="proposalSheet" role="dialog" aria-modal="true" aria-labelledby="proposalTitle" hidden>
+<section class="sheet" id="authSheet" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden inert aria-hidden="true">
+  <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="authTitle">Hub System Sales Account</h3>
+  <p class="sheet-sub" id="authSheetSub">Sign in with the email and password created for you by the admin. Public sign-up is off.</p>
+
+  <form class="auth-form auth-panel" id="authForm" novalidate>
+    <div class="field">
+      <label for="authEmail">Email</label>
+      <input id="authEmail" type="email" placeholder="name@company.com" autocomplete="username" inputmode="email" required aria-required="true">
+    </div>
+    <div class="field">
+      <label for="authPassword">Password</label>
+      <div class="password-wrap">
+        <input id="authPassword" type="password" placeholder="Your password" autocomplete="current-password" required aria-required="true">
+        <button class="password-toggle" id="authPasswordToggle" type="button" aria-pressed="false" aria-controls="authPassword">Show</button>
+      </div>
+    </div>
+    <p class="save-status info" id="authStatus" role="status" aria-live="polite">Your session stays signed in on this device until you sign out.</p>
+    <button class="btn full" id="authSubmitBtn" type="submit">Sign in</button>
+    <p class="auth-note">No account yet, or the password is not working? Ask the admin to invite or reset your account.</p>
+  </form>
+
+  <form class="auth-form auth-panel" id="setPasswordForm" novalidate hidden>
+    <div class="field">
+      <label for="newPassword">New password</label>
+      <div class="password-wrap">
+        <input id="newPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password" required aria-required="true">
+        <button class="password-toggle" id="newPasswordToggle" type="button" aria-pressed="false" aria-controls="newPassword">Show</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="confirmPassword">Confirm new password</label>
+      <div class="password-wrap">
+        <input id="confirmPassword" type="password" placeholder="Write it again" autocomplete="new-password" required aria-required="true">
+        <button class="password-toggle" id="confirmPasswordToggle" type="button" aria-pressed="false" aria-controls="confirmPassword">Show</button>
+      </div>
+    </div>
+    <p class="save-status info" id="setPasswordStatus" role="status" aria-live="polite">Choose the password you will sign in with.</p>
+    <button class="btn full" id="setPasswordSubmitBtn" type="submit">Set password</button>
+    <button class="btn ghost full" id="setPasswordCancelBtn" type="button">Back to sign in</button>
+    <p class="auth-note">This link signs you in once so you can set your password. After that, sign in normally with your email and this password.</p>
+  </form>
+
+  <div class="auth-panel" id="authProfilePanel" hidden>
+    <div class="profile-summary" aria-live="polite">
+      <span class="profile-avatar" id="authProfileAvatar" aria-hidden="true">HS</span>
+      <span class="profile-main">
+        <strong id="authProfileName">Signed in</strong>
+        <small id="authProfileMeta"></small>
+        <span class="profile-badges">
+          <span class="profile-badge" id="authProfileRole"></span>
+          <span class="profile-badge" id="authProfileActive"></span>
+        </span>
+      </span>
+    </div>
+    <p class="save-status info" id="authProfileStatus" role="status" aria-live="polite" style="margin-top:14px"></p>
+    <div class="account-actions">
+      <button class="btn ghost" id="authRetryProfileBtn" type="button" hidden>Retry profile</button>
+      <button class="btn ghost" id="authAdminBtn" type="button" hidden>Admin settings</button>
+      <button class="btn" id="authSignOutBtn" type="button">Sign out</button>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="proposalSheet" role="dialog" aria-modal="true" aria-labelledby="proposalTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="proposalTitle">Creation Proposal</h3>
   <p class="sheet-sub">Type a unit code &mdash; the full official proposal PDF is generated in seconds.</p>
   <div class="field proposal-project-field"><label>Project</label>
     <div class="seg" id="projectSeg" role="group" aria-label="Project">
       <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
-      <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
-      <button type="button" disabled aria-disabled="true"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
+      <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+      <button type="button" disabled aria-disabled="true"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
     </div>
   </div>
   <div class="field"><label for="unitCode">Unit Code</label>
@@ -4285,7 +4587,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   <button class="btn full" id="createProposalBtn">Generate Proposal &darr;</button>
 </section>
 
-<section class="sheet" id="compareSheet" role="dialog" aria-modal="true" aria-labelledby="compareTitle" hidden>
+<section class="sheet" id="compareSheet" role="dialog" aria-modal="true" aria-labelledby="compareTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="compareTitle">Compare Projects</h3>
   <p class="sheet-sub">Compare up to 4 projects side by side.</p>
@@ -4298,7 +4600,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 </section>
 
 
-<section class="sheet" id="downloadSheet" role="dialog" aria-modal="true" aria-labelledby="downloadTitle" hidden>
+<section class="sheet" id="downloadSheet" role="dialog" aria-modal="true" aria-labelledby="downloadTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="downloadTitle">Download Comparison</h3>
   <p class="sheet-sub" id="downloadScope"></p>
@@ -4315,7 +4617,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 </section>
 
 
-<section class="sheet" id="projectDetailSheet" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle" hidden>
+<section class="sheet" id="projectDetailSheet" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="projectDetailTitle">Project</h3>
   <p class="sheet-sub" id="projectDetailSub"></p>
@@ -4337,14 +4639,14 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   <button class="btn full" id="detailCompareBtn" type="button" aria-pressed="false">Add to Compare</button>
 </section>
 
-<section class="sheet wide" id="compareResultSheet" role="dialog" aria-modal="true" aria-labelledby="compareResultTitle" hidden>
+<section class="sheet wide" id="compareResultSheet" role="dialog" aria-modal="true" aria-labelledby="compareResultTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="compareResultTitle">Side-by-Side Comparison</h3>
   <p class="sheet-sub" id="compareResultSub"></p>
   <div class="cmp-table" id="compareResultBody"></div>
 </section>
 
-<section class="sheet" id="orientDownloadSheet" role="dialog" aria-modal="true" aria-labelledby="orientDownloadTitle" hidden>
+<section class="sheet" id="orientDownloadSheet" role="dialog" aria-modal="true" aria-labelledby="orientDownloadTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="orientDownloadTitle">Download Orientation</h3>
   <p class="sheet-sub" id="orientDownloadScope"></p>
@@ -4361,7 +4663,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 </section>
 
 
-<section class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden>
+<section class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden inert aria-hidden="true">
   <div class="zoom-head">
     <h3 id="zoomTitle">Master Plan</h3>
     <span>Tap image to zoom</span>
@@ -4370,7 +4672,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   <div class="zoom-scroll" id="zoomScroll"><img id="zoomImage" alt=""></div>
 </section>
 
-<section class="layout-viewer" id="layoutViewer" role="dialog" aria-modal="true" aria-labelledby="layoutTitle" hidden>
+<section class="layout-viewer" id="layoutViewer" role="dialog" aria-modal="true" aria-labelledby="layoutTitle" hidden inert aria-hidden="true">
   <div class="zoom-head">
     <h3 id="layoutTitle">Unit Layout</h3>
     <span>+ zooms in &middot; &minus; zooms out and returns to the map</span>
@@ -4395,10 +4697,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v15: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v17: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4436,7 +4739,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview'){
       state.mapFocus='overview';applyMapFocus();
     }
-    document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+id);});
+    document.querySelectorAll('.view').forEach(function(v){
+      var on=v.id==='view-'+id;
+      v.classList.toggle('active',on);
+      /* inactive sections leave the accessibility tree and the
+         tab order entirely — no hidden forms, no stray text */
+      if(on){v.removeAttribute('hidden');v.removeAttribute('inert');v.removeAttribute('aria-hidden');}
+      else{v.setAttribute('hidden','');v.setAttribute('inert','');v.setAttribute('aria-hidden','true');}
+    });
     /* marks Inventory on the body so its master plan can shed every
        decorative animation and backdrop blur while it is open (the
        shake fix below) — other sections keep their full motion */
@@ -4577,6 +4887,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function openSheet(id){
     closeSheet();
     var el=$(id); el.hidden=false;
+    el.removeAttribute('inert'); el.removeAttribute('aria-hidden');
     requestAnimationFrame(function(){overlay.classList.add('open');el.classList.add('open');});
     openSheetEl=el;
     if(typeof updateIdentity==='function')updateIdentity();
@@ -4585,6 +4896,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     overlay.classList.remove('open');
     document.querySelectorAll('.sheet.open').forEach(function(el){
       el.classList.remove('open');
+      el.setAttribute('inert',''); el.setAttribute('aria-hidden','true');
       setTimeout(function(){el.hidden=true;},230);
     });
     openSheetEl=null;
@@ -5430,7 +5742,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      selecting a building zooms the plan to it, and the pin (tip on the
      unit's printed number) shows the selected unit's exact spot.
      No mapped coordinate = no pin, never an approximate one. */
-  /* units with no layout image in the system: no bubble above the pin */
+  /* units with no layout image in the system: no layout bubble */
   var NO_LAYOUT={'NJ-C08-BL2':true,'NJ-C08-BL3':true,'NJ-C08-BL4':true};
   /* Fixed rules: a unit with a feature image pairs it with that
      unit's own interior layout in the bubble — feature first, Layout
@@ -5454,7 +5766,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
   var bubbleCode=null,bubbleView='feature',bubbleCollapsed=false,bubbleSizeStep=0,
-      suppressBubbleClickUntil=0;
+      suppressBubbleClickUntil=0,lastUnitCam=null;
   function featureImage(sel,project){
     if(!sel)return null;
     project=project||state.project;
@@ -5549,9 +5861,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        no transform transition — so the plan never judders or
        shakes on its way in or out (Ahmed, 2026-12-12: الاهتزاز
        لسة زي ما هو). Overview stays scale 1 with no focus. The
-       camera pans (integer translate, clamped so the plan always
-       covers the frame — no blank strip) to centre the focused
-       building, or the selected unit with room for its card. */
+       camera pans (integer translate) to centre the focused
+       building, or to put the selected unit where its whole card
+       fits inside the frame — for an edge unit that pan may pass
+       the plan's edge, and the blurred backdrop fills the exposed
+       area instead of the card clipping (Solution 1, 2026-12-13). */
     if(state.mapFocus==='unit'&&pos&&selShown){
       scale=state.project==='najm'?1.365:1.575;focused=true;
     }else if(state.mapFocus!=='overview'&&b){
@@ -5561,11 +5875,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var stageW=stage.clientWidth,stageH=stage.clientHeight;
     var focusPt=(state.mapFocus==='unit'&&pos&&selShown)?pos
       :(rect?[rect[0],rect[1]]:(b?[b.x,b.y]:[50,50]));
-    /* translate (px) that puts plan point pt at screen (dx,dy),
-       clamped so a scaled-up plan never exposes a blank edge */
-    function camFor(pt,dx,dy){
-      var maxX=Math.max(0,(scale-1)/2*stageW),
-          maxY=Math.max(0,(scale-1)/2*stageH);
+    /* translate (px) that puts plan point pt at screen (dx,dy).
+       Default clamp keeps the scaled plan covering the frame;
+       free=true (unit card placement) lets the pan pass the plan
+       edge so an edge unit can sit where its card fits whole —
+       the blurred backdrop covers the exposed area. */
+    function camFor(pt,dx,dy,free){
+      var maxX=Math.max(0,(scale-1)/2*stageW)+(free?stageW*0.6:0),
+          maxY=Math.max(0,(scale-1)/2*stageH)+(free?stageH*0.6:0);
       var tx=dx-stageW/2-(pt[0]/100-0.5)*stageW*scale;
       var ty=dy-stageH/2-(pt[1]/100-0.5)*stageH*scale;
       return [Math.round(Math.min(maxX,Math.max(-maxX,tx))),
@@ -5575,8 +5892,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return [stageW/2+(pt[0]/100-0.5)*stageW*scale+cam[0],
               stageH/2+(pt[1]/100-0.5)*stageH*scale+cam[1]];
     }
-    /* building: centred; unit: pin in the upper part of the frame so
-       the card below the pin has room (refined once it is sized) */
+    /* building: centred; unit: starting camera only — the card
+       placement below refines it once the card is sized */
     var cam=focused
       ?camFor(focusPt,stageW/2,
           state.mapFocus==='unit'?stageH*0.38:stageH/2)
@@ -5597,7 +5914,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     stage.classList.toggle('zoomed',focused);
     stage.classList.toggle('focused',focused);
     stage.classList.toggle('shrunk',focused&&scale<1);
-    stage.classList.toggle('backdrop',focused&&scale<1);
+    /* backdrop only shows where a card-placement pan exposes the
+       area past the plan's edge; covered areas hide it */
+    stage.classList.toggle('backdrop',focused);
     $('mapReset').hidden=!focused;
     $('planImageBtn').setAttribute('aria-label',focused
       ?'Zoom back out to the full plan'
@@ -5612,8 +5931,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(previewUnit&&previewPos&&focused){
       pin.hidden=false;
       pin.style.left=previewPos[0]+'%';pin.style.top=previewPos[1]+'%';
-      pin.className='unit-pin'+(previewPos[0]>82?' label-right'
-        :previewPos[0]<18?' label-left':'');
+      var previewScreen=screenOf(previewPos,cam);
+      pin.className='unit-pin'
+        +(previewScreen[0]>stageW-72?' label-right'
+          :previewScreen[0]<72?' label-left':'')
+        +(previewScreen[1]<72?' label-below':'');
       $('pinLabel').textContent=previewUnit.code;
       $('pinLabel').className='pin-label';
       $('pinLabel').disabled=true;
@@ -5626,7 +5948,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
       $('pinLabel').textContent=sel.code;
-      /* the unit's real layout image above the pin; the three NAJM
+      /* the unit's real layout image by the pin; the three NAJM
          Lower Ground units with no layout in the system show their
          Type C building image alone (no Layout switch), and any
          image that fails to load gets the plain code label instead —
@@ -5696,17 +6018,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         }
         label.hidden=false;
       }
-      /* The unit card opens at 75% stepping 75 -> 90 -> 100, always
-         FULLY inside the map frame, uncropped. BELOW the pin only
-         on building D02 in Monark (Ahmed, 2026-12-12: الكارت تحت
-         الدبوس يكون علي D02 في مشروع مونارك فقط); every other unit
-         in Monark and NAJM keeps its card ABOVE the pin. Either
-         way it is sized from the image's true aspect ratio
-         (narrowed when a tall layout would exceed the frame), the
-         camera pans so the whole card fits on its side of the pin,
-         and the card is clamped sideways inside the frame. */
+      /* Solution 1 (Ahmed, 2026-12-13), both projects: the card
+         opens at 75% stepping 75 -> 90 -> 100, always FULLY inside
+         the map frame, uncropped, at the same 75% map zoom. It sits
+         BELOW the pin when there is room (upper/middle units, e.g.
+         Monark A07 at the top edge) and flips ABOVE the pin for
+         lower-edge units; near a side edge it shifts sideways
+         inside the frame. The camera pans — past the plan's edge
+         if needed, backdrop filling the gap — so the pin sits
+         where the whole card fits on its side, instead of the old
+         cover-clamp leaving top-edge cards clipped behind the
+         Building chips. Sized from the image's true aspect ratio,
+         narrowed when a tall layout would exceed the frame. */
       if(!bubble.hidden){
-        var pinScreen=screenOf(pos,cam);
+        var PIN_H=35; /* .unit-pin height; tip = pin box bottom */
         var aspect=(bubbleImg.complete&&bubbleImg.naturalWidth>0
             &&bubbleImg.getAttribute('src')===bubbleSrc)
           ?bubbleImg.naturalWidth/bubbleImg.naturalHeight
@@ -5715,39 +6040,41 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         var galleryH=(feature&&layoutSrc)?($('pinBubbleGallery').offsetHeight||46):0;
         var chromeH=codeH+galleryH;
         var baseBw=Math.min(260,window.innerWidth*0.54,stageW-12);
-        /* no max-height crop: a layout too tall for the frame gets a
-           narrower 100% base so its whole height still fits below
-           the pin, with the pin head clear of the frame top */
-        var maxImgH=Math.max(80,stageH-chromeH-86);
+        /* no max-height crop: cap the image height so the whole
+           card + pin + frame margins fit the frame height on
+           either side of the pin, narrowing tall layouts */
+        var maxImgH=Math.max(80,stageH-chromeH-66);
         if(baseBw/aspect>maxImgH)baseBw=maxImgH*aspect;
         var bw=baseBw*bubblePct/100;
         var bh=bw/aspect+chromeH;
-        var cardBelow=(state.project==='monark'&&b&&b.id==='D02');
-        if(cardBelow){
-          /* pan the camera so the pin leaves room for the full card
-             under it (pin tip + 7px gap + card + frame margin) */
-          var wantPinY=Math.min(stageH*0.40,stageH-bh-23);
-          wantPinY=Math.max(58,wantPinY);
-          cam=camFor(pos,stageW/2,wantPinY);
+        /* where the pin lands with the plan covering the frame and
+           centred on the unit — stay as close to it as the card
+           allows, so the pan past the plan edge is the minimum */
+        var nat=screenOf(pos,camFor(pos,stageW/2,stageH/2));
+        var cardBelow=pos[1]<=58;
+        var minPinY=cardBelow?PIN_H+9:bh+PIN_H+15;
+        var maxPinY=cardBelow?stageH-bh-15:stageH-10;
+        if(maxPinY<minPinY){
+          /* card too tall for its side even narrowed to the cap
+             (very short frame): shrink it until below fits whole */
+          cardBelow=true;
+          bh=Math.max(90,stageH-PIN_H-24);
+          bw=Math.max(84,(bh-chromeH)*aspect);
+          bh=bw/aspect+chromeH;
+          minPinY=PIN_H+9;maxPinY=stageH-bh-15;
+        }
+        var wantPinY=Math.min(maxPinY,Math.max(minPinY,nat[1]));
+        var minPinX=Math.min(stageW/2,Math.max(34,bw/2-56));
+        var wantPinX=Math.min(stageW-minPinX,Math.max(minPinX,nat[0]));
+        /* prefer the cover-clamped camera (plan fills the frame)
+           whenever the pin it gives already leaves the whole card
+           room; pan past the plan edge only when it does not */
+        cam=camFor(pos,wantPinX,wantPinY);
+        var pinScreen=screenOf(pos,cam);
+        if(pinScreen[1]<minPinY||pinScreen[1]>maxPinY
+            ||pinScreen[0]<20||pinScreen[0]>stageW-20){
+          cam=camFor(pos,wantPinX,wantPinY,true);
           pinScreen=screenOf(pos,cam);
-          if(pinScreen[1]+7+bh>stageH-8){
-            /* camera clamp cannot lift the pin further (unit near
-               the plan's bottom edge): narrow the card so it still
-               fits whole below the pin instead of clipping */
-            bw=Math.min(bw,Math.max(84,stageH-15-pinScreen[1]-chromeH)*aspect);
-            bh=bw/aspect+chromeH;
-          }
-        }else{
-          /* card above the pin: pan so the pin sits low enough for
-             the whole card over it (card + pin head + margins) */
-          var wantPinY2=Math.min(stageH-58,bh+70);
-          wantPinY2=Math.max(58,wantPinY2);
-          cam=camFor(pos,stageW/2,wantPinY2);
-          pinScreen=screenOf(pos,cam);
-          if(pinScreen[1]-bh-70<8){
-            bw=Math.min(bw,Math.max(84,pinScreen[1]-78-chromeH)*aspect);
-            bh=bw/aspect+chromeH;
-          }
         }
         bubble.style.width=bw+'px';
         viewport.style.transform='translate('+cam[0]+'px,'+cam[1]+'px) scale('+scale+')';
@@ -5756,8 +6083,26 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
           Math.max(6,stageW-bw-6));
         bubble.style.setProperty('--bubble-x',
           ((bubbleLeft+bw/2)-pinScreen[0])+'px');
+        /* remembered so Hide card keeps this exact camera — the
+           pin and its code label stay put, only the card goes */
+        lastUnitCam={code:sel.code,scale:scale,stageW:stageW,
+          stageH:stageH,cam:cam};
       }else{
-        pin.className='unit-pin'+(pos[0]>82?' label-right':pos[0]<18?' label-left':'');
+        /* label only (card hidden, or no image): keep the card's
+           camera when it is this unit's, and flip/shift the label
+           inside the frame at the edges */
+        if(lastUnitCam&&lastUnitCam.code===sel.code
+            &&lastUnitCam.scale===scale
+            &&lastUnitCam.stageW===stageW
+            &&lastUnitCam.stageH===stageH){
+          cam=lastUnitCam.cam;
+          viewport.style.transform='translate('+cam[0]+'px,'+cam[1]+'px) scale('+scale+')';
+        }
+        var labelScreen=screenOf(pos,cam);
+        pin.className='unit-pin'
+          +(labelScreen[0]>stageW-72?' label-right'
+            :labelScreen[0]<72?' label-left':'')
+          +(labelScreen[1]<72?' label-below':'');
       }
     }else{
       pin.hidden=true;
@@ -5815,7 +6160,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   /* ---------- Hide / Show the unit card ----------
      Hiding leaves the pin and its code label on the unit's exact
-     number; showing brings the card back below the pin. */
+     number; showing brings the card back on its side of the pin. */
   $('mapHideCardBtn').addEventListener('click',function(){
     if(this.disabled)return;
     bubbleCollapsed=!bubbleCollapsed;
@@ -5972,8 +6317,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      minus steps it back toward 75% and finally shrinks it back
      to the pin — the map zoom, building, unit list and scroll
      stay exactly as they are either way. The code label left on
-     the pin brings the card back at 75% (below the pin on Monark
-     D02 only, above it everywhere else). */
+     the pin brings the card back at 75%, on the side of the pin
+     where the whole card fits inside the frame. */
   $('pinBubbleZoomIn').addEventListener('click',function(e){
     e.stopPropagation();
     if(Date.now()<suppressBubbleClickUntil)return;
@@ -6102,6 +6447,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     lv.hasLayout=!NO_LAYOUT[sel.code];
     lv.returnFocus=returnFocus||null;
     layoutViewer.hidden=false;
+    layoutViewer.removeAttribute('inert');layoutViewer.removeAttribute('aria-hidden');
     document.body.style.overflow='hidden';
     /* open on the image the bubble is showing; from Best Unit the
        design itself opens first, Building/Terrace one tap away */
@@ -6116,6 +6462,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function closeLayoutViewer(){
     var closedCode=lv.code,closedView=lv.view;
     layoutViewer.classList.remove('open');
+    layoutViewer.setAttribute('inert','');layoutViewer.setAttribute('aria-hidden','true');
     layoutViewer.hidden=true;
     document.body.style.overflow='';
     lv.code=null;lv.feature=null;lv.hasLayout=true;lv.token++;
@@ -7095,13 +7442,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         navigator.share({files:[file],title:cp.hit.project+' '+cp.hit.unit.code,text:msg})
           .catch(function(err){
             if(err&&err.name==='AbortError')return;
-            window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+            window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
           });
       }else{
         /* desktop: download the PDF, open WhatsApp with the offer
            text ready — attach the downloaded PDF in the chat */
         downloadProposal();
-        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+        window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');
       }
     });
   }
@@ -7372,11 +7719,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       ?'NAJM · '+currentFloor().label
       :'Monark · Numbered Master Plan';
     zoomOverlay.hidden=false;
+    zoomOverlay.removeAttribute('inert');zoomOverlay.removeAttribute('aria-hidden');
     requestAnimationFrame(function(){zoomOverlay.classList.add('open');});
     $('zoomClose').focus();
   }
   function closeZoom(){
     zoomOverlay.classList.remove('open');
+    zoomOverlay.setAttribute('inert','');zoomOverlay.setAttribute('aria-hidden','true');
     zoomOverlay.hidden=true;
     zoomImage.removeAttribute('src');
   }
@@ -8166,7 +8515,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v15: comparison rows come from assets/radar-data.js when present;
+  /* live-v17: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -8543,35 +8892,1006 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 
 
 
-  /* Orientation + Meeting sheet append (Apps Script, append-only).
-     text/plain avoids a CORS preflight Apps Script cannot answer.
-     "Saved" is shown only after the endpoint confirms ok:true. */
-  var SHEET_APPEND_URL='https://script.google.com/macros/s/AKfycbwwApKedH4RhZ-wmABV9lvFx75OylsDAOzR_FPdqOJ8tzdnljEhGJI6snff6pHoxUgYZA/exec';
-  var SHEET_APPEND_TOKEN=''; /* removed: must live server-side, never in client code */
-  /* Until the server step supplies the token, both forms work as an
-     honest preview: the entry is added here in-session and the copy
-     says so — never "Saved" to a sheet it cannot reach. */
-  var SHEET_SAVE_ENABLED=!!SHEET_APPEND_TOKEN;
-  function newClientId(){
-    return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():(String(Date.now())+'-'+Math.random().toString(36).slice(2));
-  }
-  function appendToSheet(type,fields,clientId){
-    return fetch(SHEET_APPEND_URL,{
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({token:SHEET_APPEND_TOKEN,type:type,clientId:clientId,website:'',fields:fields})
-    }).then(function(res){return res.json().catch(function(){return null;});})
-      .then(function(data){
-        if(!data||!data.ok)throw new Error((data&&data.error)||'append failed');
-        return data;
+  /* Hub account + Orientation / Meeting secure saving (Supabase).
+     The browser carries only the project URL and the publishable
+     key. Email/password sign-in is invite-only (no public sign-up
+     call or link anywhere), the session persists on this device,
+     and the profile's display_name / role / active state comes
+     from public.profiles. Saving posts to the sheet-append Edge
+     Function with the signed-in user's session token; the
+     function stamps the Agent from that same profile. "Saved
+     successfully" is shown only after it confirms ok:true. */
+  /* Invite / recovery links land here with the session in the URL
+     hash (#access_token=...&type=invite|recovery). Capture it before
+     the client is created, set the session explicitly, show the
+     Set password form, and strip the tokens from the address bar.
+     An expired or reused link arrives as #error=... instead. */
+  var authLink={type:'',accessToken:'',refreshToken:'',error:''};
+  try{
+    var hashParams=new URLSearchParams(String(window.location.hash||'').replace(/^#/,''));
+    var linkType=String(hashParams.get('type')||'').toLowerCase();
+    if((linkType==='invite'||linkType==='recovery')&&hashParams.get('access_token')){
+      authLink.type=linkType;
+      authLink.accessToken=hashParams.get('access_token')||'';
+      authLink.refreshToken=hashParams.get('refresh_token')||'';
+    }else if(hashParams.get('error')||hashParams.get('error_code')){
+      authLink.error=String(hashParams.get('error_description')||hashParams.get('error')||'')
+        .replace(/\+/g,' ');
+    }
+  }catch(e){authLink={type:'',accessToken:'',refreshToken:'',error:''};}
+  function clearAuthTokensFromUrl(){
+    try{
+      var params=new URLSearchParams(String(window.location.hash||'').replace(/^#/,''));
+      ['access_token','refresh_token','expires_in','expires_at','token_type',
+       'type','error','error_code','error_description'].forEach(function(key){
+        params.delete(key);
       });
+      var rest=params.toString();
+      window.history.replaceState(null,'',
+        window.location.pathname+window.location.search+(rest?'#'+rest:''));
+    }catch(e){}
   }
+  var SUPABASE_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
+  var SHEET_APPEND_URL='https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append';
+  var supabaseClient=null;
+  try{
+    if(window.supabase&&window.supabase.createClient){
+      supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+        auth:{
+          persistSession:true,
+          autoRefreshToken:true,
+          detectSessionInUrl:!(authLink.type&&authLink.refreshToken),
+          storageKey:'hub-system-sales-auth'
+        }
+      });
+    }
+  }catch(e){supabaseClient=null;}
+
+  var authState={
+    status:supabaseClient?'loading':'unavailable',
+    session:null,user:null,profile:null,error:''
+  };
+  var authBusy=false,authMessageOverride=null,authProfileMessageOverride=null;
+  var passwordSetup={pending:!!authLink.type,type:authLink.type,busy:false,
+    sessionReady:false,message:null};
+  var authProfilePromise=null,authProfileUserId=null,lastAuthRenderKey='';
+  var authReturnFocus=null,saveForms=[];
+  var adminProfiles=[],adminProfilesLoadedFor='',adminProfilesLoading=false;
+
+  function profileDisplayName(profile){
+    return profile&&typeof profile.display_name==='string'?profile.display_name.trim():'';
+  }
+  function profileRole(profile){
+    return profile&&typeof profile.role==='string'?profile.role.trim().toLowerCase():'';
+  }
+  function roleLabel(role){
+    if(!role)return 'No role';
+    return role.split(/[-_\s]+/).filter(Boolean).map(function(part){
+      return part.charAt(0).toUpperCase()+part.slice(1);
+    }).join(' ');
+  }
+  function profileIsActive(profile){
+    if(!profile)return false;
+    var values=[profile.active,profile.is_active,profile.status];
+    return values.some(function(value){
+      return value===true||value===1||value==='true'||value==='active';
+    });
+  }
+  function authIsReady(){
+    var name=profileDisplayName(authState.profile);
+    return !passwordSetup.pending&&authState.status==='ready'&&!!authState.session&&!!authState.user
+      &&profileIsActive(authState.profile)&&!!name&&name.length<=500;
+  }
+  function authIsAdmin(){
+    return authIsReady()&&profileRole(authState.profile)==='admin';
+  }
+  function authDisplayName(){
+    return profileDisplayName(authState.profile)
+      ||(authState.user&&authState.user.email)||'Signed in';
+  }
+  function profileInitials(name){
+    if(/^(Not signed in|Checking your session|Sign-in is unavailable)$/.test(String(name||'')))return 'HS';
+    var parts=String(name||'').replace(/@.*$/,'').split(/[\s._-]+/).filter(Boolean);
+    if(!parts.length)return 'HS';
+    return parts.slice(0,2).map(function(part){return part.charAt(0).toUpperCase();}).join('');
+  }
+  function authStatusCopy(label){
+    var record=label||'records';
+    var name=authDisplayName(),role=roleLabel(profileRole(authState.profile));
+    if(passwordSetup.pending){
+      return {kind:'info',title:'Set your password',
+        text:'Finish '+(passwordSetup.type==='recovery'?'resetting':'accepting your invite and choosing')
+          +' your password, then saving opens.',
+        button:'Set password',formStatus:'Set your password first, then saving opens.'};
+    }
+    switch(authState.status){
+      case 'loading':
+        return {kind:'info',title:'Checking your session',
+          text:'Saving will open if your Hub profile is active.',
+          button:'Account',formStatus:'Checking your session…'};
+      case 'unavailable':
+        return {kind:'error',title:'Sign-in is unavailable',
+          text:'The secure account service could not load. Check the connection and refresh the page.',
+          button:'Account',formStatus:'Sign-in is unavailable, so this record cannot be saved yet. Your entries stay in the form.'};
+      case 'loading-profile':
+        return {kind:'info',title:'Loading your profile',
+          text:(authState.user&&authState.user.email?authState.user.email+' · ':'')+'Checking your role and active status.',
+          button:'Account',formStatus:'Loading your profile…'};
+      case 'ready':
+        return {kind:'success',title:'Signed in as '+name,
+          text:role+' · Active profile — the Agent will be stamped as '+name+'.',
+          button:'Account',formStatus:'Ready to save as '+name+' · '+role+'.'};
+      case 'inactive':
+        return {kind:'error',title:'Profile is not active',
+          text:name+' · '+role+'. Ask the admin to activate this profile before saving.',
+          button:'Account',formStatus:'Your profile is not active yet, so this record cannot be saved. Your entries stay in the form.'};
+      case 'missing-profile':
+        return {kind:'error',title:'Profile not found',
+          text:'This account has no Hub profile yet. Ask the admin to finish setting it up.',
+          button:'Account',formStatus:'No Hub profile was found for this account, so this record cannot be saved. Your entries stay in the form.'};
+      case 'incomplete-profile':
+        return {kind:'error',title:'Profile name is missing',
+          text:'The admin needs to add your display name before records can be stamped with your Agent name.',
+          button:'Account',formStatus:'Your profile display name is missing, so this record cannot be saved. Your entries stay in the form.'};
+      case 'profile-error':
+        return {kind:'error',title:'Profile could not load',
+          text:'Check the connection, then retry loading your profile.',
+          button:'Account',formStatus:'Your profile could not load, so this record cannot be saved yet. Your entries stay in the form.'};
+      default:
+        return {kind:'info',title:'Sign in to save '+record,
+          text:'Use your Hub System Sales account. Saving opens when your profile is active.',
+          button:'Sign in',formStatus:'Sign in with an active profile to save this record.'};
+    }
+  }
+  function setSaveStatus(el,kind,msg){
+    if(!el)return;
+    el.className='save-status '+kind;
+    el.textContent=msg;
+  }
+  function renderSaveForm(entry,forceStatus){
+    if(!entry)return;
+    var copy=authStatusCopy(entry.label),ready=authIsReady();
+    var attention=['unavailable','inactive','missing-profile','incomplete-profile','profile-error']
+      .indexOf(authState.status)>=0;
+    if(entry.stripEl){
+      entry.stripEl.className='auth-strip'+(ready?' ready':attention?' attention':'');
+    }
+    if(entry.stripTitle)entry.stripTitle.textContent=copy.title;
+    if(entry.stripText)entry.stripText.textContent=copy.text;
+    if(entry.stripBtn)entry.stripBtn.textContent=copy.button;
+    if(entry.agentEl)entry.agentEl.value=profileDisplayName(authState.profile);
+    if(entry.btn){
+      entry.btn.disabled=entry.saving||!ready;
+      entry.btn.setAttribute('aria-disabled',entry.btn.disabled?'true':'false');
+      entry.btn.textContent=entry.saving?'Saving…':entry.btnText;
+    }
+    if(forceStatus&&!entry.saving)setSaveStatus(entry.statusEl,copy.kind,copy.formStatus);
+  }
+  function registerSaveForm(config){
+    var entry={
+      type:config.type,label:config.label,statusEl:$(config.statusId),
+      btn:$(config.btnId),btnText:$(config.btnId).textContent,
+      agentEl:$(config.agentId),stripEl:$(config.stripId),
+      stripTitle:$(config.titleId),stripText:$(config.textId),
+      stripBtn:$(config.buttonId),saving:false,
+      onAuthReset:config.onAuthReset||null
+    };
+    saveForms.push(entry);
+    renderSaveForm(entry,true);
+    return entry;
+  }
+  function setSaveFormSaving(entry,saving){
+    entry.saving=!!saving;
+    renderSaveForm(entry,false);
+    renderAuthUI();
+  }
+  function refreshSaveFormStatus(entry){
+    if(entry&&!entry.saving)renderSaveForm(entry,true);
+  }
+  function setProfileSummary(prefix,name,meta,role,activeText,activeClass,showBadges){
+    var avatar=$(prefix+'ProfileAvatar'),nameEl=$(prefix+'ProfileName'),
+        metaEl=$(prefix+'ProfileMeta'),badges=$(prefix+'ProfileBadges'),
+        roleEl=$(prefix+'ProfileRole'),activeEl=$(prefix+'ProfileActive');
+    if(avatar)avatar.textContent=profileInitials(name);
+    if(nameEl)nameEl.textContent=name;
+    if(metaEl)metaEl.textContent=meta;
+    if(badges)badges.hidden=!showBadges;
+    if(roleEl)roleEl.textContent=role;
+    if(activeEl){
+      activeEl.textContent=activeText;
+      activeEl.className='profile-badge'+(activeClass?' '+activeClass:'');
+    }
+  }
+  function renderAuthUI(){
+    var copy=authStatusCopy('records'),ready=authIsReady(),admin=authIsAdmin();
+    var attention=['unavailable','inactive','missing-profile','incomplete-profile','profile-error']
+      .indexOf(authState.status)>=0;
+    var user=authState.user,profile=authState.profile;
+    var name=profileDisplayName(profile)||(user&&user.email)||'';
+    var role=roleLabel(profileRole(profile));
+    var activeText=authState.status==='loading-profile'?'Checking profile'
+      :profile?(profileIsActive(profile)?'Active profile':'Inactive profile')
+      :authState.status==='missing-profile'?'Profile missing':'Not signed in';
+    var activeClass=profile?(profileIsActive(profile)?'active':'inactive')
+      :attention?'inactive':'';
+    var key=[authState.status,user&&user.id||'',profileDisplayName(profile),
+      profileRole(profile),profileIsActive(profile)?'1':'0',user&&user.email||''].join('|');
+    var keyChanged=key!==lastAuthRenderKey;
+
+    var accountBtn=$('accountBtn'),accountLabel=$('accountBtnLabel');
+    if(accountBtn){
+      accountBtn.className='notif-btn account-btn'+(ready?' ready':attention?' attention':'');
+      accountBtn.setAttribute('aria-label',user
+        ?'Account: '+authDisplayName()+', '+role+', '+(profileIsActive(profile)?'active':'not active')
+        :'Sign in to Hub System Sales');
+    }
+    if(accountLabel){
+      accountLabel.textContent=passwordSetup.pending?'Set password'
+        :authState.status==='loading'?'Checking…'
+        :user?authDisplayName():'Sign in';
+    }
+
+    var settingsBtn=$('settingsAuthBtn');
+    if(settingsBtn)settingsBtn.textContent=user?'Account':'Sign in';
+    if(user){
+      setProfileSummary('settings',authDisplayName(),
+        (user.email||'')+(user.email?' · ':'')+copy.text,
+        role,activeText,activeClass,true);
+    }else if(authState.status==='loading'){
+      setProfileSummary('settings','Checking your session',
+        'Orientation and Meeting saving will open if your profile is active.',
+        'Checking','Checking','',false);
+    }else if(authState.status==='unavailable'){
+      setProfileSummary('settings','Sign-in is unavailable',
+        'The secure account service could not load. Check the connection and refresh the page.',
+        'Unavailable','Unavailable','inactive',true);
+    }else{
+      setProfileSummary('settings','Not signed in',
+        'Sign in to save Orientation and Meeting records. Accounts are created by the admin; public sign-up is off.',
+        'No role','Not signed in','',false);
+    }
+
+    var showProfile=!!user&&['signed-out','loading','unavailable'].indexOf(authState.status)<0;
+    var showSetPassword=passwordSetup.pending;
+    var authForm=$('authForm'),authProfilePanel=$('authProfilePanel'),
+        setPasswordForm=$('setPasswordForm');
+    if(authForm)authForm.hidden=showProfile||showSetPassword;
+    if(authProfilePanel)authProfilePanel.hidden=!showProfile||showSetPassword;
+    if(setPasswordForm)setPasswordForm.hidden=!showSetPassword;
+    var authTitle=$('authTitle'),authSub=$('authSheetSub');
+    if(authTitle)authTitle.textContent=showSetPassword?'Set Your Password'
+      :showProfile?'Your Hub Account':'Hub System Sales Account';
+    if(authSub){
+      authSub.textContent=showSetPassword
+        ?(passwordSetup.type==='recovery'
+          ?'You opened a password reset link'+(user&&user.email?' for '+user.email:'')+'. Choose a new password to finish.'
+          :'Welcome to Hub System Sales'+(user&&user.email?' — '+user.email:'')+'. Choose your password to finish accepting the invite.')
+        :showProfile
+        ?'Your profile controls Orientation and Meeting saving.'
+        :'Sign in with the email and password created for you by the admin. Public sign-up is off.';
+    }
+    if(showSetPassword){
+      var spStatus=$('setPasswordStatus');
+      if(passwordSetup.message){
+        setSaveStatus(spStatus,passwordSetup.message.kind,passwordSetup.message.text);
+      }else if(!supabaseClient){
+        setSaveStatus(spStatus,'error','The secure account service could not load. Check the connection and refresh the page.');
+      }else if(!passwordSetup.sessionReady){
+        setSaveStatus(spStatus,'info','Checking your '+(passwordSetup.type==='recovery'?'reset':'invite')+' link…');
+      }else{
+        setSaveStatus(spStatus,'info','Choose the password you will sign in with'+(user&&user.email?' as '+user.email:'')+'.');
+      }
+      var spSubmit=$('setPasswordSubmitBtn');
+      if(spSubmit){
+        spSubmit.disabled=passwordSetup.busy||!supabaseClient||!passwordSetup.sessionReady;
+        spSubmit.setAttribute('aria-disabled',spSubmit.disabled?'true':'false');
+        spSubmit.textContent=passwordSetup.busy?'Setting password…':'Set password';
+      }
+      ['newPassword','confirmPassword'].forEach(function(id){
+        var input=$(id);
+        if(input)input.disabled=passwordSetup.busy||!supabaseClient||!passwordSetup.sessionReady;
+      });
+      var spCancel=$('setPasswordCancelBtn');
+      if(spCancel)spCancel.disabled=passwordSetup.busy;
+    }
+    if(showProfile){
+      setProfileSummary('auth',authDisplayName(),
+        (user.email||'')+(user.email?' · ':'')+role,
+        role,activeText,activeClass,true);
+      var profileStatus=$('authProfileStatus');
+      if(authProfileMessageOverride){
+        setSaveStatus(profileStatus,authProfileMessageOverride.kind,authProfileMessageOverride.text);
+      }else{
+        setSaveStatus(profileStatus,copy.kind,copy.formStatus);
+      }
+    }else if(!authBusy){
+      var authStatus=$('authStatus');
+      if(authMessageOverride){
+        setSaveStatus(authStatus,authMessageOverride.kind,authMessageOverride.text);
+      }else if(authState.status==='unavailable'){
+        setSaveStatus(authStatus,'error','Sign-in is unavailable. Check the connection and refresh the page.');
+      }else if(authState.status==='loading'){
+        setSaveStatus(authStatus,'info','Checking your saved session…');
+      }else{
+        setSaveStatus(authStatus,'info','Your session stays signed in on this device until you sign out.');
+      }
+    }
+    var authSubmit=$('authSubmitBtn');
+    if(authSubmit){
+      authSubmit.disabled=authBusy||!supabaseClient||authState.status==='loading';
+      authSubmit.setAttribute('aria-disabled',authSubmit.disabled?'true':'false');
+      authSubmit.textContent=authBusy?'Signing in…':'Sign in';
+    }
+    ['authEmail','authPassword'].forEach(function(id){
+      var input=$(id);
+      if(input)input.disabled=authBusy||!supabaseClient||authState.status==='loading';
+    });
+    var retryBtn=$('authRetryProfileBtn'),adminBtn=$('authAdminBtn'),signOutBtn=$('authSignOutBtn');
+    if(retryBtn)retryBtn.hidden=!showProfile||ready||authState.status==='loading-profile';
+    if(adminBtn)adminBtn.hidden=!admin;
+    if(signOutBtn){
+      var anySaving=saveForms.some(function(entry){return entry.saving;});
+      signOutBtn.disabled=authBusy||anySaving;
+      signOutBtn.setAttribute('aria-disabled',signOutBtn.disabled?'true':'false');
+      signOutBtn.textContent=authBusy?'Please wait…':'Sign out';
+    }
+
+    var adminPanel=$('adminPanel');
+    if(adminPanel)adminPanel.hidden=!admin;
+    if(!admin&&adminProfilesLoadedFor){
+      adminProfiles=[];adminProfilesLoadedFor='';
+      var list=$('adminProfileList');if(list)list.innerHTML='';
+      var status=$('adminProfilesStatus');
+      if(status){status.className='admin-status';status.textContent='Team profiles will load here.';}
+    }
+
+    saveForms.forEach(function(entry){
+      if(keyChanged&&lastAuthRenderKey&&entry.onAuthReset)entry.onAuthReset();
+      renderSaveForm(entry,keyChanged);
+    });
+    lastAuthRenderKey=key;
+    if(admin)loadAdminProfiles(false);
+  }
+  function clearAuthState(){
+    authState.status=supabaseClient?'signed-out':'unavailable';
+    authState.session=null;authState.user=null;authState.profile=null;authState.error='';
+    authProfileMessageOverride=null;
+    renderAuthUI();
+  }
+  async function fetchOwnProfile(userId){
+    var first=await supabaseClient.from('profiles').select('*').eq('id',userId).maybeSingle();
+    if(first.data)return first.data;
+    var second=await supabaseClient.from('profiles').select('*').eq('user_id',userId).maybeSingle();
+    if(second.data)return second.data;
+    if(first.error&&second.error)throw first.error;
+    return null;
+  }
+  function loadAuthProfile(userId){
+    if(authProfilePromise&&authProfileUserId===userId)return authProfilePromise;
+    authProfileUserId=userId;
+    authProfilePromise=(async function(){
+      try{
+        var profile=await fetchOwnProfile(userId);
+        if(!authState.user||authState.user.id!==userId)return;
+        authState.profile=profile;
+        var displayName=profileDisplayName(profile);
+        authState.status=!profile?'missing-profile'
+          :(!displayName||displayName.length>500)?'incomplete-profile'
+          :!profileIsActive(profile)?'inactive':'ready';
+        authState.error='';
+      }catch(e){
+        if(authState.user&&authState.user.id===userId){
+          authState.profile=null;authState.status='profile-error';
+          authState.error=e&&e.message?e.message:'Profile could not load.';
+        }
+      }finally{
+        if(authProfileUserId===userId){
+          authProfilePromise=null;authProfileUserId=null;
+        }
+        renderAuthUI();
+      }
+    })();
+    return authProfilePromise;
+  }
+  async function handleAuthSession(session,event){
+    if(!session||!session.user){
+      if(event!=='TOKEN_REFRESHED')clearAuthState();
+      return;
+    }
+    var sameUser=!!authState.user&&authState.user.id===session.user.id;
+    authState.session=session;authState.user=session.user;
+    if(event==='TOKEN_REFRESHED'&&sameUser){renderAuthUI();return;}
+    if(sameUser&&authState.profile&&event!=='USER_UPDATED'
+        &&['ready','inactive','incomplete-profile'].indexOf(authState.status)>=0){
+      renderAuthUI();return;
+    }
+    authState.status='loading-profile';
+    if(!sameUser)authState.profile=null;
+    renderAuthUI();
+    await loadAuthProfile(session.user.id);
+  }
+  function friendlyAuthError(error){
+    var message=String(error&&error.message||'').toLowerCase();
+    if(message.indexOf('invalid login credentials')>=0
+        ||message.indexOf('invalid email or password')>=0){
+      return 'Email or password is not correct. Check both and try again.';
+    }
+    if(message.indexOf('email not confirmed')>=0){
+      return 'This account still needs its invite accepted. Open the invite email, set the password, then sign in here.';
+    }
+    if(message.indexOf('rate limit')>=0||message.indexOf('too many')>=0){
+      return 'Too many sign-in attempts. Wait a few minutes, then try again.';
+    }
+    if(message.indexOf('fetch')>=0||message.indexOf('network')>=0){
+      return 'Sign-in could not reach the secure account service. Check the connection and try again.';
+    }
+    return 'Sign-in failed. Check the email and password, then try again.';
+  }
+  function openAuthSheet(trigger){
+    authReturnFocus=trigger||document.activeElement;
+    authMessageOverride=null;authProfileMessageOverride=null;
+    openSheet('authSheet');
+    renderAuthUI();
+    setTimeout(function(){
+      var target=passwordSetup.pending?$('newPassword')
+        :authState.user
+        ?($('authAdminBtn')&&!$('authAdminBtn').hidden?$('authAdminBtn')
+          :$('authRetryProfileBtn')&&!$('authRetryProfileBtn').hidden?$('authRetryProfileBtn')
+          :$('authSignOutBtn'))
+        :$('authEmail');
+      if(target&&!target.disabled)target.focus();
+    },90);
+  }
+  function returnAuthFocus(){
+    setTimeout(function(){
+      if(authReturnFocus&&document.contains(authReturnFocus)
+          &&authReturnFocus.offsetParent!==null){
+        authReturnFocus.focus();
+      }
+    },260);
+  }
+  document.querySelectorAll('[data-auth-open]').forEach(function(button){
+    button.addEventListener('click',function(){openAuthSheet(button);});
+  });
+  var authSheetEl=$('authSheet');
+  if(authSheetEl){
+    var authClose=authSheetEl.querySelector('[data-close]');
+    if(authClose)authClose.addEventListener('click',returnAuthFocus);
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&openSheetEl&&openSheetEl.id==='authSheet')returnAuthFocus();
+  });
+  var overlayEl=$('overlay');
+  if(overlayEl)overlayEl.addEventListener('click',function(){
+    if(openSheetEl&&openSheetEl.id==='authSheet')returnAuthFocus();
+  });
+  var passwordToggle=$('authPasswordToggle');
+  if(passwordToggle){
+    passwordToggle.addEventListener('click',function(){
+      var input=$('authPassword'),show=input.type==='password';
+      input.type=show?'text':'password';
+      passwordToggle.textContent=show?'Hide':'Show';
+      passwordToggle.setAttribute('aria-pressed',show?'true':'false');
+      input.focus();
+    });
+  }
+  var authFormEl=$('authForm');
+  if(authFormEl){
+    authFormEl.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(authBusy)return;
+      if(!supabaseClient){
+        authMessageOverride={kind:'error',text:'Sign-in is unavailable. Check the connection and refresh the page.'};
+        renderAuthUI();return;
+      }
+      var email=$('authEmail').value.trim(),password=$('authPassword').value;
+      if(!/^\S+@\S+\.\S+$/.test(email)){
+        authMessageOverride={kind:'error',text:'Write a valid email address.'};
+        renderAuthUI();$('authEmail').focus();return;
+      }
+      if(!password){
+        authMessageOverride={kind:'error',text:'Write your password.'};
+        renderAuthUI();$('authPassword').focus();return;
+      }
+      authBusy=true;authMessageOverride=null;renderAuthUI();
+      setSaveStatus($('authStatus'),'saving','Signing in…');
+      try{
+        var result=await supabaseClient.auth.signInWithPassword({email:email,password:password});
+        if(result.error)throw result.error;
+        $('authPassword').value='';
+        await handleAuthSession(result.data.session,'SIGNED_IN');
+        authBusy=false;renderAuthUI();
+        if(authIsReady()){
+          closeSheet();returnAuthFocus();
+          toast('Signed in as '+authDisplayName()+' · '+roleLabel(profileRole(authState.profile))+'.');
+        }else{
+          var target=$('authRetryProfileBtn')&&!$('authRetryProfileBtn').hidden
+            ?$('authRetryProfileBtn'):$('authSignOutBtn');
+          if(target)target.focus();
+        }
+      }catch(error){
+        $('authPassword').value='';
+        authBusy=false;
+        authMessageOverride={kind:'error',text:friendlyAuthError(error)};
+        renderAuthUI();$('authPassword').focus();
+      }finally{
+        authBusy=false;renderAuthUI();
+      }
+    });
+  }
+  [['newPasswordToggle','newPassword'],['confirmPasswordToggle','confirmPassword']]
+  .forEach(function(pair){
+    var toggle=$(pair[0]);
+    if(!toggle)return;
+    toggle.addEventListener('click',function(){
+      var input=$(pair[1]),show=input.type==='password';
+      input.type=show?'text':'password';
+      toggle.textContent=show?'Hide':'Show';
+      toggle.setAttribute('aria-pressed',show?'true':'false');
+      input.focus();
+    });
+  });
+  function friendlyPasswordError(error){
+    var message=String(error&&error.message||'').toLowerCase();
+    if(message.indexOf('weak')>=0||message.indexOf('at least')>=0
+        ||message.indexOf('password should')>=0){
+      return 'That password is too weak. Use at least 8 characters with letters and numbers.';
+    }
+    if(message.indexOf('same')>=0&&message.indexOf('password')>=0){
+      return 'The new password must be different from the old one.';
+    }
+    if(message.indexOf('session')>=0||message.indexOf('jwt')>=0
+        ||message.indexOf('expired')>=0||message.indexOf('not authenticated')>=0){
+      return 'This link has expired or was already used. Ask the admin to send a new invite or reset link.';
+    }
+    if(message.indexOf('rate limit')>=0||message.indexOf('too many')>=0){
+      return 'Too many attempts. Wait a few minutes, then try again.';
+    }
+    if(message.indexOf('fetch')>=0||message.indexOf('network')>=0){
+      return 'The secure account service could not be reached. Check the connection and try again.';
+    }
+    return 'The password could not be set. Try again, or ask the admin for a new link.';
+  }
+  var setPasswordFormEl=$('setPasswordForm');
+  if(setPasswordFormEl){
+    setPasswordFormEl.addEventListener('submit',async function(e){
+      e.preventDefault();
+      if(passwordSetup.busy||!passwordSetup.pending)return;
+      if(!supabaseClient||!passwordSetup.sessionReady){
+        passwordSetup.message={kind:'error',
+          text:'Your link session is not ready. Wait a moment, or ask the admin for a new link.'};
+        renderAuthUI();return;
+      }
+      var password=$('newPassword').value,confirm=$('confirmPassword').value;
+      if(password.length<8){
+        passwordSetup.message={kind:'error',text:'Use at least 8 characters for your password.'};
+        renderAuthUI();$('newPassword').focus();return;
+      }
+      if(password!==confirm){
+        passwordSetup.message={kind:'error',text:'The two passwords do not match. Write them again.'};
+        renderAuthUI();$('confirmPassword').focus();return;
+      }
+      passwordSetup.busy=true;passwordSetup.message=null;renderAuthUI();
+      setSaveStatus($('setPasswordStatus'),'saving','Setting your password…');
+      try{
+        var result=await supabaseClient.auth.updateUser({password:password});
+        if(result.error)throw result.error;
+        $('newPassword').value='';$('confirmPassword').value='';
+        passwordSetup.pending=false;passwordSetup.busy=false;
+        passwordSetup.sessionReady=false;passwordSetup.message=null;
+        clearAuthTokensFromUrl();
+        var sessionResult=await supabaseClient.auth.getSession();
+        var session=sessionResult.data&&sessionResult.data.session;
+        if(session)await handleAuthSession(session,'USER_UPDATED');
+        authProfileMessageOverride={kind:'success',
+          text:'Password set — you are signed in. Use this password next time you sign in.'};
+        renderAuthUI();
+        toast('Password set — you are signed in.');
+        var target=$('authAdminBtn')&&!$('authAdminBtn').hidden?$('authAdminBtn')
+          :$('authSignOutBtn');
+        if(target&&!target.disabled)target.focus();
+      }catch(error){
+        passwordSetup.busy=false;
+        passwordSetup.message={kind:'error',text:friendlyPasswordError(error)};
+        renderAuthUI();$('newPassword').focus();
+      }
+    });
+  }
+  var setPasswordCancelBtn=$('setPasswordCancelBtn');
+  if(setPasswordCancelBtn){
+    setPasswordCancelBtn.addEventListener('click',async function(){
+      if(passwordSetup.busy)return;
+      passwordSetup.pending=false;passwordSetup.sessionReady=false;
+      passwordSetup.message=null;
+      $('newPassword').value='';$('confirmPassword').value='';
+      clearAuthTokensFromUrl();
+      if(supabaseClient&&authState.user){
+        try{await supabaseClient.auth.signOut();}catch(e){}
+        clearAuthState();
+      }else{
+        renderAuthUI();
+      }
+      authMessageOverride={kind:'info',
+        text:'Sign in with your email and password, or open a fresh invite link from your email.'};
+      renderAuthUI();
+      var email=$('authEmail');if(email)email.focus();
+    });
+  }
+  var signOutBtnEl=$('authSignOutBtn');
+  if(signOutBtnEl){
+    signOutBtnEl.addEventListener('click',async function(){
+      if(authBusy||saveForms.some(function(entry){return entry.saving;}))return;
+      if(!supabaseClient){clearAuthState();return;}
+      authBusy=true;authProfileMessageOverride=null;renderAuthUI();
+      setSaveStatus($('authProfileStatus'),'saving','Signing out…');
+      try{
+        var result=await supabaseClient.auth.signOut();
+        if(result.error)throw result.error;
+        authBusy=false;clearAuthState();
+        toast('Signed out.');
+        setTimeout(function(){var email=$('authEmail');if(email)email.focus();},60);
+      }catch(error){
+        authBusy=false;
+        authProfileMessageOverride={kind:'error',text:'Sign-out failed. Check the connection and try again.'};
+        renderAuthUI();
+      }finally{
+        authBusy=false;renderAuthUI();
+      }
+    });
+  }
+  var retryProfileBtn=$('authRetryProfileBtn');
+  if(retryProfileBtn){
+    retryProfileBtn.addEventListener('click',async function(){
+      if(!authState.user||authBusy)return;
+      authProfileMessageOverride=null;
+      authState.status='loading-profile';renderAuthUI();
+      await loadAuthProfile(authState.user.id);
+      if(authIsReady())toast('Profile loaded — saving is ready.');
+    });
+  }
+  function scrollToAccount(panelId){
+    setTimeout(function(){
+      var panel=$(panelId)||$('accountCard');
+      if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+    },90);
+  }
+  var adminSettingsBtn=$('authAdminBtn');
+  if(adminSettingsBtn){
+    adminSettingsBtn.addEventListener('click',function(){
+      closeSheet();goView('settings');scrollToAccount('adminPanel');
+    });
+  }
+  var teamAccessBtn=$('teamAccessBtn');
+  if(teamAccessBtn){
+    teamAccessBtn.addEventListener('click',function(){
+      if(authIsAdmin()){
+        goView('settings');scrollToAccount('adminPanel');
+      }else if(authState.user){
+        goView('settings');scrollToAccount('accountCard');
+        toast('Team Access is for the admin profile.');
+      }else{
+        openAuthSheet(teamAccessBtn);
+      }
+    });
+  }
+
+  function profileKey(row){
+    return String(row&&(row.id||row.user_id||row.email||profileDisplayName(row))||'');
+  }
+  function profileIdColumn(row){
+    return row&&Object.prototype.hasOwnProperty.call(row,'id')?'id':'user_id';
+  }
+  function profileActiveKey(row){
+    if(row&&Object.prototype.hasOwnProperty.call(row,'active'))return 'active';
+    if(row&&Object.prototype.hasOwnProperty.call(row,'is_active'))return 'is_active';
+    return 'status';
+  }
+  function setAdminStatus(kind,text){
+    var status=$('adminProfilesStatus');
+    if(!status)return;
+    status.className='admin-status'+(kind?' '+kind:'');
+    status.textContent=text;
+  }
+  function renderAdminProfiles(){
+    var list=$('adminProfileList');
+    if(!list)return;
+    list.innerHTML='';
+    var query=($('adminProfileSearch').value||'').trim().toLowerCase();
+    var rows=adminProfiles.filter(function(row){
+      if(!query)return true;
+      return [profileDisplayName(row),row.email||'',profileRole(row)]
+        .join(' ').toLowerCase().indexOf(query)>=0;
+    });
+    if(!rows.length){
+      var empty=document.createElement('div');
+      empty.className='profile-empty';
+      empty.textContent=adminProfilesLoading?'Loading team profiles…'
+        :query?'No profiles match this search.':'No team profiles were returned.';
+      list.appendChild(empty);
+      return;
+    }
+    rows.forEach(function(row){
+      var isOwn=!!authState.user
+        &&String(row.id||row.user_id||'')===String(authState.user.id);
+      var originalRole=profileRole(row)||'sales';
+      var selectedRole=originalRole;
+      var originalActive=profileIsActive(row);
+      var selectedActive=originalActive;
+
+      var item=document.createElement('div');
+      item.className='profile-row';
+      var identity=document.createElement('div');
+      identity.className='profile-row-identity';
+      var title=document.createElement('strong');
+      title.textContent=profileDisplayName(row)||row.email||'Unnamed profile';
+      var sub=document.createElement('small');
+      sub.textContent=[row.email||'',roleLabel(originalRole),
+        originalActive?'Active':'Inactive',isOwn?'You':''].filter(Boolean).join(' · ');
+      identity.appendChild(title);identity.appendChild(sub);
+
+      var roleSelect=document.createElement('select');
+      roleSelect.setAttribute('aria-label','Role for '+(profileDisplayName(row)||row.email||'profile'));
+      var roleOptions=[];
+      [originalRole,'admin','sales'].forEach(function(role){
+        if(role&&roleOptions.indexOf(role)<0)roleOptions.push(role);
+      });
+      roleOptions.forEach(function(role){
+        var option=document.createElement('option');
+        option.value=role;option.textContent=roleLabel(role);
+        roleSelect.appendChild(option);
+      });
+      roleSelect.value=selectedRole;
+      roleSelect.disabled=isOwn;
+
+      var activeToggle=document.createElement('button');
+      activeToggle.type='button';activeToggle.className='active-toggle';
+      activeToggle.disabled=isOwn;
+      function paintActive(){
+        activeToggle.textContent=selectedActive?'Active':'Inactive';
+        activeToggle.setAttribute('aria-pressed',selectedActive?'true':'false');
+        activeToggle.setAttribute('aria-label',
+          (selectedActive?'Deactivate ':'Activate ')+(profileDisplayName(row)||row.email||'profile'));
+      }
+      paintActive();
+
+      var saveBtn=document.createElement('button');
+      saveBtn.type='button';saveBtn.className='btn ghost';saveBtn.textContent='Save';
+      saveBtn.disabled=true;
+      function paintSave(){
+        saveBtn.disabled=isOwn||(selectedRole===originalRole&&selectedActive===originalActive);
+      }
+      roleSelect.addEventListener('change',function(){
+        selectedRole=roleSelect.value;paintSave();
+      });
+      activeToggle.addEventListener('click',function(){
+        selectedActive=!selectedActive;paintActive();paintSave();
+      });
+      saveBtn.addEventListener('click',async function(){
+        if(isOwn||saveBtn.disabled)return;
+        roleSelect.disabled=true;activeToggle.disabled=true;saveBtn.disabled=true;
+        saveBtn.textContent='Saving…';
+        setAdminStatus('','Saving profile changes…');
+        try{
+          var update={role:selectedRole};
+          var activeKey=profileActiveKey(row);
+          update[activeKey]=activeKey==='status'
+            ?(selectedActive?'active':'inactive'):selectedActive;
+          var idColumn=profileIdColumn(row);
+          var result=await supabaseClient.from('profiles').update(update)
+            .eq(idColumn,row[idColumn]).select('*').maybeSingle();
+          if(result.error)throw result.error;
+          var updated=result.data||Object.assign({},row,update);
+          var index=adminProfiles.findIndex(function(candidate){
+            return profileKey(candidate)===profileKey(row);
+          });
+          if(index>=0)adminProfiles[index]=updated;
+          renderAdminProfiles();
+          setAdminStatus('success','Profile updated — '
+            +(profileDisplayName(updated)||updated.email||'team member')
+            +' · '+roleLabel(profileRole(updated))
+            +' · '+(profileIsActive(updated)?'Active':'Inactive')+'.');
+          toast('Profile updated.');
+        }catch(error){
+          roleSelect.disabled=false;activeToggle.disabled=false;
+          saveBtn.textContent='Save';paintSave();
+          setAdminStatus('error','Profile update failed — try again. The change was not confirmed.');
+        }
+      });
+
+      item.appendChild(identity);
+      item.appendChild(roleSelect);
+      item.appendChild(activeToggle);
+      item.appendChild(saveBtn);
+      list.appendChild(item);
+    });
+  }
+  async function loadAdminProfiles(force){
+    if(!authIsAdmin()||adminProfilesLoading||!supabaseClient)return;
+    var userId=authState.user.id;
+    if(!force&&adminProfilesLoadedFor===userId)return;
+    adminProfilesLoading=true;adminProfilesLoadedFor=userId;
+    var refresh=$('adminProfilesRefresh');
+    if(refresh)refresh.disabled=true;
+    setAdminStatus('','Loading team profiles…');
+    renderAdminProfiles();
+    try{
+      var result=await supabaseClient.from('profiles').select('*')
+        .order('display_name',{ascending:true});
+      if(result.error){
+        result=await supabaseClient.from('profiles').select('*');
+      }
+      if(result.error)throw result.error;
+      if(!authIsAdmin()||!authState.user||authState.user.id!==userId)return;
+      adminProfiles=(result.data||[]).slice().sort(function(a,b){
+        return (profileDisplayName(a)||a.email||'')
+          .localeCompare(profileDisplayName(b)||b.email||'');
+      });
+      renderAdminProfiles();
+      setAdminStatus('success',adminProfiles.length+' team profile'
+        +(adminProfiles.length===1?'':'s')+' loaded. Role and active changes save only after confirmation.');
+    }catch(error){
+      if(authIsAdmin()&&authState.user&&authState.user.id===userId){
+        adminProfiles=[];renderAdminProfiles();
+        setAdminStatus('error','Team profiles could not load. Check the connection and refresh.');
+      }
+    }finally{
+      adminProfilesLoading=false;
+      if(refresh)refresh.disabled=!authIsAdmin();
+    }
+  }
+  var adminSearch=$('adminProfileSearch');
+  if(adminSearch)adminSearch.addEventListener('input',renderAdminProfiles);
+  var adminRefresh=$('adminProfilesRefresh');
+  if(adminRefresh){
+    adminRefresh.addEventListener('click',function(){loadAdminProfiles(true);});
+  }
+
+  function newClientId(){
+    return (window.crypto&&crypto.randomUUID)?crypto.randomUUID()
+      :(String(Date.now())+'-'+Math.random().toString(36).slice(2));
+  }
+  function validateFieldLengths(fields,labels){
+    var keys=Object.keys(fields);
+    for(var i=0;i<keys.length;i++){
+      var value=fields[keys[i]];
+      if(typeof value==='string'&&value.length>500){
+        return (labels[keys[i]]||keys[i])+' is too long — keep it to 500 characters or fewer.';
+      }
+    }
+    return '';
+  }
+  async function postSheetAppend(payload,accessToken){
+    var controller=window.AbortController?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},30000):null;
+    try{
+      var response=await fetch(SHEET_APPEND_URL,{
+        method:'POST',
+        headers:{
+          'Content-Type':'application/json',
+          'Authorization':'Bearer '+accessToken,
+          'apikey':SUPABASE_PUBLISHABLE_KEY,
+          'Idempotency-Key':payload.clientId
+        },
+        body:JSON.stringify(payload),
+        signal:controller?controller.signal:undefined
+      });
+      var data=null;
+      try{data=await response.json();}catch(e){data=null;}
+      return {response:response,data:data};
+    }finally{
+      if(timer)clearTimeout(timer);
+    }
+  }
+  async function appendToSheet(type,fields,clientId,createdAt){
+    if(!supabaseClient)throw new Error('Secure saving is unavailable.');
+    var sessionResult=await supabaseClient.auth.getSession();
+    if(sessionResult.error)throw sessionResult.error;
+    var session=sessionResult.data&&sessionResult.data.session;
+    if(!session||!session.access_token){
+      clearAuthState();
+      throw new Error('Sign in again to save this record.');
+    }
+    authState.session=session;authState.user=session.user;
+    var payload={type:type,clientId:clientId,fields:fields,createdAt:createdAt};
+    var result=await postSheetAppend(payload,session.access_token);
+    if(result.response.status===401){
+      var refreshed=await supabaseClient.auth.refreshSession();
+      var refreshedSession=refreshed.data&&refreshed.data.session;
+      if(!refreshed.error&&refreshedSession&&refreshedSession.access_token
+          &&refreshedSession.access_token!==session.access_token){
+        authState.session=refreshedSession;authState.user=refreshedSession.user;
+        result=await postSheetAppend(payload,refreshedSession.access_token);
+      }
+    }
+    if(result.response.status===403&&authState.user){
+      await loadAuthProfile(authState.user.id);
+    }
+    if(!result.response.ok||!result.data||result.data.ok!==true){
+      var error=new Error('Save failed');
+      error.status=result.response.status;
+      throw error;
+    }
+    return result.data;
+  }
+  async function initAuth(){
+    renderAuthUI();
+    if(authLink.error){
+      clearAuthTokensFromUrl();
+      openAuthSheet($('accountBtn'));
+      authMessageOverride={kind:'error',
+        text:'That invite or reset link has expired or was already used. Ask the admin to send a new one, then open the newest email.'};
+      renderAuthUI();
+    }
+    if(!supabaseClient){
+      if(passwordSetup.pending){
+        passwordSetup.message={kind:'error',
+          text:'The secure account service could not load. Check the connection and refresh the page.'};
+        renderAuthUI();
+        openAuthSheet($('accountBtn'));
+      }
+      return;
+    }
+    supabaseClient.auth.onAuthStateChange(function(event,session){
+      if(event==='PASSWORD_RECOVERY'&&session&&session.user){
+        passwordSetup.pending=true;passwordSetup.type='recovery';
+        passwordSetup.sessionReady=true;passwordSetup.message=null;
+      }
+      setTimeout(function(){handleAuthSession(session,event);},0);
+    });
+    if(passwordSetup.pending)openAuthSheet($('accountBtn'));
+    try{
+      if(authLink.type&&authLink.accessToken&&authLink.refreshToken){
+        var linkResult=await supabaseClient.auth.setSession({
+          access_token:authLink.accessToken,
+          refresh_token:authLink.refreshToken
+        });
+        clearAuthTokensFromUrl();
+        if(linkResult.error)throw linkResult.error;
+        passwordSetup.sessionReady=!!(linkResult.data&&linkResult.data.session);
+        await handleAuthSession(linkResult.data.session,'SIGNED_IN');
+        renderAuthUI();
+        var firstField=$('newPassword');
+        if(firstField&&!firstField.disabled)firstField.focus();
+        return;
+      }
+      var result=await supabaseClient.auth.getSession();
+      if(result.error)throw result.error;
+      if(passwordSetup.pending){
+        clearAuthTokensFromUrl();
+        passwordSetup.sessionReady=!!result.data.session;
+        if(!result.data.session){
+          passwordSetup.message={kind:'error',
+            text:'This link has expired or was already used. Ask the admin to send a new invite or reset link.'};
+        }
+      }
+      await handleAuthSession(result.data.session,'INITIAL_SESSION');
+      renderAuthUI();
+    }catch(error){
+      if(passwordSetup.pending){
+        clearAuthTokensFromUrl();
+        passwordSetup.sessionReady=false;
+        passwordSetup.message={kind:'error',
+          text:'This link has expired or was already used. Ask the admin to send a new invite or reset link.'};
+        authState.status='signed-out';
+        authState.session=null;authState.user=null;authState.profile=null;
+        renderAuthUI();
+        return;
+      }
+      authState.status='signed-out';
+      authState.session=null;authState.user=null;authState.profile=null;
+      authMessageOverride={kind:'error',
+        text:'Your saved session could not be restored. Sign in again to save records.'};
+      renderAuthUI();
+    }
+  }
+  initAuth();
 
   /* Team > Meeting (own page from the Team launcher): Visits Analysis +
    record actual visit (no scheduling, no per-person/agent analysis).
      Aggregates verified from the visits sheet «Contact Information (visits)»
-     (Form Responses 1, 139 visits). Preview only: recording a visit updates
-     the analysis in-session; live wiring appends the row to that sheet. */
+     (Form Responses 1, 139 visits). Recording a visit saves through
+     Supabase sheet-append, enabled only for a signed-in active profile. */
   (function(){
     var form=$('visitForm'); if(!form)return;
     var data={
@@ -8622,16 +9942,31 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       for(var i=0;i<rows.length;i++){ if(rows[i][0]===name){rows[i][1]++;return;} }
       rows.push([name,1,color||'#7a93ad']);
     }
-    var pendingClientId=null;
-    form.addEventListener('input',function(){pendingClientId=null;});
-    form.addEventListener('submit',function(e){
+    var pendingClientId=null,pendingCreatedAt=null;
+    var saveEntry=registerSaveForm({
+      type:'meeting',label:'Meeting',statusId:'visitSaveStatus',
+      btnId:'visitSubmitBtn',agentId:'visitAgent',stripId:'visitAuthStrip',
+      titleId:'visitAuthTitle',textId:'visitAuthText',buttonId:'visitAuthBtn',
+      onAuthReset:function(){pendingClientId=null;pendingCreatedAt=null;}
+    });
+    var saveStatus=saveEntry.statusEl;
+    form.addEventListener('input',function(){
+      pendingClientId=null;pendingCreatedAt=null;
+      refreshSaveFormStatus(saveEntry);
+    });
+    form.addEventListener('submit',async function(e){
       e.preventDefault();
-      var day=$('visitDay').value, agent=$('visitAgent').value.trim(),
+      if(saveEntry.saving)return;
+      if(!authIsReady()){
+        refreshSaveFormStatus(saveEntry);
+        openAuthSheet($('visitAuthBtn'));
+        return;
+      }
+      var day=$('visitDay').value, agent=profileDisplayName(authState.profile),
           client=$('visitClient').value.trim(), project=$('visitProject').value;
-      if(!day){toast('Pick the visit day first.');$('visitDay').focus();return;}
-      if(!agent){toast('Write the sales agent name.');$('visitAgent').focus();return;}
-      if(!client){toast('Write the client name first.');$('visitClient').focus();return;}
-      if(!project){toast('Select the project.');$('visitProject').focus();return;}
+      if(!day){setSaveStatus(saveStatus,'error','Pick the visit day first.');toast('Pick the visit day first.');$('visitDay').focus();return;}
+      if(!client){setSaveStatus(saveStatus,'error','Write the client name first.');toast('Write the client name first.');$('visitClient').focus();return;}
+      if(!project){setSaveStatus(saveStatus,'error','Select the project.');toast('Select the project.');$('visitProject').focus();return;}
       var situation=$('visitSituation').value, source=$('visitSource').value, loc=$('visitLocation').value;
       var fields={
         day:day, salesAgent:agent, companyName:$('visitCompany').value.trim(),
@@ -8639,8 +9974,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         clientName:client, notes:$('visitNotes').value.trim(), project:project,
         situation:situation, comments:$('visitComments').value.trim()
       };
-      function applyVisit(saved){
-        pendingClientId=null;
+      var lengthError=validateFieldLengths(fields,{
+        day:'Day',salesAgent:'Sales Agent',companyName:'Company Name',source:'Source',
+        location:'Location & visit',timeIn:'Time In',clientName:'Client Name',
+        notes:'Notes',project:'Project',situation:'Situation',comments:'Comments'
+      });
+      if(lengthError){
+        setSaveStatus(saveStatus,'error',lengthError);toast(lengthError);return;
+      }
+      function applyVisit(){
+        pendingClientId=null;pendingCreatedAt=null;
         data.total++;
         if(situation==='Contract')data.contract++;
         else if(situation==='Reservation')data.reservation++;
@@ -8658,20 +10001,29 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         $('pendingVisitList').appendChild(li);
         $('pendingVisits').classList.add('show');
         form.reset();
-        toast(saved?'Saved to the visits sheet.'
-          :'Added here — sheet saving is paused, not saved to the sheet yet.');
+        renderSaveForm(saveEntry,false);
+        setSaveStatus(saveStatus,'success','Saved successfully.');
+        toast('Saved successfully.');
       }
-      if(!SHEET_SAVE_ENABLED){applyVisit(false);return;}
-      var btn=form.querySelector('button[type="submit"]'), btnText=btn.textContent;
-      btn.disabled=true; btn.textContent='Saving to the sheet…';
-      if(!pendingClientId)pendingClientId=newClientId();
-      appendToSheet('meeting',fields,pendingClientId).then(function(){
-        applyVisit(true);
-      }).catch(function(){
-        toast('Could not save to the sheet — your entries are still here. Tap Record Visit to retry.');
-      }).then(function(){
-        btn.disabled=false; btn.textContent=btnText;
-      });
+      /* The same clientId and timestamp stay with an unchanged
+         retry, so the server can dedupe it instead of appending
+         the visit twice. Editing any entry starts a new record. */
+      if(!pendingClientId){
+        pendingClientId=newClientId();
+        pendingCreatedAt=new Date().toISOString();
+      }
+      setSaveFormSaving(saveEntry,true);
+      setSaveStatus(saveStatus,'saving','Saving…');
+      try{
+        await appendToSheet('meeting',fields,pendingClientId,pendingCreatedAt);
+        applyVisit();
+      }catch(error){
+        /* Entries stay exactly as typed; retry reuses clientId. */
+        setSaveStatus(saveStatus,'error','Save failed — try again. Your entries are still here.');
+        toast('Save failed — try again.');
+      }finally{
+        setSaveFormSaving(saveEntry,false);
+      }
     });
     render();
   })();
@@ -8681,8 +10033,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      25 rows, 7-31 Dec 2026, exact column order:
      # | Day | Date | Agent | Company Name | notas | Location | Time In | Time Out.
      Dates shown as in the sheet (d-mmm-yy), times as h:mm.
-     Preview only: Add Orientation appends the row to the table in-session;
-     live wiring appends it to that sheet. */
+     Add Orientation saves through Supabase sheet-append, enabled
+     only for a signed-in active profile. */
   (function(){
     var form=$('orientForm'); if(!form)return;
     var labels=['#','Day','Date','Agent','Company Name','notas','Location','Time In','Time Out'];
@@ -8748,22 +10100,46 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       if(!this.value)return;
       $('orientDay').value=days[new Date(this.value+'T00:00:00').getDay()];
     });
-    var pendingClientId=null;
-    form.addEventListener('input',function(){pendingClientId=null;});
-    form.addEventListener('submit',function(e){
+    var pendingClientId=null,pendingCreatedAt=null;
+    var saveEntry=registerSaveForm({
+      type:'orientation',label:'Orientation',statusId:'orientSaveStatus',
+      btnId:'orientSubmitBtn',agentId:'orientAgent',stripId:'orientAuthStrip',
+      titleId:'orientAuthTitle',textId:'orientAuthText',buttonId:'orientAuthBtn',
+      onAuthReset:function(){pendingClientId=null;pendingCreatedAt=null;}
+    });
+    var saveStatus=saveEntry.statusEl;
+    form.addEventListener('input',function(){
+      pendingClientId=null;pendingCreatedAt=null;
+      refreshSaveFormStatus(saveEntry);
+    });
+    form.addEventListener('submit',async function(e){
       e.preventDefault();
-      var date=$('orientDate').value, company=$('orientCompany').value.trim();
-      if(!date){toast('Pick the orientation date first.');$('orientDate').focus();return;}
-      if(!company){toast('Write the company name first.');$('orientCompany').focus();return;}
+      if(saveEntry.saving)return;
+      if(!authIsReady()){
+        refreshSaveFormStatus(saveEntry);
+        openAuthSheet($('orientAuthBtn'));
+        return;
+      }
+      var date=$('orientDate').value, company=$('orientCompany').value.trim(),
+          agent=profileDisplayName(authState.profile);
+      if(!date){setSaveStatus(saveStatus,'error','Pick the orientation date first.');toast('Pick the orientation date first.');$('orientDate').focus();return;}
+      if(!company){setSaveStatus(saveStatus,'error','Write the company name first.');toast('Write the company name first.');$('orientCompany').focus();return;}
       var day=days[new Date(date+'T00:00:00').getDay()];
       var fields={
-        day:day, date:date, agent:$('orientAgent').value.trim(),
+        day:day, date:date, agent:agent,
         companyName:company, notas:$('orientNotas').value.trim(),
         location:$('orientLocation').value.trim(),
         timeIn:fmtTime($('orientTimeIn').value), timeOut:fmtTime($('orientTimeOut').value)
       };
-      function applyOrient(saved){
-        pendingClientId=null;
+      var lengthError=validateFieldLengths(fields,{
+        day:'Day',date:'Date',agent:'Agent',companyName:'Company Name',
+        notas:'notas',location:'Location',timeIn:'Time In',timeOut:'Time Out'
+      });
+      if(lengthError){
+        setSaveStatus(saveStatus,'error',lengthError);toast(lengthError);return;
+      }
+      function applyOrient(){
+        pendingClientId=null;pendingCreatedAt=null;
         var row=[nextNum(),fields.day,fields.date,fields.agent,fields.companyName,
           fields.notas,fields.location,fields.timeIn,fields.timeOut];
         rows.push(row);
@@ -8779,20 +10155,29 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
         $('pendingOrient').classList.add('show');
         form.reset();
         $('orientNum').value=nextNum();
-        toast(saved?'Saved to the Orientation sheet.'
-          :'Added here — sheet saving is paused, not saved to the sheet yet.');
+        renderSaveForm(saveEntry,false);
+        setSaveStatus(saveStatus,'success','Saved successfully.');
+        toast('Saved successfully.');
       }
-      if(!SHEET_SAVE_ENABLED){applyOrient(false);return;}
-      var btn=form.querySelector('button[type="submit"]'), btnText=btn.textContent;
-      btn.disabled=true; btn.textContent='Saving to the sheet…';
-      if(!pendingClientId)pendingClientId=newClientId();
-      appendToSheet('orientation',fields,pendingClientId).then(function(){
-        applyOrient(true);
-      }).catch(function(){
-        toast('Could not save to the sheet — your entries are still here. Tap Add Orientation to retry.');
-      }).then(function(){
-        btn.disabled=false; btn.textContent=btnText;
-      });
+      /* The same clientId and timestamp stay with an unchanged
+         retry, so the server can dedupe it instead of appending
+         the orientation twice. Editing any entry starts a new record. */
+      if(!pendingClientId){
+        pendingClientId=newClientId();
+        pendingCreatedAt=new Date().toISOString();
+      }
+      setSaveFormSaving(saveEntry,true);
+      setSaveStatus(saveStatus,'saving','Saving…');
+      try{
+        await appendToSheet('orientation',fields,pendingClientId,pendingCreatedAt);
+        applyOrient();
+      }catch(error){
+        /* Entries stay exactly as typed; retry reuses clientId. */
+        setSaveStatus(saveStatus,'error','Save failed — try again. Your entries are still here.');
+        toast('Save failed — try again.');
+      }finally{
+        setSaveFormSaving(saveEntry,false);
+      }
     });
     /* Download: same PDF / Excel choice as the comparison sheet.
        Reads the live rows array, so rows added in preview are included,
@@ -8809,7 +10194,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
     }
     $('downloadOrientBtn').addEventListener('click',function(){
       $('orientDownloadScope').textContent='The whole Orientation sheet — all '+rows.length
-        +' rows, including any you added here. Choose the format:';
+        +' rows, Choose the format:';
       openSheet('orientDownloadSheet');
     });
     $('orientDownloadExcelBtn').addEventListener('click',function(){
@@ -8894,7 +10279,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v15): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v17): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -9095,7 +10480,7 @@ if(btn) btn.addEventListener("click",function(){
   </div>
 </div>
 <script>
-/* ===== Admin PIN gate for Settings (live-v15) =====
+/* ===== Admin PIN gate for Settings (live-v17) =====
    Same gate as the current live admin: only the SHA-256 hash of the PIN
    is stored here, never the PIN itself; a correct entry unlocks
    Settings for this browser session only (sessionStorage payAdmin.v1).

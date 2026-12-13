@@ -36,7 +36,7 @@ body{
     radial-gradient(900px 520px at 88% -10%, rgba(22,50,79,.08), transparent 60%),
     radial-gradient(760px 560px at -12% 22%, rgba(22,50,79,.05), transparent 62%),
     linear-gradient(180deg,#f0f4f7 0%, var(--bg) 340px);
-  min-height:100vh;overflow-x:hidden;
+  min-height:100vh;
 }
 body::before{
   content:"R";position:fixed;left:50%;top:50%;transform:translate(-36%,-50%);
@@ -876,10 +876,33 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .map-layout>.map-card{min-width:0}
 .map-side{min-width:0}
 .map-card{background:#fff;border:1px solid var(--line-soft);border-radius:var(--radius);box-shadow:0 12px 32px rgba(16,42,67,.07);overflow:hidden}
-.map-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px;border-bottom:1px solid var(--line-soft)}
-.map-tag{display:inline-flex;align-items:center;gap:8px;color:var(--navy-2);font-size:13px;font-weight:800}
-.map-tag i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
-.units-tag{background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+/* Ahmed, 2026-12-13: the units pill sits BESIDE the Live Inventory
+   title on the SAME row (Monark 94 / NAJM 193), Hide card on the
+   right of that row — no second row under the title, so the
+   header/menu takes less height. One row at every width: the
+   title is the only part allowed to shrink (ellipsis on very
+   narrow phones), the pill and Hide card never wrap or shrink. */
+.map-head{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;padding:10px 16px;border-bottom:1px solid var(--line-soft)}
+.map-head-left{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.map-tag{display:inline-flex;align-items:center;gap:8px;min-width:0;color:var(--navy-2);font-size:13px;font-weight:800}
+.map-tag i{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(30,138,95,.18)}
+#mapTagText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.units-tag{flex:0 0 auto;background:var(--navy-2);color:#fff;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.map-head .map-tools{margin-left:auto;flex:0 0 auto}
+.map-head .map-tool-btn{min-height:38px;padding:7px 13px}
+@media (max-width:560px){
+  .map-head{gap:6px;padding:9px 11px}
+  .map-head-left{gap:6px}
+  .map-tag{gap:6px;font-size:11.5px}
+  .units-tag{padding:5px 9px;font-size:10px}
+  .map-head .map-tool-btn{min-height:36px;padding:6px 10px;font-size:12px}
+  .map-head .map-tool-btn svg{width:13px;height:13px}
+}
+@media (max-width:380px){
+  .map-tag{font-size:11.5px}
+  .units-tag{padding:4px 8px;font-size:9.5px}
+  .map-head .map-tool-btn{padding:6px 9px;font-size:11.5px}
+}
 .map-stage{position:relative;background:#dfe9dc;overflow:hidden;contain:paint}
 /* sub-1 focus scale / shifted origin (Ahmed, 2026-12-12):
    the sharp plan sits smaller inside the frame, so a blurred copy
@@ -908,17 +931,23 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
   .map-reset{right:14px;bottom:calc(102px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 .map-reset[hidden]{display:none}
-/* exact unit pin: tip lands on the unit's printed number */
-.unit-pin{position:absolute;z-index:7;width:34px;height:46px;margin:0;pointer-events:none;
-  transform:translate(-50%,-100%) scale(calc(1/var(--map-scale,1)));transform-origin:50% 100%;
-  filter:drop-shadow(0 5px 7px rgba(16,42,67,.45))}
+/* exact unit pin: tip lands on the unit's printed number.
+   Ahmed, 2026-12-13 (Solution 1): smaller pin (26x35, was 34x46)
+   so it covers less of the plan; the +1px drop puts the svg tip
+   (47/48 of its height) exactly on the printed number. */
+.unit-pin{position:absolute;z-index:7;width:26px;height:35px;margin:0;pointer-events:none;
+  transform:translate(-50%,calc(-100% + 1px)) scale(calc(1/var(--map-scale,1)));transform-origin:50% 100%;
+  filter:drop-shadow(0 4px 6px rgba(16,42,67,.45))}
 .unit-pin[hidden]{display:none}
-.unit-pin svg{display:block;width:34px;height:46px}
+.unit-pin svg{display:block;width:26px;height:35px}
 .pin-label{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
-  background:var(--navy-2);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  background:var(--navy-2);color:#fff;font-size:11px;font-weight:800;letter-spacing:.02em;
   padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(16,42,67,.35)}
 .unit-pin.label-right .pin-label{transform:translateX(-86%)}
 .unit-pin.label-left .pin-label{transform:translateX(-14%)}
+/* pin near the top edge: the code label flips under the tip so it
+   is never clipped behind the Building chips / header */
+.unit-pin.label-below .pin-label{bottom:auto;top:calc(100% + 5px)}
 .pin-label[hidden]{display:none}
 /* the selected unit's real layout, large and clear in a unit card
    BELOW the pin (Ahmed, 2026-12-12): the image fills the card
@@ -979,15 +1008,27 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 .pin-bubble-controls #pinZoomIn{right:7px;transform-origin:100% 100%}
 .pin-bubble-controls .pin-zoom-level{position:absolute;top:7px;left:50%;transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));transform-origin:50% 0;background:rgba(16,42,67,.75);color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;line-height:1.25;white-space:nowrap}
 .pin-bubble-controls .pin-bubble-close{left:50%;transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));transform-origin:50% 100%;width:auto;padding:0 14px;border-radius:999px;font-size:13px}
+/* Solution 1 placements (Ahmed, 2026-12-13): below the pin when
+   there is room; flipped above the pin head near the bottom edge,
+   or beside the pin near the left/right edge — JS picks the side
+   and pans the plan so the whole card stays inside the map frame,
+   never clipped behind the Building chips/header or bottom nav. */
 .unit-pin.bubble-below .pin-bubble{bottom:auto;top:calc(100% + 7px);transform-origin:50% 0}
+.unit-pin.bubble-above .pin-bubble{top:auto;bottom:calc(100% + 7px);transform-origin:50% 100%}
+.unit-pin.bubble-right .pin-bubble{top:50%;left:calc(100% + 10px);
+  transform:translateY(calc(-50% + var(--bubble-y,0px))) scale(var(--bubble-zoom,.75));
+  transform-origin:0 50%}
+.unit-pin.bubble-left .pin-bubble{top:50%;left:auto;right:calc(100% + 10px);
+  transform:translateY(calc(-50% + var(--bubble-y,0px))) scale(var(--bubble-zoom,.75));
+  transform-origin:100% 50%}
 /* no hover/press movement on the bubble either — nothing over the
    master plan changes filter/transform on hover or press
    (Ahmed, 2026-12-12: shake) */
 @media (prefers-reduced-motion:reduce){.pin-bubble{animation:none}.pin-ring{animation:none}}
 .selected-unit{border-radius:14px;transition:box-shadow .3s ease,background .3s ease}
 .selected-unit.flash{background:rgba(22,50,79,.07);box-shadow:0 0 0 2px rgba(22,50,79,.45)}
-.pin-ring{position:absolute;left:50%;bottom:0;width:30px;height:30px;border-radius:50%;
-  border:3px solid var(--red);transform:translate(-50%,50%);animation:pin-pulse 1.6s ease-out infinite}
+.pin-ring{position:absolute;left:50%;bottom:0;width:22px;height:22px;border-radius:50%;
+  border:2.5px solid var(--red);transform:translate(-50%,50%);animation:pin-pulse 1.6s ease-out infinite}
 @keyframes pin-pulse{0%{transform:translate(-50%,50%) scale(.4);opacity:.95}70%{opacity:.25}100%{transform:translate(-50%,50%) scale(1.25);opacity:0}}
 .plan-image-btn{display:block;width:100%;padding:0;min-height:0;cursor:zoom-in;line-height:0}
 .map-stage.zoomed .plan-image-btn{cursor:zoom-out}
@@ -1046,11 +1087,11 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
 }
 
 /* Live Map tools (Ahmed, 2026-12-12): hide/show unit card —
-   Inventory only, both projects. It lives in the filter bar
-   above the plan as a compact "Unit card" group, so the master
-   plan card keeps its full space. Unit-code search removed by
-   Ahmed, 2026-12-12. Play tour and Clubhouse/Pool markers
-   cancelled by Ahmed. */
+   Inventory only, both projects. Since 2026-12-13 it lives on
+   the right of the map-head row, beside the units pill, so the
+   filter bar above the plan is one group shorter. Unit-code
+   search removed by Ahmed, 2026-12-12. Play tour and
+   Clubhouse/Pool markers cancelled by Ahmed. */
 #view-inventory .filter-bar{position:relative;z-index:20}
 .find-unit-group{flex:0 1 auto;min-width:0}
 .find-unit-group .filter-label{display:block}
@@ -2658,6 +2699,129 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
   body:is(.identity-najm,.identity-monark) #view-inventory .building-panel .unit-list{
     flex:1 1 auto;min-height:0;max-height:none}
 }
+/* ===== 2026-12-13 fixes: mobile overflow causes, bottom-nav
+   clearance, inactive-section cleanup, form save states =====
+   Wide content is constrained at its source (media, tables,
+   long words, fixed bars) instead of being masked. */
+:root{--bottom-nav-offset:66px;--bottom-nav-height:74px;
+  --bottom-clearance:calc(var(--bottom-nav-offset) + var(--bottom-nav-height) + 28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+html{scroll-padding-bottom:var(--bottom-clearance)}
+img,video,canvas,svg{max-width:100%}
+.shell,main,.view,.card,.sheet{min-width:0}
+main :is(p,li,td,th,h1,h2,h3,span,b,strong,small,a,button,label){overflow-wrap:break-word}
+.view[hidden]{display:none !important}
+.receipt[hidden]{display:none !important}
+.form-status{grid-column:1/-1;margin:0;text-align:center;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--muted)}
+.form-status[data-state="saving"]{color:var(--navy-2)}
+.form-status[data-state="saved"]{color:#14663f}
+.form-status[data-state="failed"],.form-status[data-state="invalid"]{color:#8c2b2b}
+.field [aria-invalid="true"]{border-color:#c0392b !important;background:#fdf1f0}
+.btn[disabled]{cursor:not-allowed}
+.sheet{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+.zoom-overlay,.layout-viewer{max-width:100vw}
+@media (max-width:860px){
+  main{padding-bottom:var(--bottom-clearance)}
+  .bottom-nav{left:8px;right:8px;max-width:calc(100vw - 16px);
+    bottom:calc(var(--bottom-nav-offset) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .bottom-nav button{padding:7px 0;min-height:60px}
+  .bottom-nav{grid-template-columns:minmax(0,.95fr) minmax(0,.95fr) minmax(0,.95fr) minmax(0,1.15fr) minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr)}
+  .bottom-nav button>span:not(.nav-notif-badge){display:block;max-width:100%;
+    overflow-wrap:normal;word-break:normal;text-align:center}
+  .toast{bottom:calc(var(--bottom-clearance) + 6px);width:max-content}
+  .compare-tray{bottom:calc(var(--bottom-clearance) + 6px);width:calc(100vw - 24px)}
+  .compare-tray .tray-names{min-width:0;flex:1 1 140px;overflow-wrap:anywhere}
+  .sheet{width:min(440px,calc(100vw - 24px));padding:24px 20px;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:calc(100dvh - 24px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  #notifSheet{width:min(520px,calc(100vw - 24px))}
+  .profile-body{min-width:0}
+  .najm-by,.najm-slogan,.monark-slogan{white-space:normal;overflow-wrap:anywhere}
+  .brand-name,.brand-sub{white-space:normal}
+  .cmp-table-wrap{overflow:visible;max-height:none}
+  .versus-wrap{overflow-x:visible}
+  .pr-plans{display:block;overflow-x:visible}
+  .pr-plans tbody{display:block}
+  .pr-plans tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+  .pr-plans th,.pr-plans td{min-width:0;overflow-wrap:anywhere}
+}
+@media (max-width:430px){
+  .bottom-nav button{font-size:8.5px}
+}
+@media (max-width:400px){
+  .bottom-nav{gap:2px;padding:6px 4px}
+  .bottom-nav button{gap:3px;min-height:56px}
+  .bottom-nav button svg{width:19px;height:19px;flex-basis:19px}
+  main{padding-left:12px;padding-right:12px}
+  .card{padding:20px 14px}
+  .visit-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+  .field input,.field select,.field textarea{padding:12px 10px}
+  .society-stats{gap:8px}
+  .society-stats div{padding:12px 6px}
+  .compare-stats{gap:6px}
+  .compare-stats div{padding:12px 3px}
+  .kpi{padding:16px 14px 14px}
+  .quick-tile{padding:11px 9px;gap:8px}
+  .launcher{padding:18px 14px;gap:12px}
+  .launcher .l-icon{width:48px;height:48px;flex-basis:48px}
+  .format-choice{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .tools-grid{gap:8px}
+  .tool-link{padding:16px 6px 14px}
+}
+@media (max-width:860px) and (max-height:500px){
+  /* landscape phones: shorter bar, content still clears it */
+  :root{--bottom-nav-offset:10px;--bottom-nav-height:58px}
+  .bottom-nav button{min-height:48px;flex-direction:row;gap:5px;font-size:9px}
+  .bottom-nav button svg{width:17px;height:17px;flex-basis:17px}
+  .sheet{top:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,0);max-height:calc(100dvh - 24px)}
+  .sheet.show{transform:translate(-50%,0)}
+  .map-reset{bottom:calc(var(--bottom-clearance) + 6px)}
+}
+@media (max-width:560px){
+  .layout-hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 32px)}
+  .zoom-head{flex-wrap:wrap;padding:12px 14px}
+  .map-reset{right:12px;max-width:calc(100vw - 24px)}
+}
+
+/* ===== Supabase sign-in (2026-12-13): email/password only, no
+   public sign-up. The topbar button and sheet reuse the existing
+   navy/gold pill + sheet language; the agent name on both forms
+   is stamped from the signed-in profile, so those inputs are
+   read-only. Submit stays disabled until an active profile is
+   loaded. ===== */
+.auth-btn{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.82);font-weight:800;font-size:15px;
+  color:var(--ink);max-width:min(260px,62vw)}
+.auth-btn:hover{border-color:rgba(22,50,79,.55)}
+.auth-btn svg{width:19px;height:19px;flex:0 0 19px;color:var(--navy-2)}
+.auth-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.day-evening .auth-btn,
+body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn{
+  color:#eaf2f8;border-color:rgba(255,255,255,.45);background:rgba(16,42,67,.38)}
+body.day-evening .auth-btn svg,
+body:is(.identity-najm,.identity-monark,.identity-capital) .auth-btn svg{color:#e8d5a8}
+.sheet-icon.auth{background:linear-gradient(160deg,var(--navy-2),var(--navy));
+  border:1px solid rgba(185,151,91,.65);color:#e8d5a8}
+.sheet-icon.auth svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.auth-form{display:grid;gap:14px}
+.auth-status{margin:0;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--muted);text-align:center}
+.auth-status[data-state="failed"]{color:#8c2b2b}
+.auth-status[data-state="saved"]{color:#14663f}
+.auth-profile{padding:18px;border-radius:16px;background:rgba(16,42,67,.045);
+  border:1px solid var(--line-soft);text-align:center}
+.auth-profile b{display:block;font-family:"Marcellus",serif;font-weight:400;font-size:24px;color:var(--navy-2)}
+.auth-profile span{display:block;margin-top:5px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+#authSignedOut[hidden],#authSignedIn[hidden],#authSetPassword[hidden]{display:none !important}
+.auth-hint{margin:0;font-size:13px;font-weight:700;line-height:1.5;color:var(--muted);text-align:center}
+#authSignedInStatus{margin-top:14px}
+.profile-name[readonly]{cursor:default}
+.field input[readonly]{background:rgba(16,42,67,.07);color:var(--navy-2);cursor:default}
+.form-signin{min-height:44px;padding:6px 8px;font-weight:800;color:var(--navy-2);text-decoration:underline;text-underline-offset:3px}
+.form-signin[hidden]{display:none !important}
+@media (max-width:560px){
+  .auth-btn{padding:10px 14px;font-size:14px}
+}
+
 </style>
 
 <style>
@@ -2761,6 +2925,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
       </div>
       <span class="spacer"></span>
       <span class="preview-pill">Hub System Sales</span>
+      <button type="button" class="auth-btn" id="authBtn" aria-haspopup="dialog" aria-label="Sign in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+        <span id="authBtnLabel">Sign in</span>
+      </button>
       <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="dialog" aria-label="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         Notifications <span class="notif-count" id="notifCount">0</span>
@@ -2800,9 +2968,9 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
             <span class="plus" aria-hidden="true">+</span>
           </label>
           <div class="profile-body">
-            <p class="profile-role">Sales Agent · Royal Developments</p>
-            <input class="profile-name" id="profileName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
-            <p class="profile-hint">Tap the circle to add your photo, write your name, add your accounts — Royal System for attendance, Valu Business for CRM, Tools and Outlook below.</p>
+            <p class="profile-role" id="profileRole">Sales Agent · Royal Developments</p>
+            <input class="profile-name" id="profileName" type="text" placeholder="Sign in" autocomplete="name" aria-label="Your name" readonly>
+            <p class="profile-hint" id="profileHint">Sign in with your Royal account to save Orientation and Meeting entries. Tap the circle to add your photo.</p>
           </div>
           <div class="account-icons">
             <button type="button" class="account-icon fb" id="fbBtn" data-notif="facebook" aria-label="Add Facebook account" title="Add Facebook account">
@@ -2826,16 +2994,16 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         <div class="quick-row">
           <button type="button" class="quick-tile" id="toolsBtn" aria-haspopup="dialog" aria-label="Open Tools — Google Maps, Google Earth, Wikimapia, Zoom and Google Meet" title="Tools">
             <span class="q-logo" aria-hidden="true"><span class="tools-combined">
-              <img src="assets/logo-google-maps.png" alt="">
-              <img src="assets/logo-google-earth.png" alt="">
-              <img src="assets/logo-zoom.png" alt="">
-              <img src="assets/logo-google-meet.png" alt="">
-            </span><span class="tools-badge"><img src="assets/logo-wikimapia.png" alt=""></span></span>
+              <img src="assets/logo-google-maps.png" alt="" aria-hidden="true">
+              <img src="assets/logo-google-earth.png" alt="" aria-hidden="true">
+              <img src="assets/logo-zoom.png" alt="" aria-hidden="true">
+              <img src="assets/logo-google-meet.png" alt="" aria-hidden="true">
+            </span><span class="tools-badge"><img src="assets/logo-wikimapia.png" alt="" aria-hidden="true"></span></span>
             <span><b>Tools</b><small>Maps &middot; Earth &middot; Wikimapia &middot; Zoom &middot; Meet</small></span>
             <span class="q-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
           </button>
           <a class="quick-tile" id="outlookBtn" data-notif="outlook" href="https://outlook.live.com/mail/0/" target="_blank" rel="noopener noreferrer" aria-label="Open Outlook" title="Outlook">
-            <span class="q-logo" aria-hidden="true"><img src="assets/logo-outlook.png" alt=""></span>
+            <span class="q-logo" aria-hidden="true"><img src="assets/logo-outlook.png" alt="" aria-hidden="true"></span>
             <span><b>Outlook</b><small>Mail &amp; calendar</small></span>
             <span class="q-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
             <span class="notif-badge" hidden aria-hidden="true">0</span>
@@ -2939,11 +3107,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         </button>
       </div>
 
-      <p class="home-note">Orientation and Meeting sheet saving is paused for now —<br>you can fill the forms, but entries are not sent yet.</p>
+      <p class="home-note" id="authHomeNote">Sign in with your Royal account to save Orientation and Meeting entries.</p>
     </section>
 
     <!-- ============ PROPOSALS ============ -->
-    <section class="view" id="view-proposals" data-project="NAJM" aria-label="Proposals">
+    <section class="view" id="view-proposals" data-project="NAJM" aria-label="Proposals" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head proposals-head">
         <span class="head-logo" id="proposalHeadLogo" aria-hidden="true">
@@ -2967,7 +3135,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
           <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
         </div>
         <div class="capital-brand">
-          <div class="capital-logo"><img src="assets/capital-prime-mark.png" alt=""><span class="capital-word"><span class="capital-name">CAPITAL PRIME</span><span class="capital-sub">BUSINESS PARK</span></span></div>
+          <div class="capital-logo"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"><span class="capital-word"><span class="capital-name">CAPITAL PRIME</span><span class="capital-sub">BUSINESS PARK</span></span></div>
           <div class="capital-by">BY <b>ROYAL DEVELOPMENTS</b></div>
           <div class="capital-slogan">NEW ADMINISTRATIVE CAPITAL</div>
           <h1>Creation Proposal</h1>
@@ -2980,8 +3148,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
           <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="projectSeg" role="group" aria-label="Project">
               <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
-              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt=""></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
-              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt=""></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
+              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+              <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
             </div>
           </div>
           <div class="field"><label for="unitCode">Unit Code</label>
@@ -3020,7 +3188,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
     </section>
 
     <!-- ============ INVENTORY / AVAILABLE UNITS ============ -->
-    <section class="view" id="view-inventory" aria-label="Inventory">
+    <section class="view" id="view-inventory" aria-label="Inventory" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
 
@@ -3030,7 +3198,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         <button type="button" role="tab" data-plan-project="capital" aria-selected="false">Capital Prime</button>
       </div>
 
-      <p id="capitalSoon" hidden style="margin:14px 0 0;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2b3038,#14171c);color:#e8d5a8;font-weight:800;text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:linear-gradient(150deg,#343945,#171b21);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)"><img src="assets/capital-prime-mark.png" alt="" style="width:23px;height:37px;object-fit:contain;display:block"></span>Capital Prime — Coming Soon</p>
+      <p id="capitalSoon" hidden style="margin:14px 0 0;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2b3038,#14171c);color:#e8d5a8;font-weight:800;text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:linear-gradient(150deg,#343945,#171b21);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true" style="width:23px;height:37px;object-fit:contain;display:block"></span>Capital Prime — Coming Soon</p>
       <section class="filter-bar" id="filterBar" aria-label="Unit filters">
         <div class="filter-group type-group">
           <p class="filter-label">Unit Type</p>
@@ -3069,15 +3237,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
             <option value="4 Years">4 Years</option>
           </select></div>
         </div>
-        <div class="filter-group find-unit-group" id="mapTools">
-          <p class="filter-label">Unit card</p>
-          <div class="map-tools">
-            <button class="map-tool-btn" id="toggleCardBtn" type="button" disabled aria-pressed="false">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="toggleCardLabel">Hide card</span>
-            </button>
-          </div>
-        </div>
         <p class="filter-result" id="filterResult" aria-live="polite"></p>
         <button class="filter-clear" id="clearFilters" type="button" hidden>Clear filters</button>
       </section>
@@ -3085,8 +3244,16 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
       <div class="map-layout">
         <section class="map-card" aria-label="Compound master plan">
           <div class="map-head">
-            <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
-            <span class="units-tag" id="mapUnitTotal">94 units</span>
+            <span class="map-head-left">
+              <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
+              <span class="units-tag" id="mapUnitTotal">94 units</span>
+            </span>
+            <div class="map-tools" id="mapTools">
+              <button class="map-tool-btn" id="toggleCardBtn" type="button" disabled aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="toggleCardLabel">Hide card</span>
+              </button>
+            </div>
           </div>
           <div class="building-tabs cols-6" id="buildingTabs" aria-label="Buildings"></div>
           <div class="map-stage" id="mapStage">
@@ -3101,7 +3268,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
                 <div class="pin-bubble" id="pinBubble" hidden>
                   <div class="pin-bubble-media">
                     <button class="pin-bubble-img-btn" id="pinBubbleImgBtn" type="button" aria-label="Magnify the unit layout">
-                      <img id="pinBubbleImg" alt="" draggable="false">
+                      <img id="pinBubbleImg" alt="Selected unit layout" draggable="false">
                       <span class="pin-bubble-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
                     </button>
                     <div class="pin-bubble-controls" role="group" aria-label="Unit image zoom controls">
@@ -3162,7 +3329,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
     </section>
 
     <!-- ============ RADAR & COMPARE ============ -->
-    <section class="view" id="view-market" aria-label="Radar &amp; Compare">
+    <section class="view" id="view-market" aria-label="Radar &amp; Compare" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked &middot; Mostakbal City &middot; Sixth Settlement</p></div>
       <div class="grid-even">
@@ -3235,7 +3402,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         <figure class="cmp-map-figure" id="cmpMapFigure">
           <button class="cmp-map-viewport" id="cmpMapViewport" type="button">
             <span class="cmp-map-inner" id="cmpMapInner">
-              <img id="cmpMapImg" alt="">
+              <img id="cmpMapImg" alt="Project location map">
               <span class="cmp-map-pin" id="cmpMapPin" aria-hidden="true"><span class="pin-label" id="cmpPinLabel"></span><span class="pin-emoji">📌</span></span>
             </span>
             <span class="cmp-map-hint" id="cmpMapHint">Tap map to zoom to pin</span>
@@ -3265,18 +3432,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
     </section>
 
     <!-- ============ ORIENTATION ============ -->
-    <section class="view" id="view-orientation" aria-label="Orientation">
+    <section class="view" id="view-orientation" aria-label="Orientation" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Orientation</h1>
-        <p>Add your orientation. Sheet saving is paused for now — entries are not sent yet.</p>
+        <p>Add your orientation. Sign in first — your agent name is stamped from your account.</p>
       </div>
 
-      <div class="receipt" id="orientReceipt" aria-live="polite">
+      <div class="receipt" id="orientReceipt" aria-live="polite" hidden>
         <div class="receipt-top">
           <span class="receipt-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
           <div>
-            <h3>Saved to the sheet</h3>
+            <h3>Saved successfully</h3>
             <p>Your manager can see this orientation now. It can&rsquo;t be edited or deleted from here.</p>
           </div>
         </div>
@@ -3287,38 +3454,39 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
       <section class="card" aria-label="Add orientation">
         <div class="form-head">
           <h2>Add Orientation</h2>
-          <span class="tag">Orientation Sheet</span>
+          <span class="tag">Orientation</span>
         </div>
-        <p class="form-sub">Same fields as the Orientation sheet, in the same order.</p>
-        <form class="visit-form" id="orientForm" novalidate>
+        <p class="form-sub">Same fields as the Orientation record, in the same order.</p>
+        <form class="visit-form" id="orientForm" novalidate aria-describedby="orientStatus">
           <div class="field half"><label for="orientDay">Day</label>
-            <select id="orientDay"><option value="">Select day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></div>
-          <div class="field half"><label for="orientDate">Date</label><input id="orientDate" type="date"></div>
-          <div class="field"><label for="orientAgent">Agent</label><input id="orientAgent" type="text" placeholder="Your name" autocomplete="off"></div>
-          <div class="field"><label for="orientCompany">Company Name</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="off"></div>
-          <div class="field"><label for="orientNotas">notas</label><input id="orientNotas" type="text" placeholder="notas" autocomplete="off"></div>
-          <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off"></div>
-          <div class="field half"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time"></div>
+            <select id="orientDay" required aria-required="true"><option value="">Select day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></div>
+          <div class="field half"><label for="orientDate">Date</label><input id="orientDate" type="date" required aria-required="true"></div>
+          <div class="field"><label for="orientAgent">Agent</label><input id="orientAgent" type="text" placeholder="Sign in first" autocomplete="name" required aria-required="true" readonly title="Stamped from your signed-in profile"></div>
+          <div class="field"><label for="orientCompany">Company Name</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="organization" required aria-required="true"></div>
+          <div class="field"><label for="orientNotas">Notes</label><input id="orientNotas" type="text" placeholder="Notes" autocomplete="off"></div>
+          <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off" required aria-required="true"></div>
+          <div class="field half"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time" required aria-required="true"></div>
           <div class="field half"><label for="orientTimeOut">Time Out</label><input id="orientTimeOut" type="time"></div>
-          <button class="btn submit-btn" type="submit" id="orientSubmit">Add Orientation</button>
-          <p class="form-foot" id="orientFoot">Sheet connection is paused for now — entries are not sent yet.</p>
+          <button class="btn submit-btn" type="submit" id="orientSubmit" disabled aria-describedby="orientStatus">Add Orientation</button>
+          <p class="form-status" id="orientStatus" role="status" aria-live="polite" data-state="unavailable">Checking sign-in…</p>
+          <p class="form-foot" id="orientFoot">Your agent name is stamped from your signed-in profile. <button type="button" class="form-signin" data-auth-open>Sign in</button></p>
         </form>
       </section>
     </section>
 
     <!-- ============ MEETING ============ -->
-    <section class="view" id="view-meeting" aria-label="Meeting">
+    <section class="view" id="view-meeting" aria-label="Meeting" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Meeting</h1>
-        <p>Record the visit when the client actually arrives. Sheet saving is paused for now — entries are not sent yet.</p>
+        <p>Record the visit when the client actually arrives. Sign in first — your agent name is stamped from your account.</p>
       </div>
 
-      <div class="receipt" id="visitReceipt" aria-live="polite">
+      <div class="receipt" id="visitReceipt" aria-live="polite" hidden>
         <div class="receipt-top">
           <span class="receipt-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
           <div>
-            <h3>Saved to the sheet</h3>
+            <h3>Saved successfully</h3>
             <p>Your manager can see this visit now. It can&rsquo;t be edited or deleted from here.</p>
           </div>
         </div>
@@ -3330,31 +3498,32 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         <div class="form-head">
           <h2>Record Visit</h2>
         </div>
-        <p class="form-sub">Same fields as the visits sheet. Record it when the client arrives — no scheduling.</p>
-        <form class="visit-form" id="visitForm" novalidate>
-          <div class="field half"><label for="visitDay">Day</label><input id="visitDay" type="date"></div>
-          <div class="field half"><label for="visitTimeIn">Time In</label><input id="visitTimeIn" type="time"></div>
-          <div class="field"><label for="visitAgent">Sales Agent</label><input id="visitAgent" type="text" placeholder="Your name" autocomplete="off"></div>
-          <div class="field"><label for="visitCompany">Company Name</label><input id="visitCompany" type="text" placeholder="Company" autocomplete="off"></div>
+        <p class="form-sub">Same fields as the visit record. Record it when the client arrives — no scheduling.</p>
+        <form class="visit-form" id="visitForm" novalidate aria-describedby="visitStatus">
+          <div class="field half"><label for="visitDay">Day</label><input id="visitDay" type="date" required aria-required="true"></div>
+          <div class="field half"><label for="visitTimeIn">Time In</label><input id="visitTimeIn" type="time" required aria-required="true"></div>
+          <div class="field"><label for="visitAgent">Sales Agent</label><input id="visitAgent" type="text" placeholder="Sign in first" autocomplete="name" required aria-required="true" readonly title="Stamped from your signed-in profile"></div>
+          <div class="field"><label for="visitCompany">Company Name</label><input id="visitCompany" type="text" placeholder="Company" autocomplete="organization" required aria-required="true"></div>
           <div class="field half"><label for="visitSource">Source</label>
-            <select id="visitSource"><option value="">Select source</option><option>Broker</option><option>Direct</option><option>Private</option></select></div>
+            <select id="visitSource" required aria-required="true"><option value="">Select source</option><option>Broker</option><option>Direct</option><option>Private</option></select></div>
           <div class="field half"><label for="visitLocation">Location &amp; visit</label>
-            <select id="visitLocation"><option value="">Select location</option><option>Outdoor</option><option>Zoom</option><option>Indoor</option></select></div>
-          <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off"></div>
+            <select id="visitLocation" required aria-required="true"><option value="">Select location</option><option>Outdoor</option><option>Zoom</option><option>Indoor</option></select></div>
+          <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
           <div class="field half"><label for="visitProject">Project</label>
-            <select id="visitProject"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
+            <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
           <div class="field half"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
           <div class="field full"><label for="visitNotes">Notes</label><textarea id="visitNotes" placeholder="Visit notes"></textarea></div>
           <div class="field full"><label for="visitComments">Comments</label><textarea id="visitComments" placeholder="Comments"></textarea></div>
-          <button class="btn submit-btn" type="submit" id="visitSubmit">Record Visit</button>
-          <p class="form-foot" id="visitFoot">Sheet connection is paused for now — entries are not sent yet.</p>
+          <button class="btn submit-btn" type="submit" id="visitSubmit" disabled aria-describedby="visitStatus">Record Visit</button>
+          <p class="form-status" id="visitStatus" role="status" aria-live="polite" data-state="unavailable">Checking sign-in…</p>
+          <p class="form-foot" id="visitFoot">Your agent name is stamped from your signed-in profile. <button type="button" class="form-signin" data-auth-open>Sign in</button></p>
         </form>
       </section>
     </section>
     <!-- ============ SOCIETY ADS (read-only schedule for Team;
          publishing controls are manager-only) ============ -->
-    <section class="view" id="view-society-ads" aria-label="Society Ads">
+    <section class="view" id="view-society-ads" aria-label="Society Ads" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Society Ads</h1>
@@ -3397,7 +3566,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
         </ul>
         <p class="campaign-note"><strong>Preview only — not live publishing.</strong> This list is read-only for the Team and does not post anything to Facebook. Campaigns are managed by the manager.</p>
       </section>
-      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" aria-label="Society Ads schedule" hidden>
+      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" aria-label="Society Ads schedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
         <div class="society-stats">
           <div><strong>24</strong><span>Groups per day</span></div>
@@ -3419,7 +3588,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
 </div>
 
 <nav class="bottom-nav" aria-label="Hub System Sales sections">
-  <button type="button" data-nav="overview" class="active">
+  <button type="button" data-nav="overview" class="active" aria-current="page">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
     <span>Overview</span>
     <span class="nav-notif-badge" hidden aria-hidden="true">0</span>
@@ -3468,6 +3637,54 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
   </form>
 </section>
 
+<section class="sheet" id="authSheet" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <button class="sheet-close" id="authClose" aria-label="Close sign in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div class="sheet-icon auth" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+  </div>
+  <h3 id="authTitle">Sign in</h3>
+  <p id="authSub">Use your Royal account to save Orientation and Meeting entries. Accounts are created by your manager — there is no public sign-up.</p>
+  <div id="authSignedOut">
+    <form class="auth-form" id="authForm" novalidate aria-describedby="authStatus">
+      <div class="field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" placeholder="Your email" autocomplete="username" required aria-required="true">
+      </div>
+      <div class="field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" placeholder="Your password" autocomplete="current-password" required aria-required="true">
+      </div>
+      <p class="auth-status" id="authStatus" role="status" aria-live="polite" data-state="idle"></p>
+      <button class="btn" type="submit" id="authSubmit">Sign in</button>
+    </form>
+  </div>
+  <div id="authSetPassword" hidden>
+    <form class="auth-form" id="authSetPasswordForm" novalidate aria-describedby="authSetPasswordStatus">
+      <div class="field">
+        <label for="authNewPassword">New password</label>
+        <input id="authNewPassword" type="password" placeholder="Choose a password" autocomplete="new-password" minlength="8" required aria-required="true">
+      </div>
+      <div class="field">
+        <label for="authConfirmPassword">Confirm password</label>
+        <input id="authConfirmPassword" type="password" placeholder="Repeat the password" autocomplete="new-password" minlength="8" required aria-required="true">
+      </div>
+      <p class="auth-hint">At least 8 characters. You will use this password with your email to sign in.</p>
+      <p class="auth-status" id="authSetPasswordStatus" role="status" aria-live="polite" data-state="idle"></p>
+      <button class="btn" type="submit" id="authSetPasswordSubmit">Set password</button>
+    </form>
+  </div>
+  <div id="authSignedIn" hidden>
+    <div class="auth-profile">
+      <b id="authProfileName"></b>
+      <span id="authProfileMeta"></span>
+    </div>
+    <p class="auth-status" id="authSignedInStatus" role="status" aria-live="polite" data-state="idle"></p>
+    <button class="btn ghost" type="button" id="authSignOut">Sign out</button>
+  </div>
+</section>
+
 <section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden>
   <button class="sheet-close" id="notifClose" aria-label="Close notifications">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
@@ -3508,7 +3725,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
     <span>Tap image to zoom</span>
     <button class="zoom-close" id="zoomClose" type="button" aria-label="Close zoom and return to the plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Close</button>
   </div>
-  <div class="zoom-scroll" id="zoomScroll"><img id="zoomImage" alt=""></div>
+  <div class="zoom-scroll" id="zoomScroll"><img id="zoomImage" alt="Enlarged plan image"></div>
 </section>
 
 <section class="layout-viewer" id="layoutViewer" role="dialog" aria-modal="true" aria-labelledby="layoutTitle" hidden>
@@ -3520,7 +3737,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
     <button class="zoom-close" id="layoutClose" type="button" aria-label="Close the layout viewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Close</button>
   </div>
   <div class="layout-stage" id="layoutStage">
-    <img id="layoutImage" alt="" draggable="false">
+    <img id="layoutImage" alt="Enlarged unit layout" draggable="false">
     <div class="layout-hint">Pinch or double-tap to zoom &middot; drag to move</div>
   </div>
   <div class="layout-gallery" id="layoutGallery" role="group" aria-label="Unit images" hidden>
@@ -3560,10 +3777,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .filt
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v15: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v17: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -3718,19 +3936,31 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
 
   /* ---- navigation: Overview / Proposals / Inventory / Radar & Compare / Orientation / Meeting ---- */
+  var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads'];
+  function syncViews(id){
+    VIEW_IDS.forEach(function(v){
+      var el=$('view-'+v), on=v===id;
+      el.classList.toggle('active', on);
+      el.hidden=!on;
+      if(on){ el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
+      else{ el.setAttribute('inert',''); el.setAttribute('aria-hidden','true'); }
+    });
+    document.querySelectorAll('[data-nav]').forEach(function(b){
+      var on=b.getAttribute('data-nav')===id;
+      b.classList.toggle('active', on);
+      if(on)b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+    });
+  }
   function goto(id){
+    if(VIEW_IDS.indexOf(id)===-1)id='overview';
     if(typeof state!=='undefined'&&state&&state.mapFocus!=='overview'){
       state.mapFocus='overview';syncBuildingBadges();applyMapFocus();
     }
-    ['overview','proposals','inventory','market','orientation','meeting','society-ads'].forEach(function(v){
-      $('view-'+v).classList.toggle('active', v===id);
-    });
-  document.querySelectorAll('[data-nav]').forEach(function(b){
-      b.classList.toggle('active', b.getAttribute('data-nav')===id);
-    });
+    syncViews(id);
     window.scrollTo({top:0, behavior:'smooth'});
     updateIdentity();
   }
+  syncViews('overview');
   document.querySelectorAll('[data-nav]').forEach(function(b){
     b.addEventListener('click', function(){ goto(b.getAttribute('data-nav')); });
   });
@@ -3749,6 +3979,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       });
       $('societyCampaignsPanel').hidden = tab!=='campaigns';
       $('societySchedulePanel').hidden = tab!=='schedule';
+      [['societyCampaignsPanel','campaigns'],['societySchedulePanel','schedule']].forEach(function(pair){
+        var panel=$(pair[0]), on=tab===pair[1];
+        if(on){panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');}
+        else{panel.setAttribute('inert','');panel.setAttribute('aria-hidden','true');}
+      });
     });
   });
 
@@ -3789,16 +4024,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     reader.readAsDataURL(file);
   });
 
-  /* ---- profile name fills the Agent fields ---- */
+  /* ---- profile name / agent fields are stamped from the
+     signed-in Supabase profile (see the auth block below);
+     lastName keeps the stamped name for form resets ---- */
   var lastName='';
-  $('profileName').addEventListener('input', function(){
-    var name=this.value;
-    ['orientAgent','visitAgent'].forEach(function(id){
-      var el=$(id);
-      if(el.value===lastName || el.value==='') el.value=name;
-    });
-    lastName=name;
-  });
 
   /* ---- Facebook / WhatsApp: icon only, tap to add your account ---- */
   var FB_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>';
@@ -3846,7 +4075,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v15: central notifications come from assets/radar-data.js;
+  /* live-v17: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4045,177 +4274,730 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('orientDay').value=DAYS[d.getDay()];
   });
 
-  /* ---- Orientation + Meeting: append to the manager's sheets ----
-     Apps Script endpoint (append-only). "Saved" is shown only after the
-     sheet confirms with {ok:true}; on failure the filled form stays put
-     so the entry can be sent again. */
-  var SHEET_APPEND_URL='https://script.google.com/macros/s/AKfycbwwApKedH4RhZ-wmABV9lvFx75OylsDAOzR_FPdqOJ8tzdnljEhGJI6snff6pHoxUgYZA/exec';
-  var SHEET_APPEND_TOKEN=''; /* filled server-side / on the live system only — never ship the append token in client code */
-  function appendToSheet(type, fields){
-    if(!SHEET_APPEND_TOKEN)return Promise.reject(new Error('sheet connection paused'));
-    var payload={
-      token:SHEET_APPEND_TOKEN,
-      type:type,
-      clientId:(window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now())+Math.random(),
-      website:'',
-      fields:fields
-    };
-    /* text/plain avoids a CORS preflight Apps Script cannot answer. */
-    return fetch(SHEET_APPEND_URL, {
-      method:'POST',
-      headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify(payload)
-    }).then(function(res){
-      return res.json().catch(function(){ return null; });
-    }).then(function(data){
-      if(!data || !data.ok) throw new Error((data && data.error) || 'append failed');
-      return data;
-    });
+  /* ---- Orientation + Meeting: real saving via Supabase ----
+     Email/password sign-in only (public sign-up is closed on the
+     project; accounts are created by the manager). The session
+     persists on this device and auto-refreshes. display_name /
+     role / active come from the profiles table; the agent name is
+     stamped from that profile, never typed. Submit is enabled
+     only while signed in with an active profile. Saves POST
+     {type, clientId, fields, createdAt} to the sheet-append Edge
+     Function with the session Bearer token, the publishable key
+     as apikey, and the clientId as Idempotency-Key, so a retry of
+     the same entry cannot create a duplicate. Only public values
+     live here (project URL + publishable key) — no secret,
+     service key, or append token is ever in page code. */
+  var SUPABASE_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
+  var SUPABASE_PUBLISHABLE_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
+  var SHEET_APPEND_URL='https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append';
+
+  var supabaseClient=null;
+  var authSession=null, authProfile=null;
+  var authReady=false, authBusy=false, authLoadError=false;
+  var authProfileError='';
+  var authLoadPromise=null, authLoadUserId=null;
+  var saveControllers=[];
+  /* Invite / password-recovery email links land here with the
+     session tokens in the URL hash (type=invite|recovery). The
+     tokens are captured into memory only and stripped from the
+     address bar immediately; the Set password form below then
+     finishes the account before saving is enabled. */
+  var pendingPasswordSetup=null; /* 'invite' | 'recovery' */
+  var passwordSetupBusy=false;
+  var authLinkError='';
+
+  function canSave(){
+    return !!(!pendingPasswordSetup&&authSession&&authSession.access_token&&authProfile
+      &&authProfile.active&&authProfile.display_name);
   }
-  function setSending(btn, foot, sending, label, footText){
-    btn.disabled=sending;
-    btn.textContent=sending ? 'Sending…' : label;
-    if(footText) foot.textContent=footText;
+  function roleLabel(role){
+    return role==='admin' ? 'Admin' : role==='sales' ? 'Sales Agent' : (role||'Sales Agent');
+  }
+  function authBlockReason(){
+    if(authLoadError)return 'Sign-in could not load — check your connection and refresh the page.';
+    if(!authReady)return 'Checking sign-in…';
+    if(pendingPasswordSetup)return 'Set your password first — then saving is enabled with your Royal account.';
+    if(!authSession)return 'Sign in first — saving is enabled only with your Royal account.';
+    if(authProfileError)return authProfileError;
+    if(!authProfile)return 'This account has no profile yet — ask your manager to activate it.';
+    if(!authProfile.active)return 'This account is not active — ask your manager to activate it.';
+    return 'Sign in first — saving is enabled only with your Royal account.';
+  }
+  function refreshSaveForms(){
+    saveControllers.forEach(function(c){ c.refreshAuth(); });
+  }
+  function setAuthStatus(state,text){
+    var el=$('authStatus');
+    el.dataset.state=state; el.textContent=text;
+  }
+  function applyAuthUI(){
+    var signedIn=!!authSession;
+    var name=authProfile&&authProfile.display_name ? authProfile.display_name : '';
+    var email=authSession&&authSession.user ? (authSession.user.email||'') : '';
+    /* topbar button */
+    $('authBtnLabel').textContent=!authReady ? 'Checking…'
+      : pendingPasswordSetup ? 'Set password'
+      : canSave() ? name
+      : signedIn ? (name||email||'Account')
+      : 'Sign in';
+    $('authBtn').setAttribute('aria-label',
+      pendingPasswordSetup ? 'Set your password'
+      : canSave() ? 'Signed in as '+name+' — account'
+      : signedIn ? 'Account — profile not active'
+      : 'Sign in');
+    /* overview profile card */
+    $('profileName').value=name;
+    $('profileName').placeholder=signedIn ? 'Your name' : 'Sign in';
+    $('profileRole').textContent=(authProfile?roleLabel(authProfile.role):'Sales Agent')
+      +' · Royal Developments';
+    $('profileHint').textContent=canSave()
+      ? 'Signed in as '+name+' ('+roleLabel(authProfile.role)+'). Orientation and Meeting entries save under your name. Tap the circle to add your photo.'
+      : (signedIn||pendingPasswordSetup)
+        ? authBlockReason()
+        : 'Sign in with your Royal account to save Orientation and Meeting entries. Tap the circle to add your photo.';
+    $('authHomeNote').textContent=canSave()
+      ? 'Signed in as '+name+' — Orientation and Meeting entries save under your name.'
+      : 'Sign in with your Royal account to save Orientation and Meeting entries.';
+    /* stamped agent fields */
+    lastName=name;
+    ['orientAgent','visitAgent'].forEach(function(id){
+      var el=$(id);
+      el.value=name;
+      el.placeholder=canSave() ? 'Your name' : 'Sign in first';
+    });
+    document.querySelectorAll('[data-auth-open]').forEach(function(btn){
+      btn.hidden=canSave();
+    });
+    /* auth sheet */
+    $('authSignedOut').hidden=signedIn||!!pendingPasswordSetup;
+    $('authSetPassword').hidden=!pendingPasswordSetup;
+    $('authSignedIn').hidden=!signedIn||!!pendingPasswordSetup;
+    $('authTitle').textContent=pendingPasswordSetup ? 'Set your password'
+      : signedIn ? 'Your account' : 'Sign in';
+    $('authSub').textContent=pendingPasswordSetup
+      ? (pendingPasswordSetup==='recovery'
+          ? 'Choose a new password for your Royal account'+(email?' ('+email+')':'')+'.'
+          : 'Welcome to Hub System Sales. Choose a password for your Royal account'+(email?' ('+email+')':'')+' to finish setting it up.')
+      : signedIn
+      ? (canSave()
+          ? 'You are signed in. Orientation and Meeting entries save under your name.'
+          : authBlockReason())
+      : 'Use your Royal account to save Orientation and Meeting entries. Accounts are created by your manager — there is no public sign-up.';
+    if(signedIn){
+      $('authProfileName').textContent=name||email||'Royal account';
+      $('authProfileMeta').textContent=[
+        authProfile?roleLabel(authProfile.role):'',
+        email,
+        authProfile?(authProfile.active?'Active':'Not active'):'No profile'
+      ].filter(Boolean).join(' · ');
+      var st=$('authSignedInStatus');
+      st.dataset.state=canSave()?'saved':'failed';
+      st.textContent=canSave() ? 'Ready to save Orientation and Meeting entries.' : authBlockReason();
+    }
+    if(authLoadError)setAuthStatus('failed','Sign-in could not load — check your connection and refresh the page.');
+    else if(!authReady&&!signedIn)setAuthStatus('idle','Checking sign-in…');
+    $('authSubmit').disabled=authBusy||authLoadError||!authReady;
+    $('authSubmit').textContent=authBusy ? 'Signing in…' : 'Sign in';
+    $('authSetPasswordSubmit').disabled=passwordSetupBusy||authLoadError||!authReady||!signedIn;
+    $('authSetPasswordSubmit').textContent=passwordSetupBusy ? 'Setting password…' : 'Set password';
+    $('authSignOut').disabled=authBusy;
+    refreshSaveForms();
   }
 
-  /* ---- receipts: shown only once the sheet confirms the save ---- */
+  function fetchProfile(userId){
+    return supabaseClient.from('profiles')
+      .select('display_name, role, active')
+      .eq('id',userId)
+      .single()
+      .then(function(res){
+        if(res.error&&res.error.code!=='PGRST116')throw res.error;
+        return res.data||null;
+      });
+  }
+  function handleSession(session){
+    authSession=session||null;
+    if(!authSession){
+      authProfile=null; authProfileError=''; authReady=true;
+      authLoadPromise=null; authLoadUserId=null;
+      applyAuthUI();
+      return Promise.resolve(null);
+    }
+    var userId=authSession.user&&authSession.user.id;
+    if(authProfile&&authProfile._userId===userId){
+      authReady=true; applyAuthUI();
+      return Promise.resolve(authProfile);
+    }
+    if(authLoadPromise&&authLoadUserId===userId)return authLoadPromise;
+    authReady=false; authProfile=null; authProfileError='';
+    applyAuthUI();
+    authLoadUserId=userId;
+    authLoadPromise=fetchProfile(userId).then(function(profile){
+      if(authSession&&authSession.user&&authSession.user.id===userId){
+        authProfile=profile?Object.assign({_userId:userId},profile):null;
+        authProfileError=profile?'':'This account has no profile yet — ask your manager to activate it.';
+        authReady=true;
+        applyAuthUI();
+      }
+      return authProfile;
+    }).catch(function(){
+      if(authSession&&authSession.user&&authSession.user.id===userId){
+        authProfile=null;
+        authProfileError='Your profile could not be loaded — check your connection and try again.';
+        authReady=true;
+        applyAuthUI();
+      }
+      return null;
+    }).then(function(profile){
+      if(authLoadUserId===userId){authLoadPromise=null;authLoadUserId=null;}
+      return profile;
+    });
+    return authLoadPromise;
+  }
+
+  /* ---- auth sheet open/close (same sheet pattern as the rest) ---- */
+  var authCloseTimer=null;
+  function openAuth(){
+    clearTimeout(authCloseTimer);
+    $('authSheet').hidden=false;
+    requestAnimationFrame(function(){
+      if($('authSheet').hidden)return;
+      $('overlay').classList.add('show');
+      $('authSheet').classList.add('show');
+      if(pendingPasswordSetup)$('authNewPassword').focus();
+      else if(!authSession)$('authEmail').focus();
+      else $('authClose').focus();
+    });
+  }
+  function closeAuth(){
+    if($('authSheet').hidden)return;
+    $('overlay').classList.remove('show');
+    $('authSheet').classList.remove('show');
+    clearTimeout(authCloseTimer);
+    authCloseTimer=setTimeout(function(){ $('authSheet').hidden=true; }, 260);
+  }
+  $('authBtn').addEventListener('click', openAuth);
+  $('authClose').addEventListener('click', function(){ closeAuth(); $('authBtn').focus(); });
+  $('overlay').addEventListener('click', closeAuth);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'&&!$('authSheet').hidden)closeAuth();
+  });
+  document.querySelectorAll('[data-auth-open]').forEach(function(btn){
+    btn.addEventListener('click', openAuth);
+  });
+  $('profileName').addEventListener('click', function(){
+    if(!canSave())openAuth();
+  });
+
+  $('authForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(authBusy)return;
+    if(authLoadError||!supabaseClient){
+      setAuthStatus('failed','Sign-in could not load — check your connection and refresh the page.');
+      return;
+    }
+    var email=$('authEmail').value.trim();
+    var password=$('authPassword').value;
+    if(!email||email.indexOf('@')<1){
+      setAuthStatus('failed','Write your email first.');
+      $('authEmail').focus(); return;
+    }
+    if(!password){
+      setAuthStatus('failed','Write your password first.');
+      $('authPassword').focus(); return;
+    }
+    authBusy=true; applyAuthUI();
+    setAuthStatus('idle','Signing in…');
+    supabaseClient.auth.signInWithPassword({email:email,password:password})
+      .then(function(res){
+        if(res.error||!res.data||!res.data.session)throw (res.error||new Error('sign-in failed'));
+        $('authPassword').value='';
+        return handleSession(res.data.session);
+      })
+      .then(function(){
+        authBusy=false; applyAuthUI();
+        if(canSave()){
+          setAuthStatus('saved','Signed in successfully');
+          closeAuth();
+          toast('Welcome, '+authProfile.display_name);
+        }else{
+          setAuthStatus('failed',authBlockReason());
+        }
+      })
+      .catch(function(){
+        authBusy=false; applyAuthUI();
+        $('authPassword').value='';
+        setAuthStatus('failed','Sign-in failed — check your email and password.');
+        $('authPassword').focus();
+      });
+  });
+  /* ---- invite / recovery: set the account password ---- */
+  function setPasswordStatus(state,text){
+    var el=$('authSetPasswordStatus');
+    el.dataset.state=state; el.textContent=text;
+  }
+  ['authNewPassword','authConfirmPassword'].forEach(function(id){
+    $(id).addEventListener('input',function(){ $(id).removeAttribute('aria-invalid'); });
+  });
+  $('authSetPasswordForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(passwordSetupBusy||!pendingPasswordSetup)return;
+    if(authLoadError||!supabaseClient||!authSession){
+      setPasswordStatus('failed','This link could not be verified — ask your manager to send a new invite, then open the newest link.');
+      return;
+    }
+    var password=$('authNewPassword').value;
+    var confirm=$('authConfirmPassword').value;
+    if(password.length<8){
+      $('authNewPassword').setAttribute('aria-invalid','true');
+      setPasswordStatus('failed','Choose a password of at least 8 characters.');
+      $('authNewPassword').focus(); return;
+    }
+    if(password!==confirm){
+      $('authConfirmPassword').setAttribute('aria-invalid','true');
+      setPasswordStatus('failed','The two passwords do not match — write the same password twice.');
+      $('authConfirmPassword').focus(); return;
+    }
+    passwordSetupBusy=true; applyAuthUI();
+    setPasswordStatus('idle','Setting your password…');
+    supabaseClient.auth.updateUser({password:password})
+      .then(function(res){
+        if(res.error)throw res.error;
+        passwordSetupBusy=false;
+        pendingPasswordSetup=null;
+        $('authNewPassword').value='';
+        $('authConfirmPassword').value='';
+        setPasswordStatus('idle','');
+        /* refresh the profile so saving enables right away */
+        return handleSession(authSession);
+      })
+      .then(function(){
+        applyAuthUI();
+        var st=$('authSignedInStatus');
+        st.dataset.state=canSave()?'saved':'failed';
+        st.textContent=canSave()
+          ? 'Password set successfully — you are signed in and ready to save Orientation and Meeting entries.'
+          : 'Password set successfully. '+authBlockReason();
+        toast('Password set successfully');
+        $('authClose').focus();
+      })
+      .catch(function(err){
+        passwordSetupBusy=false; applyAuthUI();
+        var msg=err&&err.message ? String(err.message) : '';
+        setPasswordStatus('failed',/password/i.test(msg)&&msg.length<140
+          ? msg
+          : 'The password could not be set — check your connection and try again. If this link has expired, ask your manager to send a new invite.');
+        $('authNewPassword').focus();
+      });
+  });
+  $('authSignOut').addEventListener('click', function(){
+    if(authBusy||!supabaseClient)return;
+    authBusy=true; applyAuthUI();
+    supabaseClient.auth.signOut().then(function(){
+      authBusy=false;
+      $('authPassword').value='';
+      handleSession(null);
+      closeAuth();
+      toast('Signed out.');
+    }).catch(function(){
+      authBusy=false; applyAuthUI();
+      var st=$('authSignedInStatus');
+      st.dataset.state='failed';
+      st.textContent='Sign-out failed — try again.';
+    });
+  });
+
+  /* ---- invite / recovery link in the URL hash ---- */
+  function clearAuthHash(){
+    try{
+      window.history.replaceState(null,'',
+        window.location.pathname+window.location.search);
+    }catch(e){ /* tokens stay only if history is unavailable */ }
+  }
+  function readAuthLink(){
+    var hash=window.location.hash||'';
+    if(hash.length<2)return null;
+    var params;
+    try{ params=new URLSearchParams(hash.slice(1)); }
+    catch(e){ return null; }
+    var type=params.get('type')||'';
+    var accessToken=params.get('access_token')||'';
+    var error=params.get('error')||params.get('error_code')||'';
+    if(error){
+      clearAuthHash();
+      return {error:params.get('error_description')||error};
+    }
+    if((type!=='invite'&&type!=='recovery')||!accessToken)return null;
+    return {
+      type:type,
+      access_token:accessToken,
+      refresh_token:params.get('refresh_token')||''
+    };
+  }
+  var authLink=readAuthLink();
+  if(authLink&&authLink.type)pendingPasswordSetup=authLink.type;
+  if(authLink&&authLink.error)authLinkError=authLink.error;
+
+  /* ---- session restore + persistence ---- */
+  if(window.supabase&&typeof window.supabase.createClient==='function'){
+    supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
+      auth:{
+        persistSession:true,
+        autoRefreshToken:true,
+        detectSessionInUrl:false,
+        storageKey:'hub-system-sales-team-auth'
+      }
+    });
+    supabaseClient.auth.onAuthStateChange(function(event,session){
+      if(event==='PASSWORD_RECOVERY'&&session&&!pendingPasswordSetup){
+        pendingPasswordSetup='recovery';
+        handleSession(session).then(function(){ openAuth(); });
+        return;
+      }
+      if(event==='TOKEN_REFRESHED'&&session&&authProfile){
+        authSession=session; authReady=true; applyAuthUI(); return;
+      }
+      handleSession(session);
+    });
+    if(authLink&&authLink.access_token){
+      /* email invite/recovery: establish the session from the
+         link, strip the tokens from the address bar, then show
+         the Set password form */
+      supabaseClient.auth.setSession({
+        access_token:authLink.access_token,
+        refresh_token:authLink.refresh_token
+      }).then(function(res){
+        if(res.error||!res.data||!res.data.session)
+          throw (res.error||new Error('link session failed'));
+        return handleSession(res.data.session);
+      }).then(function(){
+        clearAuthHash();
+        applyAuthUI();
+        openAuth();
+      }).catch(function(){
+        clearAuthHash();
+        pendingPasswordSetup=null;
+        authReady=true;
+        applyAuthUI();
+        openAuth();
+        setAuthStatus('failed','This invite link has expired or was already used — ask your manager to send a new invite, then open the newest link.');
+      });
+    }else{
+      supabaseClient.auth.getSession().then(function(res){
+        return handleSession(res.data?res.data.session:null);
+      }).then(function(){
+        if(authLinkError){
+          openAuth();
+          if(!authSession)
+            setAuthStatus('failed','This invite link has expired or was already used — ask your manager to send a new invite, then open the newest link.');
+        }
+      }).catch(function(){
+        authLoadError=true; authReady=true; applyAuthUI();
+      });
+    }
+  }else{
+    authLoadError=true; authReady=true;
+    if(authLink&&authLink.access_token)pendingPasswordSetup=null;
+  }
+  applyAuthUI();
+  if(authLoadError&&(authLink||authLinkError))openAuth();
+
+  function newClientId(){
+    if(window.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();
+    var bytes=new Uint8Array(16);
+    if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(bytes);
+    else for(var i=0;i<16;i++)bytes[i]=Math.floor(Math.random()*256);
+    bytes[6]=(bytes[6]&0x0f)|0x40; bytes[8]=(bytes[8]&0x3f)|0x80;
+    var hex=''; bytes.forEach(function(b){hex+=(b<16?'0':'')+b.toString(16);});
+    return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);
+  }
+  function freshAccessToken(){
+    if(!supabaseClient||!authSession)return Promise.reject(new Error('not signed in'));
+    var expiresAt=authSession.expires_at?authSession.expires_at*1000:0;
+    if(expiresAt&&expiresAt-Date.now()>60000)
+      return Promise.resolve(authSession.access_token);
+    return supabaseClient.auth.refreshSession().then(function(res){
+      if(res.error||!res.data||!res.data.session)throw new Error('session expired');
+      authSession=res.data.session;
+      return authSession.access_token;
+    });
+  }
+  function postRecord(payload, token){
+    var controller=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},20000):null;
+    return fetch(SHEET_APPEND_URL,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer '+token,
+        'apikey':SUPABASE_PUBLISHABLE_KEY,
+        'Idempotency-Key':payload.clientId
+      },
+      body:JSON.stringify(payload),
+      signal:controller?controller.signal:undefined
+    }).then(function(res){
+      if(timer)clearTimeout(timer);
+      return res.json().catch(function(){return null;}).then(function(data){
+        if(!res.ok||!data||data.ok!==true){
+          var err=new Error('save failed'); err.status=res.status; throw err;
+        }
+        return data;
+      });
+    },function(err){
+      if(timer)clearTimeout(timer);
+      throw err;
+    });
+  }
+  function saveRecord(type, fields, attempt){
+    if(!canSave())return Promise.reject(new Error('not signed in'));
+    var sendFields=Object.assign({},fields);
+    /* the sheet column is "notas"; send the same value under both
+       keys so the note is never dropped */
+    if(type==='orientation')sendFields.notas=sendFields.notes||'';
+    var payload={
+      type:type,
+      clientId:attempt.clientId,
+      fields:sendFields,
+      createdAt:attempt.createdAt
+    };
+    return freshAccessToken().then(function(token){
+      return postRecord(payload,token).catch(function(err){
+        /* one silent refresh + retry on an expired token, same
+           clientId, so it still cannot duplicate the record */
+        if(!err||err.status!==401||!supabaseClient)throw err;
+        return supabaseClient.auth.refreshSession().then(function(res){
+          if(res.error||!res.data||!res.data.session)throw err;
+          authSession=res.data.session;
+          return postRecord(payload,authSession.access_token);
+        });
+      });
+    });
+  }
+
+  /* receipts: shown only once the backend confirms the save */
   var sent={orientation:0, meeting:0};
   function showReceipt(listId, rows){
     var list=$(listId);
     list.innerHTML='';
     rows.forEach(function(row){
-      if(!row[1]) return;
+      if(row[1]==null||row[1]==='')return;
       var li=document.createElement('li');
       var b=document.createElement('b'); b.textContent=row[0];
-      var span=document.createElement('span'); span.textContent=row[1];
+      var span=document.createElement('span'); span.textContent=String(row[1]);
       li.appendChild(b); li.appendChild(span);
       list.appendChild(li);
     });
   }
   function fmtDate(value){
-    if(!value) return '';
-    var p=value.split('-');
-    var d=new Date(+p[0], +p[1]-1, +p[2]);
-    return d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short', year:'numeric'});
+    if(!value)return '';
+    var p=String(value).split('-');
+    var d=new Date(+p[0],+p[1]-1,+p[2]);
+    if(isNaN(d))return String(value);
+    return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
   }
-  function val(id){ return $(id).value.trim(); }
+  function val(id){ var el=$(id); return el?el.value.trim():''; }
 
-  $('orientForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var form=this;
-    if($('orientSubmit').disabled) return;
-    if(!$('orientDate').value){ toast('Pick the orientation date first.'); $('orientDate').focus(); return; }
-    if(!val('orientCompany')){ toast('Write the company name first.'); $('orientCompany').focus(); return; }
-    var fields={
-      day:val('orientDay'),
-      date:$('orientDate').value,
-      agent:val('orientAgent'),
-      companyName:val('orientCompany'),
-      notas:val('orientNotas'),
-      location:val('orientLocation'),
-      timeIn:val('orientTimeIn'),
-      timeOut:val('orientTimeOut')
-    };
-    if(!SHEET_APPEND_TOKEN){
-      $('orientFoot').textContent='Sheet connection is paused for now — this entry was not saved. Your details stay here.';
-      toast('Sheet saving is paused for now — orientation not saved yet.');
-      return;
+  /* One save controller per form: validation, Saving… / Saved
+     successfully / Save failed — try again states, submit disabled
+     while saving and until signed in with an active profile,
+     values kept on failure, idempotent retry with the same
+     clientId and createdAt. */
+  function wireSaveForm(cfg){
+    var form=$(cfg.formId), btn=$(cfg.submitId), status=$(cfg.statusId);
+    var attempt=null, saving=false, statusState='unavailable';
+    function setStatus(state,text){
+      statusState=state;
+      status.dataset.state=state;
+      status.textContent=text;
     }
-    setSending($('orientSubmit'), $('orientFoot'), true, 'Add Orientation',
-      'Sending to the Orientation sheet…');
-    appendToSheet('orientation', fields).then(function(){
-      setSending($('orientSubmit'), $('orientFoot'), false, 'Add Orientation',
-        'This appends a new row to the Orientation sheet for your manager.');
-      showReceipt('orientReceiptList', [
-        ['Day', fields.day],
-        ['Date', fmtDate(fields.date)],
-        ['Agent', fields.agent],
-        ['Company Name', fields.companyName],
-        ['notas', fields.notas],
-        ['Location', fields.location],
-        ['Time In', fields.timeIn],
-        ['Time Out', fields.timeOut]
-      ]);
-      $('orientReceipt').classList.add('show');
-      sent.orientation++;
-      $('orientMeta').textContent = sent.orientation + (sent.orientation===1 ? ' orientation' : ' orientations') + ' sent this session · add another';
-      form.reset();
-      setDefaults();
-      if(lastName) $('orientAgent').value=lastName;
-      $('orientReceipt').scrollIntoView({behavior:'smooth', block:'start'});
-      toast('Orientation saved to the sheet for your manager.');
-    }).catch(function(){
-      setSending($('orientSubmit'), $('orientFoot'), false, 'Add Orientation',
-        'Couldn’t save — check your connection and tap Add Orientation again. Your entry is still here.');
-      toast('Couldn’t save the orientation. Try again.');
+    function syncButton(){
+      btn.disabled=saving||!canSave();
+      btn.textContent=saving?'Saving…':cfg.label;
+      btn.setAttribute('aria-disabled',btn.disabled?'true':'false');
+      form.setAttribute('aria-busy',saving?'true':'false');
+    }
+    function validate(fields){
+      var firstBad=null;
+      cfg.required.forEach(function(rule){
+        var el=$(rule.id), bad=!fields[rule.key];
+        if(bad)el.setAttribute('aria-invalid','true'); else el.removeAttribute('aria-invalid');
+        if(bad&&!firstBad)firstBad={el:el,message:rule.message};
+      });
+      if(!firstBad&&cfg.extraCheck)firstBad=cfg.extraCheck(fields);
+      return firstBad;
+    }
+    cfg.required.forEach(function(rule){
+      var el=$(rule.id);
+      el.addEventListener('input',function(){el.removeAttribute('aria-invalid');});
+      el.addEventListener('change',function(){el.removeAttribute('aria-invalid');});
     });
+    function refreshAuth(){
+      syncButton();
+      if(saving)return;
+      if(statusState==='unavailable'||statusState==='ready'){
+        if(canSave())setStatus('ready','Signed in as '+authProfile.display_name+' — ready to save.');
+        else setStatus('unavailable',authBlockReason());
+      }
+    }
+    saveControllers.push({refreshAuth:refreshAuth});
+    refreshAuth();
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(saving)return;
+      if(!canSave()){
+        setStatus('unavailable',authBlockReason());
+        toast(authBlockReason());
+        openAuth();
+        return;
+      }
+      var fields=cfg.collect();
+      /* agent stamped from the signed-in profile, never typed */
+      if(cfg.type==='orientation')fields.agent=authProfile.display_name;
+      else fields.salesAgent=authProfile.display_name;
+      var bad=validate(fields);
+      if(bad){
+        setStatus('invalid',bad.message);
+        toast(bad.message);
+        bad.el.focus();
+        return;
+      }
+      var fingerprint=JSON.stringify(fields);
+      if(!attempt||attempt.fingerprint!==fingerprint){
+        attempt={
+          clientId:newClientId(),
+          createdAt:new Date().toISOString(),
+          fingerprint:fingerprint
+        };
+      }
+      saving=true; syncButton();
+      setStatus('saving','Saving…');
+      saveRecord(cfg.type,fields,attempt).then(function(){
+        saving=false; attempt=null; syncButton();
+        setStatus('saved','Saved successfully');
+        cfg.onSaved(fields);
+        toast(cfg.savedToast);
+      }).catch(function(){
+        saving=false; syncButton();
+        setStatus('failed','Save failed — try again. Your entry is still here; retrying will not create a duplicate.');
+        toast('Save failed — try again');
+      });
+    });
+    return {resetAttempt:function(){attempt=null;},refreshAuth:refreshAuth};
+  }
+
+  var orientSave=wireSaveForm({
+    formId:'orientForm', submitId:'orientSubmit', statusId:'orientStatus',
+    type:'orientation', label:'Add Orientation',
+    savedToast:'Orientation saved successfully.',
+    required:[
+      {id:'orientDay',key:'day',message:'Select the day first.'},
+      {id:'orientDate',key:'date',message:'Pick the orientation date first.'},
+      {id:'orientAgent',key:'agent',message:'Write the agent name first.'},
+      {id:'orientCompany',key:'companyName',message:'Write the company name first.'},
+      {id:'orientLocation',key:'location',message:'Write the location first.'},
+      {id:'orientTimeIn',key:'timeIn',message:'Add the time in first.'}
+    ],
+    extraCheck:function(fields){
+      if(fields.timeOut&&fields.timeIn&&fields.timeOut<fields.timeIn)
+        return {el:$('orientTimeOut'),message:'Time Out cannot be before Time In.'};
+      return null;
+    },
+    collect:function(){
+      return {
+        day:val('orientDay'),
+        date:val('orientDate'),
+        agent:val('orientAgent'),
+        companyName:val('orientCompany'),
+        notes:val('orientNotas'),
+        location:val('orientLocation'),
+        timeIn:val('orientTimeIn'),
+        timeOut:val('orientTimeOut')
+      };
+    },
+    onSaved:function(fields){
+      showReceipt('orientReceiptList',[
+        ['Day',fields.day],
+        ['Date',fmtDate(fields.date)],
+        ['Agent',fields.agent],
+        ['Company Name',fields.companyName],
+        ['Notes',fields.notes],
+        ['Location',fields.location],
+        ['Time In',fields.timeIn],
+        ['Time Out',fields.timeOut]
+      ]);
+      var receipt=$('orientReceipt');
+      receipt.hidden=false; receipt.classList.add('show');
+      sent.orientation++;
+      $('orientMeta').textContent=sent.orientation+(sent.orientation===1?' orientation':' orientations')+' saved this session · add another';
+      $('orientForm').reset(); setDefaults();
+      if(lastName)$('orientAgent').value=lastName;
+      receipt.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   });
-  $('orientAgain').addEventListener('click', function(){
-    $('orientReceipt').classList.remove('show');
+  $('orientAgain').addEventListener('click',function(){
+    var receipt=$('orientReceipt');
+    receipt.classList.remove('show'); receipt.hidden=true;
+    orientSave.resetAttempt();
     $('orientCompany').focus();
   });
 
-  $('visitForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var form=this;
-    if($('visitSubmit').disabled) return;
-    if(!$('visitDay').value){ toast('Pick the visit day first.'); $('visitDay').focus(); return; }
-    if(!val('visitClient')){ toast('Write the client name first.'); $('visitClient').focus(); return; }
-    var fields={
-      day:$('visitDay').value,
-      salesAgent:val('visitAgent'),
-      companyName:val('visitCompany'),
-      source:val('visitSource'),
-      location:val('visitLocation'),
-      timeIn:val('visitTimeIn'),
-      clientName:val('visitClient'),
-      notes:val('visitNotes'),
-      project:val('visitProject'),
-      situation:val('visitSituation'),
-      comments:val('visitComments')
-    };
-    if(!SHEET_APPEND_TOKEN){
-      $('visitFoot').textContent='Sheet connection is paused for now — this entry was not saved. Your details stay here.';
-      toast('Sheet saving is paused for now — visit not saved yet.');
-      return;
-    }
-    setSending($('visitSubmit'), $('visitFoot'), true, 'Record Visit',
-      'Sending to the visits sheet…');
-    appendToSheet('meeting', fields).then(function(){
-      setSending($('visitSubmit'), $('visitFoot'), false, 'Record Visit',
-        'This appends a new row to the visits sheet for your manager.');
-      showReceipt('visitReceiptList', [
-        ['Day', fmtDate(fields.day)],
-        ['Sales Agent', fields.salesAgent],
-        ['Company Name', fields.companyName],
-        ['Source', fields.source],
-        ['Location & visit', fields.location],
-        ['Time In', fields.timeIn],
-        ['Client Name', fields.clientName],
-        ['Project', fields.project],
-        ['Situation', fields.situation || 'Not recorded yet'],
-        ['Notes', fields.notes],
-        ['Comments', fields.comments]
+  var visitSave=wireSaveForm({
+    formId:'visitForm', submitId:'visitSubmit', statusId:'visitStatus',
+    type:'meeting', label:'Record Visit',
+    savedToast:'Visit saved successfully.',
+    required:[
+      {id:'visitDay',key:'day',message:'Pick the visit day first.'},
+      {id:'visitTimeIn',key:'timeIn',message:'Add the time in first.'},
+      {id:'visitAgent',key:'salesAgent',message:'Write the sales agent name first.'},
+      {id:'visitCompany',key:'companyName',message:'Write the company name first.'},
+      {id:'visitSource',key:'source',message:'Select the source first.'},
+      {id:'visitLocation',key:'location',message:'Select the location & visit first.'},
+      {id:'visitClient',key:'clientName',message:'Write the client name first.'},
+      {id:'visitProject',key:'project',message:'Select the project first.'}
+    ],
+    collect:function(){
+      return {
+        day:val('visitDay'),
+        timeIn:val('visitTimeIn'),
+        salesAgent:val('visitAgent'),
+        companyName:val('visitCompany'),
+        source:val('visitSource'),
+        location:val('visitLocation'),
+        clientName:val('visitClient'),
+        project:val('visitProject'),
+        situation:val('visitSituation'),
+        notes:val('visitNotes'),
+        comments:val('visitComments')
+      };
+    },
+    onSaved:function(fields){
+      showReceipt('visitReceiptList',[
+        ['Day',fmtDate(fields.day)],
+        ['Time In',fields.timeIn],
+        ['Sales Agent',fields.salesAgent],
+        ['Company Name',fields.companyName],
+        ['Source',fields.source],
+        ['Location & visit',fields.location],
+        ['Client Name',fields.clientName],
+        ['Project',fields.project],
+        ['Situation',fields.situation||'Not recorded yet'],
+        ['Notes',fields.notes],
+        ['Comments',fields.comments]
       ]);
-      $('visitReceipt').classList.add('show');
+      var receipt=$('visitReceipt');
+      receipt.hidden=false; receipt.classList.add('show');
       sent.meeting++;
-      $('meetingMeta').textContent = sent.meeting + (sent.meeting===1 ? ' visit' : ' visits') + ' sent this session · record another';
-      form.reset();
-      setDefaults();
-      if(lastName) $('visitAgent').value=lastName;
-      $('visitReceipt').scrollIntoView({behavior:'smooth', block:'start'});
-      toast('Visit saved to the sheet for your manager.');
-    }).catch(function(){
-      setSending($('visitSubmit'), $('visitFoot'), false, 'Record Visit',
-        'Couldn’t save — check your connection and tap Record Visit again. Your entry is still here.');
-      toast('Couldn’t save the visit. Try again.');
-    });
+      $('meetingMeta').textContent=sent.meeting+(sent.meeting===1?' visit':' visits')+' saved this session · record another';
+      $('visitForm').reset(); setDefaults();
+      if(lastName)$('visitAgent').value=lastName;
+      receipt.scrollIntoView({behavior:'smooth',block:'start'});
+    }
   });
-  $('visitAgain').addEventListener('click', function(){
-    $('visitReceipt').classList.remove('show');
+  $('visitAgain').addEventListener('click',function(){
+    var receipt=$('visitReceipt');
+    receipt.classList.remove('show'); receipt.hidden=true;
+    visitSave.resetAttempt();
     $('visitClient').focus();
   });
-
 
   /* ============================================================
      OFFICIAL PROPOSAL PDF — transplanted in full from the live
@@ -4914,7 +5696,7 @@ window.OfficialProposalPdf = OfficialPdf;
     }
     return null;
   }
-  function money(n){return 'EGP '+Math.round(n).toLocaleString('en-US');}
+  function money(n){return n==null||isNaN(n)?'—':'EGP '+Math.round(n).toLocaleString('en-US');}
   function floorName(f){
     if(f==='L')return 'Lower Ground';
     if(f===0)return 'Ground Floor';
@@ -4922,6 +5704,7 @@ window.OfficialProposalPdf = OfficialPdf;
     return 'Floor '+f;
   }
   function areaText(u){
+    if(!u||u.area==null)return '—';
     return u.area+' Meter'+(u.garden?' + '+u.garden+' Meter Garden':'');
   }
   /* Payment systems exactly as the official PDF calculates them
@@ -4942,6 +5725,7 @@ window.OfficialProposalPdf = OfficialPdf;
     });
   }
   function escHtml(s){
+    if(s==null||typeof s==='object')return '';
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
   /* Proposals exactly as the manager version: identity head with
@@ -6209,15 +6993,13 @@ window.OfficialProposalPdf = OfficialPdf;
         bubble.hidden=true;
         $('pinLabel').hidden=false;
       }
-      /* Place the unit card BELOW the pin, fully visible inside
-         the map frame, uncropped — D02 in Monark only (Ahmed,
-         2026-12-12): size the card from the image's true
-         aspect ratio, clamp it sideways inside the map, and when
-         there is not enough room under the pin, shift the zoom
-         origin so the pin sits higher with the whole card below
-         it — narrowing the card only if even that cannot fit it.
-         The pin tip always stays on the unit's printed number and
-         visible above the card — only the plan's zoom centre
+      /* Place the unit card fully visible inside the map frame,
+         uncropped, both projects (Ahmed, 2026-12-13 Solution 1):
+         below the pin when there is room, flipped above/beside
+         at the edges, panning the plan (zoom % unchanged) so the
+         unit sits where its card fits — narrowing the card only
+         if even that cannot fit it. The pin tip always stays on
+         the unit's printed number; only the plan's zoom centre
          moves. Screen position of the pin follows the viewport
          zoom around its transform origin. The viewport zoom and
          the pin counter-scale cancel out, so the card's visual
@@ -6238,54 +7020,97 @@ window.OfficialProposalPdf = OfficialPdf;
         var chromeH=codeH+galleryH;
         var bw=Math.min(260,window.innerWidth*0.54,stageW-12);
         var effZoom=bubbleZoom;
-        var gap=7,edge=8;
-        /* the whole pin stays in frame above the card */
-        var minPinY=46+6;
+        var gap=7,edge=8,pinH=35;
+        /* the whole (smaller) pin stays in frame with the card */
+        var minPinY=pinH+edge;
         var bh=(bw/aspect+chromeH)*effZoom;
-        if(pinY+gap+bh+edge>stageH){
-          /* not enough room below: move the pin up by shifting the
-             zoom origin (it may pass 100% for low pins — the
-             blurred backdrop then fills the margin under the plan,
-             as it already does for sub-1 scales) */
-          var targetPinY=Math.max(minPinY,stageH-gap-bh-edge);
-          if(targetPinY<pinY&&Math.abs(1-scale)>=0.001){
-            var originY=(targetPinY/stageH*100-pos[1]*scale)/(1-scale);
-            viewport.style.transformOrigin=x+'% '+originY+'%';
-            if(originY<0||originY>100)stage.classList.add('focused-sub');
-            pinY=targetPinY;
-          }
-          if(pinY+gap+bh+edge>stageH){
-            /* still too tall (very tall layout on a short frame):
-               narrow the card so its whole height fits below the
-               pin — never a max-height crop */
-            var availH=Math.max(40,stageH-pinY-gap-edge);
-            bw=Math.max(60,(availH/effZoom-chromeH)*aspect);
-            bh=(bw/aspect+chromeH)*effZoom;
+        var scaledW=bw*effZoom;
+        /* Solution 1 (Ahmed, 2026-12-13): pan the plan (shift the
+           zoom origin, zoom % unchanged) so the unit sits where
+           there is room for its card, and flip the card above or
+           beside the pin at the edges — the whole card always
+           fully inside the map frame. */
+        function panPinTo(targetY){
+          if(Math.abs(targetY-pinY)<1||Math.abs(1-scale)<0.001)return;
+          var originY=(targetY/stageH*100-pos[1]*scale)/(1-scale);
+          viewport.style.transformOrigin=x+'% '+originY+'%';
+          if(originY<0||originY>100)stage.classList.add('focused-sub');
+          pinY=targetY;
+        }
+        var place=null;
+        /* near the left/right edge (centred card would clamp hard):
+           flip beside the pin, on the side with room */
+        var clampShift=Math.abs(
+          Math.min(Math.max(pinX-scaledW/2,edge),
+            Math.max(edge,stageW-scaledW-edge))-(pinX-scaledW/2));
+        if(clampShift>24&&bh<=stageH-edge*2){
+          if(pinX<stageW/2&&pinX+23+scaledW<=stageW-edge)place='right';
+          else if(pinX>=stageW/2&&pinX-23-scaledW>=edge)place='left';
+        }
+        if(!place){
+          if(pinY+gap+bh+edge<=stageH){
+            place='below';
+            /* top-edge unit: pan down just enough that the whole
+               pin head is in frame, card still fully below it */
+            if(pinY<minPinY&&minPinY+gap+bh+edge<=stageH)panPinTo(minPinY);
+          }else if(pinY-pinH-gap-bh>=edge){
+            place='above';
+          }else if(bh<=stageH-edge*2&&
+              (pinX+23+scaledW<=stageW-edge||pinX-23-scaledW>=edge)){
+            place=(pinX<stageW/2&&pinX+23+scaledW<=stageW-edge)
+              ?'right':'left';
+          }else{
+            /* pan so the card fits below the pin (origin may pass
+               100% for low pins — the blurred backdrop fills the
+               margin, as it already does for sub-1 scales) */
+            place='below';
+            panPinTo(Math.max(minPinY,stageH-gap-bh-edge));
+            if(pinY+gap+bh+edge>stageH){
+              /* still too tall (very tall layout on a short frame):
+                 narrow the card so its whole height fits below the
+                 pin — never a max-height crop */
+              var availH=Math.max(40,stageH-pinY-gap-edge);
+              bw=Math.max(60,(availH/effZoom-chromeH)*aspect);
+              bh=(bw/aspect+chromeH)*effZoom;
+              scaledW=bw*effZoom;
+            }
           }
         }
         bubble.style.width=bw+'px';
-        pin.className='unit-pin bubble-below';
+        pin.className='unit-pin bubble-'+place;
         /* cap + so the enlarged card still fits the frame fully:
-           width across the stage, height below a pin raised to
+           width across the stage, height with the pin raised to
            minPinY; + enlarges, − returns to the 75% opening size */
         bubbleFrameMaxZoom=Math.max(BUBBLE_BASE_ZOOM,Math.min(2.4,
           (stageW-8)/bw,
           Math.max(40,stageH-gap-minPinY-edge)/(bw/aspect+chromeH)));
-        var scaledW=bw*effZoom;
-        var bubbleLeft=Math.min(Math.max(pinX-scaledW/2,6),
-          Math.max(6,stageW-scaledW-6));
-        bubbleBaseCentreX=bubbleLeft+scaledW/2;
-        /* --bubble-x sits inside the card's own scale transform,
-           so its visual offset on the stage is
-           bubbleBaseX * bubbleZoom */
-        bubbleBaseX=(bubbleBaseCentreX-pinX)/bubbleZoom;
         bubbleStageW=stageW;
-        bubble.style.setProperty('--bubble-x',bubbleBaseX+'px');
+        if(place==='left'||place==='right'){
+          /* beside the pin, vertically clamped inside the frame */
+          var centreY=Math.min(Math.max(pinY-bh/2,edge),
+            Math.max(edge,stageH-edge-bh))+bh/2;
+          bubble.style.setProperty('--bubble-y',
+            (centreY-(pinY-pinH/2))+'px');
+          bubbleBaseCentreX=place==='right'
+            ?pinX+23+scaledW/2:pinX-23-scaledW/2;
+          bubbleBaseX=(bubbleBaseCentreX-pinX)/bubbleZoom;
+        }else{
+          bubble.style.setProperty('--bubble-y','0px');
+          var bubbleLeft=Math.min(Math.max(pinX-scaledW/2,edge),
+            Math.max(edge,stageW-scaledW-edge));
+          bubbleBaseCentreX=bubbleLeft+scaledW/2;
+          /* --bubble-x sits inside the card's own scale transform,
+             so its visual offset on the stage is
+             bubbleBaseX * bubbleZoom */
+          bubbleBaseX=(bubbleBaseCentreX-pinX)/bubbleZoom;
+          bubble.style.setProperty('--bubble-x',bubbleBaseX+'px');
+        }
         /* now the card has its true width and place: refresh the
            + / - limits against the room left inside the map */
         syncBubbleZoom();
       }else{
-        pin.className='unit-pin'+(pos[0]>82?' label-right':pos[0]<18?' label-left':'');
+        pin.className='unit-pin'+(pos[0]>82?' label-right':pos[0]<18?' label-left':'')
+          +(pos[1]<22?' label-below':'');
       }
     }else{
       pin.hidden=true;
@@ -6908,7 +7733,7 @@ window.OfficialProposalPdf = OfficialPdf;
       "Talda": [{"name": "Masharf", "date": "Nov 2026 (updated 16 Nov 2026)", "fields": "Units & prices (Nov 2026, 4-year plan basis); price/m²; finishing; down payment & installments (incl. HDP Jul 2026 plans); delivery; maintenance (8%); cash not published; construction not published on priority sources", "primary": true}, {"name": "WestCapital", "date": "Oct 2026 data", "fields": "1BR ~89 m² from 5,400,000 (60,700/m²), 2BR from 6,500,000, 3BR from 8,800,000, townhouse from 18,700,000; maintenance 8% at handover; delivery H2 2027", "primary": false, "url": "https://westcapital-eg.com/en/projects/talda-mostakbal-city/", "conflict": "⚠️ Prices plan-basis dependent vs Masharf Nov 2026 4-year-plan basis"}, {"name": "RealEstate-Capsule", "date": "Accessed 13 Dec 2026", "fields": "740 units (600 apts + 140 townhouses); from 5,400,000; apt from 60,700/m², townhouse from 68,000/m²; 0% down up to 12y; maintenance 8%; handover H2 2027", "primary": false, "url": "https://realestate-capsule.com/en/mostakbal-city/talda-compound-by-hdp-developments/", "conflict": "⚠️ Unit count 740 vs 250 on Platform Real Estate"}, {"name": "Platform Real Estate", "date": "Accessed 13 Dec 2026 (2026 prices)", "fields": "1BR 89 m² 5,500,000, 2BR 7,200,000, 3BR 9,000,000, townhouse 21,500,000–26,300,000; cash discount 35% (first named cash source, broker); 10% down / 9y; maintenance 8%; delivery 3y from contract", "primary": false, "url": "https://platformrealestate.co/en/projects/talda/", "conflict": "⚠️ Cash 35% vs ~25% implied by CloserONspot sample"}, {"name": "الجريدة العقارية aleqaria", "date": "19 May 2025", "fields": "HDP construction contract (Al Hazek), investments EGP 2.5bn, 30 feddans, delivery start within 24 months promised", "primary": false, "url": "https://aleqaria.com.eg/post/details/273080/hdp---مشروع-talda-مستقبل-سيتي"}, {"name": "CloserONspot", "date": "Data updated 29 Oct 2026", "fields": "From 5,477,992, 5% down; sample 3BR 163 m² 10,569,924 (cash price 7,927,443) handover Oct 2029; corner townhouse 295 m² 26,300,000", "primary": false, "url": "https://onspot.closeron.net/en/projects/talda", "conflict": "⚠️ Sample handover Oct 2029 vs Aug/H2 2027 elsewhere"}],
       "Red": [{"name": "mostakbal-city.com", "date": "Aug 2026", "fields": "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance (8%); cash discount", "primary": true, "conflict": "⚠️ Delivery 2029 vs Sep 2030 on Masharf"}, {"name": "Masharf", "date": "Nov 2026 (updated 3 Nov 2026)", "fields": "Units & prices; price/m²; priced offer payment terms; delivery", "primary": false, "conflict": "⚠️ Higher starting prices and later delivery vs mostakbal-city.com"}, {"name": "Cornerstone Facebook post", "date": "Oct 2026", "fields": "Construction (Phase One 70%, social only)", "primary": false}, {"name": "Touchit Property", "date": "Accessed 13 Dec 2026", "fields": "Cornerstone price list: developer units from 4,712,000, resale from 4,836,750; apts 4.7M–18.7M, townhouses 12.3M–26.6M, villas 38.8M–71.7M; 5% down, 1–10y; handover 2028–2030", "primary": false, "url": "https://touchitproperty.com/en/property/new-cairo/mostakbal-city/red-mostakbal-city/"}, {"name": "WestCapital", "date": "Oct/Nov 2026 data", "fields": "From 3,400,000; 2BR 4.6M–8.1M, townhouse 6.5M–8.1M, villas 21M–27M; 67,000–70,500/m²; 5% down up to 10y, cash up to 47%; delivery Dec 2030", "primary": false, "url": "https://westcapital-eg.com/en/projects/red-mostakbal-city/", "conflict": "⚠️ Townhouse 6.5M–8.1M vs 12,348,000 entry elsewhere; cash up to 47% vs file up to 30% apts / 42% villas"}, {"name": "CompoundGate", "date": "Updated 4 Aug 2026", "fields": "From 3,650,000; apt 100–180 m² 3.65M–8.5M, townhouse 11,319,000–18,500,000, villa 25M–32M; 5%/8y; delivery Q4 2028", "primary": false, "url": "https://compoundgate.com/en/mostakbal-city/red", "conflict": "⚠️ Delivery Q4 2028 vs Sep/Dec 2030 elsewhere"}, {"name": "Invest-Gate", "date": "~2024 interview (accessed 13 Dec 2026)", "fields": "CEO: 80% flexi-finishing; standalone/townhouse/twin phase sold out, apartment phase launching (at interview date)", "primary": false, "url": "https://invest-gate.me/features/cornerstone-development-sets-new-standards-of-luxury-for-residential-properties-2/"}],
       "Beta Greens": [{"name": "Masharf", "date": "Oct 2026 (updated 30 Oct 2026)", "fields": "Units & prices (developer Oct 2026 prices); price/m²; finishing; down payment & installments; delivery (ready); maintenance % not published; construction not published", "primary": true, "conflict": "⚠️ Also recorded: the developer shop (betadevelopments.com, date not recorded) lists different ready-unit prices at 50% down, and unnamed secondary sources conflict on maintenance (8% vs 10%) and cash claims"}, {"name": "Ahlan Homes", "date": "Accessed 13 Dec 2026", "fields": "9 developer-sold apts 79–180 m², 7,850,000–16,630,000, 63,311–99,367/m²; sample 3BR 172 m² semi-finished ready 16,630,000, 10% down / 7y", "primary": false, "url": "https://www.ahlanhomes.com/units/beta-greens-mostakbal-city-new-cairo-unit-5"}, {"name": "Shary", "date": "Accessed 13 Dec 2026", "fields": "Area 84 acres claimed; from 12,000,000; maintenance 8%; 25% down / 7y; delivery 3y from contract", "primary": false, "url": "https://shary.com.eg/en/projects/beta-greens-el-mostakbal-city/", "conflict": "⚠️ Area 84 (parent plan) vs 25 feddans phase on Ahmed's map; entry 12M new units vs Masharf ready apts from 7,850,000"}, {"name": "CompoundGate", "date": "Accessed 13 Dec 2026", "fields": "25 feddans of 84-feddan parent plan; 672 apts + 62 villas; new units from 12,000,000, 10% down / 8y, delivery 2027 (new phase); townhouse from 22,000,000, twin from 25,000,000; cash 14–22%; maintenance 900 EGP/m²", "primary": false, "url": "https://compoundgate.com/en/mostakbal-city/beta-greens-mostakbal-city", "conflict": "⚠️ Maintenance 900 EGP/m² vs 8% on Shary; cash 14–22% vs 38% on Bayut listings"}, {"name": "Bayut Egypt", "date": "Accessed 13 Dec 2026", "fields": "Twin house 371 m² fully finished ready 28,800,000 over 7y; other listings claim 38% discount on fully-finished ready units", "primary": false, "url": "https://www.bayut.eg/en/property/details-503562740.html", "conflict": "⚠️ Cash/discount 38% listing claims vs 14–22% on CompoundGate, no developer source"}, {"name": "أموال الغد Amwal Al Ghad", "date": "27 Mar 2019", "fields": "Amber phase 240 apts 90–250 m² semi-finished; project 84.7 feddans, 6 phases, 3,000 units", "primary": false, "url": "https://amwalalghad.com/2019/03/27/%d8%a8%d9%8a%d8%aa%d8%a7-%d8%a5%d9%8a%d8%ac%d8%aa%d8%a7-%d9%84%d9%84%d8%aa%d9%86%d9%85%d9%8a%d8%a9-%d8%aa%d8%b7%d8%b1%d8%ad-240-%d9%88%d8%ad%d8%af%d8%a9-%d8%a8%d9%85%d8%b4%d8%b1%d9%88%d8%b9-%d8%a8/", "conflict": "⚠️ Area 84.7 feddans parent plan vs 25 feddans phase on Ahmed's map"}],
-      "Il Bosco City": [{"name": "mostakbal-city.com", "date": "Aug 2026 (updated 15 Aug 2026)", "fields": "Total area; units & prices; price/m²; down payment & installments; plan discounts", "primary": true, "conflict": "⚠️ Total area 268 feddans vs 130 on the owner's map"}, {"name": "JRE", "date": "~Nov 2026", "fields": "Twin-house price; finishing; delivery; maintenance not published", "primary": false, "conflict": "⚠️ Finishing varies by phase/plan"}, {"name": "RealEstate-Capsule", "date": "Date not recorded", "fields": "Apartment entry price & price/m²; payment terms", "primary": false, "conflict": "⚠️ ~8,000,000 entry / ~104,000 per m² and shorter plans vs mostakbal-city.com"}, {"name": "WestCapital", "date": "Date not recorded", "fields": "Apartment entry price & price/m²; payment terms", "primary": false, "conflict": "⚠️ Same conflicts as RealEstate-Capsule vs mostakbal-city.com"}, {"name": "Touchit Property", "date": "Accessed 13 Dec 2026", "fields": "~268 feddans; NO developer units listed — resale only, from 2,970,019; apts 3.2M–16.5M, townhouse 8.7M–15.5M, villa 7.7M–29.6M; no published developer payment plan; handed-over units, others through 2029", "primary": false, "url": "https://touchitproperty.com/en/property/new-cairo/mostakbal-city/il-bosco-city/", "conflict": "⚠️ Resale-only / no developer plan vs Aug 2026 developer prices in file — row must not present them as current developer offer without verification; area 268 vs 130 on Ahmed's map"}, {"name": "Property Finder Egypt", "date": "Accessed 13 Dec 2026", "fields": "268 acres; launch price 16,100,000; delivery May 2025 / expected completion 31 May 2025", "primary": false, "url": "https://www.propertyfinder.eg/en/new-projects/misr-italia/il-bosco-city", "conflict": "⚠️ Area 268 vs 130 on Ahmed's map"}, {"name": "Invest-Gate", "date": "Launch article (accessed 13 Dec 2026)", "fields": "EGP 22bn investments, 268 acres, phase I construction from Q1 2020, final handover then scheduled 2024", "primary": false, "url": "https://invest-gate.me/news/misr-italia-launches-il-bosco-city-with-egp-22-bn-investments/", "conflict": "⚠️ Area 268 vs 130 on Ahmed's map"}, {"name": "Nawy", "date": "Accessed 13 Dec 2026", "fields": "Apt listing 6,000,000 (resale context)", "primary": false, "url": "https://www.nawy.com/compound/undefined/property/84540-apartment-for-sale-in-il-bosco-city"}],
+      "Il Bosco City": [{"name": "mostakbal-city.com", "date": "Aug 2026 (updated 15 Aug 2026)", "fields": "Total area; units & prices; price/m²; down payment & installments; plan discounts", "primary": true, "conflict": "⚠️ Total area 268 feddans vs 130 on the owner's map"}, {"name": "JRE", "date": "~Nov 2026", "fields": "Twin-house price; finishing; delivery; maintenance not published", "primary": false, "conflict": "⚠️ Finishing varies by phase/plan"}, {"name": "RealEstate-Capsule", "date": "Date not recorded", "fields": "Apartment entry price & price/m²; payment terms", "primary": false, "conflict": "⚠️ ~8,000,000 entry / ~104,000 per m² and shorter plans vs mostakbal-city.com"}, {"name": "WestCapital", "date": "Date not recorded", "fields": "Apartment entry price & price/m²; payment terms", "primary": false, "conflict": "⚠️ Same conflicts as RealEstate-Capsule vs mostakbal-city.com"}, {"name": "Touchit Property", "date": "Accessed 13 Dec 2026", "fields": "~268 feddans; NO developer units listed — resale only, from 2,970,019; apts 3.2M–16.5M, townhouse 8.7M–15.5M, villa 7.7M–29.6M; no published developer payment plan; handed-over units, others through 2029", "primary": false, "url": "https://touchitproperty.com/en/property/new-cairo/mostakbal-city/il-bosco-city/", "conflict": "⚠️ Resale-only / no developer plan vs Aug 2026 developer prices in file — row must not present them as current developer offer without verification; area 268 vs 130 on Ahmed's map"}, {"name": "Property Finder Egypt", "date": "Accessed 13 Dec 2026", "fields": "268 acres; launch price 16,100,000; delivery May 2025 / expected completion 31 May 2025", "primary": false, "url": "https://www.propertyfinder.eg/en/new-projects/misr-italia/il-bosco-city", "conflict": "⚠️ Area 268 vs 130 on Ahmed's map"}, {"name": "Invest-Gate", "date": "Launch article (accessed 13 Dec 2026)", "fields": "EGP 22bn investments, 268 acres, phase I construction from Q1 2020, final handover then scheduled 2024", "primary": false, "url": "https://invest-gate.me/news/misr-italia-launches-il-bosco-city-with-egp-22-bn-investments/", "conflict": "⚠️ Area 268 vs 130 on Ahmed's map"}, {"name": "Nawy", "date": "Accessed 13 Dec 2026", "fields": "Apt listing 6,000,000 (resale context)", "primary": false}],
       "Aliva": [{"name": "mostakbal-city.com", "date": "Aug 2026 (updated 15 Aug 2026)", "fields": "Units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published; cash not published", "primary": true, "conflict": "⚠️ Delivery 2027 for released phases vs 2029 phases on WestCapital"}, {"name": "WestCapital", "date": "Nov 2026", "fields": "Units & prices; price/m²; current payment plan; delivery", "primary": false, "conflict": "⚠️ Higher apartment entry; 1.5%/12-year plan was a limited earlier offer"}, {"name": "Sesto Estate", "date": "Nov 2026", "fields": "Maintenance (8%, one unit offer)", "primary": false}, {"name": "Masharf", "date": "Updated 30 Nov 2026 (Nov 2026 list)", "fields": "Apt 115–190 m² 11,302,005–17,845,275 finished; duplex 20,125,705–25,989,412; townhouse 32,490,988–34,721,709; villa 4BR 29,074,854–61,373,227; 10y installments; delivery Feb 2029 (listed apt); from 98,278/m²", "primary": false, "url": "https://masharf.com/en/new-cairo/mostakbal-city/aliva-mountain-view-mostakbal-city", "conflict": "⚠️ Finished vs core & shell standard (Aug 2026); townhouse/villa entries differ by zone/model; 10y all units vs 1.5%/12y or 5%/8y elsewhere"}, {"name": "Platform Real Estate", "date": "Accessed 13 Dec 2026", "fields": "Apt 115 m² from 11,694,547, iVilla 190 m² from 16,702,719, townhouse 210 m² from 26,915,651, villa 255 m² from 57,755,654; ~101,700/m²; 1.5%+1.5% / 12y or 5%/8y", "primary": false, "url": "https://platformrealestate.co/en/projects/aliva-mountain-view/"}, {"name": "جريدة المال Al Mal", "date": "4 Oct 2023", "fields": "Launch: 638 feddans, EGP 140bn investments, ~12,000 units", "primary": false, "url": "https://almalnews.com/1624793/%D9%85%D8%A7%D9%88%D9%86%D8%AA%D9%86-%D9%81%D9%8A%D9%88-%D8%AA%D8%B7%D9%84%D9%82-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-ALIVA-%D9%85%D8%B3%D8%AA%D9%82%D8%A8%D9%84-%D8%B3%D9%8A%D8%AA%D9%89/"}, {"name": "Bayut Egypt", "date": "Published 8 Dec 2026", "fields": "Resale 3BR 160 m² total 7,443,000, down 3,800,000, balance over 5y (resale, not developer price)", "primary": false, "url": "https://www.bayut.eg/en/property/details-504547695.html"}],
       "The Butterfly": [{"name": "mostakbal-city.com", "date": "Dec 2026", "fields": "Units & prices; price/m²; finishing; payment plans; delivery; maintenance not published; cash discount", "primary": true, "conflict": "⚠️ Fully finished and up to 42% cash vs WestCapital"}, {"name": "WestCapital", "date": "Oct 2026", "fields": "Units & prices; finishing; payment terms by type; delivery; cash discount", "primary": false, "conflict": "⚠️ Lower studio/apartment entry, semi/core-and-shell finishing, up to 54% cash"}, {"name": "Touchit Property", "date": "Accessed 13 Dec 2026", "fields": "Madinet Masr price list: 238 acres; developer units from 3,009,322, resale from 2,500,000; apt 72–164 m² from 3,968,152, townhouse from 19,657,992, villa from 17,206,864; 1.5% down back-loaded / 12y; handover 2026–2030; most units core & shell", "primary": false, "url": "https://touchitproperty.com/en/property/new-cairo/mostakbal-city/the-butterfly/", "conflict": "⚠️ Apt entry 3,968,152 vs 6,175,193 in file; core & shell most units vs fully finished in file; down 1.5% vs 0% claim"}, {"name": "SaleMate", "date": "Inventory updated 22 Nov 2026", "fields": "603 units 3M–37M; studio from 3M, apt from 3.9M, duplex from 12.8M, townhouse from 20.9M, villa from 12M; 2% down up to 12y; delivery 2028–2030", "primary": false, "url": "https://salemate.ai/projects/the-butterfly-1102"}, {"name": "Madinet Masr official", "date": "8 Sep 2024", "fields": "Developer news release: launch by Minka; targeting EGP 64bn sales; spanning 187 acres; standalone 175–240 m², S-Villa 238 m², townhouse 245–256 m² (Invest-Gate launch article duplicates this release — not counted separately)", "primary": false, "url": "https://madinetmasr.com/en/news/madinetmasrlaunshesthbutterfly", "conflict": "⚠️ Area 187 acres (developer official) vs 238 feddans on Ahmed's map / file — flagged for Ahmed's call"}, {"name": "Bayut Egypt", "date": "Published 29 Oct / 12 Nov 2026", "fields": "Listings: 3BR 140 m² 8,960,000, discounted 7,400,000 claimed; villa listing net 17,490,000 after discount", "primary": false, "url": "https://www.bayut.eg/en/property/details-504340144.html"}],
       "Nyoum": [{"name": "mostakbal-city.com", "date": "Aug 2026", "fields": "Units & prices; price/m²; finishing; payment plans; delivery; maintenance (10%); cash discount", "primary": true, "conflict": "⚠️ Delivery 2027 vs Dec 2028 on WestCapital"}, {"name": "WestCapital", "date": "Oct 2026", "fields": "Units & prices; finishing; delivery; cash discount", "primary": false, "conflict": "⚠️ Higher unit prices vs mostakbal-city.com"}, {"name": "Shary", "date": "Accessed 13 Dec 2026 (2026 prices)", "fields": "1BR 63 m² 3,717,000; 2BR 6,077,000; 3BR 8,437,000; iVilla from 13,875,000; twin 15,810,000; townhouse from 10,200,000; villa 413 m² 37,170,000; down from 10%, up to 14y apts / 12y villas", "primary": false, "url": "https://shary.eg/en/project/Mostakbal-City/nyoum-mostakbal-city?type%5B0%5D=villas", "conflict": "⚠️ Down from 10% vs from 5% / 0% offer in file; price basis differs by date"}, {"name": "RealEstate-Capsule", "date": "Accessed 13 Dec 2026", "fields": "From 4,070,000, ~64,400/m²; 2BR 6,684,700, 3BR 9,200,000, townhouse 11,220,000, twin 17,110,500, villa 40,887,000; 5% down up to 14y", "primary": false, "url": "https://realestate-capsule.com/en/mostakbal-city/nyoum-compound/", "conflict": "⚠️ Entry 4,070,000 (Oct basis) vs 3,593,000 Aug 2026 in file — date-sensitive"}, {"name": "EgyProp", "date": "Accessed 13 Dec 2026", "fields": "Studio from 3,800,000, 2BR from 6,250,000, 3BR from 7,650,000, twin from 9,800,000, townhouse from 14,700,000, villa from 20,720,000; 5% down / 8y", "primary": false, "url": "https://egyprop.com/en/property/nyoum-mostakbal-city-compound-by-arab-developers-holding/", "conflict": "⚠️ Villa/twin figures far below all other sources — likely stale"}],
@@ -6980,7 +7805,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v15: comparison rows come from assets/radar-data.js when present;
+    /* live-v17: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -7008,7 +7833,8 @@ window.OfficialProposalPdf = OfficialPdf;
     };
     var cmpState = { area:'all', search:'', selected:[] };
     function esc(s){
-      return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      if(s==null||typeof s==='object')return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
         .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
     function primarySource(p){
@@ -7028,17 +7854,17 @@ window.OfficialProposalPdf = OfficialPdf;
       return (p.sources||[]).map(function(s){return s.name;}).join(' · ');
     }
     function firstNum(s){
-      var m=String(s).replace(/,/g,'').match(/\d+(\.\d+)?/);
+      var m=String(s==null?'':s).replace(/,/g,'').match(/\d+(\.\d+)?/);
       return m?parseFloat(m[0]):null;
     }
     function deliveryScore(s){
       if(/delivered|ready/i.test(s))return 2026;
-      var years=String(s).match(/20\d\d/g);
+      var years=String(s==null?'':s).match(/20\d\d/g);
       if(years){
         var y=Math.min.apply(null,years.map(Number));
         var months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
-        var mm=String(s).toLowerCase().match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/);
-        var q=String(s).match(/Q([1-4])/);
+        var mm=String(s==null?'':s).toLowerCase().match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/);
+        var q=String(s==null?'':s).match(/Q([1-4])/);
         var frac=mm?months[mm[0]]/12:(q?(Number(q[1])-1)/4:0.5);
         return y+frac;
       }
@@ -7275,8 +8101,17 @@ window.OfficialProposalPdf = OfficialPdf;
       showSheet();
       scrollToPanel($('comparisonSheetCard'));
     });
+    var sheetRendered=false;
+    function ensureSheetRendered(){
+      if(sheetRendered)return;
+      sheetRendered=true;
+      renderSheet();
+    }
     document.querySelectorAll('[data-nav],[data-goto]').forEach(function(b){
-      b.addEventListener('click',function(){setTimeout(updateTray,60);});
+      b.addEventListener('click',function(){
+        if(b.getAttribute('data-nav')==='market'||b.getAttribute('data-goto')==='market')ensureSheetRendered();
+        setTimeout(updateTray,60);
+      });
     });
 
     /* Download PDF / Excel: no filter = whole comparison, filter = subset */
@@ -7392,7 +8227,8 @@ window.OfficialProposalPdf = OfficialPdf;
       toast('PDF downloaded — '+downloadRows().length+' projects.');
     });
 
-    renderSheet();
+    /* The 58-project table is built on first opening Radar &
+       Compare (ensureSheetRendered), not while Overview is open. */
   })();
 
   /* ---- half-hourly faith reminder: verse, then hadith ---- */
@@ -7459,7 +8295,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v15): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v17): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
