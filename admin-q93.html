@@ -173,9 +173,18 @@ body.day-anim .card,body.day-anim .kpis{transition:box-shadow 1.6s ease}
    from 238px to 220px and the side padding tightens — every
    font size inside stays exactly as it was, and the longest
    labels (Radar & Compare / WhatsApp Groups) stay on one line */
+/* shorter navy menu (Ahmed, 2026-12-13): the column was
+   taller than a laptop viewport, so its last entries — Team
+   and Settings — fell below the fold and never showed. The
+   whole menu is compacted (padding, brand spacing, nav rows)
+   so all eight sections plus the foot fit a short laptop
+   screen, and overflow-y:auto is the safety net on anything
+   shorter still: the menu scrolls inside itself instead of
+   clipping its last entries. */
 .sidebar{
-  width:220px;flex:0 0 220px;position:sticky;top:0;height:100vh;
-  padding:28px 14px 22px;display:flex;flex-direction:column;gap:8px;
+  width:220px;flex:0 0 220px;position:sticky;top:0;height:100vh;height:100dvh;
+  padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;
+  overflow-y:auto;scrollbar-width:thin;
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(221,230,236,.88));
   /* no line on the menu's edge (Ahmed, 2026-12-12) — the toggle
      button at its start is the only mark on the frame */
@@ -186,12 +195,12 @@ body.day-anim .card,body.day-anim .kpis{transition:box-shadow 1.6s ease}
    slogan clear under it, then a small AI robot above the system
    name Hub System Sales, set apart in Marcellus with a gold Hub
    and a gold rule under it. */
-.brand{padding:2px 0 20px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.brand{padding:2px 0 12px;border-bottom:1px solid var(--line-soft);margin-bottom:10px}
 .brand-lockup{display:flex;flex-direction:column;align-items:flex-start}
 .brand-company .brand-sub{margin-top:1px}
-.brand .brand-name{margin-top:7px}
-.brand-robot{display:flex;align-items:center;gap:8px;margin-top:16px;color:var(--navy-2)}
-.brand-robot svg{width:34px;height:34px;display:block}
+.brand .brand-name{margin-top:5px}
+.brand-robot{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--navy-2)}
+.brand-robot svg{width:28px;height:28px;display:block}
 .brand-robot span{font-size:10px;font-weight:800;letter-spacing:.14em;line-height:1;
   color:#6e5216;border:1px solid rgba(185,151,91,.75);border-radius:999px;
   padding:4px 7px 4px 8px;background:rgba(232,213,168,.35)}
@@ -215,16 +224,30 @@ body.day-anim .card,body.day-anim .kpis{transition:box-shadow 1.6s ease}
 .mobile-brand .brand-slogan{font-size:12.5px;max-width:240px}
 body.day-night .brand-slogan{color:#e8d5a8}
 body:is(.identity-najm,.identity-monark,.identity-capital) .brand-slogan{color:#e8d5a8}
-.nav{display:flex;flex-direction:column;gap:4px}
+.nav{display:flex;flex-direction:column;gap:3px}
 .nav button{
   display:flex;align-items:center;gap:10px;text-align:left;width:100%;
-  padding:11px 10px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;
+  padding:8px 10px;min-height:40px;border-radius:13px;color:var(--muted);font-weight:600;font-size:15px;
   transition:background .18s,color .18s;
 }
 .nav button svg{width:20px;height:20px;flex:0 0 20px}
 .nav button:hover{color:var(--ink);background:rgba(16,42,67,.05)}
 .nav button.active{color:var(--navy-2);background:linear-gradient(90deg,rgba(22,50,79,.16),rgba(22,50,79,.04));box-shadow:inset 2px 0 0 var(--navy)}
-.side-foot{margin-top:auto;padding:14px 10px;border:1px dashed rgba(22,50,79,.4);border-radius:14px;color:var(--navy-2);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
+.side-foot{margin-top:auto;padding:10px;border:1px dashed rgba(22,50,79,.4);border-radius:14px;color:var(--navy-2);font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
+/* short laptop screens: the navy menu compacts one step more
+   so Team and Settings stay fully in view without scrolling */
+@media (min-width:901px) and (max-height:700px){
+  .sidebar{padding:12px 14px 10px;gap:4px}
+  .brand{padding-bottom:8px;margin-bottom:6px}
+  .brand-slogan{font-size:12.5px;line-height:1.35}
+  .brand-robot{margin-top:6px}
+  .brand-robot svg{width:24px;height:24px}
+  .brand .brand-name{font-size:20px;margin-top:4px;padding-bottom:6px}
+  .nav{gap:2px}
+  .nav button{padding:6px 10px;min-height:36px;font-size:14.5px}
+  .nav button svg{width:18px;height:18px;flex-basis:18px}
+  .side-foot{padding:7px 8px;font-size:11.5px}
+}
 main{flex:1;min-width:0;max-width:1180px;margin:0 auto;padding:26px 30px 56px;width:100%}
 /* sidebar collapse (Ahmed, 2026-12-12): DESKTOP / LAPTOP ONLY
    (>900px) — an icon-only panel toggle (plain rounded-
@@ -282,7 +305,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) .sidebar-toggle:hover
    الجزء اللي تشال من القايمه بتاعها كلها). Only the
    toggle button itself stays on screen, fixed at the exact
    spot it occupied inside the open menu (14px from the left
-   edge, 28px from the top — the sidebar's own padding) and
+   edge, 16px from the top — the sidebar's own padding) and
    floating over the widened content, so it never moves and
    stays reachable to bring the menu back. */
 body.sidebar-collapsed .sidebar{width:0;flex:0 0 0;padding:0;
@@ -293,7 +316,7 @@ body.sidebar-collapsed .sidebar::after{display:none}
 body.sidebar-collapsed .sidebar .brand,
 body.sidebar-collapsed .sidebar .nav,
 body.sidebar-collapsed .sidebar .side-foot{display:none}
-body.sidebar-collapsed .sidebar-toggle{position:fixed;top:28px;left:14px;z-index:48}
+body.sidebar-collapsed .sidebar-toggle{position:fixed;top:16px;left:14px;z-index:48}
 /* the content cap grows by exactly the hidden menu's width
    (1180px + 220px) — never to the full screen — so the master
    plan absorbs the menu's space pixel for pixel while the
@@ -338,9 +361,10 @@ body.sidebar-collapsed main{max-width:calc(1180px + 220px)}
 }
 .notif-btn:hover{border-color:rgba(22,50,79,.55)}
 /* Settings lives in the sidebar on desktop; on phones the bottom
-   bar carries the eight working sections, so Settings gets this
-   gear beside Notifications instead of being unreachable */
-.settings-btn{display:none;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.82);color:var(--navy-2)}
+   bar carries the seven working sections, so Settings gets this
+   gear beside Notifications instead of being unreachable —
+   flex:none so the top bar can never squeeze it out of view */
+.settings-btn{display:none;flex:0 0 auto;align-items:center;justify-content:center;width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.82);color:var(--navy-2)}
 .settings-btn svg{width:22px;height:22px}
 body:is(.identity-najm,.identity-monark,.identity-capital) .settings-btn{color:#fff;border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.10)}
 .notif-btn svg{width:19px;height:19px;color:var(--navy-2)}
@@ -1755,10 +1779,10 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
 
 /* ---------- Social Media tab (Ahmed, 2026-12-13): WhatsApp /
-   Facebook / LinkedIn / Instagram in one control centre.
+   Facebook / LinkedIn in one control centre (Instagram removed, Ahmed 2026-12-13).
    Numbers are real system numbers or an honest zero. ---------- */
 .sm-honest{margin:0 0 16px;padding:13px 16px;border-radius:14px;background:#fff8e6;border:1px solid rgba(184,134,11,.4);color:#6b4e08;font-size:13.5px;font-weight:700;line-height:1.6}
-.sm-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sm-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .sm-platform{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(247,250,252,.96));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;box-shadow:0 12px 32px rgba(16,42,67,.07);display:flex;flex-direction:column}
 .sm-platform-head{display:flex;align-items:center;gap:11px}
 .sm-platform-head h2{font-size:17px;margin:0;color:var(--navy-2)}
@@ -1766,7 +1790,6 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .sm-ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
 .sm-ico svg{width:24px;height:24px}
 .sm-ico.wa{background:#1faa55}.sm-ico.fb{background:#1877f2}.sm-ico.li{background:#0a66c2}
-.sm-ico.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 .sm-count{margin-left:auto;flex:0 0 auto;min-width:34px;height:34px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:rgba(16,42,67,.08);color:var(--muted);font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
 .sm-count.live{background:#d64541;color:#fff}
 .sm-platform-status{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55;margin:12px 0 14px;flex:1}
@@ -1813,7 +1836,7 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .sm-broadcast-body{flex:1;min-width:0}
 .sm-broadcast-body>b{color:var(--navy-2);font-size:17px}
 .sm-broadcast-body>p{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.6;margin:5px 0 12px}
-@media (max-width:1100px){.sm-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.sm-platforms{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.sm-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){
   .sm-platforms{grid-template-columns:minmax(0,1fr)}
@@ -2937,12 +2960,16 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .settings-btn{display:inline-flex}
   /* floating opaque bar, lifted clear of the home indicator and
      the host app's bottom bar so every icon stays visible */
-  .bottom-nav{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
+  /* seven sections share the bar (Society Ads / WhatsApp Groups
+     moved inside Social Media, Settings is the top gear), so
+     seven equal columns — Team sits fully visible at the end
+     instead of leaving two empty columns beside it */
+  .bottom-nav{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(66px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:35;background:#ffffff;border:1px solid rgba(16,42,67,.24);border-radius:20px;box-shadow:0 16px 38px rgba(16,42,67,.32),0 2px 8px rgba(16,42,67,.18);padding:7px 6px}
   .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 1px;border-radius:14px;color:#334e68;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.1;min-height:58px;min-width:0}
   .bottom-nav button span{max-width:100%;text-align:center;overflow-wrap:normal}
-  /* eight sections share the bar: two-word labels (Radar & Compare,
-     Society Ads, WhatsApp Groups) wrap to two centered lines instead
-     of overflowing their eighth of the bar */
+  /* seven sections share the bar: the two-word label (Radar &
+     Compare) wraps to two centered lines instead of overflowing
+     its seventh of the bar */
   .bottom-nav button{font-size:8.5px;letter-spacing:-.02em;padding:7px 0;min-height:60px}
   .bottom-nav button span{white-space:nowrap;overflow-wrap:normal;word-break:normal}
   .bottom-nav button[data-nav="market"] span,.bottom-nav button[data-nav="society-ads"] span,.bottom-nav button[data-nav="whatsapp-groups"] span,.bottom-nav button[data-nav="social-media"] span{white-space:normal;line-height:1.12}
@@ -3351,7 +3378,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         Notifications <span class="notif-count" id="notifCount">2</span>
       </button>
-      <button class="settings-btn" type="button" data-goto="settings" aria-label="Settings">
+      <button class="settings-btn" type="button" data-goto="settings" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
       </button>
     </div>
@@ -4545,7 +4572,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 
     <!-- ============ SETTINGS ============ -->
     <!-- ============ SOCIAL MEDIA: one control centre for
-         WhatsApp / Facebook / LinkedIn / Instagram. Numbers are
+         WhatsApp / Facebook / LinkedIn (Instagram removed, Ahmed 2026-12-13). Numbers are
          real system numbers or an honest zero until a platform
          sync is connected. This tab prepares and tracks content;
          it does NOT auto-post Facebook Groups (publishing runs
@@ -4553,7 +4580,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
          broadcast (that needs the official WhatsApp Business
          Platform) — Ahmed was told both limits plainly. ============ -->
     <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn · Instagram — content and schedule in one place</p></div>
+      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn — content and schedule in one place</p></div>
 
       <p class="sm-honest" role="note"><b>Honest numbers:</b> every count below is a real system number, or <b>0</b> until that platform is synced. Facebook Groups publishing runs on the daily schedule — the system itself does not auto-post groups. WhatsApp Broadcast here prepares the content; bulk sending needs the official WhatsApp Business Platform.</p>
 
@@ -4588,15 +4615,6 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
           </div>
         </article>
-        <article class="sm-platform ig">
-          <div class="sm-platform-head"><span class="sm-ico ig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
-          <div><h2>Instagram</h2><small>Reels · posts</small></div>
-          <span class="sm-count" id="smCountInstagram" aria-label="Instagram notifications">0</span></div>
-          <p class="sm-platform-status" id="smStatusInstagram">Not connected yet — counts stay 0</p>
-          <div class="sm-platform-actions">
-            <a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Open Instagram</a>
-          </div>
-        </article>
       </div>
 
       <div class="sm-two">
@@ -4605,7 +4623,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           <div class="card-head"><h2>Content</h2><span class="tag">Drafts · Schedule</span><span class="spacer"></span><b class="sm-total"><span id="smDraftCount">0</span> drafts</b></div>
           <div class="sm-form">
             <div class="field"><label for="smDraftPlatform">Platform</label>
-              <select id="smDraftPlatform"><option>LinkedIn</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option></select></div>
+              <select id="smDraftPlatform"><option>LinkedIn</option><option>Facebook</option><option>WhatsApp</option></select></div>
             <div class="field"><label for="smDraftWhen">Scheduled for</label>
               <input id="smDraftWhen" type="datetime-local"></div>
             <div class="field sm-wide"><label for="smDraftTitle">Title</label>
@@ -5056,7 +5074,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v26: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v27: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -9361,8 +9379,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
   })();
 
   /* ---------- Social Media tab (Ahmed, 2026-12-13) ----------
-     One control centre for WhatsApp / Facebook / LinkedIn /
-     Instagram. Every number is a real system number (server
+     One control centre for WhatsApp / Facebook / LinkedIn
+     (Instagram removed, Ahmed 2026-12-13). Every number is a
+     real system number (server
      Society campaigns, WhatsApp queue, icon badges, drafts made
      here) or an honest zero until that platform is synced.
      Nothing here auto-posts Facebook Groups or bulk-sends
@@ -9398,7 +9417,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       var pendingGroups=Math.max(0,totalGroups-posted);
       /* platform counts */
       [['Facebook',badges.facebook||0],['Whatsapp',badges.whatsapp||0],
-       ['Linkedin',0],['Instagram',0]].forEach(function(pair){
+       ['Linkedin',0]].forEach(function(pair){
         setText('smCount'+pair[0],String(pair[1]));
         var c=$('smCount'+pair[0]);
         if(c)c.classList.toggle('live',pair[1]>0);
@@ -9571,7 +9590,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v26: comparison rows come from assets/radar-data.js when present;
+  /* live-v27: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11809,7 +11828,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v26): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v27): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

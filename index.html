@@ -632,7 +632,7 @@ body.day-evening .home-note{color:#c9d8e6}
 .society-refresh[disabled]{opacity:.55;cursor:wait}
 
 /* Social Media tab (Ahmed, 2026-12-13): one centre for WhatsApp,
-   Facebook, LinkedIn and Instagram. Numbers are real or an honest
+   Facebook and LinkedIn. Numbers are real or an honest
    zero — a platform that is not synced into the system yet shows
    0 with its connection status, never an invented figure. */
 .social-switch{margin:0 0 18px;flex-wrap:wrap;border-radius:22px}
@@ -2960,6 +2960,65 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   .data-status-grid{grid-template-columns:1fr}
 }
 
+/* ===== Shorter navy menu (Ahmed, 2026-12-13): the last items
+   (Team / Settings in his version; Meeting / Social Media here)
+   were cut off at the bottom of laptop screens. The menu is
+   compacted — tighter padding, gaps and brand spacing, same
+   fonts and width — the redundant side-foot list drops out on
+   shorter screens, and the sidebar can scroll internally as a
+   last resort, so every item is always fully visible. Phones
+   get a slightly shorter bottom bar with labels that fit their
+   buttons, last item included. ===== */
+@media (min-width:861px){
+  .sidebar{height:100dvh;padding:14px 12px 12px;gap:6px;
+    overflow-y:auto;scrollbar-width:none}
+  .sidebar::-webkit-scrollbar{display:none}
+  .sidebar>*{flex:0 0 auto}
+  body.sidebar-collapsed .sidebar{overflow:visible}
+  body.sidebar-collapsed .sidebar-toggle{top:14px}
+  .sidebar-toggle{margin:0}
+  .sidebar .brand{padding:0 4px 12px;margin-bottom:10px}
+  .sidebar .brand-robot{margin-top:10px}
+  .sidebar .brand-robot svg{width:30px;height:30px}
+  .sidebar .brand-name{margin-top:5px}
+  .nav{gap:2px}
+  .nav button{padding:8px 10px;min-height:38px}
+  .side-foot{padding:10px 8px;line-height:1.4}
+}
+@media (min-width:861px) and (max-height:700px){
+  /* short laptop screens: the aria-hidden duplicate list goes,
+     so the real last items sit fully inside the viewport */
+  .side-foot{display:none}
+  .sidebar .brand{padding-bottom:8px;margin-bottom:6px}
+  .sidebar .brand-robot{margin-top:6px}
+  .sidebar .brand-robot svg{width:28px;height:28px}
+  .nav button{padding:7px 10px;min-height:36px}
+}
+@media (min-width:861px) and (max-height:540px){
+  .sidebar{padding-top:10px;padding-bottom:10px}
+  body.sidebar-collapsed .sidebar-toggle{top:10px}
+  .sidebar-toggle{height:34px;min-height:34px}
+  .sidebar .brand-slogan{line-height:1.3}
+  .nav button{padding:6px 10px;min-height:34px}
+}
+@media (max-width:860px){
+  :root{--bottom-nav-height:68px}
+  .bottom-nav{padding:6px 5px}
+  .bottom-nav button{min-height:54px;padding:6px 0;gap:3px}
+  .bottom-nav button svg{width:19px;height:19px;flex-basis:19px}
+}
+@media (max-width:430px){
+  .bottom-nav button{font-size:8.2px;letter-spacing:-.01em}
+}
+@media (max-width:380px){
+  .bottom-nav button{font-size:7.6px}
+}
+@media (max-width:860px) and (max-height:500px){
+  :root{--bottom-nav-height:58px}
+  .bottom-nav button{min-height:48px;flex-direction:row;gap:5px;font-size:9px}
+  .bottom-nav button svg{width:17px;height:17px;flex-basis:17px}
+}
+
 </style>
 
 <style>
@@ -3274,7 +3333,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </button>
         <button type="button" class="launcher wide" data-goto="social-media">
           <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg></span>
-          <span><b>Social Media</b><small>WhatsApp · Facebook · LinkedIn · Instagram — content, drafts, Society Ads and broadcast</small></span>
+          <span><b>Social Media</b><small>WhatsApp · Facebook · LinkedIn — content, drafts, Society Ads and broadcast</small></span>
           <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
         </button>
       </div>
@@ -3741,7 +3800,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       </section>
     </section>
     <!-- ============ SOCIAL MEDIA (Ahmed, 2026-12-13): WhatsApp,
-         Facebook, LinkedIn and Instagram in one centre. Every
+         Facebook and LinkedIn in one centre. Every
          number is real or an honest zero with its connection
          status. The system prepares and tracks content; it does
          NOT auto-post to Facebook Groups and does NOT auto-send
@@ -3752,7 +3811,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Social Media</h1>
-        <p>WhatsApp · Facebook · LinkedIn · Instagram — content, drafts, Society Ads and broadcast in one place</p>
+        <p>WhatsApp · Facebook · LinkedIn — content, drafts, Society Ads and broadcast in one place</p>
       </div>
       <div class="project-switch social-switch" role="tablist" aria-label="Social Media sections">
         <button type="button" role="tab" class="active" data-social-tab="overview" aria-selected="true">Overview</button>
@@ -3772,7 +3831,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <div class="card-head"><h2>Connection status</h2></div>
           <ul class="conn-list">
             <li><span class="conn-dot on" aria-hidden="true"></span><div><b>Society Ads campaigns — connected</b><span id="socialConnSociety">Campaign progress loads live from the server after sign-in.</span></div></li>
-            <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>Facebook &amp; Instagram sync — not connected yet</b><span>Followers, messages and engagement will appear here as real numbers once the sync is set up. Until then they show 0.</span></div></li>
+            <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>Facebook sync — not connected yet</b><span>Followers, messages and engagement will appear here as real numbers once the sync is set up. Until then they show 0.</span></div></li>
             <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>LinkedIn sync — not connected yet</b><span>Followers and post performance will appear here once the sync is set up. Until then they show 0.</span></div></li>
             <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>WhatsApp official link — not connected yet</b><span>The system prepares broadcast content now. Sending to a broadcast list is manual, or automatic only through the official WhatsApp Business Platform.</span></div></li>
           </ul>
@@ -3821,7 +3880,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <div class="card-head"><h2>Write a draft</h2><span class="spacer"></span><span class="char-count" id="composerCount">0 characters</span></div>
           <div class="social-cols">
             <div class="field"><label for="composerPlatform">Platform</label>
-              <select id="composerPlatform"><option>LinkedIn</option><option>Facebook</option><option>Instagram</option><option>WhatsApp</option></select></div>
+              <select id="composerPlatform"><option>LinkedIn</option><option>Facebook</option><option>WhatsApp</option></select></div>
             <div class="field"><label for="composerTitle">Title</label>
               <input id="composerTitle" type="text" placeholder="Draft title" autocomplete="off"></div>
           </div>
@@ -4085,7 +4144,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v26: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v27: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4441,7 +4500,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v26: central notifications come from assets/radar-data.js;
+  /* live-v27: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -9315,7 +9374,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v26: comparison rows come from assets/radar-data.js when present;
+    /* live-v27: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9825,7 +9884,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v26): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v27): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
