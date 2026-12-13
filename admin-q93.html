@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v38-whatsapp-pdf-only">
+<meta name="hub-build" content="live-v39-orientation-delete">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1035,10 +1035,12 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .orient-table td.orient-empty{color:var(--muted-2)}
 .orient-table tbody tr.orient-new td{background:var(--green-soft)}
 .orient-form .field input[readonly]{background:rgba(16,42,67,.10);color:var(--muted)}
-/* Manager-only Orientation edit (Ahmed, 2026-12-13): an Edit button
-   on every record in this Manager version only — the Team version
-   has no edit column at all. Saving an edit still needs the signed-in
-   Admin profile, checked again before anything is written. */
+/* Manager-only Orientation edit + delete (Ahmed, 2026-12-13): Edit
+   and Delete buttons on every record in this Manager version only —
+   the Team version has no such column at all. Saving an edit or a
+   delete still needs the signed-in Admin profile, checked again
+   before anything is written, and Delete always asks for
+   confirmation first. */
 .orient-edit-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;
   padding:8px 14px;border-radius:999px;border:1px solid var(--line);
   background:rgba(255,255,255,.9);color:var(--navy-2);
@@ -1047,7 +1049,29 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .orient-edit-btn:hover{border-color:rgba(22,50,79,.55);background:rgba(22,50,79,.07)}
 .orient-edit-btn:active{transform:scale(.97)}
 .orient-edit-btn svg{width:14px;height:14px}
+.orient-actions{display:inline-flex;flex-wrap:nowrap;gap:8px;justify-content:center}
+.orient-table td.orient-edit-cell{white-space:nowrap}
+.orient-delete-btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;
+  padding:8px 14px;border-radius:999px;border:1px solid rgba(185,44,38,.45);
+  background:rgba(214,69,65,.07);color:#a32721;
+  font-size:13px;font-weight:800;white-space:nowrap;
+  transition:border-color .18s,background .18s,transform .18s}
+.orient-delete-btn:hover{border-color:rgba(185,44,38,.8);background:rgba(214,69,65,.14)}
+.orient-delete-btn:active{transform:scale(.97)}
+.orient-delete-btn svg{width:14px;height:14px}
+.orient-edit-btn[disabled],.orient-delete-btn[disabled]{opacity:.45;pointer-events:none}
 .orient-table td.orient-edit-cell{text-align:center;vertical-align:middle}
+/* Delete confirmation: the record itself is shown back before
+   anything is removed, and Cancel is the safe default focus. */
+.orient-delete-summary{border:1px solid var(--line-soft);border-radius:16px;
+  background:rgba(214,69,65,.05);padding:14px 16px;margin:0 0 14px;
+  font-size:14.5px;font-weight:700;line-height:1.65;color:var(--ink)}
+.orient-delete-summary b{color:#a32721}
+.orient-delete-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.orient-delete-actions .btn{padding:14px;font-size:15px}
+.btn.danger{background:linear-gradient(160deg,#d64541,#a32721);color:#fff}
+.btn.danger[disabled]{opacity:.55;pointer-events:none}
+#orientDeleteStatus{margin:0 0 14px}
 .orient-edit-note{margin:0 0 12px;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.55}
 .orient-edit-note b{color:var(--navy-2)}
 .orient-cancel-btn{grid-column:1/-1;padding:13px}
@@ -1064,7 +1088,8 @@ body.day-night .hero-slogan{color:#e8d5a8}
   .orient-table td:nth-child(5),.orient-table td:nth-child(6){grid-column:1/-1}
   .orient-table td.orient-edit-cell{grid-column:1/-1;text-align:left}
   .orient-table td.orient-edit-cell::before{display:none}
-  .orient-edit-btn{min-height:42px;padding:9px 18px}
+  .orient-actions{justify-content:flex-start}
+  .orient-edit-btn,.orient-delete-btn{min-height:42px;padding:9px 18px}
 }
 
 
@@ -3262,7 +3287,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v38 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v39 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -3864,7 +3889,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         </button>
         <div>
           <h1>Orientation</h1>
-          <p>Broker sheet <strong>12-2026</strong> · table, add, edit &amp; download</p>
+          <p>Broker sheet <strong>12-2026</strong> · table, add, edit, delete &amp; download</p>
         </div>
       </div>
 
@@ -3880,11 +3905,11 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           </button>
         </div>
         <p class="visits-sub">Reference: <b>Orientation Broker 2026</b> sheet, tab <b>12-2026</b> — <span id="orientRange">25 rows, 7–31 Dec 2026</span>, in the sheet&rsquo;s exact order.</p>
-        <p class="orient-edit-note" id="orientEditNote"><b>Edit</b> is in this Manager version only. Sign in with your Admin profile, tap Edit on any record, fix what you wrote, then Save changes — the correction is written into the sheet itself.</p>
+        <p class="orient-edit-note" id="orientEditNote"><b>Edit</b> and <b>Delete</b> are in this Manager version only. Sign in with your Admin profile: Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.</p>
         <div class="orient-table-wrap" id="orientTableWrap">
           <table class="orient-table" aria-label="Orientation sheet 12-2026">
             <thead>
-              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">Notes</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th><th scope="col">Edit</th></tr>
+              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">Notes</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th><th scope="col">Edit / Delete</th></tr>
             </thead>
             <tbody id="orientBody"></tbody>
           </table>
@@ -5062,6 +5087,19 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 </section>
 
 
+<section class="sheet" id="orientDeleteSheet" role="dialog" aria-modal="true" aria-labelledby="orientDeleteTitle" hidden inert aria-hidden="true">
+  <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <h3 id="orientDeleteTitle">Delete this record?</h3>
+  <p class="sheet-sub">Check the record below. Nothing is deleted until you tap <b>Delete record</b>, and the record is removed from the Orientation sheet itself — this cannot be undone from here.</p>
+  <p class="orient-delete-summary" id="orientDeleteSummary"></p>
+  <p class="save-status info" id="orientDeleteStatus" role="status" aria-live="polite">Nothing is deleted yet.</p>
+  <div class="orient-delete-actions">
+    <button class="btn ghost" id="orientDeleteCancelBtn" type="button">Cancel</button>
+    <button class="btn danger" id="orientDeleteConfirmBtn" type="button">Delete record</button>
+  </div>
+</section>
+
+
 <section class="zoom-overlay" id="zoomOverlay" role="dialog" aria-modal="true" aria-labelledby="zoomTitle" hidden inert aria-hidden="true">
   <div class="zoom-head">
     <h3 id="zoomTitle">Master Plan</h3>
@@ -5100,7 +5138,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v38: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v39: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -9899,7 +9937,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v38: comparison rows come from assets/radar-data.js when present;
+  /* live-v39: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -10318,9 +10356,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   var SUPABASE_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
   var SHEET_APPEND_URL='https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append';
-  /* Manager version only: Admin-only Orientation edit backend.
+  /* Manager version only: Admin-only Orientation edit/delete backend.
      It re-checks the signed-in profile is an active Admin on the
-     server and writes the correction into the sheet row itself. */
+     server and writes the correction — or the deletion — into the
+     sheet row itself. */
   var ORIENTATION_UPDATE_URL='https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/orientation-update';
   var supabaseClient=null;
   try{
@@ -11264,6 +11303,37 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     return data;
   }
+  /* Manager-only Orientation delete (Ahmed, 2026-12-13), same
+     Admin-only backend as the edit. The confirmation sheet in the
+     UI is the first gate; this call is the second: the server
+     re-checks the active Admin profile and clears the record's
+     sheet row (columns B:I, the # in column A stays so every other
+     record keeps its number). Success counts only on ok:true with
+     the returned recordNumber matching the record deleted; a
+     duplicate retry (same clientId after a lost response) returns
+     ok:true without a recordNumber and is accepted as already
+     deleted. Anything else throws and the record stays. */
+  async function deleteOrientationRecord(recordNumber,clientId){
+    if(!authIsAdmin()){
+      var denied=new Error('Orientation delete is Admin-only.');
+      denied.status=403;denied.serverError='admin only';
+      throw denied;
+    }
+    var num=Number(recordNumber);
+    if(!Number.isInteger(num)||num<1){
+      var bad=new Error('Delete failed');
+      bad.status=400;bad.serverError='bad row';
+      throw bad;
+    }
+    var data=await postSheetPayload(
+      {action:'delete',row:num+1,clientId:clientId},ORIENTATION_UPDATE_URL);
+    if(data.recordNumber!=null&&Number(data.recordNumber)!==num){
+      var mismatch=new Error('Delete failed');
+      mismatch.serverError='record mismatch';
+      throw mismatch;
+    }
+    return data;
+  }
   async function initAuth(){
     renderAuthUI();
     if(authLink.error){
@@ -12006,6 +12076,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
        its values before the edit (sent to the server so it updates
        that exact sheet row), and the retry-safe edit id. */
     var editingIndex=-1,editingOriginal=null,editClientId=null,editUpdatedAt=null;
+    /* Manager-only delete state: which record the confirmation sheet
+       is showing, its retry-safe delete id, and whether a delete is
+       already on its way to the sheet. maxSeenNum never goes down,
+       so a deleted record's # is never reused for a new record. */
+    var deletingIndex=-1,deleteClientId=null,deleteBusy=false;
+    var maxSeenNum=rows.reduce(function(m,r){return Math.max(m,r[0]);},0);
     var savedEditsLoadedFor='',savedEditsLoading=false;
     function esc(v){return String(v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
     function fmtDate(iso){
@@ -12019,7 +12095,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       return parseInt(p[0],10)+':'+p[1];
     }
     function nextNum(){
-      return rows.reduce(function(m,r){return Math.max(m,r[0]);},0)+1;
+      return Math.max(maxSeenNum,
+        rows.reduce(function(m,r){return Math.max(m,r[0]);},0))+1;
     }
     function render(newIndex){
       $('orientBody').innerHTML=rows.map(function(r,i){
@@ -12028,22 +12105,28 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           var cls=(j===1||j===2||j===7||j===8)?' class="nowrap'+(shown?'':' orient-empty')+'"':(shown?'':' class="orient-empty"');
           return '<td data-label="'+labels[j]+'"'+cls+'>'+(shown?esc(shown):'—')+'</td>';
         }).join('');
-        var editCell='<td class="orient-edit-cell"><button class="orient-edit-btn" type="button" '
-          +'data-orient-edit="'+i+'" aria-label="Edit Orientation record '+esc(r[0])+'">'
+        var busyAttr=(deleteBusy||saveEntry.saving)?' disabled aria-disabled="true"':'';
+        var editCell='<td class="orient-edit-cell"><span class="orient-actions">'
+          +'<button class="orient-edit-btn" type="button" '
+          +'data-orient-edit="'+i+'" aria-label="Edit Orientation record '+esc(r[0])+'"'+busyAttr+'>'
           +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>'
-          +'Edit</button></td>';
+          +'Edit</button>'
+          +'<button class="orient-delete-btn" type="button" '
+          +'data-orient-delete="'+i+'" aria-label="Delete Orientation record '+esc(r[0])+'"'+busyAttr+'>'
+          +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'
+          +'Delete</button></span></td>';
         return '<tr'+(i===newIndex?' class="orient-new"':'')+'>'+cells+editCell+'</tr>';
       }).join('');
       $('orientTag').textContent='12-2026 · '+rows.length+' Rows';
       var launcherMeta=$('orientLauncherMeta');
-      if(launcherMeta)launcherMeta.textContent='12-2026 · '+rows.length+' rows · tap to open, add & edit';
+      if(launcherMeta)launcherMeta.textContent='12-2026 · '+rows.length+' rows · tap to open, add, edit & delete';
       $('orientRange').textContent=rows.length+' rows, 7–31 Dec 2026';
       if(editingIndex<0)$('orientNum').value=nextNum();
       var note=$('orientEditNote');
       if(note){
         note.innerHTML=authIsAdmin()
-          ?'<b>Edit</b> is on for your Admin profile in this Manager version. Tap Edit on any record, fix what you wrote, then Save changes — the correction is written into the sheet itself.'
-          :'<b>Edit</b> is in this Manager version only. Sign in with your Admin profile, tap Edit on any record, fix what you wrote, then Save changes — the correction is written into the sheet itself.';
+          ?'<b>Edit</b> and <b>Delete</b> are on for your Admin profile in this Manager version. Edit fixes what you wrote; Delete asks for confirmation first. Both are written into the sheet itself.'
+          :'<b>Edit</b> and <b>Delete</b> are in this Manager version only. Sign in with your Admin profile: Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.';
       }
     }
     function toTimeInput(v){
@@ -12081,7 +12164,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       refreshSaveFormStatus(saveEntry);
     });
     function startEdit(index){
-      if(saveEntry.saving)return;
+      if(saveEntry.saving||deleteBusy)return;
       if(!authIsAdmin()){
         toast(authIsReady()
           ?'Orientation edit is Admin-only in this Manager version.'
@@ -12132,20 +12215,138 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       renderSaveForm(saveEntry,true);
     }
     $('orientBody').addEventListener('click',function(e){
-      var btn=e.target.closest?e.target.closest('[data-orient-edit]'):null;
+      if(!e.target.closest)return;
+      var delBtn=e.target.closest('[data-orient-delete]');
+      if(delBtn){startDelete(parseInt(delBtn.getAttribute('data-orient-delete'),10));return;}
+      var btn=e.target.closest('[data-orient-edit]');
       if(btn)startEdit(parseInt(btn.getAttribute('data-orient-edit'),10));
+    });
+    /* Delete, step 1: confirmation. The record is shown back in
+       full and nothing is sent anywhere until Delete record is
+       tapped inside the sheet; Cancel (the focused default), the
+       close button, the overlay and Escape all leave it untouched. */
+    function recordSummary(r){
+      var parts=['<b>Record #'+esc(r[0])+'</b>'];
+      if(r[1]||r[2])parts.push(esc((r[1]?r[1]+' ':'')+fmtDate(r[2])));
+      if(r[3])parts.push('Agent: '+esc(r[3]));
+      if(r[4])parts.push('Company: '+esc(r[4]));
+      if(r[5])parts.push('Notes: '+esc(r[5]));
+      if(r[6])parts.push('Location: '+esc(r[6]));
+      if(r[7]||r[8])parts.push('Time: '+esc(r[7]||'—')+(r[8]?' – '+esc(r[8]):''));
+      return parts.join('<br>');
+    }
+    function setDeleteSheetBusy(busy){
+      var confirmBtn=$('orientDeleteConfirmBtn'),cancelBtn=$('orientDeleteCancelBtn');
+      confirmBtn.disabled=busy;
+      confirmBtn.setAttribute('aria-disabled',busy?'true':'false');
+      confirmBtn.textContent=busy?'Deleting…':'Delete record';
+      cancelBtn.disabled=busy;
+      cancelBtn.setAttribute('aria-disabled',busy?'true':'false');
+    }
+    function startDelete(index){
+      if(saveEntry.saving||deleteBusy)return;
+      if(!authIsAdmin()){
+        toast(authIsReady()
+          ?'Orientation delete is Admin-only in this Manager version.'
+          :'Sign in with your Admin profile to delete Orientation records.');
+        if(!authIsReady())openAuthSheet($('orientAuthBtn'));
+        return;
+      }
+      var r=rows[index];
+      if(!r)return;
+      deletingIndex=index;
+      deleteClientId=null;
+      $('orientDeleteTitle').textContent='Delete Orientation record #'+r[0]+'?';
+      $('orientDeleteSummary').innerHTML=recordSummary(r);
+      setSaveStatus($('orientDeleteStatus'),'info',
+        'Nothing is deleted yet. Tap Delete record only if this is the record you want removed from the sheet.');
+      setDeleteSheetBusy(false);
+      openSheet('orientDeleteSheet');
+      setTimeout(function(){$('orientDeleteCancelBtn').focus();},320);
+    }
+    $('orientDeleteCancelBtn').addEventListener('click',function(){
+      if(deleteBusy)return;
+      deletingIndex=-1;deleteClientId=null;
+      closeSheet();
+      toast('Delete cancelled — the record is unchanged.');
+    });
+    /* Delete, step 2: the sheet itself is the save. The record
+       leaves this list only after the Admin-only backend confirms
+       ok:true for this record; a failure keeps the record exactly
+       as it was and the confirmation open for a retry with the
+       same delete id, so a lost response can never delete twice. */
+    $('orientDeleteConfirmBtn').addEventListener('click',async function(){
+      if(deleteBusy||saveEntry.saving)return;
+      var index=deletingIndex,record=rows[index];
+      if(!record){closeSheet();return;}
+      if(!authIsAdmin()){
+        setSaveStatus($('orientDeleteStatus'),'error',
+          'Orientation delete is Admin-only — sign in with your Admin profile. Nothing was deleted.');
+        toast('Orientation delete is Admin-only.');
+        return;
+      }
+      if(!deleteClientId)deleteClientId=newClientId();
+      deleteBusy=true;
+      setDeleteSheetBusy(true);
+      setSaveStatus($('orientDeleteStatus'),'saving',
+        'Deleting record #'+record[0]+' from the sheet…');
+      render(editingIndex);
+      try{
+        await deleteOrientationRecord(record[0],deleteClientId);
+      }catch(error){
+        deleteBusy=false;
+        setDeleteSheetBusy(false);
+        render(editingIndex);
+        var serverError=(error&&error.serverError)||'';
+        var failure='Delete failed — try again. The record is unchanged.';
+        if((error&&error.status===401)||serverError==='unauthorized'){
+          failure='Delete failed — sign in again with your Admin profile, then tap Delete record. Nothing was deleted.';
+        }else if(serverError==='admin only'){
+          failure='Orientation delete is Admin-only — sign in with your Admin profile. Nothing was deleted.';
+        }else if(serverError==='inactive'){
+          failure='Delete failed — your Admin profile is not active. Nothing was deleted.';
+        }else if(serverError==='row not found'||serverError==='bad row'){
+          failure='Delete failed — record #'+record[0]+' was not found in the sheet. Nothing was deleted.';
+        }else if(serverError==='record mismatch'){
+          failure='Delete failed — the sheet confirmed a different record. Check the sheet, then try again. Nothing was deleted here.';
+        }
+        setSaveStatus($('orientDeleteStatus'),'error',failure);
+        toast('Delete failed — try again.');
+        return;
+      }
+      /* Sheet confirmed. Keep the Admin-only audit copy too, so the
+         deletion is still applied after reopening; if that copy
+         fails, the sheet deletion still stands. */
+      try{
+        await logAudit('record.delete','orientation',record[0],
+          rowFields(record),
+          {recordNumber:record[0],row:record.slice(0,9),sheetDeleted:true});
+      }catch(error){/* the sheet row is already cleared */}
+      maxSeenNum=Math.max(maxSeenNum,record[0]);
+      rows.splice(index,1);
+      if(editingIndex===index)cancelEdit();
+      else if(editingIndex>index)editingIndex--;
+      deleteBusy=false;
+      deletingIndex=-1;deleteClientId=null;
+      setDeleteSheetBusy(false);
+      closeSheet();
+      render(editingIndex);
+      setSaveStatus(saveStatus,'success',
+        'Deleted successfully — Orientation record #'+record[0]+' removed from the sheet.');
+      toast('Deleted successfully.');
     });
     $('orientCancelEditBtn').addEventListener('click',function(){
       if(saveEntry.saving)return;
       cancelEdit();
       toast('Edit cancelled — the record is unchanged.');
     });
-    /* Sheet-confirmed edits also live on the server (audit_log,
-       Admin-only read), so a correction is still here after
-       reopening — applied in order, newest last, matched by
-       record #. Only edits the sheet itself confirmed
-       (sheetUpdated:true) are reapplied; anything else never
-       reached the sheet and must not reappear here. */
+    /* Sheet-confirmed edits and deletes also live on the server
+       (audit_log, Admin-only read), so a correction — or a
+       deletion — is still here after reopening. Applied in the
+       order they happened, matched by record #. Only changes the
+       sheet itself confirmed (sheetUpdated / sheetDeleted) are
+       reapplied; anything else never reached the sheet and must
+       not reappear here. */
     async function loadSavedEdits(){
       if(!authIsAdmin()||!supabaseClient||savedEditsLoading)return;
       var userId=authState.user.id;
@@ -12153,15 +12354,28 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       savedEditsLoading=true;
       try{
         var result=await supabaseClient.from('audit_log')
-          .select('new_value,created_at')
-          .eq('entity','orientation').eq('action','record.update')
+          .select('action,entity_id,new_value,created_at')
+          .eq('entity','orientation')
+          .in('action',['record.update','record.delete'])
           .order('created_at',{ascending:true}).limit(500);
         if(result.error)throw result.error;
         if(!authIsAdmin()||!authState.user||authState.user.id!==userId)return;
         (result.data||[]).forEach(function(entry){
-          if(!entry||!entry.new_value||entry.new_value.sheetUpdated!==true)return;
+          if(!entry||!entry.new_value)return;
+          if(entry.action==='record.delete'){
+            if(entry.new_value.sheetDeleted!==true)return;
+            var num=Number(entry.new_value.recordNumber||entry.entity_id);
+            if(!Number.isInteger(num)||num<1)return;
+            maxSeenNum=Math.max(maxSeenNum,num);
+            for(var d=0;d<rows.length;d++){
+              if(rows[d][0]===num){rows.splice(d,1);break;}
+            }
+            return;
+          }
+          if(entry.new_value.sheetUpdated!==true)return;
           var row=entry.new_value.row;
           if(!Array.isArray(row)||row.length<9)return;
+          maxSeenNum=Math.max(maxSeenNum,row[0]);
           var at=-1;
           for(var i=0;i<rows.length;i++){if(rows[i][0]===row[0]){at=i;break;}}
           if(at>=0)rows[at]=row.slice(0,9);
@@ -12177,6 +12391,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     window.__orientAuthChanged=function(){
       if(!authIsAdmin()&&editingIndex>=0)cancelEdit();
+      if(!authIsAdmin()&&!deleteBusy&&openSheetEl&&openSheetEl.id==='orientDeleteSheet'){
+        deletingIndex=-1;deleteClientId=null;closeSheet();
+      }
       render(editingIndex);
       loadSavedEdits();
     };
@@ -12265,7 +12482,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     form.addEventListener('submit',async function(e){
       e.preventDefault();
-      if(saveEntry.saving)return;
+      if(saveEntry.saving||deleteBusy)return;
       if(editingIndex>=0){await saveEdit();return;}
       if(!authIsReady()){
         refreshSaveFormStatus(saveEntry);
@@ -12294,6 +12511,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         pendingClientId=null;pendingCreatedAt=null;
         var row=[nextNum(),fields.day,fields.date,fields.agent,fields.companyName,
           fields.notas,fields.location,fields.timeIn,fields.timeOut];
+        maxSeenNum=Math.max(maxSeenNum,row[0]);
         rows.push(row);
         render(rows.length-1);
         var wrap=$('orientTableWrap');
@@ -12431,7 +12649,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v38): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v39): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
