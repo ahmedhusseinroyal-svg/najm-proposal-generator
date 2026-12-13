@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v42-download-samsung-dialog-fix">
+<meta name="hub-build" content="live-v43-whatsapp-pdf-file-only-text-fallback">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2478,7 +2478,17 @@ body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1220px
   #view-proposals .pr-actions .btn{flex:none;width:min(80%,248px)}
   #view-proposals .pr-actions .btn.wa{flex:none;width:min(80%,248px)}
 }
-.pr-wa-fallback{display:block;text-align:center;margin-top:12px;font-weight:800;font-size:14px;color:#0d7a43;text-decoration:underline;text-underline-offset:3px}
+/* WhatsApp text fallback: shown ONLY after sharing the PDF file
+   itself has failed (or the PDF could not be prepared in time) —
+   explicit tappable links, so a blocked pop-up never strands the
+   offer, and the PDF stays downloadable to attach instead. */
+.pr-wa-fallback{display:flex;flex-direction:column;gap:8px;margin-top:12px;text-align:center}
+.pr-wa-fallback a{display:block;font-weight:800;font-size:14px;color:#0d6b3c;background:rgba(255,255,255,.92);border:1px solid rgba(13,122,67,.4);border-radius:12px;padding:11px 14px;text-decoration:none}
+.pr-wa-fallback a:active{background:#e6f4ec}
+/* while the PDF is preparing / the share sheet is opening the
+   WhatsApp button stays enabled and labelled WhatsApp (never
+   stuck on Preparing); aria-busy only dims it a little */
+#view-proposals .pr-actions .btn.wa[aria-busy="true"]{opacity:.78}
 /* even while the PDF is preparing (disabled), the WhatsApp word
    stays readable white on green, not glassy/invisible — and the
    Download PDF label beside it stays white on its glass too */
@@ -4077,7 +4087,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v42: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v43: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4433,7 +4443,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v42: central notifications come from assets/radar-data.js;
+  /* live-v43: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -6445,8 +6455,17 @@ const imgCache = new Map();
 function loadImgOnce(src){
   return new Promise((res, rej) => {
     const i = new Image(); i.crossOrigin = "anonymous"; i.decoding = "async";
-    i.onload = () => { if (i.decode) i.decode().then(() => res(i), () => res(i)); else res(i); };
-    i.onerror = () => rej(new Error("Could not load " + src));
+    /* a stalled page download must fail (and retry once, below)
+       instead of leaving the proposal on Preparing forever */
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return; settled = true;
+      i.onload = i.onerror = null;
+      rej(new Error("Timed out loading " + src));
+    }, 20000);
+    const done = fn => v => { if (!settled){ settled = true; clearTimeout(timer); fn(v); } };
+    i.onload = () => { if (i.decode) i.decode().then(() => done(res)(i), () => done(res)(i)); else done(res)(i); };
+    i.onerror = () => done(rej)(new Error("Could not load " + src));
     i.src = ASSET_BASE + src;
   });
 }
@@ -7047,6 +7066,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       thumbs[k] = tc.toDataURL("image/jpeg", 0.68);
       const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", PDF_Q));
       cv.width = 0; cv.height = 0;
+      if (!blob) throw new Error("Could not encode proposal page " + (k + 1));
       bufs[k] = new Uint8Array(await blob.arrayBuffer());
     }
   }
@@ -7099,13 +7119,15 @@ function whatsappText(project, code){
   if (u.total != null) lines.push("Area: " + fmtNum(u.total) + " m²");
   if (u.garden) lines.push("Garden area: " + fmtNum(u.garden) + " m²");
   if (u.price != null) lines.push("Price: " + fmtMoney(u.price));
+  if (u.price != null && u.total) lines.push("Price per m²: " + fmtMoney(u.price / u.total));
   lines.push("Delivery: " + (project === "Monark" && u.twoYear ? "2 Years" : "4 Years"));
   lines.push("Payment systems:");
   info.calc.plans.forEach(p => {
     const rows = p.rows.map(r => r.label + " " + fmtMoney(r.value)).join(", ");
     lines.push("• " + p.title.replace("|", " ") + ": " + rows);
   });
-  lines.push("Proposal PDF attached.");
+  /* this text is ONLY the fallback when sharing the PDF file
+     itself fails, so it must never claim a PDF is attached */
   return lines.join("\n");
 }
 async function generate(project, code, step){
@@ -7171,7 +7193,7 @@ window.OfficialProposalPdf = OfficialPdf;
   }
   var currentProposal=null;
   var currentPdf=null;        /* {code, blob, filename, pageCount, thumbs} */
-  var pdfPromise=null, pdfPromiseCode=null, pdfSeq=0;
+  var pdfPromise=null, pdfPromiseCode=null, pdfPromiseToken=null, pdfSeq=0;
   function allUnits(project){
     var key=project==='Monark'?'monark':'najm', out=[];
     if(typeof REAL_UNITS==='undefined'||!REAL_UNITS[key])return out;
@@ -7264,6 +7286,7 @@ window.OfficialProposalPdf = OfficialPdf;
       $('proposalResult').innerHTML='';
       currentProposal=null;
       pdfSeq++; currentPdf=null;
+      pdfPromise=null; pdfPromiseCode=null; pdfPromiseToken=null;
     }
     updateReservedTag();
     renderBestUnits();
@@ -7410,11 +7433,15 @@ window.OfficialProposalPdf = OfficialPdf;
     var dl=$('proposalDownloadBtn'), wa=$('proposalWaBtn');
     /* The download link is only live once it is armed with the
        ready PDF (see renderPdfReady); until then it keeps the
-       disabled look and no href, so a tap cannot start anything. */
+       disabled look and no href, so a tap cannot start anything.
+       WhatsApp is NEVER disabled while the PDF prepares: the tap
+       waits for the PDF (with a timeout) and then shares the
+       file itself, so it can never sit stuck on Preparing. */
     if(dl&&!dl.getAttribute('href'))dl.setAttribute('disabled','');
-    if(wa)wa.disabled=!enabled;
+    if(wa){wa.disabled=false;wa.setAttribute('aria-busy',enabled?'false':'true');}
   }
   function renderPdfReady(pdf){
+    clearWhatsAppFallback();
     setPdfStatus('Ready — '+pdf.pageCount+' pages', 1);
     var file=$('proposalPdfFile'), thumbs=$('proposalThumbs');
     if(file){file.hidden=false;file.textContent=pdf.filename;}
@@ -7454,31 +7481,56 @@ window.OfficialProposalPdf = OfficialPdf;
     setPdfButtons(true);
   }
   /* Generate (or reuse) the full official PDF for a unit. Progress is
-     shown in the result card when the unit is the one on screen. */
+     shown in the result card when the unit is the one on screen.
+     A clear 60-second timeout caps the wait: on timeout the caller
+     is released (WhatsApp falls back to text, Download asks for a
+     retry) and the status stops saying Preparing, while the build
+     itself keeps running in the background — if it lands later
+     with no newer build started, the card flips to Ready and the
+     next WhatsApp tap shares the PDF file. A retry after a
+     timeout starts a fresh build (new seq), so a late stale build
+     can never overwrite it. */
+  var PDF_BUILD_TIMEOUT_MS=60000;
   function ensureOfficialPdf(u){
     if(currentPdf&&currentPdf.code===u.code)return Promise.resolve(currentPdf);
     if(pdfPromise&&pdfPromiseCode===u.code)return pdfPromise;
     var seq=++pdfSeq;
+    var token={code:u.code,seq:seq};
     var onScreen=function(){return currentProposal&&currentProposal.code===u.code;};
-    if(onScreen())setPdfStatus('Preparing…',0.02);
-    pdfPromiseCode=u.code;
-    pdfPromise=OfficialPdf.generate(u.project,u.code,function(text,frac){
+    if(onScreen()){setPdfStatus('Preparing…',0.02);setPdfButtons(false);}
+    pdfPromiseCode=u.code; pdfPromiseToken=token;
+    var generation=OfficialPdf.generate(u.project,u.code,function(text,frac){
       if(onScreen()&&seq===pdfSeq)setPdfStatus(text,frac);
     }).then(function(pdf){
       pdf.code=u.code;
-      if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
-      if(seq===pdfSeq||onScreen()){
+      if(pdfPromiseToken===token){pdfPromise=null;pdfPromiseCode=null;pdfPromiseToken=null;}
+      if(seq===pdfSeq){
         currentPdf=pdf;
         if(onScreen())renderPdfReady(pdf);
       }
       return pdf;
     }).catch(function(err){
-      if(pdfPromiseCode===u.code){pdfPromise=null;pdfPromiseCode=null;}
+      if(pdfPromiseToken===token){pdfPromise=null;pdfPromiseCode=null;pdfPromiseToken=null;}
       if(onScreen()&&seq===pdfSeq){
         setPdfStatus('Could not build the official PDF. Check the connection and create the proposal again.',null);
         setPdfButtons(true);
       }
       throw err;
+    });
+    var timer=null;
+    pdfPromise=new Promise(function(resolve,reject){
+      timer=setTimeout(function(){
+        if(pdfPromiseToken===token){pdfPromise=null;pdfPromiseCode=null;pdfPromiseToken=null;}
+        if(onScreen()&&seq===pdfSeq){
+          setPdfStatus('The PDF is taking too long to prepare. Tap WhatsApp for text sharing, or create the proposal again.',null);
+          setPdfButtons(true);
+        }
+        var err=new Error('Proposal PDF preparation timed out.');
+        err.name='TimeoutError';
+        reject(err);
+      },PDF_BUILD_TIMEOUT_MS);
+      generation.then(function(pdf){clearTimeout(timer);resolve(pdf);},
+                      function(err){clearTimeout(timer);reject(err);});
     });
     return pdfPromise;
   }
@@ -7512,7 +7564,11 @@ window.OfficialProposalPdf = OfficialPdf;
     if(!requireTeamAccess())return;
     updateReservedTag();
     currentProposal=u;
-    currentPdf=null;
+    /* re-showing the same unit (Best Unit / Live Map WhatsApp)
+       keeps its already-built PDF instead of throwing it away
+       and starting Preparing all over again */
+    var keepPdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
+    currentPdf=keepPdf;
     if(proposalDownloadUrl){URL.revokeObjectURL(proposalDownloadUrl);proposalDownloadUrl=null;}
     clearWhatsAppFallback();
     hideSuggest();
@@ -7549,7 +7605,7 @@ window.OfficialProposalPdf = OfficialPdf;
       +'</div>'
       +'<div class="pr-actions">'
       +'<a class="btn" id="proposalDownloadBtn" aria-disabled="true" disabled>Download PDF</a>'
-      +'<button class="btn wa" id="proposalWaBtn" type="button" disabled>WhatsApp</button>'
+      +'<button class="btn wa" id="proposalWaBtn" type="button" aria-busy="'+(keepPdf?'false':'true')+'">WhatsApp</button>'
       +'</div>';
     $('proposalResult').hidden=false;
     $('proposalDownloadBtn').addEventListener('click',function(e){
@@ -7561,7 +7617,8 @@ window.OfficialProposalPdf = OfficialPdf;
     setTimeout(function(){
       $('proposalResult').scrollIntoView({behavior:'smooth',block:'nearest'});
     },60);
-    ensureOfficialPdf(u).catch(function(){});
+    if(keepPdf)renderPdfReady(keepPdf);
+    else ensureOfficialPdf(u).catch(function(){});
   }
   function showProposalError(msg){
     var e=$('proposalError'); e.textContent=msg; e.hidden=false;
@@ -7682,65 +7739,108 @@ window.OfficialProposalPdf = OfficialPdf;
     ensureOfficialPdf(u).then(function(){
       if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
       toast('Proposal PDF ready — tap Download PDF to download it.');
-    }).catch(function(){
+    }).catch(function(err){
       if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
-      toast('Could not generate the official PDF — check the connection and try again.');
+      toast(err&&err.name==='TimeoutError'
+        ?'The PDF is taking too long — tap Download PDF to try again.'
+        :'Could not generate the official PDF — check the connection and try again.');
     });
   }
-  /* WhatsApp sends the offer as the PDF file itself (Ahmed,
-     2026-12-13, both projects — NAJM and Monark share this path,
-     as do the Best Unit cards and the Live Map unit card):
-     sharing {files, text} together made WhatsApp take the
-     written text and drop the PDF, so the share payload is the
-     PDF file ONLY — no text, no title — and there is no wa.me
-     text fallback. Where the browser cannot share files at all
-     (desktop), the PDF downloads instead so it can be attached
-     in WhatsApp; it never degrades into a written offer. */
+  /* WhatsApp sends the offer as the PDF FILE itself first
+     (Ahmed, 2026-12-14, NAJM and Monark through this exact same
+     path, as do the Best Unit cards and the Live Map unit card):
+     the share payload is the PDF file ONLY — no text, no title —
+     because sharing {files, text} together made WhatsApp take
+     the written text and drop the PDF. The written offer is a
+     fallback ONLY when sharing the file itself fails (browser
+     cannot share files, share is blocked, or the PDF could not
+     be prepared in time); it never replaces a shareable PDF.
+     The button is never disabled and never labelled Preparing:
+     a tap before the PDF is ready waits for it with a 30-second
+     cap, then shares the file; past the cap the text fallback
+     appears instead of hanging. Nothing is auto-sent — the
+     share sheet / WhatsApp opens and the user sends. */
   var waFallbackUrl=null;
+  var waShareInProgress=false;
+  var WA_PDF_WAIT_MS=30000;
   function clearWhatsAppFallback(){
-    var link=$('proposalWaFallback');
-    if(link)link.remove();
+    var box=$('proposalWaFallback');
+    if(box)box.remove();
     if(waFallbackUrl){URL.revokeObjectURL(waFallbackUrl);waFallbackUrl=null;}
   }
-  function showPdfDownloadFallback(u,pdf){
-    if(!currentProposal||currentProposal.code!==u.code)return;
-    clearWhatsAppFallback();
-    var actions=document.querySelector('#proposalResult .pr-actions');
-    if(!actions)return;
-    waFallbackUrl=URL.createObjectURL(pdf.blob);
-    var link=document.createElement('a');
-    link.id='proposalWaFallback';
-    link.className='pr-wa-fallback';
-    link.href=waFallbackUrl;
-    link.download=pdf.filename;
-    link.textContent='Download the PDF to attach it in WhatsApp';
-    actions.parentNode.insertBefore(link,actions.nextSibling);
+  function whatsappOfferText(u){
+    try{
+      var text=OfficialPdf.whatsappText(u.project,u.code);
+      if(text)return text;
+    }catch(e){}
+    var lines=[u.project+' — Unit '+u.code];
+    if(u.area!=null)lines.push('Area: '+areaText(u));
+    if(u.price!=null)lines.push('Price: '+money(u.price));
+    if(u.price!=null&&u.area)lines.push('Price per m²: '+money(u.price/u.area));
+    return lines.join('\n');
   }
-  function downloadPdfBlob(pdf){
-    var a=document.createElement('a');
-    a.href=URL.createObjectURL(pdf.blob);
-    a.download=pdf.filename;
-    document.body.appendChild(a);a.click();a.remove();
-    setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-  }
-  function shareProposalWhatsApp(u){
-    if(!requireTeamAccess())return;
-    var pdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
-    if(!pdf){
-      /* Best Unit / Live Map taps can land here before the PDF
-         exists: prepare it, then ask for the tap that can
-         actually share (a share fired seconds later, outside
-         the tap, is blocked by the browser). */
-      toast('Preparing the proposal PDF — tap WhatsApp again when it is ready.');
-      ensureOfficialPdf(u).then(function(){
-        if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
-        toast('Proposal PDF ready — tap WhatsApp to send the PDF.');
-      }).catch(function(){
-        if(currentProposal&&currentProposal.code===u.code)setPdfButtons(true);
-        toast('The PDF could not be prepared — tap WhatsApp to try again.');
-      });
-      return;
+  /* Text fallback, reached only after file sharing has failed:
+     explicit tappable links under the buttons (so a blocked
+     pop-up never strands the offer) plus, when asked, an
+     immediate wa.me open with the encoded offer text. When the
+     PDF exists its download stays beside the text link so it
+     can still be attached in WhatsApp instead — through the
+     Samsung-safe save flow there, never Samsung's download
+     manager and its "Download file?" sheet. */
+  function showWhatsAppTextFallback(u,pdf,autoOpen){
+    var url='https://wa.me/?text='+encodeURIComponent(whatsappOfferText(u));
+    if(currentProposal&&currentProposal.code===u.code){
+      clearWhatsAppFallback();
+      var actions=document.querySelector('#proposalResult .pr-actions');
+      if(actions){
+        var box=document.createElement('div');
+        box.id='proposalWaFallback';
+        box.className='pr-wa-fallback';
+        var textLink=document.createElement('a');
+        textLink.href=url;
+        textLink.target='_blank';
+        textLink.rel='noopener noreferrer';
+        textLink.textContent='Open WhatsApp with the offer text';
+        box.appendChild(textLink);
+        if(pdf){
+          waFallbackUrl=URL.createObjectURL(pdf.blob);
+          var pdfLink=document.createElement('a');
+          pdfLink.href=waFallbackUrl;
+          pdfLink.textContent='Download the PDF to attach it in WhatsApp';
+          if(isSamsungBrowser){
+            pdfLink.target='_blank';
+            pdfLink.rel='noopener';
+            pdfLink.addEventListener('click',function(e){
+              e.preventDefault();
+              saveProposalPdfSamsung(pdf,pdfLink);
+            });
+          }else{
+            pdfLink.download=pdf.filename;
+          }
+          box.appendChild(pdfLink);
+        }
+        actions.parentNode.insertBefore(box,actions.nextSibling);
+      }
     }
+    if(!autoOpen)return false;
+    var opened=null;
+    try{opened=window.open(url,'_blank','noopener');}catch(e){}
+    return !!opened;
+  }
+  function finishWaShare(u){
+    waShareInProgress=false;
+    var wa=$('proposalWaBtn');
+    if(wa&&currentProposal&&currentProposal.code===u.code)
+      wa.setAttribute('aria-busy','false');
+  }
+  /* Share the ready PDF file itself. waitedForPdf means this tap
+     already waited for generation, so a NotAllowedError there is
+     the expired tap gesture, not a real block: the PDF is ready
+     and the next tap shares it synchronously — that must not
+     degrade into text. A NotAllowedError on an immediate tap
+     (PDF already ready) is a real block and falls back to text.
+     Cancelling the share sheet never falls back either. */
+  function trySharePdfFile(u,pdf,waitedForPdf){
     var file=null;
     try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
     var canShareFile=false;
@@ -7748,28 +7848,96 @@ window.OfficialProposalPdf = OfficialPdf;
       if(!navigator.canShare)canShareFile=true;
       else{try{canShareFile=navigator.canShare({files:[file]});}catch(e){canShareFile=false;}}
     }
-    if(canShareFile){
-      /* PDF file only — adding text here is what made WhatsApp
-         send the written offer instead of the PDF. */
-      try{
-        navigator.share({files:[file]}).then(function(){
-          clearWhatsAppFallback();
-        }).catch(function(err){
-          if(err&&err.name==='AbortError'){toast('Sharing cancelled.');return;}
-          showPdfDownloadFallback(u,pdf);
-          toast('Sharing the PDF was blocked — download the PDF below and attach it in WhatsApp.');
-        });
-      }catch(e){
-        showPdfDownloadFallback(u,pdf);
-        toast('Sharing the PDF was blocked — download the PDF below and attach it in WhatsApp.');
-      }
+    if(!canShareFile){
+      var openedNoShare=showWhatsAppTextFallback(u,pdf,true);
+      toast(openedNoShare
+        ?'Sharing the PDF file is not available here — WhatsApp opened with the offer text. The PDF download is below to attach.'
+        :'Sharing the PDF file is not available here — tap "Open WhatsApp with the offer text" below.');
+      finishWaShare(u);
       return;
     }
-    /* No file sharing in this browser: hand over the PDF itself
-       to attach in WhatsApp — never a written-text offer. */
-    downloadPdfBlob(pdf);
-    showPdfDownloadFallback(u,pdf);
-    toast('Proposal PDF downloaded — attach it in WhatsApp to send the offer.');
+    function handleShareError(err){
+      if(err&&err.name==='AbortError'){
+        toast('Sharing cancelled.');
+        finishWaShare(u);
+        return;
+      }
+      if(err&&err.name==='NotAllowedError'&&waitedForPdf){
+        toast('Proposal PDF ready — tap WhatsApp to send the PDF.');
+        finishWaShare(u);
+        return;
+      }
+      var opened=showWhatsAppTextFallback(u,pdf,true);
+      toast(opened
+        ?'Sharing the PDF file failed — WhatsApp opened with the offer text. The PDF download is below to attach.'
+        :'Sharing the PDF file failed — tap "Open WhatsApp with the offer text" below, or download the PDF to attach it.');
+      finishWaShare(u);
+    }
+    var sharePromise;
+    try{
+      /* PDF file only — adding text here is what made WhatsApp
+         send the written offer instead of the PDF. */
+      sharePromise=navigator.share({files:[file]});
+    }catch(err){
+      handleShareError(err);
+      return;
+    }
+    Promise.resolve(sharePromise).then(function(){
+      clearWhatsAppFallback();
+      finishWaShare(u);
+    },handleShareError);
+  }
+  function shareProposalWhatsApp(u){
+    if(!requireTeamAccess())return;
+    if(waShareInProgress){
+      toast('WhatsApp sharing is already in progress.');
+      return;
+    }
+    waShareInProgress=true;
+    var wa=$('proposalWaBtn');
+    if(wa&&currentProposal&&currentProposal.code===u.code)
+      wa.setAttribute('aria-busy','true');
+    var pdf=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
+    if(pdf){
+      /* ready PDF: share the file synchronously inside the tap */
+      trySharePdfFile(u,pdf,false);
+      return;
+    }
+    /* PDF not ready yet: wait for it (capped), then share the
+       file first. Generation failure or the cap expiring is
+       the only route to the text fallback from here. */
+    toast('Preparing the proposal PDF…');
+    var settled=false;
+    var timer=setTimeout(function(){
+      if(settled)return;
+      settled=true;
+      var opened=showWhatsAppTextFallback(u,null,true);
+      toast(opened
+        ?'The PDF is taking too long — WhatsApp opened with the offer text.'
+        :'The PDF is taking too long — tap "Open WhatsApp with the offer text" below. The PDF keeps preparing.');
+      finishWaShare(u);
+      ensureOfficialPdf(u).then(function(){
+        if(currentProposal&&currentProposal.code===u.code){
+          clearWhatsAppFallback();
+          toast('Proposal PDF ready — tap WhatsApp to send the PDF.');
+        }
+      }).catch(function(){});
+    },WA_PDF_WAIT_MS);
+    ensureOfficialPdf(u).then(function(readyPdf){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      trySharePdfFile(u,readyPdf,true);
+    }).catch(function(){
+      if(settled)return;
+      settled=true;
+      clearTimeout(timer);
+      var opened=showWhatsAppTextFallback(u,null,true);
+      toast(opened
+        ?'Could not prepare the proposal. WhatsApp opened with the offer text instead.'
+        :'Could not prepare the proposal. Try WhatsApp text sharing instead — tap the link below.');
+      finishWaShare(u);
+    });
   }
   /* --- Best Unit of the Day, as the manager version: one card for
      every type category in the selected project (apartments split
@@ -9341,7 +9509,20 @@ window.OfficialProposalPdf = OfficialPdf;
     if(!requireTeamAccess())return;
     var u=selectedUnit(); if(!u)return;
     var found=findUnit(u.code);
-    if(found)shareProposalWhatsApp(found);
+    if(!found)return;
+    /* ready PDF shares straight from the map; otherwise open the
+       proposal card first so preparing progress and any WhatsApp
+       text-fallback links are actually on screen, then share the
+       PDF file through the same path as NAJM / Monark proposals */
+    if(currentPdf&&currentPdf.code===found.code){
+      shareProposalWhatsApp(found);
+      return;
+    }
+    if(found.project!==proposalProject)selectProposalProject(found.project);
+    $('unitCode').value=found.code;
+    goto('proposals');
+    showProposal(found);
+    shareProposalWhatsApp(found);
   });
 
   /* tap-to-zoom for the numbered plan / floor images */
@@ -9488,7 +9669,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v42: comparison rows come from assets/radar-data.js when present;
+    /* live-v43: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -9998,7 +10179,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v42): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v43): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
