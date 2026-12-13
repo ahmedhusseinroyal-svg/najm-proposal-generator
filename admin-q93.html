@@ -1778,8 +1778,6 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .sm-notif-grid div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
 .sm-notif-grid b{display:block;font-size:26px;color:var(--navy-2);font-variant-numeric:tabular-nums}
 .sm-notif-grid span{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.sm-done{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
-.sm-done li{padding:11px 14px;border-radius:12px;background:rgba(16,42,67,.04);border:1px solid rgba(16,42,67,.07);color:var(--navy-2);font-weight:700;font-size:13.5px;line-height:1.55}
 .sm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
 .sm-two .sm-card{margin-bottom:14px}
 .sm-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -1804,12 +1802,6 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .sm-routine span{color:var(--muted);font-weight:700;font-size:13px;line-height:1.5;text-align:right}
 .sm-society-name{color:var(--navy-2);font-weight:900;font-size:16px;margin:0 0 10px;overflow-wrap:anywhere}
 .sm-society-stats{margin-top:14px}
-.sm-analytics{display:grid;gap:8px}
-.sm-ana-row{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(16,42,67,.04);border:1px solid rgba(16,42,67,.07)}
-.sm-ana-row span{flex:1;color:var(--navy-2);font-weight:800;font-size:13.5px}
-.sm-ana-row b{font-size:19px;color:var(--muted);font-variant-numeric:tabular-nums}
-.sm-ana-row.live b{color:#116b3f}
-.sm-ana-row small{color:var(--muted);font-weight:700;font-size:11.5px;white-space:nowrap}
 .sm-broadcast-intro{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.65;margin:0 0 14px}
 .sm-broadcast-form{display:flex;gap:11px;align-items:flex-end;flex-wrap:wrap}
 .sm-broadcast-form .field{flex:1 1 240px}
@@ -1830,7 +1822,6 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
   .sm-broadcast-result{flex-direction:column}
   .sm-broadcast-img{width:100%;flex:none;height:230px}
   .sm-routine span{text-align:left}
-  .sm-ana-row{flex-wrap:wrap}
 }
 .pr-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:12px}
 .pr-thumbs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid rgba(16,42,67,.14);background:#fff}
@@ -4562,7 +4553,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
          broadcast (that needs the official WhatsApp Business
          Platform) — Ahmed was told both limits plainly. ============ -->
     <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn · Instagram — notifications, content, schedule and analytics in one place</p></div>
+      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn · Instagram — content and schedule in one place</p></div>
 
       <p class="sm-honest" role="note"><b>Honest numbers:</b> every count below is a real system number, or <b>0</b> until that platform is synced. Facebook Groups publishing runs on the daily schedule — the system itself does not auto-post groups. WhatsApp Broadcast here prepares the content; bulk sending needs the official WhatsApp Business Platform.</p>
 
@@ -4607,22 +4598,6 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           </div>
         </article>
       </div>
-
-      <!-- notifications: what was done, in numbers -->
-      <section class="card sm-card" aria-label="Notifications — what was done">
-        <div class="card-head"><h2>Notifications</h2><span class="tag">What was done</span><span class="spacer"></span><b class="sm-total"><span id="smNotifTotal">0</span> total</b></div>
-        <div class="sm-notif-grid">
-          <div><b id="smNotifFacebook">0</b><span>Facebook</span></div>
-          <div><b id="smNotifWhatsapp">0</b><span>WhatsApp</span></div>
-          <div><b id="smNotifLinkedin">0</b><span>LinkedIn</span></div>
-          <div><b id="smNotifInstagram">0</b><span>Instagram</span></div>
-        </div>
-        <ul class="sm-done" id="smDoneList">
-          <li>Society Ads: sign in to load published / pending numbers from the server.</li>
-          <li>WhatsApp: 0 ads shared · 0 in queue.</li>
-          <li>Content: 0 drafts ready in this session.</li>
-        </ul>
-      </section>
 
       <div class="sm-two">
         <!-- content drafts + schedule -->
@@ -4672,40 +4647,6 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
             <button class="btn ghost" type="button" data-goto="society-campaigns">Campaigns</button>
           </div>
-        </section>
-      </div>
-
-      <div class="sm-two">
-        <!-- comments -->
-        <section class="card sm-card" aria-label="LinkedIn comments">
-          <div class="card-head"><h2>Comments</h2><span class="tag">LinkedIn Daily</span><span class="spacer"></span><b class="sm-total"><span id="smCommentCount">0</span> prepared</b></div>
-          <ul class="sm-routine">
-            <li><b>Day 1 — HR</b><span>One HR post from 3 of Mostakbal City / Sixth Settlement / NAC / New Cairo</span></li>
-            <li><b>Day 2 — Owners</b><span>Owners, chairmen and CEOs</span></li>
-            <li><b>Day 3 — Sector heads</b><span>Sales / commercial / development heads, occasionally a market creator</span></li>
-          </ul>
-          <p class="ads-note">Target posts needing a reply: <b>0</b> — LinkedIn is not synced into the system yet, so this stays an honest zero. Prepare the comment text here and copy it.</p>
-          <div class="field"><label for="smCommentText">Comment draft</label>
-            <textarea id="smCommentText" rows="3" placeholder="Write the comment…"></textarea></div>
-          <div class="sm-actions">
-            <button class="btn" id="smCommentCopy" type="button">Copy Comment</button>
-            <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
-          </div>
-        </section>
-
-        <!-- analytics -->
-        <section class="card sm-card" aria-label="Analytics">
-          <div class="card-head"><h2>Analytics</h2><span class="tag">Real or Zero</span></div>
-          <div class="sm-analytics" id="smAnalytics">
-            <div class="sm-ana-row"><span>Facebook followers</span><b>0</b><small>Not synced yet</small></div>
-            <div class="sm-ana-row"><span>Instagram followers</span><b>0</b><small>Not connected yet</small></div>
-            <div class="sm-ana-row"><span>LinkedIn followers</span><b>0</b><small>Not synced yet</small></div>
-            <div class="sm-ana-row"><span>Engagement (all platforms)</span><b>0</b><small>Appears after platform sync</small></div>
-            <div class="sm-ana-row live"><span>Society groups published</span><b id="smAnaSociety">0 / 461</b><small>From the server</small></div>
-            <div class="sm-ana-row live"><span>WhatsApp ads shared</span><b id="smAnaWhatsapp">0</b><small>This session</small></div>
-            <div class="sm-ana-row live"><span>Content drafts ready</span><b id="smAnaDrafts">0</b><small>This session</small></div>
-          </div>
-          <p class="ads-note">Followers and engagement become real numbers only after each platform is synced to the server. Until then they stay 0 — never estimated.</p>
         </section>
       </div>
 
@@ -5115,7 +5056,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v25: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v26: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -9429,7 +9370,6 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      publishing/sending stays on the agreed routes. */
   (function(){
     var drafts=[]; /* {platform,when,title,text} this session */
-    var commentsPrepared=0;
     var broadcastHit=null;
     function num(id){var el=$(id);return el?parseInt(el.textContent,10)||0:0;}
     function setText(id,text){var el=$(id);if(el)el.textContent=text;}
@@ -9456,16 +9396,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       var posted=soc&&soc.active?soc.active.posted:0;
       var totalGroups=soc&&soc.active?soc.active.totalGroups:461;
       var pendingGroups=Math.max(0,totalGroups-posted);
-      /* platform counts + notifications */
+      /* platform counts */
       [['Facebook',badges.facebook||0],['Whatsapp',badges.whatsapp||0],
        ['Linkedin',0],['Instagram',0]].forEach(function(pair){
         setText('smCount'+pair[0],String(pair[1]));
-        setText('smNotif'+pair[0],String(pair[1]));
         var c=$('smCount'+pair[0]);
         if(c)c.classList.toggle('live',pair[1]>0);
       });
-      setText('smNotifTotal',
-        String((badges.facebook||0)+(badges.whatsapp||0)));
       setText('smStatusWhatsapp',
         waShared+(waShared===1?' ad':' ads')+' shared · '
         +waQueued+' in queue · broadcast content prepared below');
@@ -9497,32 +9434,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       setText('smSocietyPending',String(pendingGroups));
       setText('smSocietyRunning',String(soc?soc.running:0));
       setText('smSocietyDrafts',String(soc?soc.draft+soc.approved:0));
-      /* what was done, in numbers */
-      var done=$('smDoneList');
-      if(done){
-        var items=[];
-        if(soc&&soc.active)items.push('Society Ads: '+posted+' groups published · '
-          +pendingGroups+' pending · campaign '+soc.active.status.toLowerCase()+'.');
-        else if(soc&&(soc.loadState==='signed-out'||soc.loadState==='profile'))
-          items.push('Society Ads: sign in to load published / pending numbers from the server.');
-        else items.push('Society Ads: 0 groups published · 461 pending · no running campaign.');
-        items.push('WhatsApp: '+waShared+(waShared===1?' ad':' ads')
-          +' shared · '+waQueued+' in queue.');
-        items.push('Content: '+drafts.length+(drafts.length===1?' draft':' drafts')
-          +' ready in this session · '+commentsPrepared
-          +(commentsPrepared===1?' comment':' comments')+' prepared.');
-        items.push('LinkedIn / Instagram: 0 notifications — not synced yet.');
-        done.innerHTML='';
-        items.forEach(function(t){
-          var li=document.createElement('li');li.textContent=t;done.appendChild(li);
-        });
-      }
-      /* analytics: real system numbers beside honest zeros */
-      setText('smAnaSociety',posted+' / '+totalGroups);
-      setText('smAnaWhatsapp',String(waShared));
-      setText('smAnaDrafts',String(drafts.length));
       setText('smDraftCount',String(drafts.length));
-      setText('smCommentCount',String(commentsPrepared));
     }
     window.__socialRefresh=refreshSocial;
 
@@ -9588,15 +9500,6 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
       a.download='social-media-drafts.txt';
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    });
-
-    /* ----- comments ----- */
-    $('smCommentCopy').addEventListener('click',function(){
-      var text=$('smCommentText').value.trim();
-      if(!text){toast('Write the comment first.');$('smCommentText').focus();return;}
-      commentsPrepared++;
-      copyText(text,'Comment copied — paste it on LinkedIn.');
-      refreshSocial();
     });
 
     /* ----- WhatsApp Broadcast: prepare unit content ----- */
@@ -9668,7 +9571,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v25: comparison rows come from assets/radar-data.js when present;
+  /* live-v26: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11906,7 +11809,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v25): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v26): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
