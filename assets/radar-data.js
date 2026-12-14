@@ -144,6 +144,16 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-14-units-added-najm-1525",
+   "title": "New units in NAJM — 1",
+   "body": "Added to the official availability sheet: NJ-C08-B42. Proposal generation is ready.",
+   "date": "Monday 14 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "status"
+   }
+  },
+  {
    "id": "2026-12-14-daily-brief",
    "title": "Daily brief: no property bubble, long-term mortgage call, steel steady",
    "body": "Today's brief is ready in Real Estate Radar.",
