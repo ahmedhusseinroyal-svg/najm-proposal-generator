@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v44-whatsapp-share-preview">
+<meta name="hub-build" content="live-v45-cancel-inventory-after-1700">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4205,7 +4205,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v44: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v45: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4561,7 +4561,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v44: central notifications come from assets/radar-data.js;
+  /* live-v45: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -7869,8 +7869,8 @@ window.OfficialProposalPdf = OfficialPdf;
     });
   }
   /* WhatsApp Share Preview (Ahmed, 2026-12-14): every WhatsApp
-     proposal button — proposal card, Best Unit of the Day and the
-     Live Map unit card, NAJM and Monark alike — creates the
+     proposal button — proposal card and Best Unit of the Day,
+     NAJM and Monark alike — creates the
      Proposal PDF first, then opens this internal preview page
      with the project, unit code, type, area, garden area, price,
      price per m², layout and PDF status, plus Open PDF /
@@ -8135,6 +8135,29 @@ window.OfficialProposalPdf = OfficialPdf;
   });
   function shareProposalWhatsApp(u){
     openWhatsAppPreview(u);
+  }
+  /* Inventory WhatsApp (Ahmed, 2026-12-14): every Inventory edit
+     made after 17:00 on 2026-12-13 is cancelled, so the Live Map
+     unit card keeps its pre-17:00 WhatsApp behaviour — build the
+     official PDF, share the PDF file with the offer text through
+     the native share sheet when the browser allows it, otherwise
+     open WhatsApp with the offer text. The Share Preview above
+     stays in Proposals / Best Unit of the Day only. */
+  function shareInventoryWhatsApp(u){
+    var text=OfficialPdf.whatsappText(u.project,u.code);
+    ensureOfficialPdf(u).then(function(pdf){
+      var file=null;
+      try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
+      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+        navigator.share({files:[file],title:pdf.filename,text:text}).catch(function(){});
+        return;
+      }
+      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+      toast('WhatsApp opened with the offer text — attach the downloaded PDF there.');
+    }).catch(function(){
+      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+      toast('WhatsApp opened with the offer text — the PDF could not be generated, check the connection.');
+    });
   }
   /* exposed so the share preview can be verified headlessly */
   window.WhatsAppSharePreview={message:waShareMessage,url:waShareUrl,
@@ -9713,9 +9736,9 @@ window.OfficialProposalPdf = OfficialPdf;
     var u=selectedUnit(); if(!u)return;
     var found=findUnit(u.code);
     if(!found)return;
-    /* same WhatsApp Share Preview as NAJM / Monark proposals;
-       closing it returns to the Live Map */
-    shareProposalWhatsApp(found);
+    /* Inventory keeps its pre-17:00 (2026-12-13) WhatsApp
+       behaviour; the Share Preview is Proposals only */
+    shareInventoryWhatsApp(found);
   });
 
   /* tap-to-zoom for the numbered plan / floor images */
@@ -9862,7 +9885,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v44: comparison rows come from assets/radar-data.js when present;
+    /* live-v45: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10372,7 +10395,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v44): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v45): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
