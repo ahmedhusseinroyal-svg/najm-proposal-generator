@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v45-cancel-inventory-after-1700">
+<meta name="hub-build" content="live-v47-whatsapp-direct-pdf-share">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -2478,81 +2478,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) main{max-width:1220px
   #view-proposals .pr-actions .btn{flex:none;width:min(80%,248px)}
   #view-proposals .pr-actions .btn.wa{flex:none;width:min(80%,248px)}
 }
-/* WhatsApp Share Preview (Ahmed, 2026-12-14): the WhatsApp button
-   creates the Proposal PDF first, then opens this internal page —
-   unit details, layout, PDF status and Open PDF / Download PDF /
-   Copy Message / Open WhatsApp. WhatsApp opens in a separate tab
-   (app on mobile, WhatsApp Web on desktop) with a ready message;
-   this preview stays open and nothing is sent automatically —
-   the user attaches the PDF and sends it themselves. */
-body.wa-share-open{overflow:hidden}
-.wa-share{position:fixed;inset:0;z-index:80;background:rgba(9,25,44,.58);display:none}
-.wa-share.open{display:block}
-.wa-share[hidden]{display:none}
-.wa-share-scroll{height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:22px 16px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.wa-share-card{max-width:780px;margin:0 auto;background:#fff;border-radius:22px;
-  box-shadow:0 28px 70px rgba(4,18,34,.42);padding:22px;color:var(--navy-2)}
-.wa-share-head{display:flex;align-items:flex-start;gap:14px}
-.wa-share-head>div{flex:1;min-width:0}
-.wa-share-head h3{font-family:"Marcellus",serif;font-weight:400;font-size:26px;margin:0;line-height:1.15}
-.wa-share-head p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55}
-.wa-share-close{min-height:46px;flex:0 0 auto;border-radius:999px;display:inline-flex;align-items:center;gap:8px;
-  padding:10px 18px;color:var(--navy-2);background:#eef4f8;border:1.5px solid rgba(16,42,67,.22);font-weight:800;font-size:14px}
-.wa-share-close svg{width:16px;height:16px}
-.wa-share-main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
-.wa-share-main figure{margin:0}
-.wa-share-main figure img{display:block;width:100%;height:248px;object-fit:contain;background:#f2f6f9;
-  border:1px solid rgba(16,42,67,.12);border-radius:16px}
-.wa-share-main figcaption{margin-top:8px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:800}
-.wa-share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-.wa-share-grid>div{background:#f7fafb;border:1px solid rgba(16,42,67,.08);border-radius:13px;padding:11px 13px;min-width:0}
-.wa-share-grid dt{color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
-.wa-share-grid dd{margin:4px 0 0;color:var(--navy-2);font-size:15.5px;font-weight:900;overflow-wrap:anywhere}
-.wa-share-pdf{margin-top:14px;padding:13px 15px;border:1px solid rgba(16,42,67,.10);border-radius:16px;background:#f7fafb}
-.wa-share-pdf-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.wa-share-status{font-size:16px;font-weight:900;color:var(--navy-2)}
-.wa-share-status.is-ready{color:#0d7a43}
-.wa-share-status.is-failed{color:var(--red)}
-.wa-share-retry{min-height:44px;margin-left:auto;border-radius:999px;padding:10px 22px;
-  background:var(--red);color:#fff;font-weight:900;font-size:14.5px}
-.wa-share-retry[hidden]{display:none}
-.wa-share-bar{height:9px;border-radius:99px;background:rgba(16,42,67,.10);margin-top:12px;overflow:hidden}
-.wa-share-bar i{display:block;height:100%;width:0;border-radius:99px;
-  background:linear-gradient(90deg,var(--navy-soft),var(--navy-2));transition:width .35s ease}
-.wa-share-bar.is-ready i{background:linear-gradient(90deg,#2ea36b,#0d7a43)}
-.wa-share-bar.is-failed i{background:var(--red)}
-.wa-share-file{margin-top:11px;font-size:13.5px;font-weight:800;overflow-wrap:anywhere}
-.wa-share-detail{margin-top:5px;color:var(--muted);font-size:13px;font-weight:700;line-height:1.55}
-.wa-share-msg-label{display:block;margin-top:14px;color:var(--muted);font-size:11px;font-weight:800;
-  text-transform:uppercase;letter-spacing:.04em}
-.wa-share-message{margin:7px 0 0;padding:11px 15px;background:#e9f7ee;border:1px solid rgba(13,122,67,.28);
-  border-radius:14px;font:inherit;font-size:14.5px;font-weight:700;line-height:1.65;color:#123b26;
-  white-space:pre-wrap;overflow-wrap:anywhere}
-.wa-share-hint{margin:10px 0 0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.6}
-.wa-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}
-.wa-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;
-  padding:14px 16px;border-radius:15px;font-size:16px;font-weight:900;text-align:center;text-decoration:none;
-  background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;border:1px solid rgba(185,151,91,.55);
-  box-shadow:0 10px 24px rgba(16,42,67,.20);cursor:pointer}
-.wa-share-btn.ghost{background:#eef4f8;color:var(--navy-2);border-color:rgba(16,42,67,.20);box-shadow:none}
-.wa-share-btn.wa{background:var(--wa);border-color:rgba(13,122,67,.55)}
-.wa-share-btn:hover{filter:brightness(1.08)}
-.wa-share-btn:active{transform:scale(.98)}
-.wa-share-btn.is-disabled{opacity:.48;cursor:not-allowed;filter:none;transform:none}
-@media (max-width:640px){
-  .wa-share-scroll{padding:12px 10px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .wa-share-card{padding:18px 15px;border-radius:18px}
-  .wa-share-head h3{font-size:22px}
-  .wa-share-main{grid-template-columns:1fr;gap:14px;margin-top:16px}
-  .wa-share-main figure img{height:240px}
-  .wa-share-actions{grid-template-columns:1fr}
-  .wa-share-btn{min-height:58px;font-size:16.5px}
-}
-@media (prefers-reduced-motion:reduce){
-  .wa-share-bar i{transition:none}
-  .wa-share-btn:active{transform:none}
-}
 /* while the PDF is preparing / the share sheet is opening the
    WhatsApp button stays enabled and labelled WhatsApp (never
    stuck on Preparing); aria-busy only dims it a little */
@@ -4120,56 +4045,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   </div>
 </section>
 
-<!-- WhatsApp Share Preview: internal page opened by every WhatsApp
-     proposal button after the PDF starts creating. Open WhatsApp
-     opens a separate tab; this preview stays open. -->
-<section class="wa-share" id="waSharePreview" role="dialog" aria-modal="true" aria-labelledby="waShareTitle" hidden>
-  <div class="wa-share-scroll">
-    <div class="wa-share-card">
-      <div class="wa-share-head">
-        <div>
-          <h3 id="waShareTitle">WhatsApp Share Preview</h3>
-          <p id="waShareSub">Proposal PDF first — then open WhatsApp, attach the PDF and send it yourself. Nothing is sent automatically.</p>
-        </div>
-        <button class="wa-share-close" id="waShareClose" type="button" aria-label="Close WhatsApp Share Preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>Close</button>
-      </div>
-      <div class="wa-share-main">
-        <figure>
-          <img id="waShareImg" alt="Unit layout">
-          <figcaption id="waShareImgLabel">Unit layout</figcaption>
-        </figure>
-        <dl class="wa-share-grid">
-          <div><dt>Project</dt><dd id="waShareProject">—</dd></div>
-          <div><dt>Unit Code</dt><dd id="waShareCode">—</dd></div>
-          <div><dt>Unit Type</dt><dd id="waShareType">—</dd></div>
-          <div><dt>Area</dt><dd id="waShareArea">—</dd></div>
-          <div id="waShareGardenRow" hidden><dt>Garden area</dt><dd id="waShareGarden">—</dd></div>
-          <div><dt>Price</dt><dd id="waSharePrice">—</dd></div>
-          <div><dt>Price per m²</dt><dd id="waSharePpm">—</dd></div>
-        </dl>
-      </div>
-      <div class="wa-share-pdf">
-        <div class="wa-share-pdf-head">
-          <span class="wa-share-status" id="waShareStatus" role="status" aria-live="polite">Preparing PDF…</span>
-          <button class="wa-share-retry" id="waShareRetry" type="button" hidden>Retry</button>
-        </div>
-        <div class="wa-share-bar" id="waShareBarWrap" aria-hidden="true"><i id="waShareBar"></i></div>
-        <div class="wa-share-file" id="waShareFile"></div>
-        <div class="wa-share-detail" id="waShareDetail"></div>
-      </div>
-      <span class="wa-share-msg-label">WhatsApp message</span>
-      <p class="wa-share-message" id="waShareMessage"></p>
-      <p class="wa-share-hint" id="waShareHint"></p>
-      <div class="wa-share-actions">
-        <a class="wa-share-btn ghost is-disabled" id="waShareOpenPdf" target="_blank" rel="noopener" aria-disabled="true">Open PDF</a>
-        <a class="wa-share-btn is-disabled" id="waShareDownloadPdf" aria-disabled="true">Download PDF</a>
-        <button class="wa-share-btn ghost" id="waShareCopy" type="button">Copy Message</button>
-        <a class="wa-share-btn wa is-disabled" id="waShareOpenWa" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open WhatsApp</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- body-level so position:fixed is the viewport, not the animated map card -->
 <button class="map-reset" id="mapReset" type="button" hidden>
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
@@ -4205,7 +4080,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v45: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v47: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4561,7 +4436,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v45: central notifications come from assets/radar-data.js;
+  /* live-v47: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -7553,14 +7428,13 @@ window.OfficialProposalPdf = OfficialPdf;
        ready PDF (see renderPdfReady); until then it keeps the
        disabled look and no href, so a tap cannot start anything.
        WhatsApp is NEVER disabled while the PDF prepares: the tap
-       opens the WhatsApp Share Preview, which shows Preparing
-       PDF… / PDF ready / PDF failed with Retry, so it can never
-       sit stuck on Preparing. */
+       builds the PDF and shares it directly (see
+       shareWhatsAppDirect), so it can never sit stuck on
+       Preparing. */
     if(dl&&!dl.getAttribute('href'))dl.setAttribute('disabled','');
     if(wa){wa.disabled=false;wa.setAttribute('aria-busy',enabled?'false':'true');}
   }
   function renderPdfReady(pdf){
-    waPreviewPdfReady(pdf);
     setPdfStatus('PDF ready — '+pdf.pageCount+' pages', 1);
     var file=$('proposalPdfFile'), thumbs=$('proposalThumbs');
     if(file){file.hidden=false;file.textContent=pdf.filename;}
@@ -7602,8 +7476,8 @@ window.OfficialProposalPdf = OfficialPdf;
   /* Generate (or reuse) the full official PDF for a unit. Progress is
      shown in the result card when the unit is the one on screen.
      A clear 60-second timeout caps the wait: on timeout the caller
-     is released (WhatsApp falls back to text, Download asks for a
-     retry) and the status stops saying Preparing, while the build
+     is released (WhatsApp and Download ask for a retry tap) and
+     the status stops saying Preparing, while the build
      itself keeps running in the background — if it lands later
      with no newer build started, the card flips to Ready and the
      next WhatsApp tap shares the PDF file. A retry after a
@@ -7619,20 +7493,17 @@ window.OfficialProposalPdf = OfficialPdf;
     if(onScreen()){setPdfStatus('Preparing PDF…',0.02);setPdfButtons(false);}
     pdfPromiseCode=u.code; pdfPromiseToken=token;
     var generation=OfficialPdf.generate(u.project,u.code,function(text,frac){
-      if(seq===pdfSeq)waPreviewProgress(u.code,text,frac);
       if(onScreen()&&seq===pdfSeq)setPdfStatus(text,frac);
     }).then(function(pdf){
       pdf.code=u.code;
       if(pdfPromiseToken===token){pdfPromise=null;pdfPromiseCode=null;pdfPromiseToken=null;}
       if(seq===pdfSeq){
         currentPdf=pdf;
-        waPreviewPdfReady(pdf);
         if(onScreen())renderPdfReady(pdf);
       }
       return pdf;
     }).catch(function(err){
       if(pdfPromiseToken===token){pdfPromise=null;pdfPromiseCode=null;pdfPromiseToken=null;}
-      if(seq===pdfSeq)waPreviewPdfFailed(u.code,err);
       if(onScreen()&&seq===pdfSeq){
         setPdfStatus('PDF failed — check the connection and create the proposal again.',null);
         setPdfButtons(true);
@@ -7649,7 +7520,6 @@ window.OfficialProposalPdf = OfficialPdf;
         }
         var err=new Error('Proposal PDF preparation timed out.');
         err.name='TimeoutError';
-        if(seq===pdfSeq)waPreviewPdfFailed(u.code,err);
         reject(err);
       },PDF_BUILD_TIMEOUT_MS);
       generation.then(function(pdf){clearTimeout(timer);resolve(pdf);},
@@ -7868,26 +7738,16 @@ window.OfficialProposalPdf = OfficialPdf;
         :'Could not generate the official PDF — check the connection and try again.');
     });
   }
-  /* WhatsApp Share Preview (Ahmed, 2026-12-14): every WhatsApp
-     proposal button — proposal card and Best Unit of the Day,
-     NAJM and Monark alike — creates the
-     Proposal PDF first, then opens this internal preview page
-     with the project, unit code, type, area, garden area, price,
-     price per m², layout and PDF status, plus Open PDF /
-     Download PDF / Copy Message / Open WhatsApp. A plain
-     WhatsApp link cannot attach a PDF by itself, so Open
-     WhatsApp opens WhatsApp in a separate tab (the app on
-     mobile, WhatsApp Web on desktop) with a ready message and
-     the user attaches the downloaded PDF and sends it
-     themselves. This preview stays open, WhatsApp never opens
-     before the PDF is ready, and nothing is sent automatically.
-     States are explicit — Preparing PDF… / PDF ready / PDF
-     failed with Retry — so it can never sit stuck on Preparing. */
-  var waPreview={unit:null,pdf:null,state:'idle',url:null,urlPdf:null,
-    open:false,returnFocus:null};
-  function waShareFileName(u){
-    return 'Royal-'+String(u.project).toUpperCase()+'-'+u.code+'-Proposal.pdf';
-  }
+  /* WhatsApp direct PDF share (Ahmed, 2026-12-14): the Share
+     Preview page is cancelled entirely — no intermediate page.
+     Tapping WhatsApp (proposal card, Best Unit of the Day and
+     Inventory alike, NAJM and Monark) creates the Proposal PDF
+     first, then shares the PDF file itself through the native
+     share sheet, where the user picks WhatsApp and the PDF is
+     already attached; nothing is sent automatically. Browsers
+     that cannot share files (desktop) download the PDF and open
+     WhatsApp (app on mobile, WhatsApp Web on desktop) with the
+     ready message so the user attaches the downloaded PDF. */
   function waShareMessage(u){
     return ['Royal Developments Proposal',
       'Project: '+u.project,
@@ -7907,262 +7767,87 @@ window.OfficialProposalPdf = OfficialPdf;
     return waIsMobile() ? 'https://wa.me/?text='+text
       : 'https://web.whatsapp.com/send?text='+text;
   }
-  function waPreviewHint(){
-    if(waPreview.state==='ready'){
-      return waIsMobile()
-        ? 'Tap Open WhatsApp, choose the client, attach the downloaded PDF ('+waShareFileName(waPreview.unit)+') and send. This preview stays open.'
-        : 'Tap Open WhatsApp (WhatsApp Web, new tab), choose the client, then drag the downloaded PDF ('+waShareFileName(waPreview.unit)+') into the chat or attach it with the paperclip and send. This preview stays open.';
-    }
-    if(waPreview.state==='failed')
-      return 'WhatsApp will not open until the PDF is ready. Tap Retry to create it again.';
-    return 'Creating the Proposal PDF first — Open PDF, Download PDF and Open WhatsApp unlock when it is ready.';
+  function waPdfFile(pdf){
+    try{return new File([pdf.blob],pdf.filename,{type:'application/pdf'});}
+    catch(e){return null;}
   }
-  function waArmLink(el,href){
-    if(href){el.href=href;el.classList.remove('is-disabled');
-      el.setAttribute('aria-disabled','false');}
-    else{el.removeAttribute('href');el.classList.add('is-disabled');
-      el.setAttribute('aria-disabled','true');}
+  function waCanShareFile(pdf){
+    var file=waPdfFile(pdf);
+    if(!file||!navigator.share)return false;
+    if(!navigator.canShare)return true;
+    try{return navigator.canShare({files:[file]});}catch(e){return false;}
   }
-  function setWaPreviewState(state,detail,frac){
-    var u=waPreview.unit; if(!u)return;
-    waPreview.state=state;
-    var status=$('waShareStatus'),bar=$('waShareBar'),wrap=$('waShareBarWrap');
-    status.textContent=state==='ready'?'PDF ready'
-      :state==='failed'?'PDF failed':'Preparing PDF…';
-    status.className='wa-share-status'
-      +(state==='ready'?' is-ready':state==='failed'?' is-failed':'');
-    wrap.className='wa-share-bar'
-      +(state==='ready'?' is-ready':state==='failed'?' is-failed':'');
-    if(frac!=null)bar.style.width=Math.round(Math.max(0,Math.min(1,frac))*100)+'%';
-    if(state==='ready')bar.style.width='100%';
-    $('waShareRetry').hidden=state!=='failed';
-    var fileName=waShareFileName(u);
-    $('waShareFile').textContent='File: '+fileName
-      +(state==='ready'&&waPreview.pdf?' · '+waPreview.pdf.pageCount+' pages':'');
-    $('waShareDetail').textContent=detail||(
-      state==='ready'?'The Proposal PDF is ready to open, download and attach in WhatsApp.'
-      :state==='failed'?'The Proposal PDF could not be created. Check the connection and tap Retry.'
-      :'Creating the Proposal PDF…');
-    $('waShareHint').textContent=waPreviewHint();
-    var openPdf=$('waShareOpenPdf'),downloadPdf=$('waShareDownloadPdf'),
-        openWa=$('waShareOpenWa');
-    if(state==='ready'&&waPreview.pdf){
-      /* one live object URL for this PDF while the preview is
-         open; replaced (and the old one revoked) only when a
-         different PDF takes its place, never left expired */
-      if(waPreview.urlPdf!==waPreview.pdf){
-        if(waPreview.url)URL.revokeObjectURL(waPreview.url);
-        waPreview.url=URL.createObjectURL(waPreview.pdf.blob);
-        waPreview.urlPdf=waPreview.pdf;
-      }
-      waArmLink(openPdf,waPreview.url);
-      waArmLink(downloadPdf,waPreview.url);
-      if(isSamsungBrowser){
-        /* Samsung Browser: save through the native flow so its
-           "Download file?" sheet never appears (same as the
-           proposal card Download PDF) */
-        downloadPdf.removeAttribute('download');
-        downloadPdf.target='_blank';downloadPdf.rel='noopener';
-      }else{
-        /* iOS / Android / desktop browsers download the blob
-           with this filename; Open PDF stays as the fallback */
-        downloadPdf.download=fileName;
-        downloadPdf.removeAttribute('target');
-        downloadPdf.removeAttribute('rel');
-      }
-      waArmLink(openWa,waShareUrl(u));
-    }else{
-      waArmLink(openPdf,null);
-      waArmLink(downloadPdf,null);
-      waArmLink(openWa,null);
-    }
+  /* share the PDF file itself; resolves 'shared', 'cancelled'
+     (user closed the sheet — do nothing else), 'blocked' (the
+     sheet needs a fresher tap) or 'unsupported' */
+  function waSharePdfFile(pdf,text){
+    if(!waCanShareFile(pdf))return Promise.resolve('unsupported');
+    return navigator.share({files:[waPdfFile(pdf)],title:pdf.filename})
+      .then(function(){return 'shared';},function(err){
+        return (err&&err.name==='AbortError')?'cancelled':'blocked';
+      });
   }
-  function waPreviewProgress(code,text,frac){
-    if(!waPreview.open||!waPreview.unit||waPreview.unit.code!==code)return;
-    if(waPreview.state!=='preparing')return;
-    setWaPreviewState('preparing',text,frac);
+  /* no file sharing in this browser: download the PDF and open
+     WhatsApp with the ready message, in one tap, no preview */
+  function waDownloadAndOpenWhatsApp(pdf,text){
+    var url=URL.createObjectURL(pdf.blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=pdf.filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},60000);
+    window.open(waIsMobile()
+      ?'https://wa.me/?text='+encodeURIComponent(text)
+      :'https://web.whatsapp.com/send?text='+encodeURIComponent(text),
+      '_blank','noopener');
+    toast('Proposal PDF downloaded — attach '+pdf.filename+' in WhatsApp and send.');
   }
-  function waPreviewPdfReady(pdf){
-    if(!pdf||!waPreview.unit||waPreview.unit.code!==pdf.code)return;
-    waPreview.pdf=pdf;
-    if(waPreview.open&&waPreview.state!=='ready')
-      setWaPreviewState('ready',null,1);
-  }
-  function waPreviewPdfFailed(code,err){
-    if(!waPreview.open||!waPreview.unit||waPreview.unit.code!==code)return;
-    if(waPreview.state==='ready')return;
-    setWaPreviewState('failed',err&&err.name==='TimeoutError'
-      ?'The Proposal PDF is taking too long to create. Tap Retry.'
-      :'The Proposal PDF could not be created. Check the connection and tap Retry.',null);
-  }
-  function startWaPreviewPdf(u){
-    var ready=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
-    if(ready){waPreview.pdf=ready;setWaPreviewState('ready',null,1);return;}
-    waPreview.pdf=null;
-    setWaPreviewState('preparing',null,0.02);
-    ensureOfficialPdf(u).then(function(pdf){
-      if(!waPreview.unit||waPreview.unit.code!==u.code)return;
-      waPreview.pdf=pdf;
-      if(waPreview.open)setWaPreviewState('ready',null,1);
-    }).catch(function(err){
-      if(!waPreview.unit||waPreview.unit.code!==u.code)return;
-      waPreviewPdfFailed(u.code,err);
-    });
-  }
-  function openWhatsAppPreview(u){
+  var waShareBusyCode=null;
+  function shareWhatsAppDirect(u,text){
     if(!requireTeamAccess()||!u)return;
-    /* repeated taps on the same unit never restart the PDF or
-       stack a second preview */
-    if(waPreview.open&&waPreview.unit&&waPreview.unit.code===u.code)return;
-    waPreview.unit=u;
-    waPreview.returnFocus=document.activeElement;
-    $('waShareProject').textContent=u.project;
-    $('waShareCode').textContent=u.code;
-    $('waShareType').textContent=u.type+(u.sub?' · '+u.sub:'');
-    $('waShareArea').textContent=u.area!=null?u.area+' m²':'—';
-    $('waShareGardenRow').hidden=!u.garden;
-    if(u.garden)$('waShareGarden').textContent=u.garden+' m²';
-    $('waSharePrice').textContent=money(u.price);
-    $('waSharePpm').textContent=(u.price!=null&&u.area)
-      ?Math.round(u.price/u.area).toLocaleString('en-US')+' EGP/m²':'—';
-    $('waShareMessage').textContent=waShareMessage(u);
-    var noLayout={'NJ-C08-BL2':1,'NJ-C08-BL3':1,'NJ-C08-BL4':1};
-    var building=buildingImageForUnit(u),img=$('waShareImg');
-    var hasLayout=!noLayout[u.code];
-    img.hidden=false;
-    img.alt=hasLayout?'Layout of unit '+u.code
-      :(building?building.alt:'Unit '+u.code);
-    $('waShareImgLabel').textContent=hasLayout?'Unit layout':'Building';
-    img.onerror=function(){
-      img.onerror=null;
-      if(hasLayout&&building){
-        hasLayout=false;img.alt=building.alt;
-        $('waShareImgLabel').textContent='Building';
-        img.src=building.src;
-      }else{
-        img.hidden=true;
-        $('waShareImgLabel').textContent='No layout image for this unit';
-      }
-    };
-    img.src=hasLayout?layoutPath(u.code)
-      :(building?building.src:'');
-    if(!hasLayout&&!building){img.hidden=true;
-      $('waShareImgLabel').textContent='No layout image for this unit';}
-    var box=$('waSharePreview');
-    box.hidden=false;
-    waPreview.open=true;
-    document.body.classList.add('wa-share-open');
-    requestAnimationFrame(function(){box.classList.add('open');});
-    box.querySelector('.wa-share-scroll').scrollTop=0;
-    /* PDF first: reuse the ready PDF, otherwise create it now
-       and keep WhatsApp locked until it succeeds */
-    startWaPreviewPdf(u);
-    $('waShareClose').focus();
-  }
-  function closeWhatsAppPreview(){
-    var box=$('waSharePreview');
-    box.classList.remove('open');
-    box.hidden=true;
-    waPreview.open=false;
-    document.body.classList.remove('wa-share-open');
-    if(waPreview.returnFocus&&waPreview.returnFocus.focus){
-      try{waPreview.returnFocus.focus();}catch(e){}
-    }
-    waPreview.returnFocus=null;
-  }
-  function waGuardLink(e){
-    if(this.getAttribute('aria-disabled')!=='true')return false;
-    e.preventDefault();
-    toast(waPreview.state==='failed'
-      ?'PDF failed — tap Retry first. WhatsApp opens only when the PDF is ready.'
-      :'Preparing PDF… — this unlocks when the PDF is ready.');
-    return true;
-  }
-  $('waShareClose').addEventListener('click',closeWhatsAppPreview);
-  $('waSharePreview').addEventListener('click',function(e){
-    if(e.target===this||e.target.classList.contains('wa-share-scroll'))
-      closeWhatsAppPreview();
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&waPreview.open)closeWhatsAppPreview();
-  });
-  $('waShareRetry').addEventListener('click',function(){
-    if(waPreview.unit)startWaPreviewPdf(waPreview.unit);
-  });
-  $('waShareOpenPdf').addEventListener('click',function(e){
-    if(waGuardLink.call(this,e))return;
-    toast('Proposal PDF opened in a new tab — this preview stays open. Download PDF stays available here.');
-  });
-  $('waShareDownloadPdf').addEventListener('click',function(e){
-    if(waGuardLink.call(this,e))return;
-    if(!waPreview.pdf||!waPreview.unit)return;
-    if(isSamsungBrowser){
-      e.preventDefault();
-      saveProposalPdfSamsung({blob:waPreview.pdf.blob,
-        filename:waShareFileName(waPreview.unit),
-        pageCount:waPreview.pdf.pageCount},this);
+    /* repeated taps while the PDF builds / the sheet opens
+       never restart or stack a second share */
+    if(waShareBusyCode===u.code)return;
+    var ready=(currentPdf&&currentPdf.code===u.code)?currentPdf:null;
+    if(ready){
+      /* PDF already built: share it in this same tap */
+      waShareBusyCode=u.code;
+      waSharePdfFile(ready,text).then(function(result){
+        waShareBusyCode=null;
+        if(result==='unsupported'||result==='blocked')
+          waDownloadAndOpenWhatsApp(ready,text);
+      });
       return;
     }
-    toast('Proposal downloaded — '+waShareFileName(waPreview.unit)
-      +' ('+waPreview.pdf.pageCount+' pages). Attach it in WhatsApp.');
-  });
-  $('waShareCopy').addEventListener('click',function(){
-    if(!waPreview.unit)return;
-    var text=waShareMessage(waPreview.unit);
-    function done(){toast('Message copied — paste it in WhatsApp if needed.');}
-    function fallback(){
-      var ta=document.createElement('textarea');
-      ta.value=text;ta.setAttribute('readonly','');
-      ta.style.position='fixed';ta.style.opacity='0';
-      document.body.appendChild(ta);ta.select();
-      var ok=false;
-      try{ok=document.execCommand('copy');}catch(e){}
-      ta.remove();
-      toast(ok?'Message copied — paste it in WhatsApp if needed.'
-        :'Could not copy automatically — copy the message shown above.');
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(text).then(done,fallback);
-    else fallback();
-  });
-  $('waShareOpenWa').addEventListener('click',function(e){
-    if(waGuardLink.call(this,e))return;
-    /* separate tab / app: this preview stays open and nothing
-       is sent until the user attaches the PDF and sends */
-    toast(waIsMobile()
-      ?'WhatsApp opened — choose the client, attach the PDF and send. This preview stays open.'
-      :'WhatsApp Web opened in a new tab — choose the client, attach the PDF and send. This preview stays open.');
-  });
-  function shareProposalWhatsApp(u){
-    openWhatsAppPreview(u);
-  }
-  /* Inventory WhatsApp (Ahmed, 2026-12-14): every Inventory edit
-     made after 17:00 on 2026-12-13 is cancelled, so the Live Map
-     unit card keeps its pre-17:00 WhatsApp behaviour — build the
-     official PDF, share the PDF file with the offer text through
-     the native share sheet when the browser allows it, otherwise
-     open WhatsApp with the offer text. The Share Preview above
-     stays in Proposals / Best Unit of the Day only. */
-  function shareInventoryWhatsApp(u){
-    var text=OfficialPdf.whatsappText(u.project,u.code);
+    waShareBusyCode=u.code;
+    toast('Preparing the proposal PDF…');
     ensureOfficialPdf(u).then(function(pdf){
-      var file=null;
-      try{file=new File([pdf.blob],pdf.filename,{type:'application/pdf'});}catch(e){}
-      if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:pdf.filename,text:text}).catch(function(){});
-        return;
-      }
-      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
-      toast('WhatsApp opened with the offer text — attach the downloaded PDF there.');
-    }).catch(function(){
-      window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
-      toast('WhatsApp opened with the offer text — the PDF could not be generated, check the connection.');
+      return waSharePdfFile(pdf,text).then(function(result){
+        waShareBusyCode=null;
+        if(result==='shared'||result==='cancelled')return;
+        if(result==='blocked'&&waCanShareFile(pdf)){
+          /* the build outlasted the tap: the PDF is ready now,
+             so the next WhatsApp tap shares it instantly */
+          toast('PDF ready — tap WhatsApp again to share it.');
+          return;
+        }
+        waDownloadAndOpenWhatsApp(pdf,text);
+      });
+    }).catch(function(err){
+      waShareBusyCode=null;
+      toast(err&&err.name==='TimeoutError'
+        ?'The PDF is taking too long — tap WhatsApp to try again.'
+        :'Could not create the proposal PDF — check the connection and tap WhatsApp to try again.');
     });
   }
-  /* exposed so the share preview can be verified headlessly */
-  window.WhatsAppSharePreview={message:waShareMessage,url:waShareUrl,
-    fileName:waShareFileName,isMobile:waIsMobile,
-    state:function(){return waPreview.state;}};
+  function shareProposalWhatsApp(u){
+    shareWhatsAppDirect(u,waShareMessage(u));
+  }
+  function shareInventoryWhatsApp(u){
+    shareWhatsAppDirect(u,OfficialPdf.whatsappText(u.project,u.code));
+  }
+  /* exposed so the direct share can be verified headlessly */
+  window.WhatsAppDirectShare={message:waShareMessage,url:waShareUrl,
+    isMobile:waIsMobile,canShareFile:waCanShareFile};
   /* --- Best Unit of the Day, as the manager version: one card for
      every type category in the selected project (apartments split
      by bedrooms), ranked by the lowest real EGP/m², with
@@ -8190,8 +7875,8 @@ window.OfficialProposalPdf = OfficialPdf;
     if(!requireTeamAccess())return;
     var u=findUnit(code);
     if(!u)return;
-    /* WhatsApp opens the Share Preview directly (PDF created
-       there first); closing it returns to Best Unit */
+    /* WhatsApp shares the Proposal PDF directly — no preview
+       page; the PDF is created first, then shared */
     if(whatsapp){shareProposalWhatsApp(u);return;}
     if(u.project!==proposalProject)selectProposalProject(u.project);
     $('unitCode').value=u.code;
@@ -9736,8 +9421,8 @@ window.OfficialProposalPdf = OfficialPdf;
     var u=selectedUnit(); if(!u)return;
     var found=findUnit(u.code);
     if(!found)return;
-    /* Inventory keeps its pre-17:00 (2026-12-13) WhatsApp
-       behaviour; the Share Preview is Proposals only */
+    /* Inventory WhatsApp shares the Proposal PDF directly,
+       same as Proposals — no Share Preview page anywhere */
     shareInventoryWhatsApp(found);
   });
 
@@ -9885,7 +9570,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v45: comparison rows come from assets/radar-data.js when present;
+    /* live-v47: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10395,7 +10080,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v45): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v47): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

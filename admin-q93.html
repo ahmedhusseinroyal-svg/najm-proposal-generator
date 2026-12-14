@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v46-manager-inventory-whatsapp-proposals">
+<meta name="hub-build" content="live-v47-whatsapp-direct-pdf-share">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -605,10 +605,16 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .btn.wa{background:var(--wa);width:54px;padding:11px 0}
 .btn.wa[disabled]{background:rgba(16,42,67,.10);color:var(--muted-2)}
 .btn.wa svg{width:24px;height:24px;fill:#fff}
-/* WhatsApp Preparing state on the icon-only map button: it
-   widens to fit its progress label, then returns to the icon */
+/* WhatsApp Preparing state while the Proposal PDF builds for a
+   direct share: the button shows its progress label (the
+   icon-only map button widens to fit it), then returns to its
+   normal label. It stays green while disabled. */
 .btn.wa.wa-preparing{width:auto;flex:1 1 auto;padding:11px 14px;
   white-space:nowrap}
+.selected-unit .unit-actions .btn.wa.wa-preparing{width:auto;
+  flex:1 1 auto;padding:11px 14px}
+.btn.wa.wa-preparing[disabled]{background:var(--wa);color:#fff;
+  opacity:.75;cursor:wait}
 
 /* feed */
 .feed{list-style:none;margin:0;padding:0;position:relative}
@@ -1852,35 +1858,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
 .pr-progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--navy-soft),var(--navy-2));transition:width .35s ease}
 body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#083329)}
 .pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
-
-/* ---------- WhatsApp Share Preview (Ahmed, 2026-12-14): internal
-   page opened by every proposal WhatsApp button. The PDF is built
-   first; Open PDF / Download PDF / Open WhatsApp stay disabled
-   until it is ready, Copy Message always works, and nothing is
-   sent automatically — Ahmed picks the client in WhatsApp and
-   attaches the PDF himself. ---------- */
-.wa-preview-card{max-width:880px}
-.wa-preview-head{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-top:14px}
-.wa-preview-img{width:200px;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid rgba(16,42,67,.12);background:#eef4f8}
-.wa-preview-code{font-size:22px;font-weight:900;color:var(--navy-2);line-height:1.15;overflow-wrap:anywhere}
-.wa-preview-sub{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.55;margin-top:4px}
-.wa-preview-price{font-size:20px;font-weight:900;color:var(--navy-2);margin-top:6px}
-.wa-preview-price small{color:var(--muted);font-size:12px}
-.wa-preview-grid{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
-.wa-preview-status-ready{color:#137a3f!important}
-.wa-preview-status-failed{color:#b3261e!important}
-.wa-preview-file{cursor:grab}
-.wa-preview-message{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7fafb;border:1px solid rgba(16,42,67,.10);border-radius:14px;padding:14px;margin:14px 0 0;font:inherit;font-weight:700;font-size:14px;line-height:1.65;color:var(--navy-2)}
-.wa-preview-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.wa-preview-actions .btn{flex:1 1 150px;min-height:52px;padding:14px 12px;text-decoration:none;text-align:center}
-.wa-preview-actions .btn.wa-open-btn{background:linear-gradient(160deg,#25c05f,var(--wa));color:#fff}
-.wa-preview-actions .btn.is-disabled{opacity:.45;cursor:not-allowed}
-#waPreviewRetry{margin-top:12px;padding:12px 22px}
-#waPreviewRetry[hidden]{display:none} /* .btn is inline-flex, which would override [hidden] */
-@media(max-width:560px){
-  .wa-preview-img{width:100%}
-  .wa-preview-actions .btn{flex:1 1 42%}
-}
 
 /* ---------- Social Media tab (Ahmed, 2026-12-13): WhatsApp /
    Facebook / LinkedIn in one control centre (Instagram removed, Ahmed 2026-12-13).
@@ -3321,7 +3298,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v46 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v47 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -3656,43 +3633,6 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
       </section>
     </section>
 
-    <!-- ============ WHATSAPP SHARE PREVIEW (Ahmed, 2026-12-14):
-         every proposal WhatsApp button builds the PDF first, then
-         opens this internal page. Open WhatsApp opens a separate
-         tab (WhatsApp Web on a computer, the app on a phone) with
-         the ready message; this preview stays open and nothing is
-         sent automatically — the PDF is attached by hand. ============ -->
-    <section class="view" id="view-wa-share-preview" aria-label="WhatsApp Share Preview" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>WhatsApp Share Preview</h1><p>Proposal PDF first &middot; attach it in WhatsApp and send it yourself &middot; nothing is sent automatically</p></div>
-      <section class="card wa-preview-card" aria-label="WhatsApp Share Preview">
-        <button class="btn ghost" id="waPreviewBack" type="button">&larr; Back</button>
-        <div class="wa-preview-head">
-          <img class="wa-preview-img" id="waPreviewImg" alt="" hidden>
-          <div>
-            <div class="wa-preview-code" id="waPreviewCode"></div>
-            <div class="wa-preview-sub" id="waPreviewSub"></div>
-            <div class="wa-preview-price" id="waPreviewPrice"></div>
-          </div>
-        </div>
-        <div class="pr-grid wa-preview-grid" id="waPreviewGrid"></div>
-        <div class="pr-official" aria-live="polite">
-          <div class="pr-official-head"><b>Proposal PDF</b><span id="waPreviewStatus">Preparing PDF&hellip;</span></div>
-          <div class="pr-progress" aria-hidden="true"><i id="waPreviewBar"></i></div>
-          <div class="pr-file wa-preview-file" id="waPreviewFile" draggable="true" title="Drag this PDF into the WhatsApp Web chat to attach it"></div>
-          <p class="proposal-error" id="waPreviewError" role="alert" hidden>PDF failed &mdash; the proposal PDF could not be created. WhatsApp will not open until the PDF is ready. Check the connection and tap Retry.</p>
-          <button class="btn" id="waPreviewRetry" type="button" hidden>Retry</button>
-        </div>
-        <pre class="wa-preview-message" id="waPreviewMessage" aria-label="WhatsApp message"></pre>
-        <p class="pr-note">Open WhatsApp, choose the client, attach the PDF above and send it yourself. On a computer you can also drag the PDF file name into the WhatsApp Web chat to attach it. This preview stays open.</p>
-        <div class="wa-preview-actions">
-          <a class="btn is-disabled" id="waPreviewOpenPdf" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open PDF</a>
-          <a class="btn is-disabled" id="waPreviewDownload" href="#" aria-disabled="true">Download PDF</a>
-          <button class="btn ghost" id="waPreviewCopy" type="button">Copy Message</button>
-          <a class="btn wa-open-btn is-disabled" id="waPreviewOpenWa" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open WhatsApp</a>
-        </div>
-      </section>
-    </section>
-
     <!-- ============ INVENTORY / LIVE MASTER PLAN ============ -->
     <section class="view" id="view-inventory" aria-label="Inventory" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Live Master Plan</h1><p><strong id="planProjectName">Monark</strong> · <span id="planProjectLoc">Mostakbal City</span></p></div>
@@ -3809,7 +3749,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
               <div class="su-meta" id="selUnitMeta"></div>
               <div class="unit-actions">
                 <button class="btn" id="mapCreateBtn" type="button">Create Proposal</button>
-                <button class="btn wa" id="mapWaBtn" type="button" aria-label="Open unit in Proposals to share on WhatsApp">
+                <button class="btn wa" id="mapWaBtn" type="button" aria-label="Share proposal PDF on WhatsApp" title="Share proposal PDF on WhatsApp">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>
                 </button>
               </div>
@@ -5209,7 +5149,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v46: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v47: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5263,7 +5203,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     /* Society Ads / WhatsApp Groups live inside Social Media now
        (Ahmed, 2026-12-13): no navy-menu entries of their own, so
        Social Media stays highlighted while they are open */
-    var navId=(id==='orientation'||id==='meeting')?'team':id==='wa-share-preview'?'proposals':(id.indexOf('society-')===0||id.indexOf('whatsapp-')===0)?'social-media':id;
+    var navId=(id==='orientation'||id==='meeting')?'team':(id.indexOf('society-')===0||id.indexOf('whatsapp-')===0)?'social-media':id;
     document.querySelectorAll('[data-nav]').forEach(function(b){
       var on=b.getAttribute('data-nav')===navId;
       b.classList.toggle('active',on);
@@ -7840,13 +7780,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      Real units only (REAL_UNITS / BUILDINGS above). Create Proposal
      finds the unit, shows its real price/area/layout and payment
      plans, and builds the full official proposal PDF in the
-     browser. Every proposal WhatsApp button builds that PDF
-     first, then opens the internal WhatsApp Share Preview page
-     (NAJM and Monark alike); WhatsApp itself opens only from
-     there, in a separate tab, once the PDF is ready. The
-     Inventory Live Map WhatsApp button is the exception: it
-     routes to the Proposals form only and never opens Share
-     Preview (see mapWaBtn below). */
+     browser. Every WhatsApp button shares that PDF file
+     directly (NAJM and Monark alike, Inventory Live Map card
+     included) — there is no intermediate share page
+     (see shareEntryWhatsApp below). */
   var ALL_UNITS=[];
   ['najm','monark'].forEach(function(pk){
     BUILDINGS[pk].forEach(function(b){
@@ -8134,33 +8071,31 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   function offerText(hit){
     return OfficialPDF.whatsappMessage(hit.project,hit.unit.code);
   }
-  /* --- WhatsApp Share Preview (Ahmed, 2026-12-14 redesign).
-     Every proposal WhatsApp button (Creation Proposal result,
-     Best Unit of the Day) now works the same way, NAJM and
-     Monark alike. The Inventory Live Map card is not part of
-     this: it keeps its pre-17:00 2026-12-13 routing to the
-     Proposals form only and never opens this preview
-     (see mapWaBtn below).
-       1. the Proposal PDF build starts first;
-       2. the internal WhatsApp Share Preview page opens with
-          the project, unit code, type, area, garden, price,
-          price per m², layout and the live PDF state
-          (Preparing PDF… / PDF ready / PDF failed + Retry);
-       3. Open PDF, Download PDF and Open WhatsApp stay
-          disabled until the PDF is ready — WhatsApp never
-          opens before the file exists, and Preparing never
-          hangs (hard timeout, then PDF failed with Retry);
-       4. Open WhatsApp opens a separate tab with the ready
-          message (WhatsApp Web on a computer, the WhatsApp
-          app on a phone) and this preview stays open;
-       5. nothing is ever sent automatically — a plain
-          WhatsApp link cannot attach a file, so Ahmed picks
-          the client in WhatsApp, attaches the PDF shown here
-          (open, download, or drag the file name into WhatsApp
-          Web on a computer) and sends it himself. --- */
+  /* --- WhatsApp direct PDF share (Ahmed, 2026-12-14): the
+     intermediate share page is cancelled completely. Every
+     WhatsApp button (Creation Proposal result, Best Unit of
+     the Day, Inventory Live Map card) shares the Proposal PDF
+     file itself, directly, NAJM and Monark alike:
+       1. PDF already built (a proposal builds on creation, and
+          every WhatsApp button preloads on pointerdown): the
+          tap hands the PDF file straight to the phone share
+          sheet (navigator.share with the file), so Ahmed picks
+          WhatsApp and the client there and the PDF itself is
+          attached — never text only;
+       2. PDF still building: the button shows Preparing PDF…
+          and the build finishes in place (hard timeout, then
+          PDF failed). Sharing is then attempted at once, and
+          if the browser has already dropped the tap's
+          permission during the build, one fresh tap on the
+          same button shares the ready PDF directly;
+       3. a browser that cannot share files at all (some
+          computers): the PDF downloads and WhatsApp opens
+          (WhatsApp Web on a computer, the app on a phone)
+          with the ready message, so the downloaded PDF is
+          attached there by hand. Nothing is sent
+          automatically on any path. --- */
   var WA_PDF_TIMEOUT_MS=45000;
-  var waPreviewEntry=null,waPreviewGen=0,waPreviewTimer=null,
-      waPreviewReturn='proposals',waPreviewState='idle';
+  var waDirectEntry=null,waDirectState='idle';
   function waShareMessage(entry){
     var hit=entry.hit,u=hit.unit;
     return ['Royal Developments Proposal',
@@ -8170,7 +8105,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       'Please find the attached proposal PDF.'].join('\n');
   }
   /* Phones/tablets open the WhatsApp app; computers open
-     WhatsApp Web. Both in a separate tab, preview stays. */
+     WhatsApp Web (fallback path only). */
   function waIsPhoneLike(){
     if(window.matchMedia
         &&window.matchMedia('(pointer:coarse)').matches)return true;
@@ -8200,212 +8135,135 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       throw err;
     });
   }
-  /* Point Open PDF / Download PDF at the ready file the moment
-     it exists — long before any tap, so each tap is a plain
-     browser open/download (the same untouched-link rule as the
-     proposal Download PDF: rewriting a link inside its tap is
-     what made Samsung Internet ask "Download file?"). */
-  function syncWaPreviewLinks(entry){
-    var url=entryObjectUrl(entry);
-    var open=$('waPreviewOpenPdf'),dl=$('waPreviewDownload');
-    if(url){
-      if(open.getAttribute('href')!==url)open.href=url;
-      if(dl.getAttribute('href')!==url)dl.href=url;
-      if(dl.getAttribute('download')!==entry.fileName)
-        dl.setAttribute('download',entry.fileName);
+  function waCanSharePdf(file){
+    if(!navigator.share||!navigator.canShare)return false;
+    try{return !!navigator.canShare({files:[file]});}
+    catch(e){return false;}
+  }
+  function waBtnPreparing(btn,on){
+    if(!btn)return;
+    if(on){
+      if(!btn.getAttribute('data-wa-label'))
+        btn.setAttribute('data-wa-label',btn.innerHTML);
+      btn.classList.add('wa-preparing');
+      btn.textContent='Preparing PDF…';
+      btn.disabled=true;
     }else{
-      if(open.getAttribute('href')!=='#')open.href='#';
-      if(dl.getAttribute('href')!=='#')dl.href='#';
-      if(dl.hasAttribute('download'))dl.removeAttribute('download');
+      btn.disabled=false;
+      btn.classList.remove('wa-preparing');
+      var label=btn.getAttribute('data-wa-label');
+      if(label)btn.innerHTML=label;
     }
   }
-  function waPreviewSetState(state,pct){
-    waPreviewState=state;
-    var entry=waPreviewEntry,st=$('waPreviewStatus'),
-        bar=$('waPreviewBar'),file=$('waPreviewFile'),
-        err=$('waPreviewError'),retry=$('waPreviewRetry');
-    var ready=state==='ready';
-    if(st){
-      st.className=ready?'wa-preview-status-ready'
-        :state==='failed'?'wa-preview-status-failed':'';
-      st.textContent=ready
-        ?'PDF ready'+(entry&&entry.pageCount
-            ?' — '+entry.pageCount+' pages':'')
-        :state==='failed'?'PDF failed'
-        :'Preparing PDF…'+(pct>0&&pct<100?' '+pct+'%':'');
+  /* Browsers with no file sharing: download the ready PDF and
+     open WhatsApp with the message in the same tap, so the PDF
+     is attached there by hand — never a text-only send. */
+  function waFallbackDownload(entry){
+    waDirectState='fallback';
+    var url=entryObjectUrl(entry);
+    if(url){
+      var a=document.createElement('a');
+      a.href=url;a.download=entry.fileName;
+      document.body.appendChild(a);a.click();a.remove();
     }
-    if(bar)bar.style.width=(ready?100:state==='failed'?0:(pct||0))+'%';
-    if(file&&entry)file.textContent=entry.fileName;
-    if(err)err.hidden=state!=='failed';
-    if(retry)retry.hidden=state!=='failed';
-    ['waPreviewOpenPdf','waPreviewDownload','waPreviewOpenWa']
-      .forEach(function(id){
-        var el=$(id); if(!el)return;
-        el.classList.toggle('is-disabled',!ready);
-        el.setAttribute('aria-disabled',ready?'false':'true');
-      });
+    var opened=window.open(waWhatsAppUrl(entry),'_blank','noopener');
+    toast(opened
+      ?'PDF downloaded — attach it in WhatsApp and send it.'
+      :'PDF downloaded — open WhatsApp and attach it there.');
   }
-  function waPreviewBuild(entry,gen){
-    if(waPreviewTimer){clearInterval(waPreviewTimer);waPreviewTimer=null;}
-    if(entry.blob&&entry.blob.size){
-      syncWaPreviewLinks(entry);
-      waPreviewSetState('ready',100);
+  /* Hand the ready PDF file itself to the share sheet. Called
+     straight from the tap whenever the PDF is already built,
+     so the tap's permission is still live. afterBuild=true
+     means the PDF finished building after the tap: if the
+     browser then refuses the share, Ahmed taps the same
+     button once more and that fresh tap shares directly —
+     no text-only fallback is ever substituted. */
+  function waShareReadyPdf(entry,afterBuild){
+    var file=null;
+    try{
+      file=new File([entry.blob],entry.fileName,
+        {type:'application/pdf'});
+    }catch(e){file=null;}
+    if(!file||!waCanSharePdf(file)){
+      if(afterBuild){
+        waDirectState='ready';
+        toast('PDF ready — tap WhatsApp again to share it.');
+      }else waFallbackDownload(entry);
       return;
     }
-    waPreviewSetState('preparing',
-      Math.round((entry.progressFrac||0)*100));
-    waPreviewTimer=setInterval(function(){
-      if(gen!==waPreviewGen){clearInterval(waPreviewTimer);return;}
-      waPreviewSetState('preparing',
-        Math.round((entry.progressFrac||0)*100));
-    },300);
-    waPdfWithTimeout(entry).then(function(){
-      if(gen!==waPreviewGen)return;
-      if(waPreviewTimer){clearInterval(waPreviewTimer);waPreviewTimer=null;}
-      syncWaPreviewLinks(entry);
-      waPreviewSetState('ready',100);
-    }).catch(function(){
-      if(gen!==waPreviewGen)return;
-      if(waPreviewTimer){clearInterval(waPreviewTimer);waPreviewTimer=null;}
-      /* failed or timed out: WhatsApp stays closed, Retry shows */
-      waPreviewSetState('failed',0);
+    waDirectState='sharing';
+    var attempt;
+    try{
+      attempt=navigator.share({files:[file],title:entry.fileName});
+    }catch(e){attempt=Promise.reject(e);}
+    attempt.then(function(){
+      waDirectState='shared';
+    }).catch(function(err){
+      if(err&&err.name==='AbortError'){
+        /* Ahmed closed the share sheet himself: nothing sent,
+           nothing substituted */
+        waDirectState='ready';
+        return;
+      }
+      if(afterBuild||(err&&err.name==='NotAllowedError')){
+        waDirectState='ready';
+        toast('PDF ready — tap WhatsApp again to share it.');
+        return;
+      }
+      waFallbackDownload(entry);
     });
   }
-  function openWaSharePreview(entry){
-    var hit=entry.hit,u=hit.unit;
-    var active=document.querySelector('.view.active');
-    if(active&&active.id!=='view-wa-share-preview')
-      waPreviewReturn=active.id.replace(/^view-/,'');
-    waPreviewEntry=entry;
-    var gen=++waPreviewGen;
-    $('waPreviewCode').textContent=u.code;
-    $('waPreviewSub').textContent=hit.project+' · '
-      +hit.building.label+' '+hit.building.id+' · '+u.type;
-    $('waPreviewPrice').innerHTML='EGP '+fmt(u.price)
-      +' <small>total price</small>';
-    var cells=[['Project',hit.project],['Unit Code',u.code],
-      ['Type',u.type],['Area',u.area+' m²']];
-    if(u.garden)cells.push(['Garden',u.garden+' m²']);
-    cells.push(['Price','EGP '+fmt(u.price)]);
-    if(u.area)cells.push(['Price per m²',
-      'EGP '+fmt(Math.round(u.price/u.area))+'/m²']);
-    $('waPreviewGrid').innerHTML=cells.map(function(c){
-      return '<div><small>'+escHtml(c[0])+'</small><b>'
-        +escHtml(c[1])+'</b></div>';
-    }).join('');
-    /* layout image, or the building image for a unit with no
-       layout in the system (NAJM Loft Garden) — never blank */
-    var img=$('waPreviewImg'),feature=featureImage(u,hit.projectKey);
-    var hasLayout=!NO_LAYOUT[u.code];
-    img.onerror=function(){
-      if(hasLayout&&feature){
-        hasLayout=false;img.src=feature.src;img.alt=feature.alt;
-      }else{img.hidden=true;}
-    };
-    if(hasLayout){
-      img.src=layoutPath(u.code);
-      img.alt='Layout of unit '+u.code;img.hidden=false;
-    }else if(feature){
-      img.src=feature.src;img.alt=feature.alt;img.hidden=false;
-    }else{img.hidden=true;img.removeAttribute('src');}
-    $('waPreviewMessage').textContent=waShareMessage(entry);
-    /* the WhatsApp link is set now, before any tap; its click
-       handler below only holds it back until the PDF is ready */
-    $('waPreviewOpenWa').href=waWhatsAppUrl(entry);
-    syncWaPreviewLinks(entry);
-    goView('wa-share-preview');
-    waPreviewBuild(entry,gen);
-  }
   function shareEntryWhatsApp(entry,btn){
-    if(!entry)return;
-    /* PDF first: the build starts before the preview opens,
-       and repeated taps reuse the same cached build instead
-       of starting another one */
-    if(!entry.blob||!entry.blob.size)
-      startPdfBuild(entry).catch(function(){});
-    openWaSharePreview(entry);
+    if(!entry||entry.waBusy)return;
+    waDirectEntry=entry;
+    if(entry.blob&&entry.blob.size){
+      waDirectState='ready';
+      waShareReadyPdf(entry,false);
+      return;
+    }
+    entry.waBusy=true;
+    waDirectState='preparing';
+    waBtnPreparing(btn,true);
+    toast('Preparing PDF…');
+    waPdfWithTimeout(entry).then(function(){
+      entry.waBusy=false;
+      waBtnPreparing(btn,false);
+      waDirectState='ready';
+      waShareReadyPdf(entry,true);
+    }).catch(function(){
+      entry.waBusy=false;
+      waBtnPreparing(btn,false);
+      waDirectState='failed';
+      toast('PDF failed — tap WhatsApp again to retry.');
+    });
   }
   function shareProposalWhatsApp(btn){
     if(!currentProposal)return;
     shareEntryWhatsApp(currentProposal,btn);
   }
-  /* Preview buttons, bound once. While the PDF is not ready the
-     three file/WhatsApp links are held back with a clear note;
-     once ready their taps are plain browser actions — Open PDF
-     and Open WhatsApp in a separate tab (this preview stays
-     open), Download PDF as a direct download. */
-  ['waPreviewOpenPdf','waPreviewDownload','waPreviewOpenWa']
-    .forEach(function(id){
-      $(id).addEventListener('click',function(ev){
-        if(waPreviewState==='ready')return;
-        ev.preventDefault();
-        toast(waPreviewState==='failed'
-          ?'PDF failed — tap Retry first. WhatsApp opens only when the PDF is ready.'
-          :'Preparing PDF… — this opens when the PDF is ready.');
-      });
-    });
-  $('waPreviewRetry').addEventListener('click',function(){
-    if(!waPreviewEntry)return;
-    var entry=waPreviewEntry;
-    if(!entry.blob||!entry.blob.size)
-      startPdfBuild(entry).catch(function(){});
-    waPreviewBuild(entry,++waPreviewGen);
-  });
-  $('waPreviewBack').addEventListener('click',function(){
-    goView(waPreviewReturn||'proposals');
-  });
-  $('waPreviewCopy').addEventListener('click',function(){
-    if(!waPreviewEntry)return;
-    var text=waShareMessage(waPreviewEntry);
-    function done(ok){
-      toast(ok?'Message copied — paste it in WhatsApp.'
-        :'Could not copy — select the message text above and copy it.');
-    }
-    function fallback(){
-      var ta=document.createElement('textarea');
-      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
-      document.body.appendChild(ta);ta.select();
-      var ok=false;
-      try{ok=document.execCommand('copy');}catch(e){}
-      ta.remove();done(ok);
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(text).then(
-        function(){done(true);},fallback);
-    else fallback();
-  });
-  /* Desktop: drag the ready PDF file name straight into the
-     WhatsApp Web chat to attach it (Chrome/Edge DownloadURL).
-     Clicking Open PDF / Download PDF works everywhere else. */
-  $('waPreviewFile').addEventListener('dragstart',function(ev){
-    var entry=waPreviewEntry;
-    if(!entry||waPreviewState!=='ready'||!ev.dataTransfer){
-      ev.preventDefault();return;
-    }
-    var url=entryObjectUrl(entry);
-    if(!url){ev.preventDefault();return;}
-    try{
-      ev.dataTransfer.setData('DownloadURL',
-        'application/pdf:'+entry.fileName+':'+url);
-      ev.dataTransfer.effectAllowed='copy';
-    }catch(e){}
-  });
-  window.__waSharePreview=function(code){
+  window.__waDirectShare=function(code){
     var hit=findUnit(code);
     if(!hit||isReservedCode(hit.unit.code))return null;
     shareEntryWhatsApp(pdfEntryFor(hit));
     return hit.unit.code;
   };
-  window.__waPreviewState=function(){
-    return waPreviewEntry?{
-      code:waPreviewEntry.hit.unit.code,
-      project:waPreviewEntry.hit.project,
-      state:waPreviewState,
-      fileName:waPreviewEntry.fileName,
-      ready:!!(waPreviewEntry.blob&&waPreviewEntry.blob.size),
-      size:waPreviewEntry.blob?waPreviewEntry.blob.size:null,
-      message:waShareMessage(waPreviewEntry),
-      whatsappUrl:waWhatsAppUrl(waPreviewEntry)}:null;
+  window.__waDirectState=function(){
+    var can=null;
+    try{
+      can=waCanSharePdf(new File(['%PDF-'],'proposal.pdf',
+        {type:'application/pdf'}));
+    }catch(e){can=false;}
+    return waDirectEntry?{
+      code:waDirectEntry.hit.unit.code,
+      project:waDirectEntry.hit.project,
+      state:waDirectState,
+      fileName:waDirectEntry.fileName,
+      ready:!!(waDirectEntry.blob&&waDirectEntry.blob.size),
+      size:waDirectEntry.blob?waDirectEntry.blob.size:null,
+      canShareFiles:can,
+      message:waShareMessage(waDirectEntry),
+      whatsappUrl:waWhatsAppUrl(waDirectEntry)}
+      :{state:waDirectState,canShareFiles:can};
   };
   /* --- unit-code search suggestions (real units, both projects) ---
      Typing NJ or MK (even one letter) lists matching available
@@ -8665,16 +8523,25 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var u=selectedUnit(); if(!u)return;
     goView('proposals'); createProposal(u.code);
   });
-  /* Inventory WhatsApp keeps its pre-17:00 2026-12-13 routing
-     (Ahmed, 2026-12-14: cancel every Inventory edit made after
-     17:00 on 13 Dec, keep everything outside Inventory). No PDF
-     preload on pointerdown and no Share Preview from the Live
-     Map card: the tap routes to the Proposals form only, with
-     the unit's proposal created there. Share Preview opens only
-     when WhatsApp is tapped inside Proposals itself. */
+  /* Inventory WhatsApp shares the unit's Proposal PDF directly
+     (Ahmed, 2026-12-14), exactly like the Proposals and Best
+     Unit WhatsApp buttons — no intermediate page, and no
+     routing to the Proposals form. The build preloads on
+     pointerdown so the tap can share the ready file at once. */
+  $('mapWaBtn').addEventListener('pointerdown',function(){
+    var u=selectedUnit(); if(!u)return;
+    var hit=findUnit(u.code);
+    if(hit&&!isReservedCode(u.code))
+      startPdfBuild(pdfEntryFor(hit)).catch(function(){});
+  });
   $('mapWaBtn').addEventListener('click',function(){
     var u=selectedUnit(); if(!u)return;
-    goView('proposals'); createProposal(u.code);
+    if(isReservedCode(u.code)){
+      toast('Unit '+u.code+' is Reserved. Proposal generation is blocked for reserved units.');
+      return;
+    }
+    var hit=findUnit(u.code);
+    if(hit)shareEntryWhatsApp(pdfEntryFor(hit),this);
   });
 
   /* tap-to-zoom for the numbered plan / floor images */
@@ -10271,7 +10138,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v46: comparison rows come from assets/radar-data.js when present;
+  /* live-v47: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -12983,7 +12850,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v46): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v47): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
