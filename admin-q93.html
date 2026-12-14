@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v47-whatsapp-direct-pdf-share">
+<meta name="hub-build" content="live-v49-fixes-1-5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3274,6 +3274,251 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
   .audit-row time{margin-left:0;flex-basis:100%}
   .audit-actions .btn,.export-actions .btn{flex-basis:100%}
 }
+/* ===== Inventory exactly like the Team version (Ahmed, 2026-12-14:
+   اعمل نسختي زي نسخة التيم تحديداً في تاب Inventory) =====
+   The rules below are the Team version's Inventory presentation,
+   scoped to this tab only: one-row Unit Type tabs with "All" in
+   the row, the NAJM Floor group beside Unit Type in the same row,
+   narrow Bedrooms / Price / Delivery selects with the result text
+   on the right, the building-chip strip at the top of the map
+   card (NAJM 4 in one row, Monark 6 per row, no BUILDING label),
+   the one-row map head, the fixed 348x664 building panel beside
+   the map on desktop, and the unit card's − / % / + / Close
+   controls overlaid on the image. Nothing outside Inventory
+   changes. */
+/* --- filter panel --- */
+#view-inventory .filter-bar{position:relative;z-index:20;gap:10px;
+  padding:12px 14px;margin-bottom:10px}
+#view-inventory .filter-bar .filter-label{font-size:10.5px;margin:0 0 5px}
+#view-inventory .filter-bar .type-tabs{display:grid;gap:4px;padding:4px;
+  border-radius:13px}
+#view-inventory .filter-bar .type-tabs.rest-3,
+#view-inventory .filter-bar .type-tabs.rest-4{
+  grid-template-columns:repeat(var(--type-cols,4),minmax(0,1fr))}
+#view-inventory .filter-bar .type-tab{min-width:0;gap:6px;padding:7px 6px;
+  min-height:36px;border-radius:9px;font-size:12.5px;line-height:1.15;
+  white-space:normal;text-align:center}
+#view-inventory .filter-bar .type-tab:first-child{
+  grid-column:auto;min-height:36px}
+#view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){
+  gap:3px;padding:6px 3px;font-size:11.5px}
+#view-inventory .filter-bar .tab-count{min-width:21px;height:19px;
+  padding:0 5px;font-size:11px}
+#view-inventory .filter-bar .select-wrap select{min-height:40px;
+  padding:8px 34px 8px 11px;border-radius:11px;font-size:13px}
+#view-inventory .filter-bar .select-wrap::after{right:13px}
+#view-inventory .filter-bar .select-group{flex:0 1 112px;min-width:0}
+#view-inventory .filter-bar .select-group .select-wrap{min-width:0}
+#view-inventory .filter-bar .filter-result{
+  flex:1 1 160px;align-self:center;margin:0;text-align:right;font-size:11.5px}
+#view-inventory .filter-bar .filter-clear{align-self:center;
+  min-height:34px;padding:7px 13px;font-size:12.5px}
+#view-inventory .filter-bar .filter-group[hidden]{display:none}
+/* same one-row Unit Type + Floor as the Team version; the bases
+   are a step smaller because this version's main column is
+   narrower (1180px), so the two groups still share the row */
+#view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group{flex:1 1 600px}
+#view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex:1 1 450px;min-width:0}
+#view-inventory .filter-bar .floor-tabs{padding:4px;
+  border:1px solid var(--line-soft);border-radius:13px;background:var(--panel-3)}
+body:is(.identity-najm,.identity-monark,.identity-capital)
+  #view-inventory .filter-bar .floor-tabs{background:#f4f7f9}
+#view-inventory .filter-bar .floor-tab{flex-direction:row;align-items:center;
+  justify-content:center;gap:6px;min-height:36px;padding:7px 6px;border:0;
+  border-radius:9px;font-size:12.5px;white-space:nowrap}
+#view-inventory .filter-bar .floor-tab .tab-count{margin-top:0}
+@media (max-width:1179px){
+  #view-inventory .filter-bar .select-group{flex:1 1 128px}
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group{flex-basis:460px}
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex-basis:360px}
+  #view-inventory .filter-bar .filter-result{text-align:left}
+}
+@media (max-width:560px){
+  #view-inventory .filter-bar{gap:9px 10px;padding:11px 12px}
+  #view-inventory .filter-bar .filter-group{flex:1 1 130px}
+  #view-inventory .filter-bar .filter-group.type-group,
+  #view-inventory .filter-bar .filter-group.floor-group{flex-basis:100%}
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.type-group,
+  #view-inventory .filter-bar:has(.floor-group:not([hidden])) .filter-group.floor-group{flex-basis:100%}
+  #view-inventory .filter-bar .select-group{flex:1 1 30%}
+  #view-inventory .filter-bar .filter-group .select-wrap{min-width:0}
+  #view-inventory .filter-bar .type-tab{
+    gap:3px;padding:6px 2px;min-height:34px;font-size:11px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab{font-size:10px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){
+    gap:2px;padding:6px 2px;font-size:10px}
+  #view-inventory .filter-bar .floor-tab{font-size:11.5px;min-height:42px;
+    padding:6px 3px}
+  #view-inventory .filter-bar .filter-result{flex-basis:100%}
+  #view-inventory .filter-bar .tab-count{min-width:19px;height:18px;
+    padding:0 4px;font-size:10.5px}
+  #view-inventory .filter-bar .type-tabs.rest-4 .tab-count{min-width:17px}
+  #view-inventory .filter-bar .select-wrap select{min-height:38px;
+    padding-right:29px;font-size:12.5px}
+  #view-inventory .filter-bar .select-wrap::after{right:11px}
+}
+@media (max-width:340px){
+  #view-inventory .filter-bar .type-tabs.rest-4 .type-tab:not(:first-child){
+    font-size:10px}
+  #view-inventory .filter-bar .floor-tab{font-size:10px}
+}
+/* --- map head: tag, units pill and Take a tour on the left,
+   Hide card on the right, one row at every width --- */
+#view-inventory .map-head{display:flex;align-items:center;gap:10px;
+  flex-wrap:nowrap;padding:10px 16px}
+#view-inventory .map-head-left{display:inline-flex;align-items:center;
+  gap:10px;min-width:0}
+#view-inventory .map-head .map-tools{margin-left:auto;flex:0 0 auto;
+  display:flex;gap:8px;align-items:stretch}
+#view-inventory .map-head .map-tool-btn{min-height:38px;padding:7px 13px;
+  margin-left:0}
+#view-inventory .monark-link{flex:0 0 auto;display:inline-flex;
+  align-items:center;gap:5px;min-height:38px;padding:7px 12px;
+  border-radius:999px;border:1.5px solid rgba(13,92,72,.5);
+  background:rgba(13,92,72,.08);color:#0d5c48;text-decoration:none;
+  font-size:12px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+  transition:background .18s,border-color .18s}
+#view-inventory .monark-link:hover{background:rgba(13,92,72,.16);
+  border-color:#0d5c48}
+#view-inventory .monark-link:active{transform:scale(.97)}
+#view-inventory .monark-link:focus-visible{outline:2px solid #0d5c48;
+  outline-offset:2px}
+#view-inventory .monark-link svg{width:13px;height:13px;flex:0 0 auto}
+#view-inventory .monark-link[hidden]{display:none}
+@media (max-width:560px){
+  #view-inventory .map-head{gap:6px;padding:9px 11px}
+  #view-inventory .map-head-left{gap:6px}
+  #view-inventory .map-tag{gap:6px;font-size:11.5px}
+  #view-inventory .units-tag{padding:5px 9px;font-size:10px}
+  #view-inventory .monark-link{min-height:36px;padding:6px 9px;font-size:11px}
+  #view-inventory .map-head .map-tool-btn{min-height:36px;
+    padding:6px 10px;font-size:12px}
+  #view-inventory .map-head .map-tool-btn svg{width:13px;height:13px}
+}
+@media (max-width:380px){
+  #view-inventory .map-tag{font-size:11.5px}
+  #view-inventory .units-tag{padding:4px 8px;font-size:9.5px}
+  #view-inventory .monark-link{padding:5px 8px;font-size:10.5px}
+  #view-inventory .map-head .map-tool-btn{padding:6px 9px;font-size:11.5px}
+}
+/* --- building chips strip at the top of the map card --- */
+#view-inventory .building-tabs{display:flex;flex-wrap:wrap;gap:7px;
+  margin-top:0;padding:12px 14px;border-top:0;
+  border-bottom:1px solid var(--line-soft);background:#fbfcfc}
+#view-inventory .building-tabs:empty{display:none}
+#view-inventory .building-tabs.cols-4{display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 12px}
+#view-inventory .building-tabs.cols-6{display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding:10px 10px}
+#view-inventory .building-tabs.cols-4 .building-chip,
+#view-inventory .building-tabs.cols-6 .building-chip{
+  justify-content:center;min-width:0;white-space:nowrap}
+#view-inventory .building-tabs.cols-4 .building-chip{
+  gap:5px;padding:6px 5px;min-height:36px;font-size:12.5px}
+#view-inventory .building-tabs.cols-4 .building-chip .b-count{
+  min-width:21px;height:21px;padding:0 4px;font-size:11.5px}
+#view-inventory .building-tabs.cols-6 .building-chip{
+  gap:3px;padding:5px 3px;min-height:34px;font-size:11.5px}
+#view-inventory .building-tabs.cols-6 .building-chip .b-count{
+  min-width:19px;height:19px;padding:0 3px;font-size:10.5px}
+@media (max-width:400px){
+  #view-inventory .building-tabs.cols-4{gap:5px;padding:9px 9px}
+  #view-inventory .building-tabs.cols-4 .building-chip{
+    gap:4px;padding:5px 3px;min-height:34px;font-size:12px}
+  #view-inventory .building-tabs.cols-4 .building-chip .b-count{
+    min-width:20px;height:20px;font-size:11px}
+  #view-inventory .building-tabs.cols-6{gap:4px;padding:9px 7px}
+  #view-inventory .building-tabs.cols-6 .building-chip{
+    gap:2px;padding:4px 2px;min-height:32px;font-size:11px}
+  #view-inventory .building-tabs.cols-6 .building-chip .b-count{
+    min-width:18px;height:18px;padding:0 2px;font-size:10px}
+}
+@media (max-width:340px){
+  #view-inventory .building-tabs.cols-4 .building-chip{font-size:11.5px}
+  #view-inventory .building-tabs.cols-6{gap:3px;padding:8px 6px}
+  #view-inventory .building-tabs.cols-6 .building-chip{
+    gap:1px;padding:4px 1px;font-size:10.5px}
+  #view-inventory .building-tabs.cols-6 .building-chip .b-count{
+    min-width:16px;height:16px;padding:0 2px;font-size:9.5px}
+}
+/* --- side column: fixed 348x664 building panel beside the map
+   on desktop (NAJM + Monark), Status Summary and Unit Status
+   under it in the same column, exactly as the Team version --- */
+#view-inventory .status-grid{grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%}
+#view-inventory .status-stat{padding:14px 10px}
+@media (min-width:861px){
+  body:is(.identity-najm,.identity-monark) #view-inventory .map-layout,
+  body:is(.identity-najm,.identity-monark).sidebar-collapsed
+    #view-inventory .map-layout{
+    grid-template-columns:minmax(0,1fr) 348px}
+  body:is(.identity-najm,.identity-monark)
+    #view-inventory .building-panel{
+    width:348px;height:664px;display:flex;flex-direction:column}
+  body:is(.identity-najm,.identity-monark)
+    #view-inventory .building-panel .card-head,
+  body:is(.identity-najm,.identity-monark)
+    #view-inventory .building-panel .building-sub,
+  body:is(.identity-najm,.identity-monark)
+    #view-inventory .building-panel .selected-unit{flex:0 0 auto}
+  body:is(.identity-najm,.identity-monark)
+    #view-inventory .building-panel .unit-list{
+    flex:1 1 auto;min-height:0;max-height:none}
+  body.identity-capital #view-inventory .map-layout{
+    grid-template-columns:minmax(0,1fr) 388px}
+}
+@media (min-width:861px) and (max-width:1100px){
+  body.identity-capital #view-inventory .map-layout{
+    grid-template-columns:minmax(0,1fr) 344px}
+}
+/* --- unit card controls overlaid on the image: − bottom-left,
+   + bottom-right, Close bottom-centre, % top-centre --- */
+#view-inventory .pin-bubble-media{position:relative;line-height:0}
+#view-inventory .pin-bubble-zoom-icon{position:absolute;top:7px;right:7px;
+  width:31px;height:31px;border-radius:50%;background:rgba(16,42,67,.85);
+  color:#fff;display:grid;place-items:center;pointer-events:none;
+  box-shadow:0 4px 12px rgba(16,42,67,.4)}
+#view-inventory .pin-bubble-zoom-icon svg{width:17px;height:17px}
+#view-inventory .pin-bubble-controls{position:absolute;inset:0;
+  pointer-events:none}
+#view-inventory .pin-bubble-controls button{position:absolute;bottom:7px;
+  pointer-events:auto;width:40px;height:40px;min-height:40px;
+  border-radius:50%;font-weight:900;color:#fff;
+  background:rgba(16,42,67,.88);border:1.5px solid rgba(255,255,255,.8);
+  box-shadow:0 4px 12px rgba(16,42,67,.45);
+  transition:filter .15s,opacity .15s;
+  transform:scale(calc(1/max(1,var(--bubble-zoom,.75))))}
+#view-inventory .pin-bubble-controls button:hover:not(:disabled){
+  filter:brightness(1.25)}
+#view-inventory .pin-bubble-controls button:disabled{opacity:.38;
+  cursor:default}
+#view-inventory .pin-bubble-controls .pin-zoom-btn{font-size:22px;
+  line-height:1}
+#view-inventory .pin-bubble-controls #pinZoomOut{left:7px;
+  transform-origin:0 100%}
+#view-inventory .pin-bubble-controls #pinZoomIn{right:7px;
+  transform-origin:100% 100%}
+#view-inventory .pin-bubble-controls .pin-zoom-level{position:absolute;
+  top:7px;left:50%;
+  transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));
+  transform-origin:50% 0;background:rgba(16,42,67,.75);color:#fff;
+  border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:900;
+  line-height:1.25;white-space:nowrap}
+#view-inventory .pin-bubble-controls .pin-bubble-close{left:50%;
+  transform:translateX(-50%) scale(calc(1/max(1,var(--bubble-zoom,.75))));
+  transform-origin:50% 100%;width:auto;padding:0 14px;
+  border-radius:999px;font-size:13px}
+#view-inventory .pin-bubble-code{display:block}
+#view-inventory .pin-gallery{grid-template-columns:1fr 1fr}
+#view-inventory .pin-gallery button{min-height:36px;padding:6px 8px;
+  font-size:12.5px}
+#view-inventory .pin-bubble[data-size="75"] .pin-gallery{
+  padding:3px;gap:3px}
+#view-inventory .pin-bubble[data-size="75"] .pin-gallery button{
+  min-height:28px;padding:3px 1px;font-size:10px}
+#view-inventory .pin-bubble[data-size="75"] .pin-bubble-code{
+  font-size:10.5px;padding:4px 5px}
+#view-inventory .pin-label{font-size:11px}
 
 .brief-digest{margin-top:14px;display:flex;flex-direction:column;gap:12px}
 .brief-digest[hidden]{display:none}
@@ -3298,7 +3543,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v47 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v49 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -3451,7 +3696,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
       </button>
       <button class="notif-btn" id="notifBtn" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        Notifications <span class="notif-count" id="notifCount">2</span>
+        Notifications <span class="notif-count" id="notifCount">3</span>
       </button>
       <button class="settings-btn" type="button" data-goto="settings" aria-label="Settings" title="Settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
@@ -3643,12 +3888,17 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
         <button type="button" role="tab" data-plan-project="capital" aria-selected="false">Capital Prime</button>
       </div>
 
-      <section class="filter-bar" aria-label="Unit filters">
+      <p id="capitalSoon" hidden style="margin:14px 0 0;padding:18px;border-radius:16px;background:linear-gradient(160deg,#2b3038,#14171c);color:#e8d5a8;font-weight:800;text-align:center"><span aria-hidden="true" style="display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;vertical-align:middle;margin-inline-end:10px;background:linear-gradient(150deg,#343945,#171b21);box-shadow:inset 0 0 0 1px rgba(232,213,168,.55)"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true" style="width:23px;height:37px;object-fit:contain;display:block"></span>Capital Prime — Coming Soon</p>
+      <section class="filter-bar" id="filterBar" aria-label="Unit filters">
         <div class="filter-group type-group">
           <p class="filter-label">Unit Type</p>
-          <div class="type-tabs" id="typeTabs" data-project="monark" role="tablist" aria-label="Unit type"></div>
+          <div class="type-tabs" id="typeTabs" role="tablist" aria-label="Unit type"></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group floor-group" id="floorGroup" hidden>
+          <p class="filter-label">Floor</p>
+          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
+        </div>
+        <div class="filter-group select-group">
           <p class="filter-label">Bedrooms</p>
           <div class="select-wrap"><select id="bedroomFilter" aria-label="Bedrooms">
             <option value="all">All (94)</option>
@@ -3659,7 +3909,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <option value="star">Star House (0)</option>
           </select></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group select-group">
           <p class="filter-label">Price Range</p>
           <div class="select-wrap"><select id="priceFilter" aria-label="Price range">
             <option value="all">All prices</option>
@@ -3669,17 +3919,13 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
             <option value="over12">Over EGP 12M</option>
           </select></div>
         </div>
-        <div class="filter-group">
+        <div class="filter-group select-group">
           <p class="filter-label">Delivery</p>
           <div class="select-wrap"><select id="deliveryFilter" aria-label="Delivery">
-            <option value="all">All delivery dates</option>
+            <option value="all">All dates</option>
             <option value="2 Years">2 Years</option>
             <option value="4 Years">4 Years</option>
           </select></div>
-        </div>
-        <div class="filter-group selector-group" id="floorFilterGroup" hidden>
-          <p class="filter-label">Floor</p>
-          <div class="floor-tabs" id="floorTabs" role="tablist" aria-label="NAJM floor"></div>
         </div>
         <p class="filter-result" id="filterResult" aria-live="polite"></p>
         <button class="filter-clear" id="clearFilters" type="button" hidden>Clear filters</button>
@@ -3688,22 +3934,20 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
       <div class="map-layout">
         <section class="map-card" aria-label="Compound master plan">
           <div class="map-head">
-            <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
-            <span class="units-tag" id="mapUnitTotal">94 units</span>
-            <a class="map-link-btn" id="monarkMapLink" href="https://rollinreal.com/monark2/" target="_blank" rel="noopener noreferrer" title="Take a tour — Monark interactive map (rollinreal.com)" aria-label="Take a tour: open the Monark interactive map on rollinreal.com in a new tab">
-              <span>Take a tour</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
-            </a>
-            <button class="map-tool-btn map-hide-btn" id="mapHideCardBtn" type="button"
-              disabled aria-pressed="false" aria-label="Hide the unit card to see its exact place">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="mapHideCardText">Hide card</span>
-            </button>
+            <span class="map-head-left">
+              <span class="map-tag"><i></i><span id="mapTagText">Monark · Live Inventory</span></span>
+              <span class="units-tag" id="mapUnitTotal">94 units</span>
+              <a class="monark-link" id="monarkMapLink" href="https://rollinreal.com/monark2/" target="_blank" rel="noopener noreferrer" aria-label="Take a tour — open Monark link in a new tab"><span>Take a tour</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+            </span>
+            <div class="map-tools" id="mapTools">
+              <button class="map-tool-btn map-hide-btn" id="mapHideCardBtn" type="button"
+                disabled aria-pressed="false" aria-label="Hide the unit card to see its exact place">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="mapHideCardText">Hide card</span>
+              </button>
+            </div>
           </div>
-          <div class="building-strip" id="buildingFilterGroup">
-            <p class="filter-label">Building</p>
-            <div class="building-tabs" id="buildingTabs" data-project="monark" aria-label="Buildings"></div>
-          </div>
+          <div class="building-tabs cols-6" id="buildingTabs" aria-label="Buildings"></div>
           <div class="map-stage" id="mapStage">
             <div class="map-viewport" id="mapViewport">
               <button class="plan-image-btn" id="planImageBtn" type="button" aria-label="Open the full numbered plan image">
@@ -3713,40 +3957,43 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
               <div id="points"></div>
               <div class="unit-pin" id="unitPin" hidden>
                 <div class="pin-bubble" id="pinBubble" data-size="75" hidden>
-                  <button class="pin-bubble-img-btn" id="pinBubbleImgBtn" type="button" aria-label="Magnify the unit layout">
-                    <img id="pinBubbleImg" alt="" draggable="false">
-                  </button>
-                  <div class="pin-bubble-zoom-controls" role="group" aria-label="Unit image zoom">
-                    <button id="pinBubbleZoomOut" type="button" aria-label="Shrink the unit image back to the pin, keeping the map as it is" title="Shrink">&minus;</button>
-                    <button id="pinBubbleZoomIn" type="button" aria-label="Enlarge the unit image to 90%" title="Enlarge to 90%">+</button>
+                  <div class="pin-bubble-media">
+                    <button class="pin-bubble-img-btn" id="pinBubbleImgBtn" type="button" aria-label="Magnify the unit layout">
+                      <img id="pinBubbleImg" alt="Selected unit layout" draggable="false">
+                      <span class="pin-bubble-zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span>
+                    </button>
+                    <div class="pin-bubble-controls" role="group" aria-label="Unit image zoom controls">
+                      <button class="pin-zoom-btn" id="pinZoomOut" type="button" aria-label="Zoom out the unit image">&minus;</button>
+                      <span class="pin-zoom-level" id="pinZoomLevel" aria-live="polite">75%</span>
+                      <button class="pin-zoom-btn" id="pinZoomIn" type="button" aria-label="Zoom in the unit image">+</button>
+                      <button class="pin-bubble-close" id="pinBubbleClose" type="button" aria-label="Close the unit image and return to the map">Close</button>
+                    </div>
                   </div>
                   <div class="pin-gallery" id="pinBubbleGallery" role="group" aria-label="Unit images" hidden>
                     <button type="button" data-bubble-view="feature" aria-pressed="true">Terrace</button>
                     <button type="button" data-bubble-view="layout" aria-pressed="false">Layout</button>
                   </div>
-                  <button class="pin-bubble-code" id="pinBubbleCode" type="button" aria-label="Open the unit card"><span id="pinBubbleCodeText"></span><span class="pin-bubble-size" id="pinBubbleSize" aria-label="Unit image size 75%">75%</span></button>
+                  <button class="pin-bubble-code" id="pinBubbleCode" type="button" aria-label="Open the unit card"></button>
                 </div>
-                <button class="pin-label" id="pinLabel" type="button" aria-hidden="true" disabled></button>
+                <span class="pin-label" id="pinLabel" aria-hidden="true"></span>
                 <svg viewBox="0 0 36 48" aria-hidden="true"><path d="M18 47C18 47 3.5 29.5 3.5 16.8A14.5 14.5 0 1 1 32.5 16.8C32.5 29.5 18 47 18 47Z" fill="#d64541" stroke="#fff" stroke-width="2.4"/><circle cx="18" cy="16.5" r="6.2" fill="#fff"/><circle cx="18" cy="16.5" r="3" fill="#102a43"/></svg>
                 <span class="pin-ring"></span>
               </div>
             </div>
-            <div class="map-soon"><span><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true">Coming Soon</span></div>
+            <div class="map-soon"><span>Coming Soon</span></div>
           </div>
         </section>
 
         <div class="col map-side">
           <section class="card building-panel" id="buildingPanel" aria-label="Building units">
-            <div class="card-head"><h2 id="buildingTitle">Building D D03</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
+            <div class="card-head"><h2 id="buildingTitle">Building D D02</h2><span class="spacer"></span><span class="status-chip available" id="buildingStatus"><i></i>Available</span></div>
             <p class="building-sub" id="buildingSub"></p>
             <div class="unit-list" id="unitList"></div>
-            <div class="choose-unit-hint" id="chooseUnitHint">Tap a unit above to choose it — its pin, details, Create Proposal and WhatsApp appear here.</div>
             <div class="selected-unit" id="selectedUnit" style="display:none">
               <div class="su-line">
                 <span class="su-code" id="selUnitCode"></span>
                 <span class="su-price"><span id="selUnitPrice"></span> <span>EGP</span></span>
               </div>
-              <div class="su-meta" id="selUnitMeta"></div>
               <div class="unit-actions">
                 <button class="btn" id="mapCreateBtn" type="button">Create Proposal</button>
                 <button class="btn wa" id="mapWaBtn" type="button" aria-label="Share proposal PDF on WhatsApp" title="Share proposal PDF on WhatsApp">
@@ -3916,11 +4163,11 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           </button>
         </div>
         <p class="visits-sub">Reference: <b>Orientation Broker 2026</b> sheet, tab <b>12-2026</b> — <span id="orientRange">25 rows, 7–31 Dec 2026</span>, in the sheet&rsquo;s exact order.</p>
-        <p class="orient-edit-note" id="orientEditNote"><b>Edit</b> and <b>Delete</b> are in this Manager version only. Sign in with your Admin profile: Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.</p>
+        <p class="orient-edit-note" id="orientEditNote"><b>Edit</b> and <b>Delete</b> are in this Manager version only, and they appear here after you sign in with your Admin profile. Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.</p>
         <div class="orient-table-wrap" id="orientTableWrap">
           <table class="orient-table" aria-label="Orientation sheet 12-2026">
             <thead>
-              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">Notes</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th><th scope="col">Edit / Delete</th></tr>
+              <tr><th scope="col">#</th><th scope="col">Day</th><th scope="col">Date</th><th scope="col">Agent</th><th scope="col">Company Name</th><th scope="col">Notes</th><th scope="col">Location</th><th scope="col">Time In</th><th scope="col">Time Out</th><th scope="col" id="orientEditHead" hidden>Edit / Delete</th></tr>
             </thead>
             <tbody id="orientBody"></tbody>
           </table>
@@ -4858,12 +5105,12 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
           <button class="btn ghost" id="dataRefreshBtn" type="button">Refresh</button>
         </div>
         <div class="data-grid">
-          <div class="data-item"><small>Last updated</small><strong id="dataLastUpdated">13 Dec 2026 · build sync</strong></div>
-          <div class="data-item"><small>Updated by</small><strong>Official Sheets Sync</strong></div>
-          <div class="data-item"><small>Data source</small><strong>Official NAJM / Monark sheets + Supabase</strong></div>
+          <div class="data-item"><small>Last updated</small><strong id="dataLastUpdated">11 Dec 2026</strong></div>
+          <div class="data-item"><small>Updated by</small><strong id="dataUpdatedBy">Official Sheets Sync</strong></div>
+          <div class="data-item"><small>Data source</small><strong>Official NAJM/Monark sheets + Supabase</strong></div>
           <div class="data-item"><small>Sync status</small><strong id="dataSyncStatus" role="status" aria-live="polite">Checking…</strong></div>
         </div>
-        <p class="session-meta">Manager and Team read the same Inventory and Pricing source. If Refresh cannot verify the server, the last verified inventory stays shown and is not presented as newly updated.</p>
+        <p class="session-meta" id="dataStatusNote" role="status" aria-live="polite">NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
       </section>
       <section class="card" aria-label="Settings entries">
           <p class="preview-note" style="margin:0 0 12px">Settings are Admin-only (Supabase role check). Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
@@ -4923,10 +5170,11 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="notifTitle">Notifications</h3>
-  <p class="sheet-sub">Latest events across the system.</p>
+  <p class="sheet-sub">Latest events across the system — Facebook, WhatsApp and Outlook messages included.</p>
   <ul class="notif-list">
     <li><span class="f-tag">Real Estate Radar</span>Daily brief is ready in Real Estate Radar</li>
     <li><span class="f-tag">Comparison</span>58-project comparison sheet updated</li>
+    <li><span class="f-tag">Inventory</span>287 units available — NAJM 193 · Monark 94</li>
   </ul>
 </section>
 
@@ -5149,7 +5397,7 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v47: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v49: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5180,6 +5428,20 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     clearTimeout(toastTimer);
     toastTimer=setTimeout(function(){toastEl.classList.remove('show');},3200);
   }
+
+  /* Time In stamp: set to now when the Orientation / Meeting form
+     is opened (and after a save resets it for the next record).
+     A time Ahmed typed himself is never overwritten — only an
+     empty field or a previous auto-stamp refreshes. */
+  function stampTimeIn(id){
+    var el=$(id); if(!el)return;
+    if(el.value&&el.dataset.autoTimeIn!==el.value)return;
+    var now=new Date();
+    el.value=('0'+now.getHours()).slice(-2)+':'
+      +('0'+now.getMinutes()).slice(-2);
+    el.dataset.autoTimeIn=el.value;
+  }
+  window.__stampTimeIn=stampTimeIn;
 
   /* view switching */
   function goView(id){
@@ -5222,6 +5484,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        so the units are always there for the selected project —
        never an empty card (Ahmed, 2026-12-11). */
     if(id==='proposals'&&window.__bestUnitRefresh)window.__bestUnitRefresh();
+    /* Time In takes the time the form is opened, never the time
+       the page was loaded (Ahmed, 2026-12-14) */
+    if(id==='orientation')stampTimeIn('orientTimeIn');
+    if(id==='meeting')stampTimeIn('visitTimeIn');
     /* Society Ads campaigns live on the server: opening the tab
        (or Campaigns itself) reloads the list from the table. */
     if((id==='society-ads'||id==='society-campaigns')&&window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
@@ -5327,6 +5593,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         b.setAttribute('aria-label','Add '+b.getAttribute('data-account')+' account, '+n+' notification'+(n===1?'':'s'));
       }
     });
+    if(window.__renderNotifCount)window.__renderNotifCount();
   }
   window.__setIconBadge=function(key,count){
     if(!(key in ICON_BADGES))return;
@@ -5370,11 +5637,33 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     b.addEventListener('click',function(){openSheet(b.getAttribute('data-open'));});
   });
 
-  /* notifications: opening marks all read */
-  var notifCount=$('notifCount');
+  /* Notifications, one count in both versions (Ahmed, 2026-12-14):
+     the same three central events as the Team version (Radar,
+     Comparison, Inventory) plus the Facebook / WhatsApp / Outlook
+     icon badges; opening the list marks everything read */
+  var centralUnread=3;
+  function renderNotifCount(){
+    var total=centralUnread
+      +(typeof ICON_BADGES!=='undefined'&&ICON_BADGES
+        ?(ICON_BADGES.facebook||0)+(ICON_BADGES.whatsapp||0)
+          +(ICON_BADGES.outlook||0):0);
+    var pill=$('notifCount');
+    if(!pill)return;
+    pill.textContent=total>99?'99+':String(total);
+    pill.classList.toggle('zero',total<=0);
+    $('notifBtn').setAttribute('aria-label','Notifications'
+      +(total>0?', '+total+' unread':''));
+  }
+  window.__renderNotifCount=renderNotifCount;
+  renderNotifCount();
   $('notifBtn').addEventListener('click',function(){
     openSheet('notifSheet');
-    notifCount.textContent='0'; notifCount.classList.add('zero');
+    centralUnread=0;
+    if(typeof ICON_BADGES!=='undefined'&&ICON_BADGES){
+      ICON_BADGES.facebook=0;ICON_BADGES.whatsapp=0;ICON_BADGES.outlook=0;
+      if(typeof renderIconBadges==='function')renderIconBadges();
+    }
+    renderNotifCount();
   });
 
   /* Project identity, system-wide (Ahmed's rule): entering anything
@@ -5819,7 +6108,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      its available units sorted by floor; only his deliberate tap
      on a unit selects it (Ahmed, 2026-12-12). */
   var state={project:'monark',type:'All',bedroom:'all',price:'all',delivery:'all',
-    floor:'lower',buildingId:'D03',unitCode:null,mapFocus:'overview'};
+    floor:'lower',buildingId:'D02',unitCode:null,mapFocus:'overview'};
   function currentFloor(){
     for(var i=0;i<NAJM_FLOORS.length;i++)
       if(NAJM_FLOORS[i].id===state.floor)return NAJM_FLOORS[i];
@@ -5873,12 +6162,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
   }
   function renderTypeTabs(){
-    var wrap=$('typeTabs');
-    var floorTabsEl=$('floorTabs');
-    if(floorTabsEl&&floorTabsEl.parentNode===wrap)wrap.removeChild(floorTabsEl);
-    wrap.innerHTML='';
-    /* All in its own row, the rest in one row (Ahmed, 2026-12-12) */
-    wrap.setAttribute('data-project',state.project);
+    var wrap=$('typeTabs'); wrap.innerHTML='';
+    /* "All" in the same single row as its types, exactly like the
+       Team version (Ahmed, 2026-12-14: نسختي زي نسخة التيم في
+       تاب Inventory) */
+    wrap.className='type-tabs rest-'
+      +Math.max(0,PROJECTS[state.project].types.length-1);
+    wrap.style.setProperty('--type-cols',
+      PROJECTS[state.project].types.length);
     var buildings=currentBuildings();
     PROJECTS[state.project].types.forEach(function(t){
       var count=0;
@@ -5917,13 +6208,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       });
       wrap.appendChild(tab);
     });
-    /* NAJM: the four floor buttons join this same row, right after
-       Apartment / Star House / Loft Garden (Ahmed, 2026-12-12);
-       Monark/Capital: park the element back in its hidden wrapper */
-    if(floorTabsEl){
-      if(state.project==='najm')wrap.appendChild(floorTabsEl);
-      else $('floorFilterGroup').appendChild(floorTabsEl);
-    }
   }
   var floorImagesPreloaded=false;
   function preloadFloorImages(){
@@ -5938,10 +6222,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function renderFloorTabs(){
     var wrap=$('floorTabs');
     wrap.innerHTML='';
+    /* the whole Floor group (label + buttons) sits beside Unit
+       Type in the same row, like the Team version, and shows only
+       for NAJM */
+    var group=$('floorGroup');
+    if(group)group.hidden=state.project!=='najm';
     wrap.classList.toggle('show',state.project==='najm');
-    /* the floor buttons live inside the Unit Type row (renderTypeTabs
-       moves the element there); their old wrapper stays hidden */
-    $('floorFilterGroup').hidden=true;
     if(state.project!=='najm')return;
     NAJM_FLOORS.forEach(function(f){
       var count=0;
@@ -6018,10 +6304,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var pointsEl=$('points'),chipsEl=$('buildingTabs'),
         active=filterActive(),matchUnits=0,matchBuildings=0;
     pointsEl.innerHTML=''; chipsEl.innerHTML='';
-    /* chip grid columns follow the project: NAJM 4 in one row,
-       Monark 6 per row (Ahmed, 2026-12-12) */
-    chipsEl.setAttribute('data-project',state.project);
-    $('buildingFilterGroup').hidden=!currentBuildings().length;
+    /* NAJM: all 4 buildings in one row; Monark: 6 per row, smaller
+       chips — the Team version's strip at the top of the map card;
+       Capital Prime has no buildings yet, so the strip stays
+       empty/hidden */
+    chipsEl.className='building-tabs'
+      +(state.project==='najm'?' cols-4':state.project==='monark'?' cols-6':'');
     currentBuildings().forEach(function(b){
       var hits=b.units.filter(matches).length;
       if(hits>0){matchUnits+=hits;matchBuildings++;}
@@ -6130,7 +6418,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       $('buildingStatus').innerHTML='<i></i>Coming Soon';
       listEl.innerHTML='<div class="panel-empty">Capital Prime joins the Live Master Plan soon.</div>';
       $('selectedUnit').style.display='none';
-      $('chooseUnitHint').hidden=true;
       return;
     }
     $('buildingTitle').textContent=b.label+' '+b.id;
@@ -6150,7 +6437,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
     var sel=selectedUnit();
     $('selectedUnit').style.display=sel?'':'none';
-    $('chooseUnitHint').hidden=!shown.length||!!sel;
     if(state.project==='najm'){
       $('buildingSub').innerHTML='<b>'+shown.length+'</b> available units · '
         +currentFloor().label+(active?' · matching the filter':'')
@@ -6175,12 +6461,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       row.innerHTML='<span class="u-code">'+u.code
         +(active?'<span class="match-tag">Match</span>':'')+'</span>'
         +'<span class="u-meta"><span class="floor-tag">'+floorLabel(u.floor)+'</span>'
-        +u.type+' · '+u.area+' m²'+(u.garden?' + '+u.garden+' m² Garden':'')
-        +' · Delivery '+u.delivery+'</span>'
+        +(u.type||'Unit')+' · '+(u.area==null?'—':u.area+' m²')+(u.garden?' + Garden area '+u.garden+' m²':'')
+        +' · Delivery '+(u.delivery||'—')+'</span>'
         +'<span class="u-price">'+fmt(u.price)+'<small>EGP</small></span>';
       row.addEventListener('click',function(){
         state.unitCode=u.code;state.mapFocus='unit';
-        bubbleCollapsed=false;bubbleSizeStep=0; /* deliberate tap brings the card up at 75% */
+        bubbleCollapsed=false;bubbleZoom=BUBBLE_BASE_ZOOM; /* deliberate tap brings the card up at 75% */
         renderPanel();applyMapFocus();
         /* on a phone the list sits below the plan: bring the plan
            (pin and its card below it) fully back into view for the
@@ -6194,9 +6480,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(sel){
       $('selUnitCode').textContent=sel.code;
       $('selUnitPrice').textContent=fmt(sel.price);
-      $('selUnitMeta').textContent=floorLabel(sel.floor)+' · '+sel.type
-        +' · '+sel.area+' m²'+(sel.garden?' + '+sel.garden+' m² Garden':'')
-        +' · Delivery '+sel.delivery;
     }
   }
   /* Two-level precision: overview shows only the small count badges;
@@ -6226,8 +6509,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var MONARK_TYPE_C_SRC='assets/monark-type-c-building.jpg';
   var MONARK_TYPE_B_SRC='assets/monark-type-b-building.jpg';
   var MONARK_TYPE_A_SRC='assets/monark-type-a-building.jpg';
-  var bubbleCode=null,bubbleView='feature',bubbleCollapsed=false,bubbleSizeStep=0,
+  var bubbleCode=null,bubbleView='feature',bubbleCollapsed=false,
       suppressBubbleClickUntil=0,lastUnitCam=null;
+  /* Team version card controls (Ahmed, 2026-12-14): the card opens
+     at 75%, + enlarges it in steps while the whole card still fits
+     the map frame, − returns toward 75%, and Close hides only the
+     card — pin, code label, zoomed map and unit list stay. */
+  var BUBBLE_BASE_ZOOM=.75,bubbleZoom=BUBBLE_BASE_ZOOM,
+      bubbleFrameMaxZoom=2.4;
   function featureImage(sel,project){
     if(!sel)return null;
     project=project||state.project;
@@ -6399,8 +6688,6 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         +(previewScreen[1]<72?' label-below':'');
       $('pinLabel').textContent=previewUnit.code;
       $('pinLabel').className='pin-label';
-      $('pinLabel').disabled=true;
-      $('pinLabel').setAttribute('aria-hidden','true');
       $('pinLabel').hidden=false;
       $('pinBubble').hidden=true;
       $('pinBubbleGallery').hidden=true;
@@ -6418,22 +6705,17 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
           layoutSrc=NO_LAYOUT[sel.code]?null:layoutPath(sel.code),
           feature=featureImage(sel),bubbleSrc=null;
       if(bubbleCode!==sel.code){
-        bubbleCode=sel.code;bubbleView='feature';bubbleCollapsed=false;bubbleSizeStep=0;
+        bubbleCode=sel.code;bubbleView='feature';bubbleCollapsed=false;
+        bubbleZoom=BUBBLE_BASE_ZOOM;
       }
-      var bubblePct=[75,90,100][bubbleSizeStep];
-      bubble.dataset.size=bubblePct;
-      $('pinBubbleSize').textContent=bubblePct+'%';
-      $('pinBubbleSize').setAttribute('aria-label','Unit image size '+bubblePct+'%');
-      $('pinBubbleZoomIn').setAttribute('aria-label',bubbleSizeStep<2
-        ?'Enlarge the unit image to '+[90,100][bubbleSizeStep]+'%'
-        :'Open the unit image fullscreen');
-      $('pinBubbleZoomIn').title=bubbleSizeStep<2
-        ?'Enlarge to '+[90,100][bubbleSizeStep]+'%':'Fullscreen';
-      $('pinBubbleZoomOut').setAttribute('aria-label',bubbleSizeStep>0
-        ?'Reduce the unit image to '+[75,90][bubbleSizeStep-1]+'%'
-        :'Shrink the unit image back to the pin, keeping the map as it is');
-      $('pinBubbleZoomOut').title=bubbleSizeStep>0
-        ?'Reduce to '+[75,90][bubbleSizeStep-1]+'%':'Shrink';
+      var bubblePct=Math.round(bubbleZoom*100);
+      bubble.dataset.size=bubbleZoom<=BUBBLE_BASE_ZOOM+.01?'75'
+        :(bubbleZoom<1?'90':'100');
+      bubble.style.setProperty('--bubble-zoom',bubbleZoom);
+      bubble.setAttribute('data-bubble-zoom',bubbleZoom);
+      $('pinZoomLevel').textContent=bubblePct+'%';
+      $('pinZoomOut').disabled=bubbleZoom<=BUBBLE_BASE_ZOOM+.01;
+      $('pinZoomIn').disabled=bubbleZoom>=bubbleFrameMaxZoom-0.01;
       if(!feature)bubbleView='layout';
       var showingFeature=!!feature&&(bubbleView==='feature'||!layoutSrc);
       /* shrunk away with the image's minus button: only the pin and
@@ -6443,7 +6725,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         bubbleSrc=showingFeature?feature.src:layoutSrc;
         if(bubbleImg.getAttribute('src')!==bubbleSrc)bubbleImg.src=bubbleSrc;
         bubbleImg.alt=showingFeature?feature.alt:sel.code+' layout';
-        $('pinBubbleCodeText').textContent=sel.code;
+        $('pinBubbleCode').textContent=sel.code;
         $('pinBubbleImgBtn').setAttribute('aria-label','Magnify the '+sel.code
           +(showingFeature?' '+feature.title:' layout'));
         $('pinBubbleCode').setAttribute('aria-label','Open the '+sel.code+' unit card');
@@ -6462,22 +6744,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       }else{
         $('pinBubbleGallery').hidden=true;
         bubble.hidden=true;
-        var label=$('pinLabel');
-        if(bubbleCollapsed&&(layoutSrc||feature)){
-          label.textContent=sel.code+'  +';
-          label.className='pin-label reopen';
-          label.disabled=false;
-          label.removeAttribute('aria-hidden');
-          label.setAttribute('aria-label',
-            'Show the '+sel.code+' image again');
-        }else{
-          label.textContent=sel.code;
-          label.className='pin-label';
-          label.disabled=true;
-          label.setAttribute('aria-hidden','true');
-          label.removeAttribute('aria-label');
-        }
-        label.hidden=false;
+        /* card closed/hidden: the pin and its plain code label stay
+           on the unit's exact number, like the Team version —
+           Show card brings the card back */
+        $('pinLabel').textContent=sel.code;
+        $('pinLabel').className='pin-label';
+        $('pinLabel').hidden=false;
       }
       /* Solution 1 (Ahmed, 2026-12-13), both projects: the card
          opens at 75% stepping 75 -> 90 -> 100, always FULLY inside
@@ -6506,7 +6778,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
            either side of the pin, narrowing tall layouts */
         var maxImgH=Math.max(80,stageH-chromeH-66);
         if(baseBw/aspect>maxImgH)baseBw=maxImgH*aspect;
-        var bw=baseBw*bubblePct/100;
+        /* + may enlarge only while the whole card still fits the
+           frame (width and height), as in the Team version */
+        bubbleFrameMaxZoom=Math.max(BUBBLE_BASE_ZOOM,Math.min(2.4,
+          (stageW-12)/baseBw,
+          Math.max(80,stageH-chromeH-66)*aspect/baseBw));
+        if(bubbleZoom>bubbleFrameMaxZoom)bubbleZoom=bubbleFrameMaxZoom;
+        $('pinZoomIn').disabled=bubbleZoom>=bubbleFrameMaxZoom-0.01;
+        $('pinZoomLevel').textContent=Math.round(bubbleZoom*100)+'%';
+        var bw=baseBw*bubbleZoom;
         var bh=bw/aspect+chromeH;
         /* where the pin lands with the plan covering the frame and
            centred on the unit — stay as close to it as the card
@@ -6604,7 +6884,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return floorSort(a.floor)-floorSort(c.floor)||a.code.localeCompare(c.code);
     }):[];
     state.unitCode=shown.length?shown[0].code:null;
-    bubbleCollapsed=false;bubbleSizeStep=0;
+    bubbleCollapsed=false;bubbleZoom=BUBBLE_BASE_ZOOM;
     renderPoints();renderPanel();applyMapFocus();
     /* the zoom, rectangle and first unit's pin are on the map, so
        keep the WHOLE map in view — the unit list sits below it for
@@ -6625,6 +6905,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   $('mapHideCardBtn').addEventListener('click',function(){
     if(this.disabled)return;
     bubbleCollapsed=!bubbleCollapsed;
+    if(!bubbleCollapsed)bubbleZoom=BUBBLE_BASE_ZOOM;
     applyMapFocus();
   });
 
@@ -6650,6 +6931,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('statReserved').textContent=p.reserved;
     $('statSold').textContent=p.sold;
     $('mapStage').classList.toggle('coming',key==='capital');
+    $('filterBar').hidden=key==='capital';$('filterBar').style.display=key==='capital'?'none':'';
+    $('capitalSoon').hidden=key!=='capital';
     state.mapFocus='overview';
     clearFilters();
     if(key==='monark'){
@@ -6660,7 +6943,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var typeC=new Image();typeC.src='assets/monark-type-c-building.jpg';
       var typeB=new Image();typeB.src='assets/monark-type-b-building.jpg';
       var typeA=new Image();typeA.src='assets/monark-type-a-building.jpg';
-      state.buildingId='D03';state.unitCode=null;
+      state.buildingId='D02';state.unitCode=null;
     }
     else if(key==='najm'){
       preloadFloorImages();
@@ -6773,33 +7056,33 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       applyMapFocus();
     }
   });
-  /* minus and plus on the bubble image itself (Ahmed, 2026-12-12):
-     the bubble opens at 75% (indicator in its code strip); plus
-     steps it 75 -> 90 -> 100 and then into the fullscreen viewer,
-     minus steps it back toward 75% and finally shrinks it back
-     to the pin — the map zoom, building, unit list and scroll
-     stay exactly as they are either way. The code label left on
-     the pin brings the card back at 75%, on the side of the pin
-     where the whole card fits inside the frame. */
-  $('pinBubbleZoomIn').addEventListener('click',function(e){
+  /* − / % / + / Close on the unit card image itself, exactly like
+     the Team version (Ahmed, 2026-12-14): the card opens at 75%,
+     + enlarges it while the whole card still fits the map frame,
+     − returns toward 75%, and Close hides only the card — the
+     pin, its code label, the zoomed map, the building and its
+     full unit list stay exactly as they were. Show card brings
+     it back at 75%. Tapping the image still opens the fullscreen
+     viewer with its own + / − and Close. */
+  $('pinZoomIn').addEventListener('click',function(e){
     e.stopPropagation();
     if(Date.now()<suppressBubbleClickUntil)return;
-    if(bubbleSizeStep<2){bubbleSizeStep++;applyMapFocus();return;}
-    openLayoutViewer();
+    bubbleZoom=Math.min(bubbleFrameMaxZoom,bubbleZoom*1.35);
+    applyMapFocus();
   });
-  $('pinBubbleZoomOut').addEventListener('click',function(e){
+  $('pinZoomOut').addEventListener('click',function(e){
     e.stopPropagation();
-    if(bubbleSizeStep>0){bubbleSizeStep--;applyMapFocus();return;}
+    bubbleZoom=Math.max(BUBBLE_BASE_ZOOM,bubbleZoom/1.35);
+    if(bubbleZoom<BUBBLE_BASE_ZOOM+.01)bubbleZoom=BUBBLE_BASE_ZOOM;
+    applyMapFocus();
+  });
+  $('pinBubbleClose').addEventListener('click',function(e){
+    e.stopPropagation();
     bubbleCollapsed=true;
+    bubbleZoom=BUBBLE_BASE_ZOOM;
     applyMapFocus();
-    $('pinLabel').focus({preventScroll:true});
-  });
-  $('pinLabel').addEventListener('click',function(e){
-    e.stopPropagation();
-    if(!bubbleCollapsed)return;
-    bubbleCollapsed=false;bubbleSizeStep=0;
-    applyMapFocus();
-    $('pinBubbleZoomOut').focus({preventScroll:true});
+    var row=document.querySelector('#unitList .unit-row.selected');
+    if(row)row.focus({preventScroll:true});
   });
   $('pinBubbleCode').addEventListener('click',function(e){
     e.stopPropagation();
@@ -10138,7 +10421,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v47: comparison rows come from assets/radar-data.js when present;
+  /* live-v49: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11615,7 +11898,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      or secret lives in this page — publishable key only. ----- */
   var auditRows=[],auditLoadedFor='',auditLoading=false,pendingRestore=null;
   var sessionExpiryTimer=null,dataRefreshBusy=false,backupBusy=false;
-  var DATA_LAST_UPDATED='13 Dec 2026 · build sync';
+  /* one Data Status in both versions (Ahmed, 2026-12-14): the
+     embedded inventory snapshot both versions show was verified
+     11 Dec 2026 from the Official Sheets; Refresh reads the same
+     data_sync_status row the Team version reads */
+  var DATA_LAST_UPDATED='11 Dec 2026';
 
   function fmtDateTime(value){
     if(!value)return '—';
@@ -12035,6 +12322,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     try{
       if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
       if(!supabaseClient)throw new Error('unavailable');
+      var syncRow=null;
       if(authState.user){
         var sessionResult=await supabaseClient.auth.getSession();
         if(sessionResult.error||!sessionResult.data.session)throw new Error('session');
@@ -12042,11 +12330,43 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         authState.user=sessionResult.data.session.user;
         renderSessionMeta();
         if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+        /* same shared sync row the Team version reads */
+        var syncResult=await supabaseClient.from('data_sync_status')
+          .select('*').order('updated_at',{ascending:false})
+          .limit(1).maybeSingle();
+        if(syncResult&&syncResult.error){
+          syncResult=await supabaseClient.from('data_sync_status')
+            .select('*').limit(1).maybeSingle();
+        }
+        if(syncResult&&!syncResult.error)syncRow=syncResult.data||null;
       }
       var rows=inventoryRows();
-      renderDataStatus(authState.user
-        ?'Synced · '+rows.length+' units · server session verified '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-        :'Inventory synced · '+rows.length+' units · sign in to verify server records','success');
+      if(syncRow){
+        var rawUpdated=syncRow.last_updated_at||syncRow.last_synced_at
+          ||syncRow.synced_at||syncRow.updated_at||syncRow.created_at;
+        if(rawUpdated){
+          var d=new Date(rawUpdated);
+          if(!isNaN(d))DATA_LAST_UPDATED=d.toLocaleDateString('en-GB',
+            {day:'numeric',month:'short',year:'numeric'});
+        }
+        var by=$('dataUpdatedBy');
+        if(by)by.textContent=syncRow.updated_by||syncRow.updatedBy
+          ||'Official Sheets Sync';
+        var rawStatus=String(syncRow.sync_status||syncRow.status
+          ||syncRow.state||'synced');
+        var failed=/fail|error|stale|offline/i.test(rawStatus);
+        renderDataStatus(failed?'Sync needs attention'
+          :'Synced · NAJM 193 · Monark 94 · '+rows.length+' units',
+          failed?'error':'success');
+        var note=$('dataStatusNote');
+        if(note)note.textContent=failed
+          ?'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
+          :'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.';
+      }else{
+        renderDataStatus(authState.user
+          ?'Synced · '+rows.length+' units · server session verified '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+          :'Inventory synced · '+rows.length+' units · sign in to verify server records','success');
+      }
       toast('Data refreshed.');
     }catch(e){
       renderDataStatus('Sync failed — showing last verified inventory from '+DATA_LAST_UPDATED,'error');
@@ -12207,6 +12527,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         $('pendingVisitList').appendChild(li);
         $('pendingVisits').classList.add('show');
         form.reset();
+        if(window.__stampTimeIn)window.__stampTimeIn('visitTimeIn');
         renderSaveForm(saveEntry,false);
         setSaveStatus(saveStatus,'success','Saved successfully.');
         toast('Saved successfully.');
@@ -12307,7 +12628,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           return '<td data-label="'+labels[j]+'"'+cls+'>'+(shown?esc(shown):'—')+'</td>';
         }).join('');
         var busyAttr=(deleteBusy||saveEntry.saving)?' disabled aria-disabled="true"':'';
-        var editCell='<td class="orient-edit-cell"><span class="orient-actions">'
+        /* Edit/Delete stay hidden until the Admin profile is signed
+           in (Ahmed, 2026-12-14, Manager version only) — the column
+           itself appears with them on sign-in */
+        var editCell=!authIsAdmin()?''
+          :'<td class="orient-edit-cell"><span class="orient-actions">'
           +'<button class="orient-edit-btn" type="button" '
           +'data-orient-edit="'+i+'" aria-label="Edit Orientation record '+esc(r[0])+'"'+busyAttr+'>'
           +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>'
@@ -12319,15 +12644,18 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         return '<tr'+(i===newIndex?' class="orient-new"':'')+'>'+cells+editCell+'</tr>';
       }).join('');
       $('orientTag').textContent='12-2026 · '+rows.length+' Rows';
+      var editHead=$('orientEditHead');
+      if(editHead)editHead.hidden=!authIsAdmin();
       var launcherMeta=$('orientLauncherMeta');
-      if(launcherMeta)launcherMeta.textContent='12-2026 · '+rows.length+' rows · tap to open, add, edit & delete';
+      if(launcherMeta)launcherMeta.textContent='12-2026 · '+rows.length+' rows · tap to open'
+        +(authIsAdmin()?', add, edit & delete':', add');
       $('orientRange').textContent=rows.length+' rows, 7–31 Dec 2026';
       if(editingIndex<0)$('orientNum').value=nextNum();
       var note=$('orientEditNote');
       if(note){
         note.innerHTML=authIsAdmin()
           ?'<b>Edit</b> and <b>Delete</b> are on for your Admin profile in this Manager version. Edit fixes what you wrote; Delete asks for confirmation first. Both are written into the sheet itself.'
-          :'<b>Edit</b> and <b>Delete</b> are in this Manager version only. Sign in with your Admin profile: Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.';
+          :'<b>Edit</b> and <b>Delete</b> are in this Manager version only, and they appear here after you sign in with your Admin profile. Edit fixes what you wrote, Delete asks for confirmation first — both are written into the sheet itself.';
       }
     }
     function toTimeInput(v){
@@ -12390,6 +12718,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       $('orientNotes').value=r[5]||'';
       $('orientLocation').value=r[6]||'';
       $('orientTimeIn').value=toTimeInput(r[7]);
+      delete $('orientTimeIn').dataset.autoTimeIn;
       $('orientTimeOut').value=toTimeInput(r[8]);
       $('orientFormTitle').textContent='Edit Orientation #'+r[0];
       $('orientFormTag').textContent='Editing · 12-2026';
@@ -12413,6 +12742,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       $('orientFormSub').textContent='Same fields as the Orientation sheet, in the same order. The Agent comes from your signed-in profile, and the record is added only after the sheet confirms it was saved.';
       $('orientCancelEditBtn').hidden=true;
       $('orientNum').value=nextNum();
+      if(window.__stampTimeIn)window.__stampTimeIn('orientTimeIn');
       renderSaveForm(saveEntry,true);
     }
     $('orientBody').addEventListener('click',function(e){
@@ -12725,6 +13055,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         $('pendingOrientList').appendChild(li);
         $('pendingOrient').classList.add('show');
         form.reset();
+        if(window.__stampTimeIn)window.__stampTimeIn('orientTimeIn');
         $('orientNum').value=nextNum();
         renderSaveForm(saveEntry,false);
         setSaveStatus(saveStatus,'success','Saved successfully.');
@@ -12850,7 +13181,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v47): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v49): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

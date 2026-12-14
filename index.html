@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v47-whatsapp-direct-pdf-share">
+<meta name="hub-build" content="live-v49-fixes-1-5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3121,7 +3121,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       </button>
       <button type="button" class="notif-btn" id="notifBtn" aria-haspopup="dialog" aria-label="Notifications">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-        <span aria-hidden="true">Notifications</span> <span class="notif-count" id="notifCount" aria-hidden="true">0</span>
+        <span aria-hidden="true">Notifications</span> <span class="notif-count" id="notifCount" aria-hidden="true">3</span>
       </button>
     </div>
 
@@ -3207,7 +3207,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <div class="data-status-head">
           <div>
             <h2>Data Status</h2>
-            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by the Manager version. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
           </div>
           <button class="data-status-refresh" id="dataStatusRefresh" type="button">Refresh</button>
         </div>
@@ -3989,7 +3989,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
   </button>
   <h3 id="notifTitle">Notifications</h3>
-  <p>Latest events across the system — CRM, Facebook, WhatsApp and Outlook messages included.</p>
+  <p>Latest events across the system — Facebook, WhatsApp and Outlook messages included.</p>
   <ul class="notif-list" id="notifList"></ul>
 </section>
 
@@ -4080,7 +4080,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v47: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v49: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4318,6 +4318,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       state.mapFocus='overview';syncBuildingBadges();applyMapFocus();
     }
     syncViews(id);
+    /* opening Orientation / Meeting stamps Time In with the
+       time the form was opened, not the page-load time */
+    if(typeof stampFormTimeIn==='function')stampFormTimeIn(id);
     window.scrollTo({top:0, behavior:'smooth'});
     updateIdentity();
   }
@@ -4436,7 +4439,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* live-v47: central notifications come from assets/radar-data.js;
+  /* unified with the Manager version (Ahmed, 2026-12-14): the
+     same three central notifications (Radar, Comparison,
+     Inventory), so both versions open on the same count;
+     opening the list marks them read */
+  /* live-v49: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -4614,18 +4621,37 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     toast((accountKind==='facebook' ? 'Facebook' : 'WhatsApp') + ' account added.');
   });
 
-  /* ---- form defaults: today + now ---- */
+  /* ---- form defaults: today + now ----
+     Time In is stamped when the form is OPENED, not when the
+     page loaded (Ahmed, 2026-12-14): setDefaults only seeds it,
+     and stampFormTimeIn refreshes it on every entry into the
+     Orientation / Meeting view (and on Add another / Record
+     another). A Time In the agent typed by hand is kept — only
+     the untouched auto-stamped value is refreshed. */
   function pad(n){ return (n<10?'0':'')+n; }
   function todayValue(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   function nowValue(d){ return pad(d.getHours())+':'+pad(d.getMinutes()); }
   var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  var autoTimeIn={orientTimeIn:'', visitTimeIn:''};
+  function stampTimeIn(id){
+    var value=nowValue(new Date());
+    $(id).value=value;
+    autoTimeIn[id]=value;
+  }
+  function stampFormTimeIn(viewId){
+    var id=viewId==='orientation' ? 'orientTimeIn'
+      : viewId==='meeting' ? 'visitTimeIn' : null;
+    if(!id)return;
+    var el=$(id);
+    if(el&&(!el.value||el.value===autoTimeIn[id]))stampTimeIn(id);
+  }
   function setDefaults(){
     var now=new Date();
     $('orientDate').value=todayValue(now);
     $('orientDay').value=DAYS[now.getDay()];
-    $('orientTimeIn').value=nowValue(now);
+    stampTimeIn('orientTimeIn');
     $('visitDay').value=todayValue(now);
-    $('visitTimeIn').value=nowValue(now);
+    stampTimeIn('visitTimeIn');
   }
   setDefaults();
   $('orientDate').addEventListener('change', function(){
@@ -4671,6 +4697,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var sessionExpiring=false;
   var auditLoginKey='';
   var dataStatus={
+    /* unified with the Manager version (Ahmed, 2026-12-14):
+       same 11 Dec 2026 snapshot date; Refresh still replaces it
+       with the shared Supabase sync row after sign-in */
     lastUpdated:'2026-12-11', updatedBy:'Official Sheets Sync',
     state:'checking', text:'Checking…',
     note:'Sign in to verify the shared inventory and pricing source.',
@@ -6357,6 +6386,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var receipt=$('orientReceipt');
     receipt.classList.remove('show'); receipt.hidden=true;
     orientSave.resetAttempt();
+    stampFormTimeIn('orientation');
     $('orientCompany').focus();
   });
 
@@ -6416,6 +6446,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var receipt=$('visitReceipt');
     receipt.classList.remove('show'); receipt.hidden=true;
     visitSave.resetAttempt();
+    stampFormTimeIn('meeting');
     $('visitClient').focus();
   });
 
@@ -7093,9 +7124,10 @@ function unitFor(project, code){
   return (inv && inv[code]) || null;
 }
 function fileNameFor(project, code, u){
-  return project === "Monark"
-    ? code + " Delivery " + (u.twoYear ? "2y" : "4y") + ".pdf"
-    : code + " (" + fmtNum(u.price) + ") Delivery 4y.pdf";
+  /* unified with the Manager version (Ahmed, 2026-12-14):
+     Royal-<Project>-<code>-Proposal.pdf for NAJM and Monark */
+  return "Royal-" + (project === "Monark" ? "Monark" : "NAJM")
+    + "-" + code + "-Proposal.pdf";
 }
 function plansFor(project, code){
   const u = unitFor(project, code);
@@ -7650,8 +7682,8 @@ window.OfficialProposalPdf = OfficialPdf;
   function proposalFileName(u){
     var official=OfficialPdf.unitFor(u.project,u.code);
     if(official)return OfficialPdf.fileNameFor(u.project,u.code,official);
-    var years=u.delivery.indexOf('2')===0?'2y':'4y';
-    return u.code+' ('+u.price.toLocaleString('en-US')+') Delivery '+years+'.pdf';
+    /* same unified Manager filename when no official unit matches */
+    return 'Royal-'+(u.project==='Monark'?'Monark':'NAJM')+'-'+u.code+'-Proposal.pdf';
   }
   /* Samsung Browser save flow for the ready PDF, NAJM and Monark
      alike: a browser download there always brings up Samsung's
@@ -9570,7 +9602,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v47: comparison rows come from assets/radar-data.js when present;
+    /* live-v49: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10080,7 +10112,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v47): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v49): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
