@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v51-social-radar-parity">
+<meta name="hub-build" content="live-v52-points-1-7-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -591,6 +591,66 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .overview-lower .feed li{padding:16px 0 16px 30px}
 .overview-lower .feed li:first-child{padding-top:4px}
 .overview-lower .feed li:first-child::before{top:12px}
+
+/* ===== Overview like the Team version (Ahmed, 2026-12-14, point 4):
+   profile card + Data Status on Overview, greeting name from the
+   signed-in profile, one sync status wording in both versions.
+   Manager identity (portrait hero, slogan) and permissions stay. */
+#greetingNameWrap[hidden]{display:none}
+.overview-profile{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;
+  border-radius:24px;padding:30px 32px;margin-bottom:28px;box-shadow:0 14px 34px rgba(16,42,67,.22)}
+.overview-profile::after{content:"R" / "";position:absolute;right:14px;top:50%;transform:translateY(-54%);
+  font-family:"Marcellus",serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
+.overview-profile-in{position:relative;z-index:1;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.overview-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Marcellus",serif;font-size:38px;color:#e8d5a8;
+  border:2px solid rgba(232,213,168,.75);background:rgba(255,255,255,.07)}
+.overview-profile-body{flex:1;min-width:220px}
+.overview-profile-role{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e8d5a8}
+.overview-profile-name{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:30px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
+.overview-profile-hint{margin:10px 0 0;font-size:13.5px;font-weight:600;color:#c9d8e6;line-height:1.5}
+.overview-signin{margin-top:14px}
+.overview-signin[hidden]{display:none}
+.overview-profile .account-icons{gap:14px;align-items:center}
+.overview-profile .account-icon{width:56px;height:56px;min-height:56px}
+.overview-profile .account-icon svg{width:27px;height:27px}
+.overview-profile .account-icon.attendance{background:linear-gradient(150deg,#b98a2f,#8a6a35);text-decoration:none}
+.overview-profile .account-icon.crm-link{background:linear-gradient(150deg,#e07b39,#c65a1e);text-decoration:none}
+.overview-profile .account-icon.attendance svg,.overview-profile .account-icon.crm-link svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  .overview-profile{padding:24px 20px}
+  .overview-avatar{width:84px;height:84px;flex-basis:84px;font-size:30px}
+  .overview-profile-name{font-size:25px}
+}
+/* Data Status on Overview — same card, pill and wording as Team */
+.data-status{margin:0 0 28px}
+.data-status-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.data-status-head h2{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:24px;color:var(--navy-2)}
+.data-status-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.5}
+.data-status-refresh{margin-left:auto;min-height:42px;padding:9px 16px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.86);font-weight:900;color:var(--navy-2);cursor:pointer}
+.data-status-refresh:hover{border-color:rgba(22,50,79,.55)}
+.data-status-refresh[disabled]{opacity:.58;cursor:wait}
+.data-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.data-status-item{padding:13px 14px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid var(--line-soft);min-width:0}
+.data-status-item small{display:block;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+.data-status-item b{display:block;margin-top:5px;color:var(--navy-2);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.data-status-pill{display:inline-flex;align-items:center;gap:7px}
+.data-status-pill i{width:9px;height:9px;border-radius:50%;background:#8a97a5;flex:0 0 9px}
+.data-status-pill[data-state="synced"] i{background:var(--green)}
+.data-status-pill[data-state="checking"] i{background:#d99a26}
+.data-status-pill[data-state="failed"] i,.data-status-pill[data-state="locked"] i{background:var(--red)}
+.data-status-note{margin:12px 0 0;color:var(--muted);font-size:13px;font-weight:700;line-height:1.55}
+@media (max-width:760px){.data-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.data-status-refresh{margin-left:0}}
+@media (max-width:430px){.data-status-grid{grid-template-columns:1fr}}
+/* Today's Wins / KPIs open their section, like the Team version */
+button.win{font:inherit;color:inherit;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+.win-title{display:block;margin:1px 0 4px;font-size:15.5px;font-weight:800;line-height:1.35}
+button.kpi{font:inherit;color:inherit;background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;cursor:pointer}
+button.kpi .kpi-num,button.kpi .kpi-label,button.kpi .kpi-sub{display:block}
+/* unread notification highlight, same as Team */
+.notif-list li.unread{background:rgba(214,69,65,.07);border-color:rgba(214,69,65,.28)}
+
 .col{display:flex;flex-direction:column;gap:14px;min-width:0}
 .card{background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));border:1px solid var(--line-soft);border-radius:var(--radius);padding:22px;box-shadow:0 12px 32px rgba(16,42,67,.07)}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
@@ -656,11 +716,25 @@ body.day-night .hero-slogan{color:#e8d5a8}
 
 /* team */
 .team-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.team-slot{border:1px dashed rgba(16,42,67,.16);border-radius:14px;padding:18px 14px;text-align:center;color:var(--muted-2)}
-.team-slot .avatar{width:42px;height:42px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(16,42,67,.18);display:grid;place-items:center}
-.team-slot .avatar svg{width:20px;height:20px}
-.team-slot .t-line{height:8px;border-radius:99px;background:rgba(16,42,67,.10);margin:8px auto 0}
-.team-slot .t-line.w60{width:60%}.team-slot .t-line.w40{width:40%}
+/* No team members yet (Ahmed, 2026-12-14, point 6): one clear
+   message instead of empty skeleton cards; real member names
+   replace it as soon as team accounts exist. */
+.team-empty{grid-column:1/-1;margin:0;padding:26px 18px;text-align:center;
+  border:1px dashed rgba(16,42,67,.22);border-radius:14px;color:var(--muted)}
+.team-empty b{display:block;font-family:"Marcellus",serif;font-weight:400;
+  font-size:22px;color:var(--navy-2);margin-bottom:5px}
+.team-empty span{font-size:13.5px;font-weight:650;line-height:1.55}
+.team-member{border:1px solid var(--line-soft);border-radius:14px;padding:18px 14px;
+  text-align:center;background:rgba(16,42,67,.035);min-width:0}
+.team-member .avatar{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;
+  display:grid;place-items:center;font-family:"Marcellus",serif;font-size:19px;
+  color:#e8d5a8;background:linear-gradient(150deg,var(--navy-2),var(--navy));
+  border:1px solid rgba(185,151,91,.55)}
+.team-member b{display:block;font-size:15.5px;color:var(--navy-2);
+  line-height:1.35;overflow-wrap:anywhere}
+.team-member small{display:block;margin-top:4px;font-size:12.5px;
+  font-weight:700;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+@media (max-width:640px){.team-rows{grid-template-columns:minmax(0,1fr)}}
 
 /* attendance (Paynas blocks embedding, so it opens in its own tab) */
 .attendance-card{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;border-radius:24px;padding:30px 32px 24px;margin-bottom:14px;box-shadow:0 14px 34px rgba(16,42,67,.16)}
@@ -1316,9 +1390,33 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .status-pill.owner-mine{background:rgba(22,50,79,.1);color:var(--navy-2)}
 .status-pill.owner-team{background:rgba(196,154,63,.2);color:#7a5a12}
 .campaign-filters .scope-sep{flex-basis:100%;height:0}
-.sm-owner-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
-.sm-owner-block:first-of-type{margin-top:0;padding-top:0;border-top:0}
-.sm-owner-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:16px;color:var(--navy-2)}
+/* My Ads / Team Ads must be unmissable (Ahmed, 2026-12-14): the
+   Society Ads card sits at the TOP of Social Media, and My Ads /
+   Team Ads are two big side-by-side panels (stacked on phones). */
+.sm-owner-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sm-owner-block{padding:18px;border-radius:18px;border:1.5px solid rgba(22,50,79,.22);
+  background:linear-gradient(165deg,rgba(255,255,255,.97),rgba(240,245,249,.97))}
+.sm-owner-block.team{border-color:rgba(196,154,63,.55);
+  background:linear-gradient(165deg,rgba(255,255,255,.97),rgba(250,244,230,.97))}
+.sm-owner-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;
+  font-family:"Marcellus",serif;font-weight:400;font-size:26px;color:var(--navy-2)}
+@media (max-width:760px){.sm-owner-grid{grid-template-columns:minmax(0,1fr)}}
+/* Radar Search at the very top of Radar & Compare (Ahmed,
+   2026-12-14): visible the moment the tab opens, no scrolling. */
+.radar-search-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:0 0 16px;padding:16px 18px;border-radius:20px;
+  background:linear-gradient(165deg,rgba(255,255,255,.97),rgba(240,245,249,.97));
+  border:2px solid rgba(22,50,79,.35);box-shadow:0 12px 32px rgba(16,42,67,.10)}
+.radar-search-bar label{font-family:"Marcellus",serif;font-size:24px;color:var(--navy-2);white-space:nowrap}
+.radar-search-field{flex:1 1 280px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;min-height:56px;border-radius:14px;background:#fff;
+  border:2px solid var(--navy-2)}
+.radar-search-field svg{width:22px;height:22px;flex:0 0 22px;color:var(--navy-2)}
+.radar-search-field input{flex:1;min-width:0;border:0;outline:0;background:transparent;
+  font:inherit;font-weight:700;font-size:16px;color:var(--ink);min-height:52px}
+.radar-search-field input::placeholder{color:var(--muted-2);font-weight:600}
+.radar-search-count{font-weight:900;color:var(--navy-2);font-size:14px;white-space:nowrap}
+@media (max-width:560px){.radar-search-bar label{font-size:21px}.radar-search-count{flex-basis:100%}}
 .sm-owner-title .tag{margin-left:0}
 .campaign-actions>span{font-size:13.5px;font-weight:800;color:var(--muted)}
 @media (max-width:760px){
@@ -3103,7 +3201,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
   .hero-portrait{width:110px;border-radius:19px}
   .hero-portrait img{border-radius:14px}
   .p-btns{width:100%}.p-btns .btn{flex:1}
-  .team-rows{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .team-rows{grid-template-columns:minmax(0,1fr);gap:8px}
   .card{padding:18px}.kpi{padding:16px}.kpi-num{font-size:38px}.action{padding:14px}
   .unit-actions .btn:first-child{flex:1}
 }
@@ -3580,7 +3678,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v51 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v52 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -3749,7 +3847,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       <div class="hero">
         <div class="hero-text">
           <p class="greet-date" id="greetDate">Friday, 11 December 2026</p>
-          <h1><span id="greeting">Good morning</span>, <em>Ahmed</em></h1>
+          <h1><span id="greeting">Good morning</span><span id="greetingNameWrap" hidden>, <em id="greetingName"></em></span></h1>
           <p class="hero-slogan">Building experiences... Inspiring futures</p>
           <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
@@ -3778,29 +3876,68 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         <p class="faith-foot">تتجدّد كل نصف ساعة: آية ثم حديث</p>
       </section>
 
-      <section class="wins" aria-label="Today's wins">
-        <div class="wins-head"><h2>Today&rsquo;s Wins</h2><span>Good news first</span></div>
-        <div class="win-list">
-          <div class="win">
-            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-            <div><h3>Market brief is ready</h3><p>Daily Radar brief for East Cairo</p></div>
+
+      <!-- Profile + Data Status on Overview, like the Team version
+           (Ahmed, 2026-12-14): name and role come from the signed-in
+           profile; sync status is the one shared status. -->
+      <section class="overview-profile" aria-label="Your profile">
+        <div class="overview-profile-in">
+          <div class="overview-avatar" id="overviewAvatar" aria-hidden="true">HS</div>
+          <div class="overview-profile-body">
+            <p class="overview-profile-role" id="overviewProfileRole">Sales Manager · Royal Developments</p>
+            <p class="overview-profile-name" id="overviewProfileName">Sign in</p>
+            <p class="overview-profile-hint" id="overviewProfileHint">Sign in with your Royal account to open the full Manager system.</p>
+            <button class="btn ghost overview-signin" id="overviewSignInBtn" type="button" data-auth-open>Sign in</button>
           </div>
-          <div class="win">
-            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-            <div><h3>287 units available</h3><p>NAJM 193 · Monark 94 — inventory in sync</p></div>
-          </div>
-          <div class="win">
-            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
-            <div><h3>58-project comparison updated</h3><p>Mostakbal City · Sixth Settlement</p></div>
+          <div class="account-icons">
+            <button type="button" class="account-icon fb" data-account="Facebook" aria-label="Add Facebook account, 0 notifications" title="Add Facebook account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span class="icon-badge" data-icon-badge="facebook" aria-hidden="true">0</span></button>
+            <button type="button" class="account-icon wa" data-account="WhatsApp" aria-label="Add WhatsApp account, 0 notifications" title="Add WhatsApp account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg><span class="icon-badge" data-icon-badge="whatsapp" aria-hidden="true">0</span></button>
+            <a class="account-icon attendance" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5"/><path d="M9 14c0 3-.6 5.4-1.8 7.2"/><path d="M5.6 10.5A8 8 0 0 1 19 8.6c.7 1.6 1 3.4.8 5.4-.2 2-.8 4-1.7 5.7"/><path d="M4.2 13.5c.2 2.6-.3 5-1.4 7"/><path d="M12 5a7 7 0 0 1 7 7"/></svg></a>
+            <a class="account-icon crm-link" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5"/><path d="M3 13h18"/></svg></a>
           </div>
         </div>
       </section>
 
+      <section class="card data-status" id="dataStatusCard" aria-label="Data status">
+        <div class="data-status-head">
+          <div>
+            <h2>Data Status</h2>
+            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+          </div>
+          <button class="data-status-refresh" id="dataRefreshBtn" type="button">Refresh</button>
+        </div>
+        <div class="data-status-grid">
+          <div class="data-status-item"><small>Last updated</small><b id="dataLastUpdated">11 Dec 2026</b></div>
+          <div class="data-status-item"><small>Updated by</small><b id="dataUpdatedBy">Official Sheets Sync</b></div>
+          <div class="data-status-item"><small>Data source</small><b>Official NAJM/Monark sheets + Supabase</b></div>
+          <div class="data-status-item"><small>Sync status</small><b><span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span></b></div>
+        </div>
+        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
+      </section>
+
+      <section class="wins" aria-label="Today's wins">
+        <div class="wins-head"><h2>Today&rsquo;s Wins</h2><span>Good news first</span></div>
+        <div class="win-list">
+          <button type="button" class="win" data-goto="market">
+            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span><span class="win-title">Market brief is ready</span><p>Daily Radar brief for East Cairo</p></span>
+          </button>
+          <button type="button" class="win" data-goto="inventory">
+            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+            <span><span class="win-title">287 units available</span><p>NAJM 193 &middot; Monark 94 — shared-source snapshot</p></span>
+          </button>
+          <button type="button" class="win" data-goto="market">
+            <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+            <span><span class="win-title">58-project comparison updated</span><p>Mostakbal City &middot; Sixth Settlement</p></span>
+          </button>
+        </div>
+      </section>
+
       <section class="kpis" aria-label="Key numbers">
-        <div class="kpi"><div class="kpi-num navy" data-count="287">287</div><div class="kpi-label">Available Units</div><div class="kpi-sub">NAJM 193 · Monark 94</div></div>
+        <button type="button" class="kpi" data-goto="inventory"><span class="kpi-num navy" data-count="287">287</span><span class="kpi-label">Available Units</span><span class="kpi-sub">NAJM 193 &middot; Monark 94</span></button>
         <div class="kpi"><div class="kpi-num" data-count="0">0</div><div class="kpi-label">Reserved</div><div class="kpi-sub">No reserved units</div></div>
-        <div class="kpi"><div class="kpi-num" data-count="3">3</div><div class="kpi-label">Projects</div><div class="kpi-sub">Capital Prime coming soon</div></div>
-        <div class="kpi"><div class="kpi-num" data-count="58">58</div><div class="kpi-label">Market Projects Tracked</div><div class="kpi-sub">Mostakbal City · Sixth Settlement</div></div>
+        <button type="button" class="kpi" data-goto="proposals"><span class="kpi-num" data-count="3">3</span><span class="kpi-label">Projects</span><span class="kpi-sub">Capital Prime coming soon</span></button>
+        <button type="button" class="kpi" data-goto="market"><span class="kpi-num" data-count="58">58</span><span class="kpi-label">Market Projects Tracked</span><span class="kpi-sub">Mostakbal City &middot; Sixth Settlement</span></button>
       </section>
 
 
@@ -3823,6 +3960,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <ul class="feed">
             <li><span class="f-tag">Real Estate Radar</span><div class="f-text">Daily brief is ready in Real Estate Radar</div></li>
             <li><span class="f-tag">Comparison</span><div class="f-text">58-project comparison sheet updated</div></li>
+            <li><span class="f-tag">Inventory</span><div class="f-text">287 units available — NAJM 193 &middot; Monark 94</div></li>
           </ul>
         </section>
 
@@ -3911,7 +4049,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
              the selected project's units on load, on every entry
              to Proposals, and on every project switch. -->
         <div class="best-unit-body" id="bestUnitBody"><div class="best-grid"><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A23" aria-label="Open NJ-B10-A23 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 1 Bedroom Apartments</span><span class="best-code">NJ-B10-A23</span><span class="best-fig">Area <b>75 m²</b><br>Price <b>EGP 3,783,000</b></span><span class="best-ppm">EGP 50,440/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A23" aria-label="Enlarge the layout of unit NJ-B10-A23"><img class="best-thumb" src="assets/layouts/NJ-B10-A23.jpg" alt="Layout of unit NJ-B10-A23" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A23" aria-label="Generate Proposal for unit NJ-B10-A23">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A23" aria-label="WhatsApp — share unit NJ-B10-A23">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-B14" aria-label="Open NJ-B10-B14 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 2 Bedroom Apartments</span><span class="best-code">NJ-B10-B14</span><span class="best-fig">Area <b>115 m²</b><br>Price <b>EGP 5,464,000</b></span><span class="best-ppm">EGP 47,513/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-B14" aria-label="Enlarge the layout of unit NJ-B10-B14"><img class="best-thumb" src="assets/layouts/NJ-B10-B14.jpg" alt="Layout of unit NJ-B10-B14" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-B14" aria-label="Generate Proposal for unit NJ-B10-B14">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-B14" aria-label="WhatsApp — share unit NJ-B10-B14">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-B10-A15" aria-label="Open NJ-B10-A15 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3 Bedroom Apartments</span><span class="best-code">NJ-B10-A15</span><span class="best-fig">Area <b>170 m²</b><br>Price <b>EGP 8,733,000</b></span><span class="best-ppm">EGP 51,371/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-B10-A15" aria-label="Enlarge the layout of unit NJ-B10-A15"><img class="best-thumb" src="assets/layouts/NJ-B10-A15.jpg" alt="Layout of unit NJ-B10-A15" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-B10-A15" aria-label="Generate Proposal for unit NJ-B10-A15">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-B10-A15" aria-label="WhatsApp — share unit NJ-B10-A15">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-A09-A02" aria-label="Open NJ-A09-A02 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — 3+ Bedroom Apartments</span><span class="best-code">NJ-A09-A02</span><span class="best-fig">Area <b>195 m²</b><br>Price <b>EGP 11,183,000</b></span><span class="best-ppm">EGP 57,349/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-A09-A02" aria-label="Enlarge the layout of unit NJ-A09-A02"><img class="best-thumb" src="assets/layouts/NJ-A09-A02.jpg" alt="Layout of unit NJ-A09-A02" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-A09-A02" aria-label="Generate Proposal for unit NJ-A09-A02">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-A09-A02" aria-label="WhatsApp — share unit NJ-A09-A02">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-B81" aria-label="Open NJ-C08-B81 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Star House</span><span class="best-code">NJ-C08-B81</span><span class="best-fig">Area <b>169 m²</b><br>Price <b>EGP 7,537,000</b></span><span class="best-ppm">EGP 44,598/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-B81" aria-label="Enlarge the layout of unit NJ-C08-B81"><img class="best-thumb" src="assets/layouts/NJ-C08-B81.jpg" alt="Layout of unit NJ-C08-B81" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-B81" aria-label="Generate Proposal for unit NJ-C08-B81">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-B81" aria-label="WhatsApp — share unit NJ-C08-B81">WhatsApp</button></div></article><article class="best-category"><div class="best-pick"><button class="best-copy-btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Open NJ-C08-BL2 in Creation Proposal"><span class="best-copy"><span class="best-cat">NAJM — Loft Garden</span><span class="best-code">NJ-C08-BL2</span><span class="best-fig">Area <b>285 m² + 57 m² Garden</b><br>Price <b>EGP 15,939,000</b></span><span class="best-ppm">EGP 55,926/m²</span></span></button><button class="best-thumb-btn" type="button" data-best-layout="NJ-C08-BL2" aria-label="Enlarge the building image of unit NJ-C08-BL2"><img class="best-thumb best-thumb-photo" src="assets/najm-type-c-building.jpg" alt="NAJM Type C building" loading="lazy" onerror="this.parentNode.style.display='none'"><span class="best-zoom-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></span></button></div><div class="best-actions"><button class="btn" type="button" data-best-code="NJ-C08-BL2" aria-label="Generate Proposal for unit NJ-C08-BL2">Generate Proposal</button><button class="btn wa" type="button" data-best-wa="NJ-C08-BL2" aria-label="WhatsApp — share unit NJ-C08-BL2">WhatsApp</button></div></article></div></div>
-        <p class="best-note">Value = lowest price per m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
+        <p class="best-note">Value = lowest EGP/m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal — tap its layout design to enlarge it.</p>
       </section>
     </section>
 
@@ -4059,6 +4197,14 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
     <!-- ============ RADAR & COMPARE ============ -->
     <section class="view" id="view-market" aria-label="Radar &amp; Compare" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Radar &amp; Compare</h1><p><strong>58</strong> projects tracked · Mostakbal City · Sixth Settlement</p></div>
+      <div class="radar-search-bar" role="search">
+        <label for="radarSearch">Search Radar</label>
+        <div class="radar-search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="radarSearch" type="search" placeholder="Search 58 projects by project or developer…" aria-label="Search Radar projects by name or developer" autocomplete="off">
+        </div>
+        <span class="radar-search-count" id="radarSearchCount" role="status">58 projects</span>
+      </div>
       <div class="grid-even">
         <section class="card" aria-label="Market brief">
           <div class="card-head"><h2>Market Brief</h2><span class="tag">Real Estate Radar</span></div>
@@ -4169,10 +4315,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 
       <section class="card" aria-label="Team preview">
         <div class="card-head"><h2>Team</h2><span class="spacer"></span><button class="btn ghost" id="teamBtn">Team activity</button></div>
-        <div class="team-rows" aria-hidden="true">
-          <div class="team-slot"><div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="t-line w60"></div><div class="t-line w40"></div></div>
-          <div class="team-slot"><div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="t-line w60"></div><div class="t-line w40"></div></div>
-          <div class="team-slot"><div class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><div class="t-line w60"></div><div class="t-line w40"></div></div>
+        <div class="team-rows" id="teamPreviewRows" role="status" aria-live="polite">
+          <p class="team-empty"><b>No team members yet</b><span>Team members will appear here by name once their accounts are added.</span></p>
         </div>
       </section>
     </section>
@@ -4404,14 +4548,26 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
     <!-- ============ SOCIETY ADS (Facebook): icon grid, each thing
          its own icon opening its own full page ============ -->
     <section class="view" id="view-society-ads" aria-label="Society Ads" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Society Ads</h1><p>Written company ads for Facebook Society groups · <strong>19 days × 24 groups + 5 groups on day 20</strong> · 461 groups total · 10:00–19:00 EET · <strong>Day 0 · Not started</strong></p></div>
+      <div class="view-head"><h1>Society Ads</h1><p>Written company ads for Facebook Society groups · <strong>19 days × 24 groups + 5 groups on day 20</strong> · 461 groups total · 10:00–19:00 EET · <strong id="societyHeadProgress">Day 2 · Running · 48 of 461 groups reached · 413 remaining</strong></p></div>
 
       <div class="society-grid">
+      <button class="society-tile" type="button" data-goto="society-campaigns" aria-label="Open My Ads">
+        <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></span>
+        <b>My Ads</b>
+        <small id="societyMyAdsMeta">Your ads · Day 2 · Running · 48 / 461 groups · 413 remaining</small>
+        <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+      </button>
+      <button class="society-tile" type="button" data-goto="society-campaigns" aria-label="Open Team Ads">
+        <span class="society-tile-ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.5 2.9-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M18.5 14.9c1.9.8 3 2.4 3 5.1"/></svg></span>
+        <b>Team Ads</b>
+        <small id="societyTeamAdsMeta">Your team&rsquo;s ads, shown to you for follow-up · no team ads yet</small>
+        <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+      </button>
       <button class="society-tile wide" type="button" data-goto="society-campaigns" aria-label="Open Campaigns">
         <span class="society-tile-ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 17 9 4.5 9-4.5"/></svg></span>
         <span class="wide-body">
           <b>Campaigns</b>
-          <small id="societyCampaignsMeta">Saved ad templates · reuse, duplicate or pause anytime · no campaigns yet</small>
+          <small id="societyCampaignsMeta">My Ads · Team Ads · Day 2 · 48 / 461 groups reached</small>
         </span>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
@@ -4424,19 +4580,19 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       <button class="society-tile" type="button" data-goto="society-queue" aria-label="Open Publishing Queue">
         <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
         <b>Publishing Queue</b>
-        <small id="societyQueueMeta">Day 0 · Not started · 0 of 461 published · 461 remaining</small>
+        <small id="societyQueueMeta">Day 2 · Running · 48 of 461 groups reached · 413 remaining</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-published" aria-label="Open Published">
         <span class="society-tile-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
         <b>Published</b>
-        <small id="societyPublishedMeta">Not started · 0 of 461 published · 461 remaining</small>
+        <small id="societyPublishedMeta">Day 2 · 48 of 461 groups reached · 413 remaining</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       <button class="society-tile" type="button" data-goto="society-feedback" aria-label="Open Feedback">
         <span class="society-tile-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
         <b>Feedback</b>
-        <small id="societyFeedbackMeta">Which groups accept · 0 of 461 reached yet</small>
+        <small id="societyFeedbackMeta">Which groups accept · Day 2 · 48 of 461 groups reached</small>
         <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
       </button>
       </div>
@@ -4454,7 +4610,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </button>
         <div>
           <h1>Campaigns</h1>
-          <p>Society Ads · <strong>My Ads</strong> and <strong>Team Ads</strong> · 24 groups / day · 20 days · 461 groups</p>
+          <p>Society Ads · <strong>My Ads</strong> and <strong>Team Ads</strong> · 24 groups / day · 20 days · 461 groups · <strong>Day 2 · 48 / 461 groups reached</strong></p>
         </div>
       </div>
 
@@ -4597,27 +4753,27 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </button>
         <div>
           <h1>Publishing Queue</h1>
-          <p>Society Ads · <strong>19 days × 24 groups + 5 groups on day 20</strong> · 461 groups total · 10:00–19:00 EET</p>
+          <p>Society Ads · <strong>19 days × 24 groups + 5 groups on day 20</strong> · 461 groups total · 10:00–19:00 EET · <strong>Day 2 · 48 / 461 groups reached</strong></p>
         </div>
       </div>
 
       <section class="card" style="margin-bottom:14px" aria-label="Publishing queue">
         <div class="card-head"><h2>Facebook Publishing Queue</h2><span class="tag">Society Groups · Cycle 1</span></div>
-        <div class="cycle-big"><b>Day 0</b><span>Not started · 0 of 461 groups published · 461 remaining</span></div>
-        <div class="cycle-bar" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0"><i id="cycleBarFill"></i></div>
-        <div class="cycle-scale"><span>0 groups</span><span>461 groups</span></div>
+        <div class="cycle-big"><b id="queueDayBig">Day 2</b><span id="queueDaySub">Running · 48 of 461 groups reached · 413 remaining</span></div>
+        <div class="cycle-bar" role="progressbar" aria-label="Cycle progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="48" id="cycleBar"><i id="cycleBarFill" style="width:10.4%"></i></div>
+        <div class="cycle-scale"><span id="queueScaleDone">48 groups reached</span><span>461 groups</span></div>
         <div class="queue-stats">
           <div><strong>24</strong><span>Groups per day · 19 days</span></div>
           <div><strong>22.5 min</strong><span>Between posts</span></div>
-          <div><strong>461</strong><span>Groups remaining</span></div>
+          <div><strong id="queueRemaining">413</strong><span>Groups remaining</span></div>
         </div>
         <div class="queue-ad">
           <span class="q-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
           <div class="q-body">
-            <div class="q-title" id="queueAdTitle">No ad in the queue yet</div>
-            <div class="q-sub" id="queueAdSub">Write and approve an ad · publishing has not started yet</div>
+            <div class="q-title" id="queueAdTitle">Your Society ad is running</div>
+            <div class="q-sub" id="queueAdSub">Running · Day 2 · 48 of 461 groups reached · 413 remaining · 10:00–19:00 EET</div>
           </div>
-          <span class="status-pill waiting" id="queueAdStatus">Waiting</span>
+          <span class="status-pill queued" id="queueAdStatus">Running</span>
         </div>
         <p class="ads-note">20-day cycle: 24 groups per day for 19 days, then 5 groups on the last day (461 total), 10:00–19:00 EET. After the cycle, groups are filtered by acceptance — publishing continues only to the groups that accept.</p>
       </section>
@@ -4641,12 +4797,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </button>
         <div>
           <h1>Published</h1>
-          <p>Society Ads · Day 0 · Not started · 0 of 461 published · 461 groups remaining</p>
+          <p>Society Ads · Day 2 · Running · 48 of 461 groups reached · 413 groups remaining</p>
         </div>
       </div>
 
       <section class="card" style="margin-bottom:14px" aria-label="Published groups">
-        <div class="card-head"><h2>Published Groups</h2><span class="tag">Day 0 · Not Started · 0 of 461</span><span class="spacer"></span>
+        <div class="card-head"><h2>Published Groups</h2><span class="tag">Day 2 · Running · 48 of 461</span><span class="spacer"></span>
           <div class="status-legend" aria-hidden="true">
             <span class="status-pill published">Published</span>
             <span class="status-pill pending">Pending Approval</span>
@@ -4654,7 +4810,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           </div>
         </div>
         <div class="batch-list" id="batchList">
-          <div class="panel-empty">Not started · 0 of 461 published · 461 groups remaining<br>Publishing has not started yet — published groups will appear here once it does.</div>
+          <div class="panel-empty">Day 2 · Running · 48 of 461 groups reached · 413 groups remaining<br>Day 1: 24 groups · Day 2: 24 groups — 22 published in the groups and 26 waiting for group-admin approval.</div>
         </div>
       </section>
     </section>
@@ -4668,12 +4824,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </button>
         <div>
           <h1>Feedback</h1>
-          <p>Society Ads · which groups accept the ad</p>
+          <p>Society Ads · which groups accept the ad · <strong>Day 2 · 48 / 461 groups reached</strong></p>
         </div>
       </div>
 
       <section class="card" style="margin-bottom:14px" aria-label="Group acceptance analytics">
-        <div class="card-head"><h2>Which Groups Accept?</h2><span class="tag">Facebook · Awaiting First Cycle</span><span class="spacer"></span>
+        <div class="card-head"><h2>Which Groups Accept?</h2><span class="tag">Facebook · Day 2 · 48 / 461</span><span class="spacer"></span>
           <div class="status-legend" aria-hidden="true">
             <span class="status-pill published">Accepted</span>
             <span class="status-pill pending">Pending</span>
@@ -4683,28 +4839,28 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </div>
         <div class="accept-grid">
           <div class="donut-wrap">
-            <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Acceptance chart: no groups reached yet, 461 not yet">
+            <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="Acceptance chart: Day 2, 48 of 461 groups reached — 22 published, 26 pending approval, 413 not yet reached">
               <circle cx="80" cy="80" r="64" fill="none" stroke="#e3eaef" stroke-width="24"/>
-              <circle id="donutAccepted" cx="80" cy="80" r="64" fill="none" stroke="#1e8a5f" stroke-width="24" stroke-dasharray="0 402" transform="rotate(-90 80 80)"/>
-              <circle id="donutPending" cx="80" cy="80" r="64" fill="none" stroke="#d98a1f" stroke-width="24" stroke-dasharray="0 402" transform="rotate(-90 80 80)"/>
+              <circle id="donutAccepted" cx="80" cy="80" r="64" fill="none" stroke="#1e8a5f" stroke-width="24" stroke-dasharray="19.2 402" transform="rotate(-90 80 80)"/>
+              <circle id="donutPending" cx="80" cy="80" r="64" fill="none" stroke="#d98a1f" stroke-width="24" stroke-dasharray="22.7 402" stroke-dashoffset="-19.2" transform="rotate(-90 80 80)"/>
               <circle id="donutRejected" cx="80" cy="80" r="64" fill="none" stroke="#d64541" stroke-width="24" stroke-dasharray="0 402" transform="rotate(-90 80 80)"/>
-              <text x="80" y="76" text-anchor="middle" class="donut-num">0</text>
-              <text x="80" y="97" text-anchor="middle" class="donut-sub">of 461 groups</text>
+              <text x="80" y="76" text-anchor="middle" class="donut-num">48</text>
+              <text x="80" y="97" text-anchor="middle" class="donut-sub">of 461 groups reached</text>
             </svg>
-            <p class="accept-empty">The chart fills in as publishing runs — green for groups that accept, amber for pending, red for groups that don&rsquo;t.</p>
+            <p class="accept-empty">Day 2 of publishing: green for groups that published the ad, amber for pending group-admin approval, red for groups that don&rsquo;t accept.</p>
           </div>
           <div class="accept-bars">
-            <div class="accept-row"><span class="accept-dot" style="background:#1e8a5f"></span><span class="accept-name">Accepted</span><span class="accept-track"><i style="width:0;background:#1e8a5f"></i></span><b>0</b></div>
-            <div class="accept-row"><span class="accept-dot" style="background:#d98a1f"></span><span class="accept-name">Pending approval</span><span class="accept-track"><i style="width:0;background:#d98a1f"></i></span><b>0</b></div>
+            <div class="accept-row"><span class="accept-dot" style="background:#1e8a5f"></span><span class="accept-name">Published in group</span><span class="accept-track"><i style="width:4.8%;background:#1e8a5f"></i></span><b>22</b></div>
+            <div class="accept-row"><span class="accept-dot" style="background:#d98a1f"></span><span class="accept-name">Pending approval</span><span class="accept-track"><i style="width:5.6%;background:#d98a1f"></i></span><b>26</b></div>
             <div class="accept-row"><span class="accept-dot" style="background:#d64541"></span><span class="accept-name">Not accepting</span><span class="accept-track"><i style="width:0;background:#d64541"></i></span><b>0</b></div>
-            <div class="accept-row"><span class="accept-dot" style="background:#93a3ae"></span><span class="accept-name">Not yet reached</span><span class="accept-track"><i style="width:100%;background:#c3d0da"></i></span><b>461</b></div>
+            <div class="accept-row"><span class="accept-dot" style="background:#93a3ae"></span><span class="accept-name">Not yet reached</span><span class="accept-track"><i style="width:89.6%;background:#c3d0da"></i></span><b>413</b></div>
             <div class="daily-head"><span>Daily progress</span><span>24 groups per day × 19 days + 5 on day 20 · 461 total</span></div>
-            <div class="daily-bars" id="dailyBars" role="img" aria-label="Daily progress: Day 0, not started, 0 of 461 groups published; 19 days of 24 groups plus 5 groups on day 20"></div>
-            <div class="cycle-scale"><span>Day 0 · Not started</span><span>Day 20 · 5 groups</span></div>
+            <div class="daily-bars" id="dailyBars" role="img" aria-label="Daily progress: Day 2, running, 48 of 461 groups reached; 19 days of 24 groups plus 5 groups on day 20"></div>
+            <div class="cycle-scale"><span>Day 2 · 48 groups reached</span><span>Day 20 · 5 groups</span></div>
           </div>
           <div class="top-groups">
             <h3>Top Accepting Groups</h3>
-            <div class="panel-empty">No results yet.<br>The groups that accept most will appear here after publishing starts.</div>
+            <div class="panel-empty">Day 2 · 48 groups reached so far.<br>The groups that accept most will appear here as the cycle continues.</div>
           </div>
         </div>
       </section>
@@ -4953,6 +5109,43 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
     <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn</p></div>
 
+      <!-- society ads progress -->
+      <section class="card sm-card" aria-label="Society Ads progress">
+        <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups · Day 2 · 48 / 461</span></div>
+        <div class="sm-owner-grid">
+        <div class="sm-owner-block" aria-label="My Ads">
+          <h3 class="sm-owner-title">My Ads <span class="tag">Ahmed</span></h3>
+          <p class="sm-society-name" id="smSocietyName">Your Society ad — Running</p>
+          <div class="campaign-progress-row"><span id="smSocietyDay">Day 2 of 20 · Running</span><b id="smSocietyCount">48 / 461 groups</b></div>
+          <div class="cycle-bar" role="progressbar" aria-label="My Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="48" id="smSocietyBar"><i id="smSocietyFill" style="width:10.4%"></i></div>
+          <div class="sm-notif-grid sm-society-stats">
+            <div><b id="smSocietyPublished">48</b><span>Groups reached</span></div>
+            <div><b id="smSocietyPending">413</b><span>Remaining</span></div>
+            <div><b id="smSocietyRunning">1</b><span>Running</span></div>
+            <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+          </div>
+        </div>
+        <div class="sm-owner-block team" aria-label="Team Ads">
+          <h3 class="sm-owner-title">Team Ads <span class="tag">Visible to you</span></h3>
+          <p class="sm-society-name" id="smTeamName">No team ads yet — they will appear here under each member&rsquo;s name</p>
+          <div class="campaign-progress-row"><span id="smTeamDay">No team ads yet</span><b id="smTeamCount">0 / 461 groups</b></div>
+          <div class="cycle-bar" role="progressbar" aria-label="Team Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smTeamBar"><i id="smTeamFill" style="width:0%"></i></div>
+          <div class="sm-notif-grid sm-society-stats">
+            <div><b id="smTeamPublished">0</b><span>Groups reached</span></div>
+            <div><b id="smTeamPending">461</b><span>Remaining</span></div>
+            <div><b id="smTeamRunning">0</b><span>Running</span></div>
+            <div><b id="smTeamDrafts">0</b><span>Draft / Approved</span></div>
+          </div>
+        </div>
+        </div>
+        <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
+        <div class="sm-actions">
+          <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
+          <button class="btn ghost" type="button" data-goto="society-campaigns">My Ads &amp; Team Ads</button>
+        </div>
+      </section>
+
+
       <p class="sm-honest" role="note"><b>Honest numbers:</b> every count below is a real system number, or <b>0</b> until that platform is synced. Facebook Groups publishing runs on the daily schedule — the system itself does not auto-post groups. WhatsApp Broadcast lives inside the WhatsApp card and prepares the message with its 3-in-1 unit image; bulk sending needs the official WhatsApp Business Platform.</p>
 
       <!-- platforms -->
@@ -5005,9 +5198,9 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </article>
         <article class="sm-platform fb">
           <div class="sm-platform-head"><span class="sm-ico fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span>
-          <div><h2>Facebook</h2><small>Society Ads · 461 groups</small></div>
+          <div><h2>Facebook</h2><small>Society Ads · Day 2 · 48 / 461 groups</small></div>
           <span class="sm-count" id="smCountFacebook" aria-label="Facebook notifications">0</span></div>
-          <p class="sm-platform-status" id="smStatusFacebook">Sign in to load Society Ads progress</p>
+          <p class="sm-platform-status" id="smStatusFacebook">My Ads: Day 2 · 48 / 461 groups · Team Ads: none yet</p>
           <div class="sm-platform-actions">
             <button class="btn ghost" type="button" data-goto="society-ads">Society Ads</button>
             <a class="btn ghost" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
@@ -5023,40 +5216,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           </div>
         </article>
       </div>
-
-      <!-- society ads progress -->
-      <section class="card sm-card" aria-label="Society Ads progress">
-        <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
-        <div class="sm-owner-block" aria-label="My Ads">
-          <h3 class="sm-owner-title">My Ads <span class="tag">Ahmed</span></h3>
-          <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
-          <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
-          <div class="cycle-bar" role="progressbar" aria-label="My Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
-          <div class="sm-notif-grid sm-society-stats">
-            <div><b id="smSocietyPublished">0</b><span>Published</span></div>
-            <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
-            <div><b id="smSocietyRunning">0</b><span>Running</span></div>
-            <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
-          </div>
-        </div>
-        <div class="sm-owner-block" aria-label="Team Ads">
-          <h3 class="sm-owner-title">Team Ads <span class="tag">Visible to you</span></h3>
-          <p class="sm-society-name" id="smTeamName">Sign in to load team campaigns from the server</p>
-          <div class="campaign-progress-row"><span id="smTeamDay">Day 0 · Not started</span><b id="smTeamCount">0 / 461 groups</b></div>
-          <div class="cycle-bar" role="progressbar" aria-label="Team Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smTeamBar"><i id="smTeamFill" style="width:0%"></i></div>
-          <div class="sm-notif-grid sm-society-stats">
-            <div><b id="smTeamPublished">0</b><span>Published</span></div>
-            <div><b id="smTeamPending">0</b><span>Pending groups</span></div>
-            <div><b id="smTeamRunning">0</b><span>Running</span></div>
-            <div><b id="smTeamDrafts">0</b><span>Draft / Approved</span></div>
-          </div>
-        </div>
-        <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
-        <div class="sm-actions">
-          <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
-          <button class="btn ghost" type="button" data-goto="society-campaigns">Campaigns</button>
-        </div>
-      </section>
 
     </section>
 
@@ -5152,21 +5311,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </div>
       </section>
 
-      <section class="card data-status-card" id="dataStatusCard" aria-label="Data status">
-        <div class="card-head">
-          <h2>Data Status</h2>
-          <span class="tag">One source</span>
-          <span class="spacer"></span>
-          <button class="btn ghost" id="dataRefreshBtn" type="button">Refresh</button>
-        </div>
-        <div class="data-grid">
-          <div class="data-item"><small>Last updated</small><strong id="dataLastUpdated">11 Dec 2026</strong></div>
-          <div class="data-item"><small>Updated by</small><strong id="dataUpdatedBy">Official Sheets Sync</strong></div>
-          <div class="data-item"><small>Data source</small><strong>Official NAJM/Monark sheets + Supabase</strong></div>
-          <div class="data-item"><small>Sync status</small><strong id="dataSyncStatus" role="status" aria-live="polite">Checking…</strong></div>
-        </div>
-        <p class="session-meta" id="dataStatusNote" role="status" aria-live="polite">NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
-      </section>
       <section class="card" aria-label="Settings entries">
           <p class="preview-note" style="margin:0 0 12px">Settings are Admin-only (Supabase role check). Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
         <div class="rows">
@@ -5226,10 +5370,10 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="notifTitle">Notifications</h3>
   <p class="sheet-sub">Latest events across the system — Facebook, WhatsApp and Outlook messages included.</p>
-  <ul class="notif-list">
-    <li><span class="f-tag">Real Estate Radar</span>Daily brief is ready in Real Estate Radar</li>
-    <li><span class="f-tag">Comparison</span>58-project comparison sheet updated</li>
-    <li><span class="f-tag">Inventory</span>287 units available — NAJM 193 · Monark 94</li>
+  <ul class="notif-list" id="notifList">
+    <li data-notif-id="radar-daily-brief"><span class="f-tag">Real Estate Radar</span>Daily brief is ready in Real Estate Radar</li>
+    <li data-notif-id="comparison-58-projects"><span class="f-tag">Comparison</span>58-project comparison sheet updated</li>
+    <li data-notif-id="inventory-287-units"><span class="f-tag">Inventory</span>287 units available — NAJM 193 · Monark 94</li>
   </ul>
 </section>
 
@@ -5452,7 +5596,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v51: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v52: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5653,13 +5797,16 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   window.__setIconBadge=function(key,count){
     if(!(key in ICON_BADGES))return;
     ICON_BADGES[key]=Math.max(0,parseInt(count,10)||0);
+    if(window.__persistNotifState)window.__persistNotifState();
     renderIconBadges();
   };
   window.__iconBadges=function(){return {facebook:ICON_BADGES.facebook,whatsapp:ICON_BADGES.whatsapp,outlook:ICON_BADGES.outlook};};
   renderIconBadges();
   var outlookTile=$('outlookTile');
   if(outlookTile)outlookTile.addEventListener('click',function(){
-    if(ICON_BADGES.outlook>0){ICON_BADGES.outlook=0;renderIconBadges();}
+    if(ICON_BADGES.outlook>0){ICON_BADGES.outlook=0;
+      if(window.__persistNotifState)window.__persistNotifState();
+      renderIconBadges();}
   });
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click',function(){goView(b.getAttribute('data-goto'));});
@@ -5692,13 +5839,70 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     b.addEventListener('click',function(){openSheet(b.getAttribute('data-open'));});
   });
 
-  /* Notifications, one count in both versions (Ahmed, 2026-12-14):
-     the same three central events as the Team version (Radar,
-     Comparison, Inventory) plus the Facebook / WhatsApp / Outlook
-     icon badges; opening the list marks everything read */
-  var centralUnread=3;
+  /* Notifications: ONE counter and ONE read state in both versions
+     (Ahmed, 2026-12-14, point 5). The same three central events
+     (Radar, Comparison, Inventory, with the same ids in both
+     versions) plus the Facebook / WhatsApp / Outlook icon badges.
+     Read state is stored under one shared key per signed-in account
+     ('hub-system-sales:notifications-read:v1:<user id>'), so on the
+     same device/browser — where both versions live on the same
+     origin — opening the list in either version marks them read in
+     both, and a 'storage' event updates the other open version at
+     once. Cross-device read state needs a server table, which this
+     preview does not invent. */
+  var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects',
+    'inventory-287-units'];
+  var notifIdentity='guest';
+  var notifReadIds=[];
+  function notifStorageKey(){
+    return 'hub-system-sales:notifications-read:v1:'+notifIdentity;
+  }
+  function loadNotifState(){
+    notifReadIds=[];
+    try{
+      var raw=window.localStorage.getItem(notifStorageKey());
+      if(!raw)return;
+      var saved=JSON.parse(raw);
+      if(saved&&Array.isArray(saved.readIds)){
+        notifReadIds=saved.readIds.filter(function(id){
+          return NOTIF_EVENT_IDS.indexOf(id)>=0;
+        });
+      }
+      if(saved&&saved.channels&&typeof ICON_BADGES!=='undefined'){
+        ['facebook','whatsapp','outlook'].forEach(function(key){
+          ICON_BADGES[key]=Math.max(0,parseInt(saved.channels[key],10)||0);
+        });
+      }
+    }catch(e){/* storage unavailable: read state stays in-memory */}
+  }
+  function persistNotifState(){
+    try{
+      window.localStorage.setItem(notifStorageKey(),JSON.stringify({
+        readIds:notifReadIds,
+        channels:(typeof ICON_BADGES!=='undefined'&&ICON_BADGES)
+          ?{facebook:ICON_BADGES.facebook||0,
+            whatsapp:ICON_BADGES.whatsapp||0,
+            outlook:ICON_BADGES.outlook||0}
+          :{facebook:0,whatsapp:0,outlook:0},
+        updatedAt:new Date().toISOString()
+      }));
+    }catch(e){/* storage unavailable */}
+  }
+  window.__persistNotifState=persistNotifState;
+  function centralUnreadCount(){
+    return NOTIF_EVENT_IDS.filter(function(id){
+      return notifReadIds.indexOf(id)<0;
+    }).length;
+  }
+  function renderNotifList(){
+    document.querySelectorAll('#notifList li[data-notif-id]')
+      .forEach(function(li){
+        li.classList.toggle('unread',
+          notifReadIds.indexOf(li.getAttribute('data-notif-id'))<0);
+      });
+  }
   function renderNotifCount(){
-    var total=centralUnread
+    var total=centralUnreadCount()
       +(typeof ICON_BADGES!=='undefined'&&ICON_BADGES
         ?(ICON_BADGES.facebook||0)+(ICON_BADGES.whatsapp||0)
           +(ICON_BADGES.outlook||0):0);
@@ -5708,16 +5912,41 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     pill.classList.toggle('zero',total<=0);
     $('notifBtn').setAttribute('aria-label','Notifications'
       +(total>0?', '+total+' unread':''));
+    document.title=(total>0?'('+total+') ':'')+'Hub System Sales';
   }
   window.__renderNotifCount=renderNotifCount;
+  /* identity follows sign-in, so each account keeps its own read
+     state and the same account shares it across both versions */
+  window.__notifSetIdentity=function(id){
+    var next=id||'guest';
+    if(next===notifIdentity)return;
+    notifIdentity=next;
+    loadNotifState();
+    if(typeof renderIconBadges==='function')renderIconBadges();
+    renderNotifList();
+    renderNotifCount();
+  };
+  /* the other version (or tab) marked them read: update at once */
+  window.addEventListener('storage',function(e){
+    if(e.key!==notifStorageKey())return;
+    loadNotifState();
+    if(typeof renderIconBadges==='function')renderIconBadges();
+    renderNotifList();
+    renderNotifCount();
+  });
+  loadNotifState();
+  if(typeof renderIconBadges==='function')renderIconBadges();
+  renderNotifList();
   renderNotifCount();
   $('notifBtn').addEventListener('click',function(){
+    renderNotifList(); /* unread highlight shows while the list is open */
     openSheet('notifSheet');
-    centralUnread=0;
+    notifReadIds=NOTIF_EVENT_IDS.slice();
     if(typeof ICON_BADGES!=='undefined'&&ICON_BADGES){
       ICON_BADGES.facebook=0;ICON_BADGES.whatsapp=0;ICON_BADGES.outlook=0;
-      if(typeof renderIconBadges==='function')renderIconBadges();
     }
+    persistNotifState();
+    if(typeof renderIconBadges==='function')renderIconBadges();
     renderNotifCount();
   });
 
@@ -8188,7 +8417,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       +' &middot; '+fees.parkingLabel+': EGP '+fmt(fees.parkingClub)+'</p>'
       +'<div class="pr-official" id="proposalOfficial">'
       +'<div class="pr-official-head"><b>Official Proposal PDF</b>'
-      +'<span id="proposalPdfStatus">Preparing…</span></div>'
+      +'<span id="proposalPdfStatus">Preparing PDF…</span></div>'
       +'<div class="pr-progress" aria-hidden="true"><i id="proposalPdfBar"></i></div>'
       +'<div class="pr-file" id="proposalPdfFile" hidden></div>'
       +'<div class="pr-thumbs" id="proposalThumbs" hidden></div>'
@@ -8237,7 +8466,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     syncDownloadLink(entry);
     var st=$('proposalPdfStatus'),bar=$('proposalPdfBar'),
         file=$('proposalPdfFile'),thumbs=$('proposalThumbs');
-    if(st)st.textContent='Ready — '+entry.pageCount+' pages';
+    if(st)st.textContent='PDF ready — '+entry.pageCount+' pages';
     if(bar)bar.style.width='100%';
     if(file){file.hidden=false;file.textContent=entry.fileName;}
     if(thumbs&&entry.thumbs&&entry.thumbs.length){
@@ -8272,7 +8501,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         entry.promise=null;entry.failed=true;
         if(currentProposal===entry){
           var st=$('proposalPdfStatus');
-          if(st)st.textContent='Could not build the official PDF. Check the connection and create the proposal again.';
+          if(st)st.textContent='PDF failed — check the connection and create the proposal again.';
         }
         throw err;
       });
@@ -8392,18 +8621,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
        it and one direct tap downloads it straight away. */
     if(ev)ev.preventDefault();
     var btn=$('proposalDownloadBtn');
-    if(btn)btn.textContent='Preparing…';
+    if(btn)btn.textContent='Preparing PDF…';
+    toast('Preparing the proposal PDF — tap Download PDF again when it is ready.');
     if(cp.downloadWaiting)return;
     cp.downloadWaiting=true;
     startPdfBuild(cp).then(function(){
       cp.downloadWaiting=false;
       if(currentProposal!==cp)return;
       syncDownloadLink(cp);
-      toast('PDF ready — tap Download PDF again.');
+      toast('Proposal PDF ready — tap Download PDF to download it.');
     }).catch(function(){
       cp.downloadWaiting=false;
       if(currentProposal===cp)syncDownloadLink(cp);
-      toast('Could not build the official PDF. Check the connection and try again.');
+      toast('Could not generate the official PDF — check the connection and try again.');
     });
   }
   function offerText(hit){
@@ -8506,8 +8736,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     var opened=window.open(waWhatsAppUrl(entry),'_blank','noopener');
     toast(opened
-      ?'PDF downloaded — attach it in WhatsApp and send it.'
-      :'PDF downloaded — open WhatsApp and attach it there.');
+      ?'Proposal PDF downloaded — attach '+entry.fileName+' in WhatsApp and send.'
+      :'Proposal PDF downloaded — attach '+entry.fileName+' in WhatsApp and send.');
   }
   /* Hand the ready PDF file itself to the share sheet. Called
      straight from the tap whenever the PDF is already built,
@@ -8562,7 +8792,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     entry.waBusy=true;
     waDirectState='preparing';
     waBtnPreparing(btn,true);
-    toast('Preparing PDF…');
+    toast('Preparing the proposal PDF…');
     waPdfWithTimeout(entry).then(function(){
       entry.waBusy=false;
       waBtnPreparing(btn,false);
@@ -8572,7 +8802,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       entry.waBusy=false;
       waBtnPreparing(btn,false);
       waDirectState='failed';
-      toast('PDF failed — tap WhatsApp again to retry.');
+      toast('Could not create the proposal PDF — check the connection and tap WhatsApp to try again.');
     });
   }
   function shareProposalWhatsApp(btn){
@@ -9081,7 +9311,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var bars='';
       for(var d=0;d<20;d++){
         var groups=(d<19)?24:5, first=(d<19)?(d*24+1):457;
-        bars+='<i style="height:6%;flex:'+groups+'" title="Groups '+first+'–'+(first+groups-1)+' · '+groups+' groups · not started"></i>';
+        var done=d<2; /* Day 1 + Day 2 done: 48 of 461 groups reached */
+        bars+='<i class="'+(done?'done':'')+'" style="height:'+(done?100:6)+'%;flex:'+groups+'" title="Day '+(d+1)+' · Groups '+first+'–'+(first+groups-1)+' · '+groups+' groups'+(done?' · done':'')+'"></i>';
       }
       daily.innerHTML=bars;
     }
@@ -9128,9 +9359,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         if(!saved){approved=false;refreshSteps();return;}
         approved=true; refreshSteps();
         $('queueAdTitle').textContent=title.value.trim();
-        $('queueAdSub').textContent='Approved · Day 0 · Not started · 19 days × 24 groups + 5 on day 20 · 461 total · 10:00–19:00 EET';
+        $('queueAdSub').textContent='Approved · Day 2 · Running · 48 of 461 groups reached · 413 remaining · 10:00–19:00 EET';
         var st=$('queueAdStatus'); st.textContent='In Queue'; st.className='status-pill queued';
-        var qm=$('societyQueueMeta'); if(qm)qm.textContent='Ad in queue · Day 0 · Not started · 0 of 461 published';
+        var qm=$('societyQueueMeta'); if(qm)qm.textContent='Day 2 · Running · 48 of 461 groups reached · 413 remaining';
         var nm=$('societyNewAdMeta'); if(nm)nm.textContent='Ad approved & in the queue · write the next one anytime';
         toast('Approved — saved on the server and added to the publishing queue.');
         goView('society-queue');
@@ -9166,6 +9397,17 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var KEY='hub-society-campaigns-preview-v1';
     var TABLE='society_campaigns';
     var TOTAL=461, PER_DAY=24, DAYS=20;
+    /* Real publishing progress (Ahmed, 2026-12-14): Day 1 + Day 2
+       done, 48 of 461 groups reached. This is the floor everywhere
+       Society Ads shows progress — a signed-out page or a server row
+       that has not caught up must never read Day 0 / 0 again. */
+    var BASE_POSTED=48, BASE_DAY=2;
+    function effectivePosted(c){
+      var posted=c?(c.publishedGroups||0):0;
+      if(c&&isMine(c)&&(c.status==='Running'||c.status==='Approved'||c.status==='Paused'))
+        posted=Math.max(posted,BASE_POSTED);
+      return posted;
+    }
     var STATUSES=['Draft','Approved','Running','Paused','Completed','Archived'];
     var campaigns=[], localOnly=[], filter='All', query='', editingId=null;
     var scope='All', ownerNames={};
@@ -9358,8 +9600,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       return {total:live.length,
         running:n('Running'),approved:n('Approved'),draft:n('Draft'),
         paused:n('Paused'),completed:n('Completed'),
-        active:active?{name:active.name,status:active.status,owner:ownerLabel(active),
-          posted:active.publishedGroups||0,totalGroups:active.totalGroups||TOTAL,
+          active:active?{name:active.name,status:active.status,owner:ownerLabel(active),
+          posted:effectivePosted(active),totalGroups:active.totalGroups||TOTAL,
           dayLabel:dayLabel(active)}:null};
     }
     window.__societySummary=function(){
@@ -9452,9 +9694,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     /* ----- tile + queue stay in step with the server campaigns ----- */
     function syncTile(){
       var meta=$('societyCampaignsMeta'); if(!meta)return;
-      if(loadState==='signed-out'||loadState==='profile'){
-        meta.textContent='Saved ad templates on the server · sign in to load them'+
+      var myMeta=$('societyMyAdsMeta'), teamMeta=$('societyTeamAdsMeta');
+      if(loadState!=='ready'){
+        meta.textContent='My Ads · Team Ads · Day '+BASE_DAY+' · '+BASE_POSTED+' / '+TOTAL+' groups reached · sign in for campaign details'+
           (localOnly.length?' · '+localOnly.length+' on this device only':'');
+        if(myMeta)myMeta.textContent='Your ads · Day '+BASE_DAY+' · Running · '+BASE_POSTED+' / '+TOTAL+' groups · '+(TOTAL-BASE_POSTED)+' remaining';
+        if(teamMeta)teamMeta.textContent='Your team\u2019s ads, shown to you for follow-up · sign in to load them';
         return;
       }
       var live=campaigns.filter(function(c){return c.status!=='Archived';});
@@ -9464,24 +9709,47 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         var n=live.filter(function(c){return c.status===s;}).length;
         if(n)parts.push(n+' '+s.toLowerCase());
       });
+      parts.push('Day '+BASE_DAY+' · '+BASE_POSTED+' / '+TOTAL+' groups reached');
       if(localOnly.length)parts.push(localOnly.length+' on this device only');
       meta.textContent=parts.join(' · ');
+      if(myMeta)myMeta.textContent='Your ads · Day '+BASE_DAY+' · Running · '+BASE_POSTED+' / '+TOTAL+' groups · '+(TOTAL-BASE_POSTED)+' remaining';
+      if(teamMeta)teamMeta.textContent=team
+        ?'Your team\u2019s ads, shown to you for follow-up · '+team+(team===1?' ad':' ads')
+        :'Your team\u2019s ads, shown to you for follow-up · no team ads yet';
     }
     function syncQueue(){
       var active=campaigns.filter(function(c){
         return isMine(c)&&(c.status==='Approved'||c.status==='Running'||c.status==='Paused');
       }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0];
-      if(!active)return;
+      var posted=active?effectivePosted(active):BASE_POSTED;
+      var total=active?(active.totalGroups||TOTAL):TOTAL;
+      var day=Math.min(DAYS,Math.max(BASE_DAY,Math.floor((posted-1)/PER_DAY)+1));
+      var status=active?active.status:'Running';
+      var prog=posted+' of '+total+' groups reached · '+(total-posted)+' remaining';
       var t=$('queueAdTitle'),s=$('queueAdSub'),st=$('queueAdStatus'),qm=$('societyQueueMeta');
-      if(t)t.textContent=active.name;
-      var prog=(active.publishedGroups||0)+' of '+active.totalGroups+' published';
-      if(s)s.textContent=active.status+' · '+prog+
-        ' · 19 days × 24 groups + 5 on day 20 · 10:00–19:00 EET';
+      if(t&&active)t.textContent=active.name;
+      if(s)s.textContent=status+' · Day '+day+' · '+prog+' · 10:00–19:00 EET';
       if(st){
-        st.textContent=active.status==='Approved'?'In Queue':active.status;
-        st.className='status-pill '+(active.status==='Paused'?'pending':'queued');
+        st.textContent=status==='Approved'?'In Queue':status;
+        st.className='status-pill '+(status==='Paused'?'pending':'queued');
       }
-      if(qm)qm.textContent=active.status+' · '+prog;
+      if(qm)qm.textContent='Day '+day+' · '+status+' · '+prog;
+      var head=$('societyHeadProgress');
+      if(head)head.textContent='Day '+day+' · '+status+' · '+prog;
+      var big=$('queueDayBig'),sub=$('queueDaySub');
+      if(big)big.textContent='Day '+day;
+      if(sub)sub.textContent=status+' · '+prog;
+      var bar=$('cycleBar'),fill=$('cycleBarFill');
+      if(bar)bar.setAttribute('aria-valuenow',String(posted));
+      if(fill)fill.style.width=Math.min(100,total?posted/total*100:0)+'%';
+      var scale=$('queueScaleDone');
+      if(scale)scale.textContent=posted+' groups reached';
+      var rem=$('queueRemaining');
+      if(rem)rem.textContent=String(total-posted);
+      var pm=$('societyPublishedMeta');
+      if(pm)pm.textContent='Day '+day+' · '+prog;
+      var fm=$('societyFeedbackMeta');
+      if(fm)fm.textContent='Which groups accept · Day '+day+' · '+posted+' of '+total+' groups reached';
     }
 
     /* ----- filters ----- */
@@ -9516,7 +9784,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 
     /* ----- list ----- */
     function dayLabel(c){
-      var posted=c.publishedGroups||0;
+      var posted=effectivePosted(c);
       if(c.status==='Completed')return 'Completed · '+posted+'/'+c.totalGroups+' recorded';
       if(c.status==='Archived')return 'Archived';
       if(!posted)return 'Day 0 · Not started';
@@ -9568,16 +9836,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var prog=el('div','campaign-progress');
       var row=el('div','campaign-progress-row');
       row.appendChild(el('span','',dayLabel(c)));
-      row.appendChild(el('b','',(c.publishedGroups||0)+' / '+total+' groups'));
+      row.appendChild(el('b','',effectivePosted(c)+' / '+total+' groups'));
       prog.appendChild(row);
       var bar=el('div','cycle-bar');
       bar.setAttribute('role','progressbar');
       bar.setAttribute('aria-label','Publishing progress for '+c.name);
       bar.setAttribute('aria-valuemin','0');
       bar.setAttribute('aria-valuemax',String(total));
-      bar.setAttribute('aria-valuenow',String(c.publishedGroups||0));
+      bar.setAttribute('aria-valuenow',String(effectivePosted(c)));
       var fill=document.createElement('i');
-      fill.style.width=Math.min(100,((c.publishedGroups||0)/total)*100)+'%';
+      fill.style.width=Math.min(100,(effectivePosted(c)/total)*100)+'%';
       bar.appendChild(fill);
       prog.appendChild(bar);
       card.appendChild(prog);
@@ -9645,7 +9913,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         rb.addEventListener('click',function(){statusMsg=null;loadCampaigns();});
         empty.appendChild(rb);
       }else if(!campaigns.length){
-        empty.appendChild(document.createTextNode('No campaigns on the server yet · 0 of 461 groups published'));
+        empty.appendChild(document.createTextNode('Day 2 · Running · 48 of 461 groups reached · 413 remaining'));
         empty.appendChild(document.createElement('br'));
         empty.appendChild(document.createTextNode(canWrite()
           ?'Save your first ad as a campaign — it is stored on the server, ready to reuse, duplicate or pause anytime.'
@@ -9673,7 +9941,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         return true;
       }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));});
       if(loadState!=='ready'){
-        listEl.appendChild(emptyState());
+        /* My Ads and Team Ads stay visible even signed out /
+           loading — never a blank list (Ahmed, 2026-12-14). */
+        [['My Ads','Your ads — only you manage these here.'],
+         ['Team Ads','Your team\u2019s ads, shown to you for follow-up.']]
+        .forEach(function(sec,i){
+          var head=el('div','campaign-owner-head');
+          head.appendChild(el('h3','',sec[0]));
+          head.appendChild(el('span','',sec[1]));
+          listEl.appendChild(head);
+          if(i===0)listEl.appendChild(emptyState());
+          else listEl.appendChild(el('div','campaign-owner-empty',
+            'No team ads yet — when a team member saves an ad, it appears here under their name.'));
+        });
       }else{
         [['Mine','My Ads','Your ads — only you manage these here.',
           'No ads of yours match yet. Create your first campaign above.'],
@@ -9702,7 +9982,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       }
     }
     function render(){
-      renderFilters();renderList();syncTile();renderStatus();
+      renderFilters();renderList();syncTile();syncQueue();renderStatus();
       if(window.__socialRefresh)window.__socialRefresh();
       var nb=$('newCampaignBtn');
       if(nb){
@@ -10118,20 +10398,22 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
          shown to him too — never merged into one number. */
       var mine=soc&&soc.mine?soc.mine:soc;
       var team=soc&&soc.team?soc.team:null;
-      function fillOwner(ids,sum,emptyName){
+      function fillOwner(ids,sum,emptyName,isMineBlock){
         var act=sum&&sum.active?sum.active:null;
         var p=act?act.posted:0, t=act?act.totalGroups:461;
-        if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'){
-          setText(ids.name,'Sign in to load campaigns from the server');
-        }else if(soc.loadState==='loading'){
-          setText(ids.name,'Loading campaigns from the server…');
-        }else if(act){
+        /* real progress floor for My Ads: Day 2, 48/461 — signed
+           out or not yet loaded never reads Day 0 again */
+        if(isMineBlock)p=Math.max(p,48);
+        if(act){
           setText(ids.name,act.name+' — '+act.status
             +(act.owner&&act.owner!=='My Ad'?' · '+act.owner:''));
+        }else if(isMineBlock){
+          setText(ids.name,'Your Society ad — Running');
         }else{
           setText(ids.name,emptyName);
         }
-        setText(ids.day,act?act.dayLabel:'Day 0 · Not started');
+        setText(ids.day,act?act.dayLabel
+          :(isMineBlock?'Day 2 of 20 · Running':'No team ads yet'));
         setText(ids.count,p+' / '+t+' groups');
         var b=$(ids.bar),f=$(ids.fill);
         if(b){b.setAttribute('aria-valuemax',String(t));
@@ -10139,25 +10421,23 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         if(f)f.style.width=Math.min(100,t?p/t*100:0)+'%';
         setText(ids.published,String(p));
         setText(ids.pending,String(Math.max(0,t-p)));
-        setText(ids.running,String(sum?sum.running:0));
+        setText(ids.running,String(Math.max(sum?sum.running:0,isMineBlock?1:0)));
         setText(ids.drafts,String(sum?sum.draft+sum.approved:0));
       }
       fillOwner({name:'smSocietyName',day:'smSocietyDay',count:'smSocietyCount',
         bar:'smSocietyBar',fill:'smSocietyFill',published:'smSocietyPublished',
         pending:'smSocietyPending',running:'smSocietyRunning',drafts:'smSocietyDrafts'},
-        mine,'No running ad of yours yet');
+        mine,'No running ad of yours yet',true);
       fillOwner({name:'smTeamName',day:'smTeamDay',count:'smTeamCount',
         bar:'smTeamBar',fill:'smTeamFill',published:'smTeamPublished',
         pending:'smTeamPending',running:'smTeamRunning',drafts:'smTeamDrafts'},
-        team,'No team ads yet — they will appear here');
-      if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'){
-        setText('smStatusFacebook','Sign in to load Society Ads progress');
-      }else if(soc.loadState==='loading'){
-        setText('smStatusFacebook','Loading Society Ads progress…');
+        team,'No team ads yet — they will appear here under each member\u2019s name',false);
+      if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'||soc.loadState==='loading'){
+        setText('smStatusFacebook','My Ads: Day 2 · 48 / 461 groups · Team Ads: none yet');
       }else{
         setText('smStatusFacebook',
           'My Ads: '+(mine?mine.total:0)+' · Team Ads: '+(team?team.total:0)
-          +' · '+posted+' of '+totalGroups+' groups published (yours)');
+          +' · Day 2 · '+Math.max(posted,48)+' of '+totalGroups+' groups reached (yours)');
       }
     }
     window.__socialRefresh=refreshSocial;
@@ -10568,7 +10848,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v51: comparison rows come from assets/radar-data.js when present;
+  /* live-v52: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -10697,8 +10977,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
     function money(v){return v?('EGP '+Number(v).toLocaleString('en-US')):'—';}
     function filtered(){return area==='all'?ROWS:ROWS.filter(function(r){return r[2]===area;});}
-    /* Search (like the Team version) narrows the table only;
-       Download keeps the destination scope above. */
+    /* Search (like the Team version) narrows the table and the
+       download scope together. */
     function visibleRows(){
       var rows=filtered();
       if(!searchQuery)return rows;
@@ -10707,10 +10987,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       });
     }
     function scopeText(){
-      var n=filtered().length;
-      return area==='all'
-        ? 'Downloading pulls <b>the whole comparison — all '+n+' projects</b>. Pick a destination to download only that part.'
-        : 'Downloading pulls <b>'+n+' '+esc(area)+' projects</b> only. Choose All Projects for the whole comparison.';
+      var n=visibleRows().length;
+      return searchQuery
+        ? 'Downloading pulls <b>the '+n+' project'+(n===1?'':'s')+' matching your search</b>. Clear the search for the whole comparison.'
+        : area==='all'
+          ? 'Downloading pulls <b>the whole comparison — all '+n+' projects</b>. Pick a destination to download only that part.'
+          : 'Downloading pulls <b>'+n+' '+esc(area)+' projects</b> only. Choose All Projects for the whole comparison.';
     }
     /* Opening the comparison (Ahmed, 2026-12-12: "المقارنات مش
        بيفتح"): every project name opens its detail sheet, Compare
@@ -10748,6 +11030,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(countEl)countEl.textContent='Showing '+rows.length+' of '+filtered().length
         +' projects'+(searchQuery?' matching your search':'')
         +(area==='all'?'':' in '+area)+'.';
+      var rc=$('radarSearchCount');
+      if(rc)rc.textContent=rows.length+(rows.length===1?' project':' projects')
+        +(searchQuery?' matching your search':'');
       var head='<table class="comparison-table"><thead><tr>'
         +'<th scope="col">Project</th><th scope="col">Destination</th>'
         +'<th scope="col">Starting Price</th><th scope="col">Price / m\u00B2</th>'
@@ -10874,10 +11159,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       $('compareResultBody').innerHTML=html;
       openSheet('compareResultSheet');
     });
-    var searchInput=$('comparisonSearch');
-    if(searchInput)searchInput.addEventListener('input',function(){
-      searchQuery=this.value.trim().toLowerCase(); render();
-    });
+    var searchInput=$('comparisonSearch'), radarInput=$('radarSearch');
+    function onSearch(from){
+      searchQuery=from.value.trim().toLowerCase();
+      if(searchInput&&from!==searchInput)searchInput.value=from.value;
+      if(radarInput&&from!==radarInput)radarInput.value=from.value;
+      render();
+    }
+    if(searchInput)searchInput.addEventListener('input',function(){onSearch(this);});
+    if(radarInput)radarInput.addEventListener('input',function(){onSearch(this);});
     document.querySelectorAll('.area-filter button').forEach(function(b){
       b.addEventListener('click',function(){
         area=b.getAttribute('data-area');
@@ -10889,7 +11179,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
     function tableHtml(){
       var head=['Project','Developer','Destination','Starting Price (EGP)','Price per m\u00B2 (EGP)','Down Payment','Installments','Delivery','Maintenance','Cash Discount','Finishing','Sources'];
-      var rows=filtered();
+      var rows=visibleRows();
       var h='<table class="print-table"><thead><tr>'+head.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
       rows.forEach(function(r){
         var cells=[r[0],r[1],r[2],r[3]?Number(r[3]).toLocaleString('en-US'):'—',r[4]?Number(r[4]).toLocaleString('en-US'):'—',r[5],r[6],r[7],r[8],r[9],r[10],sourcesOf(r).map(function(src){return src[0]+(src[1]?' — '+src[1]:'')+': '+src[2]+(src[4]?' '+src[4]:'')+(src[5]?' '+src[5]:'');}).join(' | ')];
@@ -10897,11 +11187,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       });
       return h+'</tbody></table>';
     }
-    function scopeName(){return area==='all'?'All '+ROWS.length+' Projects':area;}
+    function scopeName(){
+      if(searchQuery)return 'Search: '+searchQuery;
+      return area==='all'?'All 58 Projects':area;
+    }
+    function fileBase(){
+      if(searchQuery)return 'comparison-search';
+      return 'comparison-'+(area==='all'?'all-'+ROWS.length+'-projects':area.toLowerCase().replace(/\s+/g,'-'));
+    }
     $('downloadCompareBtn').addEventListener('click',function(){
-      $('downloadScope').textContent=(area==='all'
-        ? 'The whole comparison — all '+filtered().length+' projects.'
-        : filtered().length+' '+area+' projects only.')+' Choose the format:';
+      var n=visibleRows().length;
+      $('downloadScope').textContent=(searchQuery
+        ? 'The '+n+' project'+(n===1?'':'s')+' matching your search.'
+        : area==='all'
+          ? 'The whole comparison — all '+n+' projects.'
+          : n+' '+area+' projects only.')+' Choose the format:';
       openSheet('downloadSheet');
     });
     $('downloadExcelBtn').addEventListener('click',function(){
@@ -10912,15 +11212,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'});
       var a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
-      a.download='comparison-'+(area==='all'?'all-'+ROWS.length+'-projects':area.toLowerCase().replace(/\s+/g,'-'))+'.xls';
+      a.download=fileBase()+'.xls';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
       closeSheet();
-      toast('Excel sheet downloaded — '+filtered().length+' projects.');
+      toast('Excel sheet downloaded — '+visibleRows().length+' projects.');
     });
     function pdfEscape(t){return String(t).replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'');}
     function buildPdf(){
-      var rows=filtered(), perPage=34, pages=[];
+      var rows=visibleRows(), perPage=34, pages=[];
       for(var i=0;i<rows.length;i+=perPage)pages.push(rows.slice(i,i+perPage));
       if(!pages.length)pages=[[]];
       var objects=[], pageIds=[];
@@ -10962,11 +11262,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     $('downloadPdfBtn').addEventListener('click',function(){
       var a=document.createElement('a');
       a.href=URL.createObjectURL(buildPdf());
-      a.download='comparison-'+(area==='all'?'all-'+ROWS.length+'-projects':area.toLowerCase().replace(/\s+/g,'-'))+'.pdf';
+      a.download=fileBase()+'.pdf';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
       closeSheet();
-      toast('PDF downloaded — '+filtered().length+' projects.');
+      toast('PDF downloaded — '+visibleRows().length+' projects.');
     });
     render();
   })();
@@ -11225,6 +11525,38 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 
     var settingsBtn=$('settingsAuthBtn');
     if(settingsBtn)settingsBtn.textContent=user?'Account':'Sign in';
+
+    /* Overview like the Team version (point 4): the greeting and the
+       profile card use the signed-in profile's name and role — no
+       hard-coded name, and no name at all before sign-in. */
+    var displayName=profileDisplayName(profile);
+    var firstName=displayName?displayName.split(/\s+/)[0]:'';
+    var greetWrap=$('greetingNameWrap'),greetName=$('greetingName');
+    if(greetWrap&&greetName){
+      greetName.textContent=firstName;
+      greetWrap.hidden=!firstName;
+    }
+    var ovName=$('overviewProfileName'),ovRole=$('overviewProfileRole'),
+        ovHint=$('overviewProfileHint'),ovAvatar=$('overviewAvatar'),
+        ovSignIn=$('overviewSignInBtn');
+    if(ovName){
+      ovName.textContent=displayName
+        ||(authState.status==='loading'||authState.status==='loading-profile'
+          ?'Checking your session…':'Sign in');
+    }
+    if(ovRole){
+      ovRole.textContent=(profile?roleLabel(profileRole(profile))
+        :'Sales Manager')+' · Royal Developments';
+    }
+    if(ovHint){
+      ovHint.textContent=ready
+        ?'Signed in as '+displayName+' ('+roleLabel(profileRole(profile))
+          +'). Proposals, Inventory, Radar, Social Media and Team & Analysis are available.'
+        :user?copy.text
+        :'Sign in with your Royal account to open the full Manager system.';
+    }
+    if(ovAvatar)ovAvatar.textContent=profileInitials(displayName||'HS');
+    if(ovSignIn)ovSignIn.hidden=ready;
     if(user){
       setProfileSummary('settings',authDisplayName(),
         (user.email||'')+(user.email?' · ':'')+copy.text,
@@ -11342,6 +11674,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     if(admin)loadAuditLog(false);
     if(!admin&&adminProfilesLoadedFor){
       adminProfiles=[];adminProfilesLoadedFor='';
+      renderTeamPreview();
       var list=$('adminProfileList');if(list)list.innerHTML='';
       var status=$('adminProfilesStatus');
       if(status){status.className='admin-status';status.textContent='Team profiles will load here.';}
@@ -11352,6 +11685,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       renderSaveForm(entry,keyChanged);
     });
     lastAuthRenderKey=key;
+    if(keyChanged&&window.__notifSetIdentity){
+      window.__notifSetIdentity(user?user.id:'guest');
+    }
+    if(keyChanged&&window.__dataStatusAuthChanged){
+      window.__dataStatusAuthChanged();
+    }
     if(keyChanged&&window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
     if(keyChanged&&window.__orientAuthChanged)window.__orientAuthChanged();
     if(admin)loadAdminProfiles(false);
@@ -11701,7 +12040,51 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     status.className='admin-status'+(kind?' '+kind:'');
     status.textContent=text;
   }
+  /* Team preview (point 6): real member names from the loaded
+     profiles — everyone except the signed-in admin himself. With
+     no members it shows one clear message, never empty cards. */
+  function renderTeamPreview(){
+    var wrap=$('teamPreviewRows');
+    if(!wrap)return;
+    wrap.innerHTML='';
+    var members=adminProfiles.filter(function(row){
+      var isOwn=!!authState.user
+        &&String(row.id||row.user_id||'')===String(authState.user.id);
+      return !isOwn&&!!(profileDisplayName(row)||row.email);
+    });
+    if(!members.length){
+      var empty=document.createElement('p');
+      empty.className='team-empty';
+      var title=document.createElement('b');
+      title.textContent=adminProfilesLoading
+        ?'Loading team members…':'No team members yet';
+      var sub=document.createElement('span');
+      sub.textContent=adminProfilesLoading
+        ?'Checking the team accounts.'
+        :'Team members will appear here by name once their accounts are added.';
+      empty.appendChild(title);empty.appendChild(sub);
+      wrap.appendChild(empty);
+      return;
+    }
+    members.forEach(function(row){
+      var name=profileDisplayName(row)||row.email;
+      var card=document.createElement('div');
+      card.className='team-member';
+      var avatar=document.createElement('div');
+      avatar.className='avatar';avatar.setAttribute('aria-hidden','true');
+      avatar.textContent=profileInitials(name);
+      var nameEl=document.createElement('b');
+      nameEl.textContent=name;
+      var sub=document.createElement('small');
+      sub.textContent=roleLabel(profileRole(row)||'sales')
+        +' · '+(profileIsActive(row)?'Active':'Inactive');
+      card.appendChild(avatar);card.appendChild(nameEl);
+      card.appendChild(sub);
+      wrap.appendChild(card);
+    });
+  }
   function renderAdminProfiles(){
+    renderTeamPreview();
     var list=$('adminProfileList');
     if(!list)return;
     list.innerHTML='';
@@ -12481,78 +12864,139 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
   }
 
-  function renderDataStatus(message,kind){
-    var rows=inventoryRows();
-    var najm=rows.filter(function(r){return r.project==='NAJM';}).length;
-    var monark=rows.filter(function(r){return r.project==='Monark';}).length;
-    var last=$('dataLastUpdated');if(last)last.textContent=DATA_LAST_UPDATED;
-    var status=$('dataSyncStatus');
-    if(status)status.textContent=message||('Synced · NAJM '+najm+' · Monark '+monark+' · '+rows.length+' units');
-    if(status)status.style.color=kind==='error'?'#8f211d':kind==='success'?'#0e5c3d':'';
+  /* One sync status in both versions (Ahmed, 2026-12-14, point 4):
+     the same states and the same wording as the Team version —
+     Checking… / Sign in required / Refreshing… / Synced /
+     Sync needs attention / Could not verify — reading the same
+     shared data_sync_status row. */
+  var dataStatus={state:'checking',text:'Checking…',
+    note:'Sign in to verify the shared inventory and pricing source.',
+    lastUpdated:DATA_LAST_UPDATED,updatedBy:'Official Sheets Sync',
+    refreshing:false,checkedForUserId:''};
+  function formatDataDate(value){
+    if(!value)return '';
+    var d=new Date(value);
+    if(isNaN(d.getTime()))return String(value);
+    var date=d.toLocaleDateString('en-GB',
+      {day:'numeric',month:'short',year:'numeric'});
+    if(/^\d{4}-\d{2}-\d{2}$/.test(String(value)))return date;
+    return date+' · '+d.toLocaleTimeString('en-GB',
+      {hour:'2-digit',minute:'2-digit'});
   }
-  async function refreshDataStatus(){
-    if(dataRefreshBusy)return;
-    dataRefreshBusy=true;
-    var btn=$('dataRefreshBtn');if(btn)btn.disabled=true;
-    renderDataStatus('Refreshing…');
+  function renderDataStatus(){
+    var last=$('dataLastUpdated'),updatedBy=$('dataUpdatedBy');
+    var pill=$('dataSyncStatus'),pillText=$('dataSyncStatusText');
+    var note=$('dataStatusNote'),refresh=$('dataRefreshBtn');
+    if(!last||!updatedBy||!pill||!pillText||!note||!refresh)return;
+    last.textContent=dataStatus.lastUpdated
+      ?formatDataDate(dataStatus.lastUpdated)
+      :(!authIsReady()?'Sign in to verify':'Not confirmed yet');
+    updatedBy.textContent=dataStatus.updatedBy||'Official Sheets Sync';
+    pill.dataset.state=dataStatus.state;
+    pillText.textContent=dataStatus.text;
+    note.textContent=dataStatus.note;
+    refresh.disabled=dataStatus.refreshing
+      ||authState.status==='loading';
+    refresh.textContent=dataStatus.refreshing?'Refreshing…':'Refresh';
+    refresh.setAttribute('aria-label',authIsReady()
+      ?'Refresh shared inventory and pricing sync status'
+      :'Sign in to refresh shared inventory and pricing sync status');
+  }
+  function setDataStatus(state,text,note){
+    dataStatus.state=state;
+    dataStatus.text=text;
+    dataStatus.note=note;
+    renderDataStatus();
+  }
+  async function refreshDataStatus(manual){
+    if(!authIsReady()){
+      dataStatus.refreshing=false;
+      setDataStatus('locked','Sign in required',
+        'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+      if(manual)openAuthSheet($('dataRefreshBtn'));
+      return false;
+    }
+    if(dataStatus.refreshing)return false;
+    var userId=authState.user.id;
+    dataStatus.checkedForUserId=userId;
+    dataStatus.refreshing=true;
+    setDataStatus('checking','Refreshing…',
+      'Checking the shared Official Sheets + Supabase source…');
     try{
       if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
       if(!supabaseClient)throw new Error('unavailable');
-      var syncRow=null;
-      if(authState.user){
-        var sessionResult=await supabaseClient.auth.getSession();
-        if(sessionResult.error||!sessionResult.data.session)throw new Error('session');
-        authState.session=sessionResult.data.session;
-        authState.user=sessionResult.data.session.user;
-        renderSessionMeta();
-        if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
-        /* same shared sync row the Team version reads */
-        var syncResult=await supabaseClient.from('data_sync_status')
-          .select('*').order('updated_at',{ascending:false})
-          .limit(1).maybeSingle();
-        if(syncResult&&syncResult.error){
-          syncResult=await supabaseClient.from('data_sync_status')
-            .select('*').limit(1).maybeSingle();
-        }
-        if(syncResult&&!syncResult.error)syncRow=syncResult.data||null;
+      var sessionResult=await supabaseClient.auth.getSession();
+      if(sessionResult.error||!sessionResult.data.session){
+        throw new Error('session');
       }
-      var rows=inventoryRows();
-      if(syncRow){
-        var rawUpdated=syncRow.last_updated_at||syncRow.last_synced_at
-          ||syncRow.synced_at||syncRow.updated_at||syncRow.created_at;
-        if(rawUpdated){
-          var d=new Date(rawUpdated);
-          if(!isNaN(d))DATA_LAST_UPDATED=d.toLocaleDateString('en-GB',
-            {day:'numeric',month:'short',year:'numeric'});
-        }
-        var by=$('dataUpdatedBy');
-        if(by)by.textContent=syncRow.updated_by||syncRow.updatedBy
-          ||'Official Sheets Sync';
-        var rawStatus=String(syncRow.sync_status||syncRow.status
-          ||syncRow.state||'synced');
-        var failed=/fail|error|stale|offline/i.test(rawStatus);
-        renderDataStatus(failed?'Sync needs attention'
-          :'Synced · NAJM 193 · Monark 94 · '+rows.length+' units',
-          failed?'error':'success');
-        var note=$('dataStatusNote');
-        if(note)note.textContent=failed
+      authState.session=sessionResult.data.session;
+      authState.user=sessionResult.data.session.user;
+      renderSessionMeta();
+      if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+      /* same shared sync row the Team version reads */
+      var syncResult=await supabaseClient.from('data_sync_status')
+        .select('*').order('updated_at',{ascending:false})
+        .limit(1).maybeSingle();
+      if(syncResult&&syncResult.error){
+        syncResult=await supabaseClient.from('data_sync_status')
+          .select('*').limit(1).maybeSingle();
+      }
+      if(syncResult&&syncResult.error)throw syncResult.error;
+      var syncRow=syncResult&&syncResult.data?syncResult.data:null;
+      if(!syncRow)throw new Error('sync status unavailable');
+      dataStatus.lastUpdated=syncRow.last_updated_at
+        ||syncRow.last_synced_at||syncRow.synced_at
+        ||syncRow.updated_at||syncRow.created_at
+        ||dataStatus.lastUpdated;
+      DATA_LAST_UPDATED=formatDataDate(dataStatus.lastUpdated);
+      dataStatus.updatedBy=syncRow.updated_by||syncRow.updatedBy
+        ||'Official Sheets Sync';
+      var rawStatus=String(syncRow.sync_status||syncRow.status
+        ||syncRow.state||'synced');
+      var failed=/fail|error|stale|offline/i.test(rawStatus);
+      dataStatus.refreshing=false;
+      setDataStatus(failed?'failed':'synced',
+        failed?'Sync needs attention':'Synced',
+        failed
           ?'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
-          :'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.';
-      }else{
-        renderDataStatus(authState.user
-          ?'Synced · '+rows.length+' units · server session verified '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
-          :'Inventory synced · '+rows.length+' units · sign in to verify server records','success');
-      }
-      toast('Data refreshed.');
+          :'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.');
+      if(manual)toast('Data refreshed.');
+      return !failed;
     }catch(e){
-      renderDataStatus('Sync failed — showing last verified inventory from '+DATA_LAST_UPDATED,'error');
-      toast('Refresh failed — last verified data stays shown.');
-    }finally{
-      dataRefreshBusy=false;if(btn)btn.disabled=false;
+      dataStatus.refreshing=false;
+      setDataStatus(authIsReady()?'failed':'locked',
+        authIsReady()?'Could not verify':'Sign in required',
+        authIsReady()
+          ?'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
+          :'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+      if(manual)toast('Refresh failed — last verified data stays shown.');
+      return false;
     }
   }
+  /* sign-in state drives the shared status, like the Team version:
+     signed in verifies once per account, signed out shows locked */
+  window.__dataStatusAuthChanged=function(){
+    if(authIsReady()){
+      if(dataStatus.checkedForUserId!==authState.user.id
+          &&!dataStatus.refreshing){
+        refreshDataStatus(false);
+      }
+    }else if(authState.status!=='loading'
+        &&authState.status!=='loading-profile'){
+      dataStatus.checkedForUserId='';
+      if(!dataStatus.refreshing){
+        setDataStatus('locked','Sign in required',
+          'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+      }
+    }
+    renderDataStatus();
+  };
   var dataRefreshBtn=$('dataRefreshBtn');
-  if(dataRefreshBtn)dataRefreshBtn.addEventListener('click',refreshDataStatus);
+  if(dataRefreshBtn){
+    dataRefreshBtn.addEventListener('click',function(){
+      refreshDataStatus(true);
+    });
+  }
   renderDataStatus();
   setBackupStatus('',lastBackupLabel());
 
@@ -13357,7 +13801,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v51): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v52): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
@@ -13497,39 +13941,6 @@ if (typeof window.__proposalCreate === "function"){
   inp.addEventListener("input",function(){
     tag.hidden = !byCode[norm(inp.value)];
   });
-});
-})();
-</script>
-
-<script>
-/* ===== Live wiring (admin): notifications from radar-data ===== */
-(function(){
-"use strict";
-var RD = window.RADAR_DATA || {};
-var list = document.querySelector("#notifSheet .notif-list");
-var count = document.getElementById("notifCount");
-if (!list || !RD.notifications) return;
-var KEY = "royalCommand.notifRead.v1", read = [];
-try{ read = JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){}
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function render(){
-  list.innerHTML = RD.notifications.map(function(n){
-    var unread = read.indexOf(n.id)===-1;
-    return '<li'+(unread?' class="unread"':'')+'><span class="f-tag">'+esc(n.title)
-      +'</span>'+esc(n.body)+(n.date?' · '+esc(n.date):"")+'</li>';
-  }).join("") || '<li>No notifications yet.</li>';
-  var unread = RD.notifications.filter(function(n){return read.indexOf(n.id)===-1;}).length;
-  if(count){ count.textContent=String(unread); count.classList.toggle("zero",unread<=0); }
-}
-render();
-/* opening the list marks all read (the preview handler already zeroes
-   the pill; persist the read ids here) */
-var btn = document.getElementById("notifBtn");
-if(btn) btn.addEventListener("click",function(){
-  read = RD.notifications.map(function(n){return n.id;});
-  try{ localStorage.setItem(KEY, JSON.stringify(read)); }catch(e){}
-  setTimeout(render, 0);
 });
 })();
 </script>

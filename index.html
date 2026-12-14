@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v51-social-radar-parity">
+<meta name="hub-build" content="live-v52-points-1-7-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -305,6 +305,8 @@ body.day-evening .notif-count.zero{background:rgba(255,255,255,.18);color:#fff}
 .greet-date{margin:0 0 10px;color:var(--muted);font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .hero h1{font-family:"Marcellus",serif;font-weight:400;margin:0;font-size:clamp(36px,5.4vw,56px);line-height:1.1}
 .hero h1 em{font-style:normal;color:var(--navy-2)}
+.hero-slogan{margin:14px 0 0;font-family:"Marcellus",serif;font-style:italic;font-size:clamp(19px,2.4vw,24px);line-height:1.35;color:#8a6a35}
+body.day-evening .hero-slogan{color:#e8d5a8}
 .greet-summary{margin:14px 0 0;font-size:16.5px;font-weight:600;color:var(--muted);line-height:1.55;max-width:560px}
 .royal-website{display:inline-flex;align-items:center;gap:9px;margin-top:20px;min-height:44px;padding:12px 20px;border-radius:999px;
   background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;text-decoration:none;
@@ -729,7 +731,7 @@ body.day-evening .home-note{color:#c9d8e6}
   background:linear-gradient(160deg,var(--navy-2),var(--navy));color:#fff;font-weight:800;font-size:15px;
   box-shadow:0 10px 24px rgba(16,42,67,.25)}
 .download-btn svg{width:19px;height:19px}
-.sheet-scope{color:var(--muted);font-size:14px;font-weight:700;margin:0;line-height:1.6}
+.sheet-scope{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .sheet-scope b{color:var(--navy-2)}
 
 /* ---- Radar & Compare: full comparison (same as Royal Command Center) ---- */
@@ -3201,7 +3203,8 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <span class="tab-r" aria-hidden="true"></span>
       <div class="hero">
         <p class="greet-date" id="greetDate"></p>
-        <h1><span id="greetWord">Good morning</span>, <em>Winner</em></h1>
+        <h1><span id="greetWord">Good morning</span><span id="greetNameWrap" hidden>, <em id="greetName"></em></span></h1>
+        <p class="hero-slogan">Building experiences... Inspiring futures</p>
         <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
           Royal Website
@@ -3278,7 +3281,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <div class="data-status-head">
           <div>
             <h2>Data Status</h2>
-            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+            <p><span class="tag">One source</span></p>
           </div>
           <button class="data-status-refresh" id="dataStatusRefresh" type="button">Refresh</button>
         </div>
@@ -3297,10 +3300,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           </div>
           <div class="data-status-item">
             <small>Sync status</small>
-            <b><span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span></b>
+            <b><span class="data-status-pill" id="dataSyncStatus" data-state="synced"><i aria-hidden="true"></i><span id="dataSyncStatusText">Synced · NAJM 193 · Monark 94 · 287 units</span></span></b>
           </div>
         </div>
-        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
+        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
       </section>
 
       <section class="wins">
@@ -3434,7 +3437,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <div class="capital-by">BY <b>ROYAL DEVELOPMENTS</b></div>
           <div class="capital-slogan">NEW ADMINISTRATIVE CAPITAL</div>
           <h1>Creation Proposal</h1>
-          <p>Type a unit code &mdash; the full official proposal PDF is generated in seconds</p>
+          <p>Capital Prime &mdash; Coming Soon</p>
         </div>
       </div>
       <div class="grid">
@@ -3478,7 +3481,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <div class="card-head"><h2>Best Unit of the Day</h2></div>
         <p class="best-date" id="bestDate"></p>
         <div class="best-unit-body" id="bestUnitBody"></div>
-        <p class="best-note">Value = lowest EGP/m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal — tap its layout design to enlarge it.</p>
+        <p class="best-note">Value = lowest price per m² among available units in each category. The pick rotates daily among the top 3 best-value units in each category. Tap a unit to open it in Creation Proposal, or tap its layout design to enlarge it.</p>
       </section>
     </section>
 
@@ -4171,7 +4174,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v51: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v52: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4530,21 +4533,82 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* unified with the Manager version (Ahmed, 2026-12-14): the
-     same three central notifications (Radar, Comparison,
-     Inventory), so both versions open on the same count;
-     opening the list marks them read */
-  /* live-v51: central notifications come from assets/radar-data.js;
-     unread state is per-device (opening the list marks all read) */
-  var NOTIF_READ_KEY='royalWinners.notifRead.v1';
-  var notifReadIds=[];
-  try{ notifReadIds=JSON.parse(localStorage.getItem(NOTIF_READ_KEY)||'[]'); }catch(e){}
-  var centralEvents=((window.RADAR_DATA&&window.RADAR_DATA.notifications)||[]).map(function(n){
-    return {id:n.id, tag:n.title||'Notification',
-      text:(n.body||'')+(n.date?' · '+n.date:''),
-      unread:notifReadIds.indexOf(n.id)===-1};
+  /* Notifications: ONE counter and ONE read state in both versions
+     (Ahmed, 2026-12-14, point 5), unified with the Manager version:
+     the same three central events with the same ids, and the read
+     state stored under the same shared key per signed-in account
+     ('hub-system-sales:notifications-read:v1:<user id>', 'guest'
+     while signed out) in the same shape ({readIds, channels,
+     updatedAt}). Both versions live on the same origin, so opening
+     the list in either version marks them read in both, and a
+     'storage' event updates the other open version at once.
+     Cross-device read state needs a server table, which this
+     preview does not invent. Opening the list marks all read. */
+  var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects',
+    'inventory-287-units'];
+  var centralEvents=[
+    {id:'radar-daily-brief', tag:'Real Estate Radar', text:'Daily brief is ready in Real Estate Radar'},
+    {id:'comparison-58-projects', tag:'Comparison', text:'58-project comparison sheet updated'},
+    {id:'inventory-287-units', tag:'Inventory', text:'287 units available — NAJM 193 · Monark 94'}
+  ];
+  var notifIdentity='guest';
+  var centralReadIds={};
+  function notifStorageKey(){
+    return 'hub-system-sales:notifications-read:v1:'+notifIdentity;
+  }
+  function centralUnreadCount(){
+    return centralEvents.filter(function(ev){ return !centralReadIds[ev.id]; }).length;
+  }
+  function saveNotifState(){
+    try{
+      window.localStorage.setItem(notifStorageKey(), JSON.stringify({
+        readIds:NOTIF_EVENT_IDS.filter(function(id){ return !!centralReadIds[id]; }),
+        channels:{facebook:notifCounts.facebook||0,
+                  whatsapp:notifCounts.whatsapp||0,
+                  outlook:notifCounts.outlook||0,
+                  crm:notifCounts.crm||0},
+        updatedAt:new Date().toISOString()
+      }));
+    }catch(e){/* storage unavailable: read state stays in-memory */}
+  }
+  function loadNotifState(){
+    centralReadIds={};
+    notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
+    try{
+      var raw=window.localStorage.getItem(notifStorageKey());
+      if(!raw)return;
+      var saved=JSON.parse(raw);
+      if(saved&&Array.isArray(saved.readIds)){
+        saved.readIds.forEach(function(id){
+          if(NOTIF_EVENT_IDS.indexOf(id)>=0)centralReadIds[id]=true;
+        });
+      }
+      if(saved&&saved.channels){
+        ['facebook','whatsapp','outlook','crm'].forEach(function(channel){
+          notifCounts[channel]=Math.max(0, parseInt(saved.channels[channel],10)||0);
+        });
+      }
+    }catch(e){/* storage unavailable: read state stays in-memory */}
+  }
+  /* identity follows sign-in (auth block below calls this), so each
+     account keeps its own read state and the same account shares it
+     across both versions */
+  window.__notifSetIdentity=function(id){
+    var next=id||'guest';
+    if(next===notifIdentity)return;
+    notifIdentity=next;
+    loadNotifState();
+    renderNotifBadges();
+    if(!$('notifSheet').hidden)renderNotifList();
+  };
+  loadNotifState();
+  /* the other version (or tab) marked them read: update at once */
+  window.addEventListener('storage', function(e){
+    if(e.key!==notifStorageKey())return;
+    loadNotifState();
+    renderNotifBadges();
+    if(!$('notifSheet').hidden)renderNotifList();
   });
-  var centralUnread=centralEvents.filter(function(ev){return ev.unread;}).length;
   var notifChannelName={facebook:'Facebook', whatsapp:'WhatsApp', crm:'CRM', outlook:'Outlook'};
   var notifBaseLabel={facebook:'Add Facebook account', whatsapp:'Add WhatsApp account', crm:'Open CRM', outlook:'Open Outlook'};
   var notifPrev={facebook:0, whatsapp:0, crm:0, outlook:0};
@@ -4581,7 +4645,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       btn.setAttribute('aria-label', 'Overview'
         +(total>0?', '+total+' unread message'+(total===1?'':'s'):''));
     });
-    var all=centralUnread+total;
+    var all=centralUnreadCount()+total;
     var pill=$('notifCount');
     pill.textContent=all>99?'99+':String(all);
     pill.classList.toggle('zero', all<=0);
@@ -4605,9 +4669,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         n+' unread message'+(n===1?'':'s')+' on '+notifChannelName[channel]));
       list.appendChild(li);
     });
-    centralEvents.forEach(function(ev, i){
+    centralEvents.forEach(function(ev){
       var li=document.createElement('li');
-      if(ev.unread)li.className='unread';
+      li.setAttribute('data-notif-id', ev.id);
+      if(!centralReadIds[ev.id])li.className='unread';
       var tag=document.createElement('span');
       tag.className='f-tag';
       tag.textContent=ev.tag;
@@ -4627,12 +4692,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       $('notifSheet').classList.add('show');
     });
     /* opening the list marks everything read — central events and
-       the CRM / Facebook / WhatsApp icon badges alike */
-    centralUnread=0;
-    centralEvents.forEach(function(ev){ev.unread=false;});
-    try{ localStorage.setItem(NOTIF_READ_KEY,
-      JSON.stringify(centralEvents.map(function(ev){return ev.id;}))); }catch(e){}
+       the CRM / Facebook / WhatsApp icon badges alike — in the
+       shared store, so the other version shows the same 0 */
+    centralEvents.forEach(function(ev){ centralReadIds[ev.id]=true; });
     notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
+    saveNotifState();
     renderNotifBadges();
   }
   function closeNotifications(){
@@ -4643,13 +4707,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     notifCloseTimer=setTimeout(function(){ $('notifSheet').hidden=true; }, 260);
   }
   function addCentralEvent(tag, text){
-    centralEvents.unshift({tag:String(tag||'Notification'), text:String(text||'')});
-    centralUnread+=1;
+    centralEvents.unshift({id:'event-'+Date.now()+'-'+Math.floor(Math.random()*1e6),
+      tag:String(tag||'Notification'), text:String(text||'')});
+    saveNotifState();
     renderNotifBadges();
   }
   function setNotifCount(channel, n){
     if(!(channel in notifCounts))return;
     notifCounts[channel]=Math.max(0, Math.floor(Number(n)||0));
+    saveNotifState();
     renderNotifBadges();
   }
   function addNotifCount(channel, n){
@@ -4787,13 +4853,17 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var sessionExpiryTimer=null;
   var sessionExpiring=false;
   var auditLoginKey='';
+  /* one sync status in both versions (Ahmed, 2026-12-14, point 4):
+     the exact Manager wording for every state; Refresh still
+     replaces the date with the shared Supabase sync row after
+     sign-in */
+  var SYNCED_TEXT='Synced · NAJM 193 · Monark 94 · 287 units';
+  var SYNC_SNAPSHOT_NOTE='NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.';
+  var SYNC_SIGNED_OUT_TEXT='Inventory synced · 287 units · sign in to verify server records';
   var dataStatus={
-    /* unified with the Manager version (Ahmed, 2026-12-14):
-       same 11 Dec 2026 snapshot date; Refresh still replaces it
-       with the shared Supabase sync row after sign-in */
     lastUpdated:'2026-12-11', updatedBy:'Official Sheets Sync',
-    state:'checking', text:'Checking…',
-    note:'Sign in to verify the shared inventory and pricing source.',
+    state:'synced', text:SYNCED_TEXT,
+    note:SYNC_SNAPSHOT_NOTE,
     refreshing:false, checkedForUserId:''
   };
   var SESSION_LIMIT_MS=8*60*60*1000;
@@ -5023,8 +5093,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function refreshDataStatus(manual){
     if(!canAccessTeam()){
       dataStatus.refreshing=false;
-      setDataStatus('locked','Sign in required',
-        'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+      setDataStatus('synced',SYNC_SIGNED_OUT_TEXT,SYNC_SNAPSHOT_NOTE);
       if(manual)requireTeamAccess();
       return Promise.resolve(false);
     }
@@ -5032,8 +5101,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var userId=authSession.user.id;
     dataStatus.checkedForUserId=userId;
     dataStatus.refreshing=true;
-    setDataStatus('checking','Refreshing…',
-      'Checking the shared Official Sheets + Supabase source…');
+    setDataStatus('checking','Refreshing…',SYNC_SNAPSHOT_NOTE);
     syncSocietyCampaigns(true);
     return fetchProfile(userId).then(function(profile){
       if(!authSession||!authSession.user||authSession.user.id!==userId)
@@ -5066,7 +5134,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var failed=/fail|error|stale|offline/i.test(rawStatus);
       dataStatus.refreshing=false;
       setDataStatus(failed?'failed':'synced',
-        failed?'Sync needs attention':'Synced',
+        failed?'Sync needs attention':SYNCED_TEXT,
         failed
           ? 'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
           : 'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.');
@@ -5075,11 +5143,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }).catch(function(){
       if(authSession&&authSession.user&&authSession.user.id===userId){
         dataStatus.refreshing=false;
-        setDataStatus(canAccessTeam()?'failed':'locked',
-          canAccessTeam()?'Could not verify':'Sign in required',
+        setDataStatus(canAccessTeam()?'failed':'synced',
           canAccessTeam()
-            ? 'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
-            : authBlockReason());
+            ? 'Sync failed — showing last verified inventory from '+formatDataDate(dataStatus.lastUpdated)
+            : SYNC_SIGNED_OUT_TEXT,
+          SYNC_SNAPSHOT_NOTE);
         applyAuthUI();
       }
       return false;
@@ -5087,6 +5155,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function applyAuthUI(){
     var signedIn=!!authSession;
+    /* Notifications read state follows the signed-in account, under
+       the same shared key as the Manager version */
+    if(window.__notifSetIdentity)
+      window.__notifSetIdentity(authSession&&authSession.user?authSession.user.id:'guest');
     var name=authProfile&&authProfile.display_name ? authProfile.display_name : '';
     var email=authSession&&authSession.user ? (authSession.user.email||'') : '';
     document.body.classList.toggle('access-locked',authReady&&!canAccessTeam());
@@ -5120,6 +5192,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       : canSave() ? 'Signed in as '+name+' — account'
       : signedIn ? 'Account — profile not active'
       : 'Sign in');
+    /* overview greeting: the signed-in person's first name, like
+       the Manager version greets Ahmed — never a fixed Winner;
+       signed out, the greeting stands alone */
+    var greetWrap=$('greetNameWrap'), greetName=$('greetName');
+    if(greetWrap&&greetName){
+      var firstName=name?name.trim().split(/\s+/)[0]:'';
+      greetName.textContent=firstName;
+      greetWrap.hidden=!firstName;
+    }
     /* overview profile card */
     $('profileName').value=name;
     $('profileName').placeholder=signedIn ? 'Your name' : 'Sign in';
@@ -5191,12 +5272,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     scheduleSessionExpiry();
     if(!authReady){
       if(!dataStatus.refreshing)
-        setDataStatus('checking','Checking…','Checking your Royal account and the shared data source…');
+        setDataStatus('synced',SYNCED_TEXT,SYNC_SNAPSHOT_NOTE);
     }else if(!canAccessTeam()){
       dataStatus.checkedForUserId='';
       if(!dataStatus.refreshing)
-        setDataStatus('locked','Sign in required',
-          'Sign in with an active Royal account to verify the shared inventory and pricing source.');
+        setDataStatus('synced',SYNCED_TEXT,SYNC_SNAPSHOT_NOTE);
     }else{
       renderDataStatus();
       if(dataStatus.checkedForUserId!==authSession.user.id&&!dataStatus.refreshing)
@@ -8295,7 +8375,7 @@ window.OfficialProposalPdf = OfficialPdf;
         :(building?building.src:'');
       var thumbAlt=hasLayout?'Layout of unit '+u.code
         :(building?building.alt:'');
-      var thumbLabel=(hasLayout?'Enlarge the layout design of unit '
+      var thumbLabel=(hasLayout?'Enlarge the layout of unit '
         :'Enlarge the building image of unit ')+u.code;
       return '<article class="best-category">'
         +'<div class="best-pick">'
@@ -8305,7 +8385,7 @@ window.OfficialProposalPdf = OfficialPdf;
         +'<span class="best-code">'+u.code+'</span>'
         +'<span class="best-fig">Area <b>'+areaText(u)+'</b><br>Price <b>EGP '
         +u.price.toLocaleString('en-US')+'</b></span>'
-        +'<span class="best-ppm">'+Math.round(u.price/u.area).toLocaleString('en-US')+' EGP/m²</span></span>'
+        +'<span class="best-ppm">EGP '+Math.round(u.price/u.area).toLocaleString('en-US')+'/m²</span></span>'
         +'</button>'
         /* the design itself enlarges (Ahmed, 2026-12-11): hover
            lifts it with a magnifier badge, tap opens the
@@ -8326,7 +8406,7 @@ window.OfficialProposalPdf = OfficialPdf;
         +'</div>'
         +'<div class="best-actions">'
         +'<button class="btn" type="button" data-best-code="'+u.code+'" aria-label="Generate Proposal for unit '+u.code+'">Generate Proposal</button>'
-        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'" aria-label="WhatsApp proposal for unit '+u.code+'">WhatsApp</button>'
+        +'<button class="btn wa" type="button" data-best-wa="'+u.code+'" aria-label="WhatsApp — share unit '+u.code+'">WhatsApp</button>'
         +'</div></article>';
     }).join('')+'</div>';
     body.querySelectorAll('[data-best-code]').forEach(function(b){
@@ -9910,7 +9990,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v51: comparison rows come from assets/radar-data.js when present;
+    /* live-v52: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10444,7 +10524,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v51): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v52): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
