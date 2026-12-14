@@ -7796,8 +7796,8 @@ window.OfficialProposalPdf = OfficialPdf;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(url);},60000);
     window.open(waIsMobile()
-      ?'https://wa.me/?text='+encodeURIComponent(text)
-      :'https://web.whatsapp.com/send?text='+encodeURIComponent(text),
+      ?'https://wa.me/'
+      :'https://web.whatsapp.com/',
       '_blank','noopener');
     toast('Proposal PDF downloaded — attach '+pdf.filename+' in WhatsApp and send.');
   }
@@ -7827,7 +7827,7 @@ window.OfficialProposalPdf = OfficialPdf;
         if(result==='blocked'&&waCanShareFile(pdf)){
           /* the build outlasted the tap: the PDF is ready now,
              so the next WhatsApp tap shares it instantly */
-          toast('PDF ready — tap WhatsApp again to share it.');
+          waDownloadAndOpenWhatsApp(pdf,text);
           return;
         }
         waDownloadAndOpenWhatsApp(pdf,text);
