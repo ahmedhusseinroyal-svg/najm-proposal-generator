@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v58-overview-compact">
+<meta name="hub-build" content="live-v59-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3505,6 +3505,37 @@ textarea:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
 .audit-values div{padding:9px 10px;border-radius:10px;background:rgba(16,42,67,.05);min-width:0}
 .audit-values small{display:block;color:var(--muted);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .audit-values span{display:block;margin-top:3px;color:var(--ink);font-size:12.5px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+/* Payment Systems + Notifications settings (Admin, Manager only):
+   server-saved editors inside the Admin panel */
+.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 12px}
+.settings-actions .btn{flex:1 1 150px}
+.pay-system{border:1px solid var(--line-soft);border-radius:16px;padding:16px;margin:0 0 14px;background:#fbfcfc}
+.pay-system>h4{margin:0 0 12px;font-family:"Marcellus",serif;font-weight:400;font-size:19px;color:var(--navy-2)}
+.pay-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.pay-plan{border-top:1px solid var(--line-soft);padding:12px 0 2px}
+.pay-plan>h5{margin:0 0 10px;font-size:14px;color:var(--navy-2);overflow-wrap:anywhere}
+.pay-plan .pay-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px}
+.pay-field{display:grid;gap:5px;color:var(--muted);font-size:12px;font-weight:800;min-width:0}
+.pay-field input{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-soft);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:14px}
+.pay-field input[aria-invalid="true"]{border-color:var(--red);box-shadow:0 0 0 2px rgba(214,69,65,.18)}
+.notif-setting{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid rgba(16,42,67,.07);cursor:pointer}
+.notif-setting:last-of-type{border-bottom:0}
+.notif-setting .ns-body{flex:1;min-width:0}
+.notif-setting .ns-name{display:block;font-weight:800;font-size:15px;color:var(--navy-2)}
+.notif-setting .ns-sub{display:block;color:var(--muted);font-size:13px;font-weight:600;margin-top:2px;line-height:1.45}
+.notif-setting input{appearance:none;-webkit-appearance:none;width:52px;height:30px;flex:0 0 52px;margin:0;border-radius:999px;background:rgba(16,42,67,.22);position:relative;cursor:pointer;transition:background .18s}
+.notif-setting input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(16,42,67,.28);transition:left .18s}
+.notif-setting input:checked{background:var(--green)}
+.notif-setting input:checked::after{left:25px}
+.notif-setting input:focus-visible{outline:2px solid var(--navy-2);outline-offset:2px}
+.notif-setting input[disabled]{opacity:.5;cursor:wait}
+@media(max-width:760px){
+  .pay-grid,.pay-plan .pay-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .settings-actions .btn{flex-basis:100%}
+}
+@media(max-width:420px){
+  .pay-grid,.pay-plan .pay-grid{grid-template-columns:minmax(0,1fr)}
+}
 .restore-box{margin-top:14px;padding:15px;border:1px dashed var(--line);border-radius:15px;background:rgba(16,42,67,.035)}
 .restore-box label{display:grid;gap:6px;color:var(--navy-2);font-weight:800;font-size:14px}
 .restore-box input[type=file]{width:100%;font:inherit;font-weight:650}
@@ -3784,7 +3815,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v58-overview-compact */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v59-overview-compact */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -5341,7 +5372,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 
         <div class="admin-locked" id="adminLockedPanel">
           <h3>Admin sections are locked</h3>
-          <p id="adminLockedText">Sign in with an active Admin profile to open Team Access, Audit Log, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.</p>
+          <p id="adminLockedText">Sign in with an active Admin profile to open Team Access, Audit Log, Payment Systems, Notifications Settings, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.</p>
           <button class="btn" type="button" data-auth-open aria-haspopup="dialog" aria-label="Sign in as Admin">Sign in</button>
         </div>
 
@@ -5385,6 +5416,29 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
             <div class="audit-list" id="auditList"></div>
           </div>
 
+          <div class="security-panel" id="paymentSystemsPanel" aria-label="Payment Systems settings">
+            <h3>Payment Systems</h3>
+            <p>NAJM and Monark payment terms used by this Manager version&rsquo;s proposals. Admin-only: saving writes to the server and is verified by reading it back before it applies. The Team version keeps the official defaults.</p>
+            <div class="settings-actions">
+              <button class="btn" id="paySaveBtn" type="button">Save to server</button>
+              <button class="btn ghost" id="payReloadBtn" type="button">Reload from server</button>
+              <button class="btn ghost" id="payDefaultsBtn" type="button">Restore official defaults</button>
+            </div>
+            <p class="admin-status" id="payStatus" role="status" aria-live="polite">Payment Systems will load from the server after Admin sign-in.</p>
+            <div id="payEditor"></div>
+          </div>
+
+          <div class="security-panel" id="notifSettingsPanel" aria-label="Notifications settings">
+            <h3>Notifications Settings</h3>
+            <p>Which notifications this Manager version shows and counts for you. Admin-only: saving writes to the server and is verified by reading it back before it applies.</p>
+            <div class="settings-actions">
+              <button class="btn" id="notifSaveBtn" type="button">Save to server</button>
+              <button class="btn ghost" id="notifReloadBtn" type="button">Reload from server</button>
+            </div>
+            <p class="admin-status" id="notifSettingsStatus" role="status" aria-live="polite">Notifications settings will load from the server after Admin sign-in.</p>
+            <div id="notifEditor"></div>
+          </div>
+
           <div class="security-panel" id="backupPanel" aria-label="Export and backup">
             <h3>Export &amp; Backup</h3>
             <p>Admin-only downloads. Inventory uses the same NAJM / Monark data shown in both system versions; campaigns and profiles are read fresh from Supabase where your Admin access allows.</p>
@@ -5409,14 +5463,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       </section>
 
       <section class="card" aria-label="Settings entries">
-          <p class="preview-note" style="margin:0 0 12px">Settings are Admin-only (Supabase role check). Payment-system editing is not connected in this build yet — the official defaults apply for everyone.</p>
         <div class="rows">
           <div class="row">
-            <div class="r-body"><div class="r-name">Payment Systems</div><div class="r-sub">NAJM · Monark</div></div>
+            <div class="r-body"><div class="r-name">Payment Systems</div><div class="r-sub">NAJM · Monark · Admin only · Saved on server</div></div>
             <button class="btn ghost" data-setting="Payment Systems" aria-label="Open Payment Systems">Open</button>
           </div>
           <div class="row">
-            <div class="r-body"><div class="r-name">Notifications</div><div class="r-sub">Inventory · Radar · Comparison</div></div>
+            <div class="r-body"><div class="r-name">Notifications</div><div class="r-sub">Inventory · Radar · Comparison · Admin only · Saved on server</div></div>
             <button class="btn ghost" data-setting="Notifications" aria-label="Open Notifications">Open</button>
           </div>
           <div class="row">
@@ -5699,11 +5752,11 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v58-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v59-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5992,6 +6045,40 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* ids that were unread when the list was opened, so this viewing
      still shows them as New while the counter already cleared */
   var notifViewingIds=null;
+  /* Notifications Settings (Admin, Manager only, saved on the
+     server — see the settings module below): which categories
+     show and count, and whether opening the list marks all
+     read. Defaults keep the original behaviour; the server
+     values replace them after Admin sign-in, and signing out
+     restores these defaults so nobody inherits Ahmed's. */
+  var NOTIF_SETTINGS_DEFAULTS={inventory:true,radar:true,
+    comparison:true,markReadOnOpen:true};
+  var notifSettings=Object.assign({},NOTIF_SETTINGS_DEFAULTS);
+  function notifCategory(id){
+    if(String(id).indexOf('inventory-')===0)return 'inventory';
+    if(id==='radar-daily-brief')return 'radar';
+    if(id==='comparison-58-projects')return 'comparison';
+    return 'inventory';
+  }
+  function notifCategoryEnabled(id){
+    return notifSettings[notifCategory(id)]!==false;
+  }
+  window.__applyNotifSettings=function(settings){
+    notifSettings=Object.assign({},NOTIF_SETTINGS_DEFAULTS);
+    if(settings&&typeof settings==='object'){
+      ['inventory','radar','comparison','markReadOnOpen']
+        .forEach(function(key){
+          if(typeof settings[key]==='boolean')
+            notifSettings[key]=settings[key];
+        });
+    }
+    renderNotifList();
+    renderNotifCount();
+    return Object.assign({},notifSettings);
+  };
+  window.__notifSettingsDefaults=function(){
+    return Object.assign({},NOTIF_SETTINGS_DEFAULTS);
+  };
   function notifStorageKey(){
     return 'hub-system-sales:notifications-read:v1:'+notifIdentity;
   }
@@ -6036,7 +6123,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   window.__persistNotifState=persistNotifState;
   function centralUnreadCount(){
     return NOTIF_EVENT_IDS.filter(function(id){
-      return notifReadIds.indexOf(id)<0;
+      return notifCategoryEnabled(id)&&notifReadIds.indexOf(id)<0;
     }).length;
   }
   function renderNotifList(){
@@ -6050,6 +6137,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     document.querySelectorAll('#notifList li[data-notif-id]')
       .forEach(function(li){
         var id=li.getAttribute('data-notif-id');
+        li.hidden=!notifCategoryEnabled(id);
         var unread=notifViewingIds
           ?notifViewingIds.indexOf(id)>=0
           :notifReadIds.indexOf(id)<0;
@@ -6064,6 +6152,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       });
   }
   function inventoryUnreadCount(){
+    if(notifSettings.inventory===false)return 0;
     return INVENTORY_NOTIF_IDS.filter(function(id){
       return notifReadIds.indexOf(id)<0;
     }).length;
@@ -6160,11 +6249,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     /* snapshot what was New for THIS person, so this viewing shows
        it clearly; reopening later shows Read */
     notifViewingIds=NOTIF_EVENT_IDS.filter(function(id){
-      return notifReadIds.indexOf(id)<0;
+      return notifCategoryEnabled(id)&&notifReadIds.indexOf(id)<0;
     });
     renderNotifList();
     openSheet('notifSheet');
     if(notifIdentity==='guest')return; /* signed out clears nobody */
+    if(notifSettings.markReadOnOpen===false)return; /* Ahmed's setting: keep New until he changes it */
     notifReadIds=NOTIF_EVENT_IDS.slice();
     if(typeof ICON_BADGES!=='undefined'&&ICON_BADGES){
       ICON_BADGES.facebook=0;ICON_BADGES.whatsapp=0;ICON_BADGES.outlook=0;
@@ -6436,11 +6526,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   $('teamBtn').addEventListener('click',function(){
     toast('Team activity — 0 records in the system yet.');
   });
-  document.querySelectorAll('[data-setting]').forEach(function(b){
-    b.addEventListener('click',function(){
-      toast(b.getAttribute('data-setting')+' — not connected in this build yet. Official defaults apply.');
-    });
-  });
+  /* [data-setting] Open buttons (Payment Systems / Notifications)
+     are wired in the server-settings module below, where the
+     Admin check lives. */
   /* Royal Winners concept: icon-only accounts + tap-to-add profile photo */
   document.querySelectorAll('[data-account]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -7944,6 +8032,20 @@ const PAY_DEFAULTS = {
   }
 };
 const PAY_SYSTEMS = structuredClone(PAY_DEFAULTS);
+/* Bridge for the Admin Payment Systems settings (Manager only,
+   server-saved — see the settings module): it reads clones and
+   applies a validated numeric overlay in place, so every
+   proposal calculation below uses Ahmed's saved terms. The
+   structure, titles and labels always stay the official ones. */
+window.__hubPaymentSystems = {
+  defaults: function(){ return structuredClone(PAY_DEFAULTS); },
+  current: function(){ return structuredClone(PAY_SYSTEMS); },
+  apply: function(systems){
+    Object.keys(PAY_SYSTEMS).forEach(function(k){ delete PAY_SYSTEMS[k]; });
+    Object.assign(PAY_SYSTEMS, structuredClone(systems));
+    return structuredClone(PAY_SYSTEMS);
+  }
+};
 
 const pctStr = r => { const v = Math.round(r * 10000) / 100; return (Number.isInteger(v) ? v : v.toFixed(2).replace(/0$/, "")) + "%"; };
 function feeVal(sysKey, u, key){
@@ -11312,7 +11414,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v58-overview-compact: comparison rows come from assets/radar-data.js when present;
+  /* live-v59-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -12203,11 +12305,21 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var lockedText=$('adminLockedText');
     if(lockedText&&!admin){
       lockedText.textContent=user
-        ?'Access denied for this account: Team Access, Audit Log, Export and Restore need an active Admin profile. Your Team Member access stays available for Proposals, Inventory, Orientation and Meeting. Protected records are checked again by Supabase row-level security.'
-        :'Sign in with an active Admin profile to open Team Access, Audit Log, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.';
+        ?'Access denied for this account: Team Access, Audit Log, Payment Systems, Notifications Settings, Export and Restore need an active Admin profile. Your Team Member access stays available for Proposals, Inventory, Orientation and Meeting. Protected records are checked again by Supabase row-level security.'
+        :'Sign in with an active Admin profile to open Team Access, Audit Log, Payment Systems, Notifications Settings, Export and Restore. Team Member accounts cannot open these sections. The page itself is public; protected records stay behind Supabase sign-in and row-level security.';
     }
     renderSessionMeta();
-    if(admin)loadAuditLog(false);
+    if(admin){loadAuditLog(false);loadHubSettings(false);}
+    else{
+      /* Admin-only data never lingers for the next account:
+         clear the Audit Log rows from the page and return
+         Payment Systems / Notifications to official defaults */
+      if(auditRows.length||auditLoadedFor){
+        auditRows=[];auditLoadedFor='';
+      }
+      renderAuditLog();
+      if(hubSettings.loadedFor)resetHubSettingsToDefaults();
+    }
     if(!admin&&adminProfilesLoadedFor){
       adminProfiles=[];adminProfilesLoadedFor='';adminProfilesLoadFailed=false;
       renderTeamPreview();
@@ -13103,24 +13215,75 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
   }
 
+  /* The live audit_log table's real columns (verified from the
+     14 Dec 2026 export) are id, actor_id, actor_name, role,
+     action, entity, old_value, new_value, source, created_at —
+     there is NO actor_role and NO entity_id column. The old
+     insert named those two columns, so every Manager audit
+     write failed silently and only the Team version's minimal
+     {actor_id, action} rows ever landed (actor_name/role empty,
+     hence "Unknown · No role"). Writes now use the real schema
+     first — entity carries "entity · entityId" — with the
+     planned schema (actor_role/entity_id) and stringified
+     values as fallbacks, so the write lands on either schema.
+     requireValue (settings saves) never falls back to a
+     value-less row. Role is only sent when it is a real
+     admin/sales value — never fabricated. */
+  async function insertAuditRecord(record,requireValue){
+    if(!supabaseClient||!authState.user||!authState.profile)
+      return {ok:false,error:'not-signed-in'};
+    var role=profileRole(authState.profile);
+    var name=profileDisplayName(authState.profile)
+      ||(authState.user.email||'');
+    var entity=String(record.entity||'record');
+    var entityId=record.entityId==null?'':String(record.entityId);
+    var base={actor_id:authState.user.id,actor_name:name,
+      action:String(record.action||'update'),
+      source:String(record.source||'Hub System Sales Manager')};
+    function withRole(payload,key){
+      if(role==='admin'||role==='sales')payload[key]=role;
+      return payload;
+    }
+    function values(payload,stringify){
+      payload.old_value=record.oldValue==null?null
+        :(stringify?JSON.stringify(record.oldValue):record.oldValue);
+      payload.new_value=record.newValue==null?null
+        :(stringify?JSON.stringify(record.newValue):record.newValue);
+      return payload;
+    }
+    var attempts=[
+      values(withRole(Object.assign({},base,
+        {entity:entityId?entity+' · '+entityId:entity}),'role'),false),
+      values(withRole(Object.assign({},base,
+        {entity:entityId?entity+' · '+entityId:entity}),'role'),true),
+      values(withRole(Object.assign({},base,
+        {entity:entity,entity_id:entityId}),'actor_role'),false),
+      values(withRole(Object.assign({},base,
+        {entity:entity,entity_id:entityId}),'actor_role'),true)
+    ];
+    if(!requireValue){
+      attempts.push(withRole(Object.assign({},base,
+        {entity:entityId?entity+' · '+entityId:entity}),'role'));
+      attempts.push({actor_id:authState.user.id,
+        action:String(record.action||'update')});
+    }
+    var lastError=null;
+    for(var i=0;i<attempts.length;i++){
+      try{
+        var result=await supabaseClient.from('audit_log')
+          .insert(attempts[i]);
+        if(!result.error)return {ok:true};
+        lastError=result.error;
+      }catch(e){lastError=e;}
+    }
+    return {ok:false,error:lastError};
+  }
   async function logAudit(action,entity,entityId,oldValue,newValue){
-    if(!supabaseClient||!authState.user||!authState.profile)return false;
-    try{
-      var result=await supabaseClient.from('audit_log').insert({
-        actor_id:authState.user.id,
-        actor_name:authDisplayName(),
-        actor_role:profileRole(authState.profile)||'sales',
-        action:String(action||'update'),
-        entity:String(entity||'record'),
-        entity_id:entityId==null?'':String(entityId),
-        old_value:oldValue==null?null:oldValue,
-        new_value:newValue==null?null:newValue,
-        source:'Hub System Sales Manager'
-      });
-      if(result.error)return false;
-      if(authIsAdmin()&&auditLoadedFor===authState.user.id)loadAuditLog(true);
-      return true;
-    }catch(e){return false;}
+    var result=await insertAuditRecord({action:action,entity:entity,
+      entityId:entityId,oldValue:oldValue,newValue:newValue},false);
+    if(result.ok&&authIsAdmin()&&authState.user
+        &&auditLoadedFor===authState.user.id)loadAuditLog(true);
+    return result.ok;
   }
   window.__hubAudit=function(action,entity,entityId,oldValue,newValue){
     return logAudit(action,entity,entityId,oldValue,newValue);
@@ -13132,47 +13295,103 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     try{return JSON.stringify(value,null,1);}catch(e){return String(value);}
   }
   /* Audit rows written by the Team version (and older rows) carry
-     only actor_id / actor_role — no actor_name — so they rendered
-     as "Unknown · No role". Resolve the actor from the profiles
-     table by actor_id at load time: display name first, then the
-     profile email, and fill a missing role from the profile (or
-     the row metadata). Entity/action aliases from the Team
-     payload (entity_type / event_type / unit_code) are normalised
-     too, so display, filters and exports all show the real user. */
+     only actor_id + action — actor_name and role empty (verified
+     in the live 14 Dec 2026 export: columns id, actor_id,
+     actor_name, role, action, entity, old_value, new_value,
+     source, created_at) — so they rendered "Unknown · No role".
+     Resolve the actor from the profiles table by actor_id at
+     load time (profiles.id is the auth user id; user_id is
+     honoured too), fill placeholder names/roles ("Unknown",
+     "No role", …) from the profile, read the role from the real
+     `role` column as well as actor_role/metadata/new_value
+     (object or JSON string), and normalise entity/action
+     aliases — including the Manager's "entity · entityId"
+     packing — so display, filters and exports show the real
+     user. A row whose profile no longer exists keeps its stored
+     values; nothing is invented. */
+  var AUDIT_NAME_PLACEHOLDERS=/^(unknown( user| account)?|unnamed account|signed in|null|undefined|-)$/i;
+  var AUDIT_ROLE_PLACEHOLDERS=/^(unknown|no role|none|null|undefined|-)$/i;
+  function auditJsonObject(value){
+    if(value&&typeof value==='object')return value;
+    if(typeof value==='string'&&value.trim().charAt(0)==='{'){
+      try{var parsed=JSON.parse(value);
+        return parsed&&typeof parsed==='object'?parsed:null;
+      }catch(e){return null;}
+    }
+    return null;
+  }
   function resolveAuditActors(rows,profiles){
     var byId={};
     (profiles||[]).forEach(function(profile){
       if(!profile)return;
       [profile.id,profile.user_id].forEach(function(id){
-        if(id!=null&&String(id))byId[String(id)]=profile;
+        if(id!=null&&String(id)&&!byId[String(id)])
+          byId[String(id)]=profile;
       });
     });
-    if(authState.user&&authState.profile&&!byId[String(authState.user.id)]){
+    if(authState.user&&authState.profile){
       byId[String(authState.user.id)]=authState.profile;
     }
     return (rows||[]).map(function(row){
       row=row||{};
-      var profile=row.actor_id!=null?byId[String(row.actor_id)]:null;
-      var storedName=typeof row.actor_name==='string'?row.actor_name.trim():'';
-      var profileName=profileDisplayName(profile);
-      var profileEmail=profile&&typeof profile.email==='string'?profile.email.trim():'';
-      var ownEmail=authState.user&&row.actor_id!=null
-        &&String(row.actor_id)===String(authState.user.id)
+      var actorId=row.actor_id!=null&&String(row.actor_id)?row.actor_id
+        :(row.user_id!=null&&String(row.user_id)?row.user_id
+        :(row.created_by!=null&&String(row.created_by)?row.created_by
+        :(row.performed_by!=null&&String(row.performed_by)
+          ?row.performed_by:null)));
+      if(actorId!=null)row.actor_id=actorId;
+      var profile=actorId!=null?byId[String(actorId)]:null;
+      var storedName=typeof row.actor_name==='string'
+        ?row.actor_name.trim():'';
+      var profileName=profileDisplayName(profile)
+        ||(profile&&typeof profile.full_name==='string'
+          ?profile.full_name.trim():'')
+        ||(profile&&typeof profile.name==='string'
+          ?profile.name.trim():'');
+      var profileEmail=profile&&typeof profile.email==='string'
+        ?profile.email.trim():'';
+      var ownEmail=authState.user&&actorId!=null
+        &&String(actorId)===String(authState.user.id)
         ?String(authState.user.email||'').trim():'';
-      if(!storedName||/^(unknown|signed in)$/i.test(storedName)
+      var meta=auditJsonObject(row.metadata);
+      var newObj=auditJsonObject(row.new_value);
+      var metaName=meta&&typeof (meta.name||meta.actor_name)==='string'
+        ?String(meta.name||meta.actor_name).trim():'';
+      if(!storedName||AUDIT_NAME_PLACEHOLDERS.test(storedName)
           ||(profileName&&storedName.indexOf('@')>=0)){
-        row.actor_name=profileName||profileEmail||ownEmail||'';
+        row.actor_name=profileName||metaName||profileEmail
+          ||ownEmail||'';
+      }else{
+        row.actor_name=storedName;
       }
-      row.actor_email=profileEmail||ownEmail||'';
-      var metaRole=row.metadata&&typeof row.metadata.role==='string'
-        ?row.metadata.role.trim():'';
-      var valueRole=row.new_value&&typeof row.new_value==='object'
-        &&typeof row.new_value.role==='string'?row.new_value.role.trim():'';
-      if(!row.actor_role||!String(row.actor_role).trim()){
-        row.actor_role=metaRole||valueRole||profileRole(profile)||'';
+      row.actor_email=profileEmail||ownEmail
+        ||(row.actor_name.indexOf('@')>=0?row.actor_name:'');
+      var storedRole=typeof row.actor_role==='string'
+        ?row.actor_role.trim():'';
+      if(!storedRole||AUDIT_ROLE_PLACEHOLDERS.test(storedRole)){
+        storedRole=typeof row.role==='string'?row.role.trim():'';
       }
+      var metaRole=meta&&typeof meta.role==='string'
+        ?meta.role.trim():'';
+      var valueRole=newObj&&typeof newObj.role==='string'
+        ?newObj.role.trim():'';
+      row.actor_role=(!storedRole
+          ||AUDIT_ROLE_PLACEHOLDERS.test(storedRole))
+        ?(metaRole||valueRole||profileRole(profile)||'')
+        :storedRole.toLowerCase();
+      if(!row.role||AUDIT_ROLE_PLACEHOLDERS.test(String(row.role).trim()))
+        row.role=row.actor_role;
       if(!row.action&&row.event_type)row.action=row.event_type;
       if(!row.entity&&row.entity_type)row.entity=row.entity_type;
+      if(!row.entity_id&&typeof row.entity==='string'
+          &&row.entity.indexOf(' \u00b7 ')>=0){
+        var cut=row.entity.lastIndexOf(' \u00b7 ');
+        var tail=row.entity.slice(cut+3).trim();
+        if(tail&&tail.indexOf(' ')<0){
+          row.entity_id=tail;
+          row.entity=row.entity.slice(0,cut).trim();
+        }
+      }
       if(!row.entity_id&&(row.unit_code||row.project)){
         row.entity_id=row.unit_code||row.project;
       }
@@ -13186,24 +13405,63 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var source=($('auditFilterSource').value||'').trim().toLowerCase();
     var from=$('auditFilterFrom').value,to=$('auditFilterTo').value;
     return auditRows.filter(function(row){
-      if(user&&((row.actor_name||'')+' '+(row.actor_email||'')+' '+(row.actor_role||'')).toLowerCase().indexOf(user)<0)return false;
+      if(user){
+        var userHay=[row.actor_name||'',row.actor_email||'',
+          row.actor_role||'',roleLabel(String(row.actor_role||'')),
+          row.actor_id||''].join(' ').toLowerCase();
+        if(userHay.indexOf(user)<0)return false;
+      }
       if(action&&String(row.action||'').toLowerCase().indexOf(action)<0)return false;
       if(source&&String(row.source||'').toLowerCase().indexOf(source)<0)return false;
       if(entity){
-        var hay=[row.entity,row.entity_id,auditValueText(row.old_value),
-          auditValueText(row.new_value)].join(' ').toLowerCase();
+        var hay=[row.entity,row.entity_id,row.project,row.unit_code,
+          auditValueText(row.old_value),auditValueText(row.new_value),
+          auditValueText(row.metadata)].join(' ').toLowerCase();
         if(hay.indexOf(entity)<0)return false;
       }
-      var day=String(row.created_at||'').slice(0,10);
-      if(from&&day<from)return false;
-      if(to&&day>to)return false;
+      if(from||to){
+        /* the displayed date is local (Cairo), so the filter
+           compares the local calendar day, not the UTC slice */
+        var when=row.created_at?new Date(row.created_at):null;
+        if(!when||isNaN(when.getTime()))return false;
+        var day=when.getFullYear()+'-'
+          +String(when.getMonth()+1).padStart(2,'0')+'-'
+          +String(when.getDate()).padStart(2,'0');
+        if(from&&day<from)return false;
+        if(to&&day>to)return false;
+      }
       return true;
     });
+  }
+  function auditSettingSummary(action,value){
+    var obj=auditJsonObject(value);
+    if(!obj)return auditValueText(value);
+    if(action==='settings.payment_systems'){
+      return Object.keys(obj).map(function(key){
+        var sys=obj[key]||{};
+        return (sys.label||key)+' — maintenance '
+          +Math.round((Number(sys.maintenanceRate)||0)*10000)/100
+          +'%, '+(Array.isArray(sys.plans)?sys.plans.length:0)
+          +' plans';
+      }).join('\n');
+    }
+    if(action==='settings.notifications'){
+      return ['inventory','radar','comparison','markReadOnOpen']
+        .map(function(key){
+          return key+': '+(obj[key]===false?'off':'on');
+        }).join('\n');
+    }
+    return auditValueText(value);
   }
   function renderAuditLog(){
     var list=$('auditList'),status=$('auditStatus');
     if(!list||!status)return;
     list.innerHTML='';
+    var refreshBtn=$('auditRefreshBtn');
+    if(refreshBtn)refreshBtn.disabled=auditLoading||!authIsAdmin();
+    ['auditExportCsvBtn','auditExportJsonBtn'].forEach(function(id){
+      var btn=$(id);if(btn)btn.disabled=auditLoading||!authIsAdmin();
+    });
     if(!authIsAdmin()){
       status.className='admin-status error';
       status.textContent='Access denied — Audit Log is Admin-only.';
@@ -13212,7 +13470,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var rows=filteredAuditRows();
     status.className='admin-status'+(auditLoading?'':' success');
     status.textContent=auditLoading?'Loading Audit Log from the server…'
-      :rows.length+' of '+auditRows.length+' audit record'+(auditRows.length===1?'':'s')+' shown. Newest first; records cannot be deleted here.';
+      :rows.length+' of '+auditRows.length+' audit record'
+        +(auditRows.length===1?'':'s')+' shown'
+        +(auditRows.length>=500?' (latest 500)':'')
+        +'. Newest first; records cannot be deleted here.';
     if(!rows.length&&!auditLoading){
       var empty=document.createElement('div');
       empty.className='profile-empty';
@@ -13230,24 +13491,41 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       time.dateTime=row.created_at||'';time.textContent=fmtDateTime(row.created_at);
       head.appendChild(title);head.appendChild(time);item.appendChild(head);
       var meta=document.createElement('p');
-      meta.textContent='By '+(row.actor_name||row.actor_email||'Unnamed account')+' · '
+      var actorLabel=row.actor_name||row.actor_email||'Unnamed account';
+      if(actorLabel==='Unnamed account'&&row.actor_id){
+        actorLabel+=' (…'+String(row.actor_id).slice(-6)+')';
+      }
+      meta.textContent='By '+actorLabel+' · '
         +roleLabel(String(row.actor_role||''))+' · Source: '+(row.source||'—');
       item.appendChild(meta);
       var values=document.createElement('div');values.className='audit-values';
       [['Old value',row.old_value],['New value',row.new_value]].forEach(function(pair){
         var box=document.createElement('div');
         var small=document.createElement('small');small.textContent=pair[0];
-        var span=document.createElement('span');span.textContent=auditValueText(pair[1]);
+        var span=document.createElement('span');
+        span.textContent=String(row.action||'').indexOf('settings.')===0
+          ?auditSettingSummary(row.action,pair[1])
+          :auditValueText(pair[1]);
         box.appendChild(small);box.appendChild(span);values.appendChild(box);
       });
       item.appendChild(values);list.appendChild(item);
     });
   }
+  var auditReloadPending=false;
   async function loadAuditLog(force){
-    if(!authIsAdmin()||!supabaseClient||auditLoading)return;
+    if(!authIsAdmin()||!supabaseClient){
+      auditLoading=false;auditReloadPending=false;
+      renderAuditLog();return;
+    }
+    if(auditLoading){
+      /* a Refresh (or a fresh audit write) during a load is
+         queued, never dropped — the newest rows still arrive */
+      if(force)auditReloadPending=true;
+      return;
+    }
     var userId=authState.user.id;
     if(!force&&auditLoadedFor===userId){renderAuditLog();return;}
-    auditLoading=true;renderAuditLog();
+    auditLoading=true;var loadFailed=false;renderAuditLog();
     try{
       var result=await supabaseClient.from('audit_log').select('*')
         .order('created_at',{ascending:false}).limit(500);
@@ -13269,15 +13547,30 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       auditLoadedFor=userId;
     }catch(e){
       if(authIsAdmin()&&authState.user&&authState.user.id===userId){
-        auditRows=[];auditLoadedFor='';
+        auditRows=[];auditLoadedFor='';loadFailed=true;
         var status=$('auditStatus');
         if(status){status.className='admin-status error';
           status.textContent='Audit Log could not load. The server table or Admin access may not be ready yet — refresh shortly.';}
         var list=$('auditList');if(list)list.innerHTML='';
-        auditLoading=false;return;
+      }
+    }finally{
+      /* always release the loading lock — signing out or
+         switching account mid-load used to wedge it forever */
+      auditLoading=false;
+      if(loadFailed){
+        /* keep the error message; only release the buttons */
+        var rb=$('auditRefreshBtn');
+        if(rb)rb.disabled=!authIsAdmin();
+        ['auditExportCsvBtn','auditExportJsonBtn'].forEach(function(id){
+          var b=$(id);if(b)b.disabled=!authIsAdmin();
+        });
+      }else if(authIsAdmin()&&authState.user
+          &&authState.user.id===userId)renderAuditLog();
+      if(auditReloadPending){
+        auditReloadPending=false;
+        if(authIsAdmin())loadAuditLog(true);
       }
     }
-    auditLoading=false;renderAuditLog();
   }
   ['auditFilterUser','auditFilterAction','auditFilterEntity','auditFilterSource',
    'auditFilterFrom','auditFilterTo'].forEach(function(id){
@@ -13297,9 +13590,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   }
   function csvText(rows){
     if(!rows.length)return '';
-    var keys=Object.keys(rows[0]);
+    /* union of keys: heterogeneous rows (audit aliases) must not
+       lose columns that only later rows carry */
+    var keys=[];
+    rows.forEach(function(row){
+      Object.keys(row||{}).forEach(function(key){
+        if(keys.indexOf(key)<0)keys.push(key);
+      });
+    });
     function cell(v){
       var text=v==null?'':(typeof v==='object'?JSON.stringify(v):String(v));
+      /* spreadsheet formula guard for user-controlled text */
+      if(/^[=+@\t\r]/.test(text)
+          ||(/^-/.test(text)&&!/^-\d/.test(text)))text="'"+text;
       return '"'+text.replace(/"/g,'""')+'"';
     }
     return keys.map(cell).join(',')+'\n'+rows.map(function(row){
@@ -13385,6 +13688,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   function exportAudit(format){
     if(!requireAdminExport())return;
     var rows=filteredAuditRows();
+    if(!rows.length){
+      toast(auditRows.length
+        ?'No audit records match these filters — nothing exported.'
+        :'No audit records to export yet.');
+      return;
+    }
     if(format==='csv')downloadText('hub-audit-log-'+stamp()+'.csv','\ufeff'+csvText(rows),'text/csv;charset=utf-8');
     else downloadText('hub-audit-log-'+stamp()+'.json',JSON.stringify(rows,null,2),'application/json');
     logAudit('data.export','audit_log','',null,{format:format,records:rows.length});
@@ -13393,6 +13702,470 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   var auditCsvBtn=$('auditExportCsvBtn'),auditJsonBtn=$('auditExportJsonBtn');
   if(auditCsvBtn)auditCsvBtn.addEventListener('click',function(){exportAudit('csv');});
   if(auditJsonBtn)auditJsonBtn.addEventListener('click',function(){exportAudit('json');});
+
+
+  /* ---------- Payment Systems + Notifications settings ----------
+     Admin-only, Manager version only, saved on the real server.
+     There is no settings table, so settings are stored as
+     append-only events in the existing audit_log table
+     (action 'settings.payment_systems' / 'settings.notifications',
+     new_value = the settings object): the same table whose RLS
+     already allows Admin-only reading and own-row inserting.
+     The latest event per key is the current setting, every save
+     is visible in the Audit Log above, and a save is only
+     reported — and applied — after it is read back from the
+     server and matches what was sent. Signed out or non-Admin,
+     nothing loads and the official defaults apply. */
+  var hubSettings={loadedFor:'',loading:false,busy:false,
+    payment:{value:null,meta:''},notifications:{value:null,meta:''}};
+  function canonicalSettingValue(value){
+    if(Array.isArray(value))
+      return '['+value.map(canonicalSettingValue).join(',')+']';
+    if(value&&typeof value==='object'){
+      return '{'+Object.keys(value).sort().map(function(key){
+        return JSON.stringify(key)+':'+canonicalSettingValue(value[key]);
+      }).join(',')+'}';
+    }
+    return JSON.stringify(value);
+  }
+  function settingNumber(value,min,max,fallback){
+    var n=Number(value);
+    return isFinite(n)&&n>=min&&n<=max?n:fallback;
+  }
+  /* Only numeric terms overlay the official structure: titles,
+     labels, plan/row counts always come from the defaults, so a
+     stored value can never inject structure into proposals. */
+  function sanitizePaymentSettings(input){
+    var out=window.__hubPaymentSystems
+      ?window.__hubPaymentSystems.defaults():null;
+    if(!out)return null;
+    if(!input||typeof input!=='object')return out;
+    Object.keys(out).forEach(function(sysKey){
+      var src=input[sysKey],dst=out[sysKey];
+      if(!src||typeof src!=='object')return;
+      dst.maintenanceRate=settingNumber(src.maintenanceRate,0,0.5,
+        dst.maintenanceRate);
+      if(dst.basisRate!=null){
+        dst.basisRate=settingNumber(src.basisRate,0.5,1,dst.basisRate);
+      }
+      if(src.fees&&typeof src.fees==='object'){
+        Object.keys(dst.fees).forEach(function(feeKey){
+          dst.fees[feeKey]=Math.round(settingNumber(
+            src.fees[feeKey],0,10000000,dst.fees[feeKey]));
+        });
+      }
+      if(Array.isArray(src.plans)){
+        dst.plans.forEach(function(plan,planIndex){
+          var srcPlan=src.plans[planIndex];
+          if(!srcPlan||typeof srcPlan!=='object')return;
+          plan.priceFactor=settingNumber(srcPlan.priceFactor,0.1,1,
+            plan.priceFactor);
+          if(Array.isArray(srcPlan.rows)){
+            plan.rows.forEach(function(row,rowIndex){
+              var srcRow=srcPlan.rows[rowIndex];
+              if(!srcRow||typeof srcRow!=='object')return;
+              if(row.kind==='rate'){
+                row.rate=settingNumber(srcRow.rate,0,1,row.rate);
+              }else if(row.kind==='rest'){
+                row.n=Math.round(settingNumber(srcRow.n,1,120,row.n));
+              }
+            });
+          }
+        });
+      }
+    });
+    return out;
+  }
+  function sanitizeNotifSettings(input){
+    var out=window.__notifSettingsDefaults
+      ?window.__notifSettingsDefaults()
+      :{inventory:true,radar:true,comparison:true,markReadOnOpen:true};
+    if(input&&typeof input==='object'){
+      Object.keys(out).forEach(function(key){
+        if(typeof input[key]==='boolean')out[key]=input[key];
+      });
+    }
+    return out;
+  }
+  function setHubSettingStatus(id,kind,text){
+    var el=$(id);if(!el)return;
+    el.className='admin-status'+(kind?' '+kind:'');
+    el.textContent=text;
+  }
+  function refreshHubSettingsButtons(){
+    var disabled=hubSettings.busy||hubSettings.loading||!authIsAdmin();
+    ['paySaveBtn','payReloadBtn','payDefaultsBtn',
+     'notifSaveBtn','notifReloadBtn'].forEach(function(id){
+      var btn=$(id);if(btn)btn.disabled=disabled;
+    });
+    document.querySelectorAll('#payEditor input,#notifEditor input')
+      .forEach(function(input){input.disabled=disabled;});
+  }
+  function pctDisplay(rate){
+    return Math.round((Number(rate)||0)*10000)/100;
+  }
+  function payField(label,value,path,step){
+    var wrap=document.createElement('label');
+    wrap.className='pay-field';
+    wrap.appendChild(document.createTextNode(label));
+    var input=document.createElement('input');
+    input.type='number';input.inputMode='decimal';
+    input.step=step||'any';input.value=value;
+    input.setAttribute('data-pay',path);
+    input.setAttribute('aria-label',label);
+    wrap.appendChild(input);
+    return wrap;
+  }
+  function renderPaymentEditor(systems){
+    var editor=$('payEditor');if(!editor||!systems)return;
+    editor.innerHTML='';
+    Object.keys(systems).forEach(function(sysKey){
+      var sys=systems[sysKey];
+      var box=document.createElement('div');box.className='pay-system';
+      var head=document.createElement('h4');head.textContent=sys.label;
+      box.appendChild(head);
+      var grid=document.createElement('div');grid.className='pay-grid';
+      grid.appendChild(payField('Maintenance %',
+        pctDisplay(sys.maintenanceRate),sysKey+'.maintenanceRate'));
+      if(sys.basisRate!=null){
+        grid.appendChild(payField('Basis % of price',
+          pctDisplay(sys.basisRate),sysKey+'.basisRate'));
+      }
+      Object.keys(sys.fees||{}).forEach(function(feeKey){
+        grid.appendChild(payField(
+          feeKey.charAt(0).toUpperCase()+feeKey.slice(1)+' fee (EGP)',
+          sys.fees[feeKey],sysKey+'.fees.'+feeKey,'1'));
+      });
+      box.appendChild(grid);
+      (sys.plans||[]).forEach(function(plan,planIndex){
+        var planBox=document.createElement('div');
+        planBox.className='pay-plan';
+        var planHead=document.createElement('h5');
+        planHead.textContent=plan.title.replace(/\|/g,' — ');
+        planBox.appendChild(planHead);
+        var planGrid=document.createElement('div');
+        planGrid.className='pay-grid';
+        planGrid.appendChild(payField(
+          'Price factor % (100 = full price)',
+          pctDisplay(plan.priceFactor),
+          sysKey+'.plans.'+planIndex+'.priceFactor'));
+        (plan.rows||[]).forEach(function(row,rowIndex){
+          if(row.kind==='rate'){
+            planGrid.appendChild(payField(row.label+' %',
+              pctDisplay(row.rate),
+              sysKey+'.plans.'+planIndex+'.rows.'+rowIndex+'.rate'));
+          }else{
+            planGrid.appendChild(payField(row.label+' installments',
+              row.n,
+              sysKey+'.plans.'+planIndex+'.rows.'+rowIndex+'.n','1'));
+          }
+        });
+        planBox.appendChild(planGrid);
+        box.appendChild(planBox);
+      });
+      editor.appendChild(box);
+    });
+    refreshHubSettingsButtons();
+  }
+  function collectPaymentEditor(){
+    var out=window.__hubPaymentSystems.defaults();
+    var inputs=document.querySelectorAll('#payEditor [data-pay]');
+    for(var i=0;i<inputs.length;i++){
+      var input=inputs[i];
+      var path=input.getAttribute('data-pay').split('.');
+      var raw=String(input.value||'').trim();
+      var num=Number(raw);
+      input.removeAttribute('aria-invalid');
+      function invalid(message){
+        input.setAttribute('aria-invalid','true');
+        return {error:message,el:input};
+      }
+      if(raw===''||!isFinite(num))
+        return invalid('Enter a number for every Payment Systems field.');
+      var target=out;
+      for(var p=0;p<path.length-1;p++){
+        target=target[Array.isArray(target)?Number(path[p]):path[p]];
+        if(target==null)return invalid('This field could not be read — reload from the server.');
+      }
+      var leaf=path[path.length-1];
+      if(leaf==='maintenanceRate'){
+        if(num<0||num>50)return invalid('Maintenance must be between 0% and 50%.');
+        target[leaf]=num/100;
+      }else if(leaf==='basisRate'){
+        if(num<50||num>100)return invalid('Basis must be between 50% and 100% of the price.');
+        target[leaf]=num/100;
+      }else if(leaf==='priceFactor'){
+        if(num<10||num>100)return invalid('Price factor must be between 10% and 100%.');
+        target[leaf]=num/100;
+      }else if(leaf==='rate'){
+        if(num<0||num>100)return invalid('Each payment percentage must be between 0% and 100%.');
+        target[leaf]=num/100;
+      }else if(leaf==='n'){
+        if(!Number.isInteger(num)||num<1||num>120)
+          return invalid('Installments must be a whole number between 1 and 120.');
+        target[leaf]=num;
+      }else{ /* fees */
+        if(num<0||num>10000000)
+          return invalid('Fees must be between EGP 0 and EGP 10,000,000.');
+        target[leaf]=Math.round(num);
+      }
+    }
+    var planError='';
+    Object.keys(out).forEach(function(sysKey){
+      out[sysKey].plans.forEach(function(plan){
+        var sum=plan.rows.reduce(function(total,row){
+          return total+(row.kind==='rate'?row.rate:0);
+        },0);
+        if(sum>1.0001)planError=out[sysKey].label+' — '
+          +plan.title.replace(/\|/g,' — ')
+          +': the percentages add up to more than 100%.';
+      });
+    });
+    if(planError)return {error:planError,el:null};
+    return {value:sanitizePaymentSettings(out)};
+  }
+  var NOTIF_SETTING_ROWS=[
+    ['inventory','Inventory notifications',
+      'Unit added, price changed and unit removed from the official sheets.'],
+    ['radar','Radar notifications',
+      'The daily East Cairo Radar brief.'],
+    ['comparison','Comparison notifications',
+      'Updates to the 58-project comparison.'],
+    ['markReadOnOpen','Mark all as read when I open Notifications',
+      'Off keeps items marked New after you open the list.']
+  ];
+  function renderNotifEditor(settings){
+    var editor=$('notifEditor');if(!editor)return;
+    editor.innerHTML='';
+    NOTIF_SETTING_ROWS.forEach(function(row){
+      var label=document.createElement('label');
+      label.className='notif-setting';
+      var body=document.createElement('span');body.className='ns-body';
+      var name=document.createElement('span');name.className='ns-name';
+      name.textContent=row[1];
+      var sub=document.createElement('span');sub.className='ns-sub';
+      sub.textContent=row[2];
+      body.appendChild(name);body.appendChild(sub);
+      var input=document.createElement('input');
+      input.type='checkbox';input.checked=settings[row[0]]!==false;
+      input.setAttribute('data-notif-setting',row[0]);
+      input.setAttribute('aria-label',row[1]);
+      label.appendChild(body);label.appendChild(input);
+      editor.appendChild(label);
+    });
+    refreshHubSettingsButtons();
+  }
+  function collectNotifEditor(){
+    var out=sanitizeNotifSettings(null);
+    document.querySelectorAll('#notifEditor [data-notif-setting]')
+      .forEach(function(input){
+        out[input.getAttribute('data-notif-setting')]=!!input.checked;
+      });
+    return out;
+  }
+  function hubSettingMeta(row){
+    if(!row)return '';
+    var who=row.actor_name||'Admin';
+    return 'Saved by '+who+' · '+fmtDateTime(row.created_at);
+  }
+  function applyHubSettings(){
+    if(window.__hubPaymentSystems&&hubSettings.payment.value){
+      window.__hubPaymentSystems.apply(hubSettings.payment.value);
+    }
+    if(window.__applyNotifSettings&&hubSettings.notifications.value){
+      window.__applyNotifSettings(hubSettings.notifications.value);
+    }
+  }
+  async function loadHubSettings(force){
+    if(!authIsAdmin()||!supabaseClient)return false;
+    var userId=authState.user.id;
+    if(hubSettings.loading)return false;
+    if(!force&&hubSettings.loadedFor===userId)return true;
+    hubSettings.loading=true;refreshHubSettingsButtons();
+    setHubSettingStatus('payStatus','','Loading Payment Systems from the server…');
+    setHubSettingStatus('notifSettingsStatus','','Loading Notifications settings from the server…');
+    try{
+      var result=await supabaseClient.from('audit_log').select('*')
+        .in('action',['settings.payment_systems','settings.notifications'])
+        .order('created_at',{ascending:false}).limit(20);
+      if(result.error)throw result.error;
+      if(!authIsAdmin()||!authState.user
+          ||authState.user.id!==userId)return false;
+      var latest={};
+      (result.data||[]).forEach(function(row){
+        if(!latest[row.action])latest[row.action]=row;
+      });
+      var payRow=latest['settings.payment_systems'];
+      var notifRow=latest['settings.notifications'];
+      hubSettings.payment.value=sanitizePaymentSettings(
+        payRow?auditJsonObject(payRow.new_value):null);
+      hubSettings.payment.meta=hubSettingMeta(payRow);
+      hubSettings.notifications.value=sanitizeNotifSettings(
+        notifRow?auditJsonObject(notifRow.new_value):null);
+      hubSettings.notifications.meta=hubSettingMeta(notifRow);
+      hubSettings.loadedFor=userId;
+      applyHubSettings();
+      renderPaymentEditor(hubSettings.payment.value);
+      renderNotifEditor(hubSettings.notifications.value);
+      setHubSettingStatus('payStatus','success',payRow
+        ?'Loaded from server. '+hubSettings.payment.meta
+          +'. These terms are applied to proposals in this Manager version.'
+        :'No saved Payment Systems on the server yet — official defaults are shown and applied. Press Save to server to store them.');
+      setHubSettingStatus('notifSettingsStatus','success',notifRow
+        ?'Loaded from server. '+hubSettings.notifications.meta
+          +'. These settings are applied to your notifications.'
+        :'No saved Notifications settings on the server yet — defaults are shown and applied. Press Save to server to store them.');
+      return true;
+    }catch(e){
+      if(authIsAdmin()&&authState.user&&authState.user.id===userId){
+        setHubSettingStatus('payStatus','error',
+          'Payment Systems could not load from the server. Official defaults stay applied — check the connection and Reload.');
+        setHubSettingStatus('notifSettingsStatus','error',
+          'Notifications settings could not load from the server. Defaults stay applied — check the connection and Reload.');
+        if(!hubSettings.payment.value){
+          hubSettings.payment.value=sanitizePaymentSettings(null);
+          renderPaymentEditor(hubSettings.payment.value);
+        }
+        if(!hubSettings.notifications.value){
+          hubSettings.notifications.value=sanitizeNotifSettings(null);
+          renderNotifEditor(hubSettings.notifications.value);
+        }
+      }
+      return false;
+    }finally{
+      hubSettings.loading=false;refreshHubSettingsButtons();
+    }
+  }
+  async function saveHubSetting(key){
+    if(hubSettings.busy)return;
+    var isPayment=key==='payment_systems';
+    var statusId=isPayment?'payStatus':'notifSettingsStatus';
+    var label=isPayment?'Payment Systems':'Notifications settings';
+    if(!authIsAdmin()||!supabaseClient){
+      setHubSettingStatus(statusId,'error',
+        label+' are Admin-only — sign in with your Admin account first. Nothing was saved.');
+      return;
+    }
+    var value;
+    if(isPayment){
+      var collected=collectPaymentEditor();
+      if(collected.error){
+        setHubSettingStatus(statusId,'error',collected.error
+          +' Nothing was saved.');
+        if(collected.el)collected.el.focus();
+        return;
+      }
+      value=collected.value;
+    }else{
+      value=collectNotifEditor();
+    }
+    var slot=isPayment?hubSettings.payment:hubSettings.notifications;
+    hubSettings.busy=true;refreshHubSettingsButtons();
+    setHubSettingStatus(statusId,'','Saving '+label+' to the server…');
+    try{
+      var inserted=await insertAuditRecord({
+        action:'settings.'+key,entity:key,entityId:'',
+        oldValue:slot.value||null,newValue:value,
+        source:'Hub System Sales Manager'},true);
+      if(!inserted.ok)throw new Error('insert');
+      /* verify by reading the latest saved event back */
+      var check=await supabaseClient.from('audit_log').select('*')
+        .eq('action','settings.'+key)
+        .order('created_at',{ascending:false}).limit(1).maybeSingle();
+      if(check.error||!check.data)throw new Error('verify-read');
+      var savedValue=isPayment
+        ?sanitizePaymentSettings(auditJsonObject(check.data.new_value))
+        :sanitizeNotifSettings(auditJsonObject(check.data.new_value));
+      if(canonicalSettingValue(savedValue)!==canonicalSettingValue(value))
+        throw new Error('verify-mismatch');
+      slot.value=savedValue;
+      slot.meta=hubSettingMeta(check.data);
+      hubSettings.loadedFor=authState.user.id;
+      applyHubSettings();
+      if(isPayment)renderPaymentEditor(slot.value);
+      else renderNotifEditor(slot.value);
+      setHubSettingStatus(statusId,'success',
+        'Saved on the server and verified. '+slot.meta
+        +(isPayment
+          ?'. Proposals in this Manager version now use these terms.'
+          :'. Your notifications now use these settings.'));
+      toast(label+' saved on the server.');
+      loadAuditLog(true);
+    }catch(e){
+      setHubSettingStatus(statusId,'error',
+        label+' could not be saved and verified on the server, so the previous settings stay applied. Check the connection and try again.');
+      toast(label+' not saved — try again.');
+    }finally{
+      hubSettings.busy=false;refreshHubSettingsButtons();
+    }
+  }
+  function resetHubSettingsToDefaults(){
+    hubSettings.loadedFor='';
+    hubSettings.payment={value:null,meta:''};
+    hubSettings.notifications={value:null,meta:''};
+    if(window.__hubPaymentSystems){
+      window.__hubPaymentSystems.apply(
+        window.__hubPaymentSystems.defaults());
+    }
+    if(window.__applyNotifSettings)window.__applyNotifSettings(null);
+    var payEditor=$('payEditor');if(payEditor)payEditor.innerHTML='';
+    var notifEditor=$('notifEditor');
+    if(notifEditor)notifEditor.innerHTML='';
+    setHubSettingStatus('payStatus','',
+      'Payment Systems will load from the server after Admin sign-in.');
+    setHubSettingStatus('notifSettingsStatus','',
+      'Notifications settings will load from the server after Admin sign-in.');
+    refreshHubSettingsButtons();
+  }
+  var paySaveBtn=$('paySaveBtn');
+  if(paySaveBtn)paySaveBtn.addEventListener('click',function(){
+    saveHubSetting('payment_systems');
+  });
+  var notifSaveBtn=$('notifSaveBtn');
+  if(notifSaveBtn)notifSaveBtn.addEventListener('click',function(){
+    saveHubSetting('notifications');
+  });
+  ['payReloadBtn','notifReloadBtn'].forEach(function(id){
+    var btn=$(id);
+    if(btn)btn.addEventListener('click',function(){
+      loadHubSettings(true);
+    });
+  });
+  var payDefaultsBtn=$('payDefaultsBtn');
+  if(payDefaultsBtn)payDefaultsBtn.addEventListener('click',function(){
+    if(!authIsAdmin())return;
+    renderPaymentEditor(sanitizePaymentSettings(null));
+    setHubSettingStatus('payStatus','',
+      'Official defaults loaded in the form — press Save to server to store them. Nothing has changed yet.');
+  });
+  var payEditorEl=$('payEditor');
+  if(payEditorEl)payEditorEl.addEventListener('input',function(){
+    if(!hubSettings.busy&&!hubSettings.loading){
+      setHubSettingStatus('payStatus','',
+        'Unsaved changes — press Save to server to apply them.');
+    }
+  });
+  var notifEditorEl=$('notifEditor');
+  if(notifEditorEl)notifEditorEl.addEventListener('change',function(){
+    if(!hubSettings.busy&&!hubSettings.loading){
+      setHubSettingStatus('notifSettingsStatus','',
+        'Unsaved changes — press Save to server to apply them.');
+    }
+  });
+  document.querySelectorAll('[data-setting]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var name=btn.getAttribute('data-setting');
+      if(!authIsAdmin()){
+        toast(name+' is Admin-only — sign in with your Admin account.');
+        openAuthSheet(btn);
+        return;
+      }
+      goView('settings');
+      loadHubSettings(false);
+      scrollToAccount(name==='Payment Systems'
+        ?'paymentSystemsPanel':'notifSettingsPanel');
+    });
+  });
 
   function setRestoreStatus(kind,text){
     var el=$('restoreStatus');if(!el)return;
@@ -13659,7 +14432,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       authState.user=sessionResult.data.session.user;
       renderSessionMeta();
       try{
-        if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+        if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);loadHubSettings(true);}
       }catch(e){}
       var profile=await fetchOwnProfile(authState.user.id);
       if(!profile||!profileIsActive(profile))
@@ -14556,7 +15329,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v58-audit-log live-v58-overview-compact): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v59-audit-log live-v59-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

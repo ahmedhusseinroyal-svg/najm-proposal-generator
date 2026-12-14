@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v58-overview-compact">
+<meta name="hub-build" content="live-v59-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4498,7 +4498,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v58-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v59-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -10782,7 +10782,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v58-overview-compact: comparison rows come from assets/radar-data.js when present;
+    /* live-v59-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -11316,7 +11316,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v58-audit-log live-v58-overview-compact): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v59-audit-log live-v59-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
