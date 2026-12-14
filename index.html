@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v52-points-1-7-parity">
+<meta name="hub-build" content="live-v53-six-points-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -594,7 +594,6 @@ body.day-evening .home-note{color:#c9d8e6}
 /* Society Ads Campaigns (Team preview, read-only): saved campaign
    templates listed with status / schedule / real progress. No
    management or publishing controls in the Team version. */
-.society-switch{margin:0 0 18px}
 .society-panel[hidden]{display:none}
 .campaign-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .campaign{background:rgba(16,42,67,.045);border:1px solid var(--line-soft);border-radius:18px;padding:20px}
@@ -630,6 +629,118 @@ body.day-evening .home-note{color:#c9d8e6}
   background:rgba(255,255,255,.85);color:var(--navy-2);font-size:13.5px;font-weight:800;cursor:pointer}
 .society-refresh:hover{border-color:rgba(22,50,79,.55)}
 .society-refresh[disabled]{opacity:.55;cursor:wait}
+/* Society Ads inside, same shape as the manager version (Ahmed,
+   2026-12-14 point 2): icon tiles for Campaigns / Schedule /
+   Groups / Publishing Queue / Published / Feedback, each opening
+   its section below. Team permissions only differ — read-only,
+   own campaigns only, no writing/approving/publishing controls. */
+.society-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.society-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  text-align:left;padding:22px;min-height:176px;border-radius:20px;cursor:pointer;
+  background:linear-gradient(165deg,rgba(255,255,255,.94),rgba(247,250,252,.94));
+  border:1px solid var(--line-soft);box-shadow:0 8px 22px rgba(16,42,67,.06);
+  transition:border-color .18s,transform .18s}
+.society-tile:hover{border-color:rgba(22,50,79,.45)}
+.society-tile:active{transform:scale(.99)}
+.society-tile.active{border-color:rgba(185,151,91,.85);box-shadow:0 10px 26px rgba(16,42,67,.12)}
+.view.active .society-tile{animation:rise .5s cubic-bezier(.22,.61,.36,1) both}
+.view.active .society-tile:nth-child(2){animation-delay:.07s}
+.view.active .society-tile:nth-child(3){animation-delay:.14s}
+.view.active .society-tile:nth-child(4){animation-delay:.21s}
+.society-tile-ico{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;
+  border-radius:16px;color:#fff;margin-bottom:6px}
+.society-tile-ico svg{width:27px;height:27px}
+.society-tile-ico.fb{background:linear-gradient(150deg,#1877f2,#0f5fd0);box-shadow:0 8px 18px rgba(24,119,242,.32)}
+.society-tile-ico.navy{background:linear-gradient(150deg,var(--navy),var(--navy-2));box-shadow:0 8px 18px rgba(16,42,67,.25)}
+.society-tile-ico.green{background:linear-gradient(150deg,#27a86b,#14663f);box-shadow:0 8px 18px rgba(30,138,95,.3)}
+.society-tile-ico.amber{background:linear-gradient(150deg,#e09a2e,#b96f12);box-shadow:0 8px 18px rgba(217,138,31,.3)}
+.society-tile-ico.gold{background:linear-gradient(150deg,#c49a3f,#96702a);box-shadow:0 8px 18px rgba(185,151,91,.34)}
+.society-tile b{font-family:"Marcellus",serif;font-weight:400;font-size:24px;line-height:1.15;color:var(--navy-2)}
+.society-tile small{color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.45}
+.society-tile-open{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:7px;
+  color:var(--navy-2);font-size:13.5px;font-weight:800}
+.society-tile-open svg{width:15px;height:15px}
+.society-tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;padding:20px 22px;gap:18px}
+.society-tile.wide .society-tile-ico{margin-bottom:0}
+.society-tile.wide .wide-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.society-tile.wide .society-tile-open{margin-top:0;padding-top:0;flex:0 0 auto}
+.society-panel{scroll-margin-top:14px}
+.society-content[hidden]{display:none !important}
+.cycle-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cycle-big b{font-family:"Marcellus",serif;font-weight:400;font-size:44px;color:var(--navy-2);line-height:1}
+.cycle-big span{color:var(--muted);font-weight:700;font-size:14px}
+.cycle-scale{display:flex;justify-content:space-between;gap:10px;color:var(--muted-2);font-size:12px;font-weight:800}
+.queue-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.queue-stats div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
+.queue-stats strong{font-family:"Marcellus",serif;font-weight:400;font-size:26px;display:block;color:var(--navy-2)}
+.queue-stats span{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35;display:block;margin-top:3px}
+.queue-ad{display:flex;align-items:center;gap:13px;padding:15px 16px;border-radius:15px;border:1px solid rgba(16,42,67,.09);background:#f7fafb;flex-wrap:wrap}
+.queue-ad .q-ico{width:44px;height:44px;flex:0 0 44px;border-radius:13px;display:grid;place-items:center;background:rgba(24,119,242,.12);color:#1877f2}
+.queue-ad .q-ico svg{width:22px;height:22px}
+.queue-ad .q-body{flex:1;min-width:min(200px,100%)}
+.queue-ad .q-title{font-weight:800;font-size:15px;color:var(--navy-2);overflow-wrap:anywhere}
+.queue-ad .q-sub{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.5}
+.status-pill{flex:0 0 auto;font-size:11.5px;font-weight:800;border-radius:999px;padding:7px 12px;white-space:nowrap;background:var(--gray-soft);color:#55656f}
+.status-pill.published,.status-pill.running{background:var(--green-soft);color:#116b3f}
+.status-pill.pending{background:var(--amber-soft);color:#8a5a10}
+.status-legend{display:flex;gap:8px;flex-wrap:wrap}
+.batch-list{display:flex;flex-direction:column}
+.batch-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(16,42,67,.07);flex-wrap:wrap}
+.batch-row:last-child{border-bottom:0}
+.batch-group{flex:1;min-width:min(200px,100%);font-weight:700;font-size:14.5px;color:var(--navy-2);overflow-wrap:anywhere}
+.batch-group small{display:block;color:var(--muted-2);font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.5}
+.how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.how-step{padding:18px;border-radius:16px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
+.how-step i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;font-style:normal;font-weight:800;font-size:15px;margin-bottom:12px}
+.how-step h3{margin:0 0 5px;font-size:15.5px;color:var(--navy-2)}
+.how-step p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+.accept-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 260px;gap:30px;align-items:start}
+.donut-wrap{text-align:center}
+.donut{width:min(210px,60vw);height:auto}
+.donut-num{font-family:"Marcellus",serif;font-size:40px;fill:var(--navy-2)}
+.donut-sub{font-size:12.5px;font-weight:700;fill:var(--muted)}
+.accept-empty{margin:12px 0 0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.55}
+.accept-bars{display:flex;flex-direction:column;gap:15px;padding-top:8px}
+.accept-row{display:flex;align-items:center;gap:11px}
+.accept-dot{width:12px;height:12px;flex:0 0 12px;border-radius:50%}
+.accept-name{flex:0 0 138px;font-weight:800;font-size:14px;color:var(--navy-2)}
+.accept-track{flex:1;height:13px;border-radius:99px;background:rgba(16,42,67,.08);overflow:hidden}
+.accept-track i{display:block;height:100%;border-radius:99px;transition:width .6s ease}
+.accept-row b{flex:0 0 42px;text-align:right;font-size:15px;color:var(--navy-2);font-variant-numeric:tabular-nums}
+.daily-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.daily-bars{display:flex;align-items:flex-end;gap:4px;height:74px}
+.daily-bars i{flex:1;min-height:5px;border-radius:4px 4px 2px 2px;background:#d7e1e9}
+.daily-bars i.done{background:linear-gradient(180deg,#35d07f,#1e8a5f)}
+.top-groups h3{margin:4px 0 13px;font-size:16px;color:var(--navy-2)}
+.panel-empty{text-align:center;padding:20px 14px;border:1px dashed rgba(16,42,67,.18);border-radius:14px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.55}
+@media (max-width:1020px){
+  .how-steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .accept-grid{grid-template-columns:230px minmax(0,1fr)}
+  .top-groups{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .how-steps{grid-template-columns:minmax(0,1fr)}
+  .queue-stats strong{font-size:21px}
+  .accept-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .accept-name{flex-basis:118px;font-size:13.5px}
+  .daily-bars{height:60px;gap:3px}
+}
+@media (max-width:560px){
+  .society-grid{gap:10px}
+  .society-tile{padding:16px 14px;min-height:158px;border-radius:18px}
+  .society-tile-ico{width:46px;height:46px;flex-basis:46px;border-radius:14px}
+  .society-tile-ico svg{width:23px;height:23px}
+  .society-tile b{font-size:19px}
+  .society-tile small{font-size:12.5px}
+  .society-tile.wide{padding:16px 14px;gap:13px}
+  .society-tile.wide .society-tile-open{font-size:0;gap:0}
+  .society-tile.wide .society-tile-open svg{width:18px;height:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .society-tile{transition:none}
+  .view.active .society-tile{animation:none}
+  .accept-track i{transition:none}
+}
 
 /* Social Media tab (Ahmed, 2026-12-13): one centre for WhatsApp,
    Facebook and LinkedIn. Numbers are real or an honest
@@ -676,8 +787,6 @@ body.day-evening .home-note{color:#c9d8e6}
   .campaign-status{order:-1;margin-left:0;align-self:flex-start}
   .campaign-thumb{width:64px;height:64px;flex-basis:64px}
   .campaign-meta{grid-template-columns:1fr;gap:14px}
-  .society-switch{display:flex;width:100%}
-  .society-switch button{flex:1;padding:10px 6px}
 }
 .grid-even{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 /* ===== NAJM identity (Ahmed, 2026-12-11): the same architecture as
@@ -3277,33 +3386,24 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 
 
 
-      <section class="card data-status">
+      <!-- Data Status: one sync status, same card, pill and
+           wording as the Manager version (Ahmed, 2026-12-14
+           point 3) -->
+      <section class="card data-status" aria-label="Data status">
         <div class="data-status-head">
           <div>
             <h2>Data Status</h2>
-            <p><span class="tag">One source</span></p>
+            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
           </div>
           <button class="data-status-refresh" id="dataStatusRefresh" type="button">Refresh</button>
         </div>
         <div class="data-status-grid">
-          <div class="data-status-item">
-            <small>Last updated</small>
-            <b id="dataLastUpdated">11 Dec 2026</b>
-          </div>
-          <div class="data-status-item">
-            <small>Updated by</small>
-            <b id="dataUpdatedBy">Official Sheets Sync</b>
-          </div>
-          <div class="data-status-item">
-            <small>Data source</small>
-            <b>Official NAJM/Monark sheets + Supabase</b>
-          </div>
-          <div class="data-status-item">
-            <small>Sync status</small>
-            <b><span class="data-status-pill" id="dataSyncStatus" data-state="synced"><i aria-hidden="true"></i><span id="dataSyncStatusText">Synced · NAJM 193 · Monark 94 · 287 units</span></span></b>
-          </div>
+          <div class="data-status-item"><small>Last updated</small><b id="dataLastUpdated">11 Dec 2026</b></div>
+          <div class="data-status-item"><small>Updated by</small><b id="dataUpdatedBy">Official Sheets Sync</b></div>
+          <div class="data-status-item"><small>Data source</small><b>Official NAJM/Monark sheets + Supabase</b></div>
+          <div class="data-status-item"><small>Sync status</small><b><span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span></b></div>
         </div>
-        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+        <p class="data-status-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
       </section>
 
       <section class="wins">
@@ -3821,20 +3921,59 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </form>
       </section>
     </section>
-    <!-- ============ SOCIETY ADS (Team: read-only, server-backed;
-         campaigns load from Supabase public.society_campaigns and
-         publishing controls are manager-only) ============ -->
+    <!-- ============ SOCIETY ADS (Team: same inside shape as the
+         manager version — Campaigns / Schedule / Groups /
+         Publishing Queue / Published / Feedback icon tiles, each
+         opening its section; Ahmed, 2026-12-14 point 2. Team
+         permissions only differ: read-only, server-backed, own
+         campaigns only, writing/approving/publishing manager-only) ============ -->
     <section class="view" id="view-society-ads" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
         <h1>Society Ads</h1>
-        <p>Written company ads for Facebook Society groups · campaigns, schedule and progress load from the server</p>
+        <p>Written company ads for Facebook Society groups · Campaigns, Schedule, Groups, Publishing Queue, Published and Feedback · your own ads only, loaded from the server</p>
       </div>
-      <div class="project-switch society-switch" role="tablist" aria-label="Society Ads sections">
-        <button type="button" role="tab" id="societyTabCampaigns" class="active" data-society-tab="campaigns" aria-selected="true" aria-controls="societyCampaignsPanel">Campaigns</button>
-        <button type="button" role="tab" id="societyTabSchedule" data-society-tab="schedule" aria-selected="false" aria-controls="societySchedulePanel">Schedule</button>
+      <div class="society-grid" aria-label="Society Ads sections">
+        <button class="society-tile wide active" type="button" data-society-section="campaigns" aria-pressed="true" aria-controls="societyCampaignsPanel" aria-label="Open Campaigns">
+          <span class="society-tile-ico gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 17 9 4.5 9-4.5"/></svg></span>
+          <span class="wide-body">
+            <b>Campaigns</b>
+            <small id="societyMetaCampaigns">Your ads only · sign in to load your campaigns from the server</small>
+          </span>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
+        <button class="society-tile" type="button" data-society-section="schedule" aria-pressed="false" aria-controls="societySchedulePanel" aria-label="Open Schedule">
+          <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg></span>
+          <b>Schedule</b>
+          <small id="societyMetaSchedule">Groups per day · days per cycle · 10:00–19:00 EET</small>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
+        <button class="society-tile" type="button" data-society-section="groups" aria-pressed="false" aria-controls="societyGroupsPanel" aria-label="Open Groups">
+          <span class="society-tile-ico fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.5 2.9-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.6a3.5 3.5 0 0 1 0 5.8M18.5 14.9c1.9.8 3 2.4 3 5.1"/></svg></span>
+          <b>Groups</b>
+          <small id="societyMetaGroups">Society groups in your cycle · reached and remaining</small>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
+        <button class="society-tile" type="button" data-society-section="queue" aria-pressed="false" aria-controls="societyQueuePanel" aria-label="Open Publishing Queue">
+          <span class="society-tile-ico navy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></span>
+          <b>Publishing Queue</b>
+          <small id="societyMetaQueue">Your ad in the daily Society groups queue</small>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
+        <button class="society-tile" type="button" data-society-section="published" aria-pressed="false" aria-controls="societyPublishedPanel" aria-label="Open Published">
+          <span class="society-tile-ico green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
+          <b>Published</b>
+          <small id="societyMetaPublished">Groups your ad has reached so far</small>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
+        <button class="society-tile" type="button" data-society-section="feedback" aria-pressed="false" aria-controls="societyFeedbackPanel" aria-label="Open Feedback">
+          <span class="society-tile-ico amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg></span>
+          <b>Feedback</b>
+          <small id="societyMetaFeedback">Which groups accept · your cycle progress</small>
+          <span class="society-tile-open">Open <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7.5 7.5"/><path d="M9 21H3v-6"/><path d="m3 21 7.5-7.5"/></svg></span>
+        </button>
       </div>
-      <section class="card society-panel" id="societyCampaignsPanel" role="tabpanel" aria-labelledby="societyTabCampaigns">
+      <section class="card society-panel" id="societyCampaignsPanel" aria-label="Society Ads — Campaigns">
         <div class="card-head"><h2>Campaigns</h2><span class="spacer"></span><span class="tag" id="societyCampaignsTag">Read-only</span><button type="button" class="society-refresh" id="societyRefresh" hidden>Refresh</button></div>
         <div class="society-state" id="societyCampaignState" role="status" aria-live="polite">
           <h3>Checking sign-in…</h3>
@@ -3843,13 +3982,13 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <ul class="campaign-list" id="societyCampaignList"></ul>
         <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. You only see your own campaigns here — the manager's ads and other sales agents' ads never appear in the Team version.</p>
       </section>
-      <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" hidden inert aria-hidden="true">
+      <section class="card society-panel" id="societySchedulePanel" aria-label="Society Ads — Schedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
         <div class="society-state" id="societyScheduleState" role="status" aria-live="polite">
           <h3>Checking sign-in…</h3>
           <p>The campaign schedule saved on the server will appear here.</p>
         </div>
-        <div id="societyScheduleContent" hidden>
+        <div class="society-content" id="societyScheduleContent" hidden>
           <p class="form-sub" id="societyScheduleCaption"></p>
           <div class="society-stats">
             <div><strong id="societyStatPerDay">—</strong><span>Groups per day</span></div>
@@ -3864,6 +4003,112 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           </div>
           <div class="society-progress" id="societyScheduleProgress" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i id="societyScheduleBar"></i></div>
           <p class="form-sub">Schedule view only — writing, approving and publishing ads is manager-only.</p>
+        </div>
+      </section>
+      <section class="card society-panel" id="societyGroupsPanel" aria-label="Society Ads — Groups" hidden inert aria-hidden="true">
+        <div class="card-head"><h2>Groups</h2><span class="tag">Facebook · Society Groups</span></div>
+        <div class="society-state" id="societyGroupsState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>The Society groups in your cycle will appear here.</p>
+        </div>
+        <div class="society-content" id="societyGroupsContent" hidden>
+          <p class="form-sub" id="societyGroupsCaption"></p>
+          <div class="society-stats">
+            <div><strong id="societyGroupsTotal">—</strong><span>Groups total</span></div>
+            <div><strong id="societyGroupsPerDay">—</strong><span>Groups per day</span></div>
+            <div><strong id="societyGroupsReached">—</strong><span>Groups reached</span></div>
+            <div><strong id="societyGroupsRemaining">—</strong><span>Groups remaining</span></div>
+          </div>
+          <div class="batch-list" id="societyGroupsList"></div>
+          <p class="form-sub">Groups view only — the group list is managed by your manager. After the cycle, groups are filtered by acceptance and publishing continues only to the groups that accept.</p>
+        </div>
+      </section>
+      <section class="card society-panel" id="societyQueuePanel" aria-label="Society Ads — Publishing Queue" hidden inert aria-hidden="true">
+        <div class="card-head"><h2>Facebook Publishing Queue</h2><span class="tag">Society Groups</span></div>
+        <div class="society-state" id="societyQueueState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>Your place in the publishing queue will appear here.</p>
+        </div>
+        <div class="society-content" id="societyQueueContent" hidden>
+          <div class="cycle-big"><b id="societyQueueDayBig">Day —</b><span id="societyQueueDaySub"></span></div>
+          <div class="society-progress" id="societyQueueProgress" role="progressbar" aria-label="Publishing queue progress" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" style="margin-top:16px"><i id="societyQueueBar"></i></div>
+          <div class="cycle-scale"><span id="societyQueueScaleDone"></span><span id="societyQueueScaleTotal"></span></div>
+          <div class="queue-stats">
+            <div><strong id="societyQueuePerDay">—</strong><span>Groups per day</span></div>
+            <div><strong>10–19</strong><span>Publishing hours · EET</span></div>
+            <div><strong id="societyQueueRemaining">—</strong><span>Groups remaining</span></div>
+          </div>
+          <div class="queue-ad">
+            <span class="q-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
+            <div class="q-body">
+              <div class="q-title" id="societyQueueAdTitle"></div>
+              <div class="q-sub" id="societyQueueAdSub"></div>
+            </div>
+            <span class="status-pill" id="societyQueueAdStatus"></span>
+          </div>
+          <div class="how-steps" aria-label="How it works">
+            <div class="how-step"><i>1</i><h3>Ad written</h3><p>Your company ad is written and saved on the server in Campaigns.</p></div>
+            <div class="how-step"><i>2</i><h3>Manager approves</h3><p>Nothing goes out without approval — approving is manager-only.</p></div>
+            <div class="how-step"><i>3</i><h3>Daily publishing</h3><p>Publishing runs through your Society groups on the daily schedule, 10:00–19:00 EET.</p></div>
+            <div class="how-step"><i>4</i><h3>Filter after the cycle</h3><p>After the cycle, only the groups that accept stay in the list.</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="card society-panel" id="societyPublishedPanel" aria-label="Society Ads — Published" hidden inert aria-hidden="true">
+        <div class="card-head"><h2>Published Groups</h2><span class="tag" id="societyPublishedTag">Facebook · Society Groups</span><span class="spacer"></span>
+          <div class="status-legend" aria-hidden="true">
+            <span class="status-pill published">Reached</span>
+            <span class="status-pill">Not Yet</span>
+          </div>
+        </div>
+        <div class="society-state" id="societyPublishedState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>The groups your ad has reached will appear here.</p>
+        </div>
+        <div class="society-content" id="societyPublishedContent" hidden>
+          <div class="society-stats progress">
+            <div><strong id="societyPublishedReached">—</strong><span>Groups reached</span></div>
+            <div><strong id="societyPublishedRemaining">—</strong><span>Not yet reached</span></div>
+            <div><strong id="societyPublishedTotal">—</strong><span>Groups total</span></div>
+          </div>
+          <div class="batch-list" id="societyPublishedList"></div>
+          <p class="form-sub">Progress is recorded on the server from the daily publishing run. The published / pending group-admin approval split is recorded during that run; this view shows the groups reached from the server.</p>
+        </div>
+      </section>
+      <section class="card society-panel" id="societyFeedbackPanel" aria-label="Society Ads — Feedback" hidden inert aria-hidden="true">
+        <div class="card-head"><h2>Which Groups Accept?</h2><span class="tag" id="societyFeedbackTag">Facebook · Society Groups</span><span class="spacer"></span>
+          <div class="status-legend" aria-hidden="true">
+            <span class="status-pill published">Reached</span>
+            <span class="status-pill">Not Yet</span>
+          </div>
+        </div>
+        <div class="society-state" id="societyFeedbackState" role="status" aria-live="polite">
+          <h3>Checking sign-in…</h3>
+          <p>Your group acceptance feedback will appear here.</p>
+        </div>
+        <div class="society-content" id="societyFeedbackContent" hidden>
+          <div class="accept-grid">
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 160 160" role="img" id="societyFeedbackDonut" aria-label="Groups reached">
+                <circle cx="80" cy="80" r="64" fill="none" stroke="#e3eaef" stroke-width="24"/>
+                <circle id="societyDonutReached" cx="80" cy="80" r="64" fill="none" stroke="#1e8a5f" stroke-width="24" stroke-dasharray="0 402" transform="rotate(-90 80 80)"/>
+                <text x="80" y="76" text-anchor="middle" class="donut-num" id="societyDonutNum">—</text>
+                <text x="80" y="97" text-anchor="middle" class="donut-sub" id="societyDonutSub">groups reached</text>
+              </svg>
+              <p class="accept-empty" id="societyFeedbackNote"></p>
+            </div>
+            <div class="accept-bars">
+              <div class="accept-row"><span class="accept-dot" style="background:#1e8a5f"></span><span class="accept-name">Groups reached</span><span class="accept-track"><i id="societyFeedbackReachedBar" style="width:0;background:#1e8a5f"></i></span><b id="societyFeedbackReached">—</b></div>
+              <div class="accept-row"><span class="accept-dot" style="background:#93a3ae"></span><span class="accept-name">Not yet reached</span><span class="accept-track"><i id="societyFeedbackRemainingBar" style="width:0;background:#c3d0da"></i></span><b id="societyFeedbackRemaining">—</b></div>
+              <div class="daily-head"><span>Daily progress</span><span id="societyFeedbackDailyMeta"></span></div>
+              <div class="daily-bars" id="societyDailyBars" role="img" aria-label="Daily progress"></div>
+              <div class="cycle-scale"><span id="societyFeedbackDayScale"></span><span id="societyFeedbackEndScale"></span></div>
+            </div>
+            <div class="top-groups">
+              <h3>Top Accepting Groups</h3>
+              <div class="panel-empty" id="societyTopGroups">The groups that accept most will appear here as your cycle continues.</div>
+            </div>
+          </div>
         </div>
       </section>
     </section>
@@ -4174,7 +4419,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v52: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v53: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4426,23 +4671,43 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     b.addEventListener('click', function(){ goto(b.getAttribute('data-goto')); });
   });
 
-  /* ---- Society Ads sub-tabs: Campaigns (read-only list) / Schedule ---- */
-  document.querySelectorAll('[data-society-tab]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var tab=b.getAttribute('data-society-tab');
-      document.querySelectorAll('[data-society-tab]').forEach(function(x){
-        var on=x===b;
-        x.classList.toggle('active', on);
-        x.setAttribute('aria-selected', on?'true':'false');
-      });
-      $('societyCampaignsPanel').hidden = tab!=='campaigns';
-      $('societySchedulePanel').hidden = tab!=='schedule';
-      [['societyCampaignsPanel','campaigns'],['societySchedulePanel','schedule']].forEach(function(pair){
-        var panel=$(pair[0]), on=tab===pair[1];
-        if(on){panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');}
-        else{panel.setAttribute('inert','');panel.setAttribute('aria-hidden','true');}
-      });
+  /* ---- Society Ads sections, same inside shape as the manager
+     version: Campaigns / Schedule / Groups / Publishing Queue /
+     Published / Feedback tiles, each opening its section below.
+     Team permissions only differ — every section is read-only. ---- */
+  var SOCIETY_PANELS={
+    campaigns:'societyCampaignsPanel', schedule:'societySchedulePanel',
+    groups:'societyGroupsPanel', queue:'societyQueuePanel',
+    published:'societyPublishedPanel', feedback:'societyFeedbackPanel'
+  };
+  function openSocietySection(section,scroll){
+    if(!SOCIETY_PANELS[section])section='campaigns';
+    document.querySelectorAll('[data-society-section]').forEach(function(x){
+      var on=x.getAttribute('data-society-section')===section;
+      x.classList.toggle('active', on);
+      x.setAttribute('aria-pressed', on?'true':'false');
     });
+    Object.keys(SOCIETY_PANELS).forEach(function(key){
+      var panel=$(SOCIETY_PANELS[key]), on=key===section;
+      panel.hidden=!on;
+      if(on){panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');}
+      else{panel.setAttribute('inert','');panel.setAttribute('aria-hidden','true');}
+    });
+    if(scroll){
+      var target=$(SOCIETY_PANELS[section]);
+      if(target&&target.scrollIntoView)
+        target.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  }
+  document.querySelectorAll('[data-society-section]').forEach(function(b){
+    b.addEventListener('click', function(){
+      openSocietySection(b.getAttribute('data-society-section'),true);
+    });
+  });
+  /* entering Society Ads (incl. the Social Media Campaigns button)
+     lands on Campaigns, like opening it from the manager hub */
+  document.querySelectorAll('[data-goto="society-ads"],[data-nav="society-ads"]').forEach(function(b){
+    b.addEventListener('click', function(){ openSocietySection('campaigns',false); });
   });
 
   /* ---- one-tap sidebar collapse, DESKTOP/LAPTOP ONLY: the
@@ -4533,17 +4798,23 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* central Notifications, like Royal Command Center: one bell +
      count aggregating system events and the CRM / Facebook /
      WhatsApp unread counts; opening the list marks all read */
-  /* Notifications: ONE counter and ONE read state in both versions
-     (Ahmed, 2026-12-14, point 5), unified with the Manager version:
-     the same three central events with the same ids, and the read
-     state stored under the same shared key per signed-in account
-     ('hub-system-sales:notifications-read:v1:<user id>', 'guest'
-     while signed out) in the same shape ({readIds, channels,
-     updatedAt}). Both versions live on the same origin, so opening
-     the list in either version marks them read in both, and a
-     'storage' event updates the other open version at once.
+  /* Notifications are SEPARATE FOR EACH PERSON (Ahmed, 2026-12-14,
+     point 4): Ahmed sees his own counter and read state, and every
+     sales member sees their own — whoever has not opened the list
+     keeps seeing the counter until they open it themselves. Nothing
+     is shared: the read state is stored under a Team-version key
+     per signed-in account
+     ('hub-system-sales-team:notifications-read:v2:<user id>'), so
+     reading in the Manager version never clears the Team counter,
+     and one member reading never clears another member's. While
+     signed out there is no identity to separate by, so the guest
+     state is never persisted — a signed-out open cannot clear the
+     counter for the next person on the same device, and signing in
+     loads that person's own state. A 'storage' event only syncs
+     the same person in another tab of this same version.
      Cross-device read state needs a server table, which this
-     preview does not invent. Opening the list marks all read. */
+     preview does not invent. Opening the list marks all read for
+     that person only. */
   var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects',
     'inventory-287-units'];
   var centralEvents=[
@@ -4554,12 +4825,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var notifIdentity='guest';
   var centralReadIds={};
   function notifStorageKey(){
-    return 'hub-system-sales:notifications-read:v1:'+notifIdentity;
+    return 'hub-system-sales-team:notifications-read:v2:'+notifIdentity;
   }
   function centralUnreadCount(){
     return centralEvents.filter(function(ev){ return !centralReadIds[ev.id]; }).length;
   }
   function saveNotifState(){
+    /* signed out = no person to attribute the read to: keep it
+       in-memory only, never write a shared guest record */
+    if(notifIdentity==='guest')return;
     try{
       window.localStorage.setItem(notifStorageKey(), JSON.stringify({
         readIds:NOTIF_EVENT_IDS.filter(function(id){ return !!centralReadIds[id]; }),
@@ -4574,6 +4848,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function loadNotifState(){
     centralReadIds={};
     notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
+    /* guest starts fully unread every time — the counter stays
+       visible until the person signs in and opens the list */
+    if(notifIdentity==='guest')return;
     try{
       var raw=window.localStorage.getItem(notifStorageKey());
       if(!raw)return;
@@ -4591,8 +4868,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }catch(e){/* storage unavailable: read state stays in-memory */}
   }
   /* identity follows sign-in (auth block below calls this), so each
-     account keeps its own read state and the same account shares it
-     across both versions */
+     person keeps their own counter and read state in this version;
+     switching account (or signing out) swaps to that person's own
+     state, never carrying another person's read marks over */
   window.__notifSetIdentity=function(id){
     var next=id||'guest';
     if(next===notifIdentity)return;
@@ -4602,7 +4880,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(!$('notifSheet').hidden)renderNotifList();
   };
   loadNotifState();
-  /* the other version (or tab) marked them read: update at once */
+  /* the same person marked them read in another tab of this
+     version: update at once (other people / the Manager version
+     write under different keys and never reach this listener) */
   window.addEventListener('storage', function(e){
     if(e.key!==notifStorageKey())return;
     loadNotifState();
@@ -4691,9 +4971,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       $('overlay').classList.add('show');
       $('notifSheet').classList.add('show');
     });
-    /* opening the list marks everything read — central events and
-       the CRM / Facebook / WhatsApp icon badges alike — in the
-       shared store, so the other version shows the same 0 */
+    /* opening the list marks everything read for THIS person only
+       — central events and the CRM / Facebook / WhatsApp icon
+       badges alike; everyone else's counter stays as it was */
     centralEvents.forEach(function(ev){ centralReadIds[ev.id]=true; });
     notifCounts={facebook:0, whatsapp:0, crm:0, outlook:0};
     saveNotifState();
@@ -4853,17 +5133,17 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var sessionExpiryTimer=null;
   var sessionExpiring=false;
   var auditLoginKey='';
-  /* one sync status in both versions (Ahmed, 2026-12-14, point 4):
-     the exact Manager wording for every state; Refresh still
-     replaces the date with the shared Supabase sync row after
-     sign-in */
-  var SYNCED_TEXT='Synced · NAJM 193 · Monark 94 · 287 units';
-  var SYNC_SNAPSHOT_NOTE='NAJM 193 · Monark 94 · 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.';
-  var SYNC_SIGNED_OUT_TEXT='Inventory synced · 287 units · sign in to verify server records';
+  /* ONE sync status in both versions (Ahmed, 2026-12-14 point 3):
+     the exact Manager states and wording — Checking… / Sign in
+     required / Refreshing… / Synced / Sync needs attention /
+     Could not verify — reading the same shared data_sync_status
+     row, so both versions always say the same thing. */
+  var SYNC_CHECKING_NOTE='Sign in to verify the shared inventory and pricing source.';
+  var SYNC_LOCKED_NOTE='Sign in with an active Royal account to verify the shared inventory and pricing source.';
   var dataStatus={
     lastUpdated:'2026-12-11', updatedBy:'Official Sheets Sync',
-    state:'synced', text:SYNCED_TEXT,
-    note:SYNC_SNAPSHOT_NOTE,
+    state:'checking', text:'Checking…',
+    note:SYNC_CHECKING_NOTE,
     refreshing:false, checkedForUserId:''
   };
   var SESSION_LIMIT_MS=8*60*60*1000;
@@ -5093,7 +5373,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   function refreshDataStatus(manual){
     if(!canAccessTeam()){
       dataStatus.refreshing=false;
-      setDataStatus('synced',SYNC_SIGNED_OUT_TEXT,SYNC_SNAPSHOT_NOTE);
+      setDataStatus('locked','Sign in required',SYNC_LOCKED_NOTE);
       if(manual)requireTeamAccess();
       return Promise.resolve(false);
     }
@@ -5101,7 +5381,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var userId=authSession.user.id;
     dataStatus.checkedForUserId=userId;
     dataStatus.refreshing=true;
-    setDataStatus('checking','Refreshing…',SYNC_SNAPSHOT_NOTE);
+    setDataStatus('checking','Refreshing…',
+      'Checking the shared Official Sheets + Supabase source…');
     syncSocietyCampaigns(true);
     return fetchProfile(userId).then(function(profile){
       if(!authSession||!authSession.user||authSession.user.id!==userId)
@@ -5134,7 +5415,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var failed=/fail|error|stale|offline/i.test(rawStatus);
       dataStatus.refreshing=false;
       setDataStatus(failed?'failed':'synced',
-        failed?'Sync needs attention':SYNCED_TEXT,
+        failed?'Sync needs attention':'Synced',
         failed
           ? 'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
           : 'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.');
@@ -5143,11 +5424,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }).catch(function(){
       if(authSession&&authSession.user&&authSession.user.id===userId){
         dataStatus.refreshing=false;
-        setDataStatus(canAccessTeam()?'failed':'synced',
+        setDataStatus(canAccessTeam()?'failed':'locked',
+          canAccessTeam()?'Could not verify':'Sign in required',
           canAccessTeam()
-            ? 'Sync failed — showing last verified inventory from '+formatDataDate(dataStatus.lastUpdated)
-            : SYNC_SIGNED_OUT_TEXT,
-          SYNC_SNAPSHOT_NOTE);
+            ? 'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
+            : SYNC_LOCKED_NOTE);
         applyAuthUI();
       }
       return false;
@@ -5155,8 +5436,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function applyAuthUI(){
     var signedIn=!!authSession;
-    /* Notifications read state follows the signed-in account, under
-       the same shared key as the Manager version */
+    /* Notifications are per person: the counter and read state
+       follow the signed-in account, separate from every other
+       member and from the Manager version */
     if(window.__notifSetIdentity)
       window.__notifSetIdentity(authSession&&authSession.user?authSession.user.id:'guest');
     var name=authProfile&&authProfile.display_name ? authProfile.display_name : '';
@@ -5270,13 +5552,16 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     refreshSaveForms();
     syncSocietyCampaigns(false);
     scheduleSessionExpiry();
+    /* sign-in state drives the one shared sync status, exactly
+       like the Manager version: checking, then locked when
+       signed out, then verified once per account */
     if(!authReady){
       if(!dataStatus.refreshing)
-        setDataStatus('synced',SYNCED_TEXT,SYNC_SNAPSHOT_NOTE);
+        setDataStatus('checking','Checking…',SYNC_CHECKING_NOTE);
     }else if(!canAccessTeam()){
       dataStatus.checkedForUserId='';
       if(!dataStatus.refreshing)
-        setDataStatus('synced',SYNCED_TEXT,SYNC_SNAPSHOT_NOTE);
+        setDataStatus('locked','Sign in required',SYNC_LOCKED_NOTE);
     }else{
       renderDataStatus();
       if(dataStatus.checkedForUserId!==authSession.user.id&&!dataStatus.refreshing)
@@ -5502,6 +5787,158 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
     return li;
   }
+  function societyChosen(){
+    if(!societyCampaigns||!societyCampaigns.length)return null;
+    var chosen=null;
+    societyCampaigns.forEach(function(c){
+      if(!chosen&&/active|running|publishing|in.progress/i.test(String(c.status||'')))chosen=c;
+    });
+    return chosen||societyCampaigns[0];
+  }
+  function societyProgressText(c){
+    var d=societyDerived(c);
+    return (d.days?'Day '+d.dayNow+' · ':'')+societyStatusLabel(c.status)
+      +' · '+(d.total?d.posted+' of '+d.total+' groups reached':d.posted+' groups reached')
+      +(d.total?' · '+d.remaining+' remaining':'');
+  }
+  /* tile subtitles mirror the manager tiles, from your own
+     server campaigns only — never the manager's numbers */
+  function renderSocietyTileMetas(fallback){
+    function set(id,text){var el=$(id);if(el)el.textContent=text;}
+    var chosen=societyChosen();
+    if(!chosen){
+      set('societyMetaCampaigns',fallback||'Your ads only · no campaigns yet');
+      set('societyMetaSchedule','Groups per day · days per cycle · 10:00–19:00 EET');
+      set('societyMetaGroups','Society groups in your cycle · reached and remaining');
+      set('societyMetaQueue','Your ad in the daily Society groups queue');
+      set('societyMetaPublished','Groups your ad has reached so far');
+      set('societyMetaFeedback','Which groups accept · your cycle progress');
+      return;
+    }
+    var d=societyDerived(chosen);
+    set('societyMetaCampaigns','Your ads only · '+societyCampaigns.length
+      +(societyCampaigns.length===1?' campaign':' campaigns')+' · '+societyProgressText(chosen));
+    set('societyMetaSchedule',d.perDay&&d.days
+      ? d.perDay+' groups / day · '+d.days+' days · 10:00–19:00 EET'
+      : 'Schedule not set yet · 10:00–19:00 EET');
+    set('societyMetaGroups',d.total
+      ? d.total+' Society groups · '+d.posted+' reached · '+d.remaining+' remaining'
+      : 'Society groups in your cycle · reached and remaining');
+    set('societyMetaQueue',societyProgressText(chosen));
+    set('societyMetaPublished',d.total
+      ? d.posted+' of '+d.total+' groups reached · '+d.remaining+' remaining'
+      : d.posted+' groups reached');
+    set('societyMetaFeedback','Which groups accept · '+societyProgressText(chosen));
+  }
+  function societyBatchRow(c,detail){
+    var row=societyEl('div','batch-row');
+    var body=societyEl('div','batch-group',c.name||'Untitled campaign');
+    body.appendChild(societyEl('small','',detail));
+    row.appendChild(body);
+    var pill=societyEl('span','status-pill'+(/running|publishing/i.test(String(c.status||''))?' running':''),
+      societyStatusLabel(c.status));
+    row.appendChild(pill);
+    return row;
+  }
+  /* Groups / Publishing Queue / Published / Feedback: same
+     sections as the manager version, read-only here and derived
+     only from your own server campaigns (posted / total / per-day
+     / status). No group list or acceptance split is invented —
+     fields the server does not record yet say so plainly. */
+  function renderSocietySections(){
+    var chosen=societyChosen();
+    if(!chosen)return;
+    var d=societyDerived(chosen);
+    function set(id,text){var el=$(id);if(el)el.textContent=text;}
+    /* Groups */
+    $('societyGroupsState').hidden=true;
+    $('societyGroupsContent').hidden=false;
+    set('societyGroupsCaption',(chosen.name||'Untitled campaign')+' · '+societyProgressText(chosen)+'.');
+    set('societyGroupsTotal',d.total||'—');
+    set('societyGroupsPerDay',d.perDay||'—');
+    set('societyGroupsReached',d.total?d.posted+' / '+d.total:d.posted);
+    set('societyGroupsRemaining',d.total?d.remaining:'—');
+    var groupsList=$('societyGroupsList'); groupsList.innerHTML='';
+    societyCampaigns.forEach(function(c){
+      var cd=societyDerived(c);
+      groupsList.appendChild(societyBatchRow(c,cd.total
+        ? cd.total+' Society groups · '+cd.posted+' reached · '+cd.remaining+' remaining'
+          +(cd.perDay?' · '+cd.perDay+' groups / day':'')
+        : 'Group total not set yet · '+cd.posted+' groups reached'));
+    });
+    /* Publishing Queue */
+    $('societyQueueState').hidden=true;
+    $('societyQueueContent').hidden=false;
+    set('societyQueueDayBig',d.days?'Day '+d.dayNow:'Day 0');
+    set('societyQueueDaySub',societyProgressText(chosen));
+    var queueProgress=$('societyQueueProgress');
+    queueProgress.setAttribute('aria-valuemax',String(d.total||0));
+    queueProgress.setAttribute('aria-valuenow',String(d.posted));
+    queueProgress.setAttribute('aria-valuetext',d.total
+      ? d.posted+' of '+d.total+' groups reached, '+d.remaining+' remaining'
+      : d.posted+' groups reached');
+    $('societyQueueBar').style.width=d.pct+'%';
+    set('societyQueueScaleDone',d.posted+' groups reached');
+    set('societyQueueScaleTotal',d.total?d.total+' groups':'Total not set yet');
+    set('societyQueuePerDay',d.perDay||'—');
+    set('societyQueueRemaining',d.total?d.remaining:'—');
+    set('societyQueueAdTitle',chosen.name||'Untitled campaign');
+    set('societyQueueAdSub',societyProgressText(chosen)+' · 10:00–19:00 EET');
+    var queueStatus=$('societyQueueAdStatus');
+    queueStatus.textContent=societyStatusLabel(chosen.status);
+    queueStatus.className='status-pill'+(/running|publishing/i.test(String(chosen.status||''))?' running':'');
+    /* Published */
+    $('societyPublishedState').hidden=true;
+    $('societyPublishedContent').hidden=false;
+    set('societyPublishedTag',(d.days?'Day '+d.dayNow+' · ':'')
+      +(d.total?d.posted+' of '+d.total+' groups reached':d.posted+' groups reached'));
+    set('societyPublishedReached',d.total?d.posted+' / '+d.total:d.posted);
+    set('societyPublishedRemaining',d.total?d.remaining:'—');
+    set('societyPublishedTotal',d.total||'—');
+    var publishedList=$('societyPublishedList'); publishedList.innerHTML='';
+    societyCampaigns.forEach(function(c){
+      publishedList.appendChild(societyBatchRow(c,societyProgressText(c)));
+    });
+    /* Feedback */
+    $('societyFeedbackState').hidden=true;
+    $('societyFeedbackContent').hidden=false;
+    set('societyFeedbackTag',(d.days?'Day '+d.dayNow+' · ':'')
+      +(d.total?d.posted+' / '+d.total+' groups reached':d.posted+' groups reached'));
+    var circumference=402;
+    $('societyDonutReached').setAttribute('stroke-dasharray',
+      (circumference*d.pct/100).toFixed(1)+' '+circumference);
+    set('societyDonutNum',d.posted);
+    set('societyDonutSub',d.total?'of '+d.total+' groups reached':'groups reached');
+    $('societyFeedbackDonut').setAttribute('aria-label',
+      'Acceptance chart: '+societyProgressText(chosen));
+    set('societyFeedbackNote',d.total
+      ? 'Green for the groups your ad has reached so far. The published / pending-approval split is recorded during the daily run.'
+      : 'Your cycle total is not set yet, so acceptance is shown as groups reached only.');
+    $('societyFeedbackReachedBar').style.width=d.pct+'%';
+    $('societyFeedbackRemainingBar').style.width=(d.total?100-d.pct:0)+'%';
+    set('societyFeedbackReached',d.posted);
+    set('societyFeedbackRemaining',d.total?d.remaining:'—');
+    set('societyFeedbackDailyMeta',d.perDay&&d.days
+      ? d.perDay+' groups per day × '+d.days+' days'
+      : 'Daily schedule not set yet');
+    var bars=$('societyDailyBars'); bars.innerHTML='';
+    bars.setAttribute('aria-label','Daily progress: '+societyProgressText(chosen));
+    if(d.days){
+      for(var i=1;i<=d.days;i++){
+        var bar=document.createElement('i');
+        var dayGroups=i===d.days?d.lastDay:d.perDay;
+        bar.style.height=Math.max(12,Math.round(dayGroups/Math.max(d.perDay,1)*100))+'%';
+        if(i<=d.dayNow)bar.className='done';
+        bars.appendChild(bar);
+      }
+    }
+    set('societyFeedbackDayScale',d.days?'Day '+d.dayNow+' · '+d.posted+' groups reached':'Not started yet');
+    set('societyFeedbackEndScale',d.days?'Day '+d.days+' · '+d.lastDay+' groups':'');
+    set('societyTopGroups',d.posted
+      ? d.posted+' groups reached so far. The groups that accept most will appear here as your cycle continues.'
+      : 'No groups reached yet. The groups that accept most will appear here as your cycle continues.');
+    renderSocietyTileMetas();
+  }
   function renderSocietySchedule(){
     var state=$('societyScheduleState'), content=$('societyScheduleContent');
     if(!societyCampaigns||!societyCampaigns.length){
@@ -5510,17 +5947,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         'Once you have a campaign saved on the server, its schedule and progress will appear here.');
       return;
     }
-    var chosen=null;
-    societyCampaigns.forEach(function(c){
-      if(!chosen&&/active|running|publishing|in.progress/i.test(String(c.status||'')))chosen=c;
-    });
-    if(!chosen)chosen=societyCampaigns[0];
+    var chosen=societyChosen();
     var d=societyDerived(chosen);
     state.hidden=true;
     content.hidden=false;
     $('societyScheduleCaption').textContent=(chosen.name||'Untitled campaign')
       +' · '+societyStatusLabel(chosen.status)
-      +(societyCampaigns.length>1 ? ' · other campaigns are listed in the Campaigns tab.' : '.');
+      +(societyCampaigns.length>1 ? ' · other campaigns are listed in the Campaigns section.' : '.');
     $('societyStatPerDay').textContent=d.perDay||'—';
     $('societyStatDays').textContent=d.days||'—';
     $('societyStatTotal').textContent=d.total||'—';
@@ -5555,13 +5988,22 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     societyRenderedKey=key;
 
     var state=$('societyCampaignState'), list=$('societyCampaignList');
-    var scheduleState=$('societyScheduleState'), scheduleContent=$('societyScheduleContent');
     list.innerHTML='';
 
+    /* every Society Ads section shows the same honest state —
+       sign-in / loading / empty / error — like the manager shape
+       with Team permissions */
     function bothStates(title,text,actionLabel,action){
       setSocietyState(state,title,text,actionLabel,action);
-      scheduleContent.hidden=true;
-      setSocietyState(scheduleState,title,text,actionLabel,action);
+      [['societyScheduleState','societyScheduleContent'],
+       ['societyGroupsState','societyGroupsContent'],
+       ['societyQueueState','societyQueueContent'],
+       ['societyPublishedState','societyPublishedContent'],
+       ['societyFeedbackState','societyFeedbackContent']].forEach(function(pair){
+        $(pair[1]).hidden=true;
+        setSocietyState($(pair[0]),title,text,actionLabel,action);
+      });
+      renderSocietyTileMetas('Your ads only · '+title.charAt(0).toLowerCase()+title.slice(1));
     }
     if(authLoadError){
       bothStates('Sign-in could not load',
@@ -5618,6 +6060,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }
     societyCampaigns.forEach(function(c){ list.appendChild(renderSocietyCampaignCard(c)); });
     renderSocietySchedule();
+    renderSocietySections();
   }
   function syncSocietyCampaigns(force){
     var userId=authSession&&authSession.user ? authSession.user.id : null;
@@ -5678,7 +6121,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   $('dataStatusRefresh').addEventListener('click',function(){ refreshDataStatus(true); });
   /* entering the tab re-checks the server (at most every 30s), so
      progress on your own campaigns shows without a page reload */
-  document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab],[data-nav="social-media"],[data-goto="social-media"]')
+  document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-section],[data-nav="social-media"],[data-goto="social-media"]')
     .forEach(function(b){
       b.addEventListener('click',function(){
         if(Date.now()-societyCampaignsLoadedAt>30000)syncSocietyCampaigns(true);
@@ -6448,15 +6891,38 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   if(authLink&&authLink.type)pendingPasswordSetup=authLink.type;
   if(authLink&&authLink.error)authLinkError=authLink.error;
 
-  /* ---- session restore + persistence ---- */
+  /* ---- session restore + persistence ----
+     ONE sign-in for both versions (Ahmed, 2026-12-14 point 3):
+     the Team version uses the Manager version's exact Supabase
+     storage key, so signing in once on either version signs you
+     in on both (same site origin), and signing out signs out of
+     both. A session saved under the old Team-only key is moved
+     over once, so nobody is signed out by the change. */
+  var SHARED_AUTH_STORAGE_KEY='hub-system-sales-auth';
+  try{
+    if(!window.localStorage.getItem(SHARED_AUTH_STORAGE_KEY)){
+      var legacyTeamSession=window.localStorage.getItem('hub-system-sales-team-auth');
+      if(legacyTeamSession)
+        window.localStorage.setItem(SHARED_AUTH_STORAGE_KEY,legacyTeamSession);
+    }
+    window.localStorage.removeItem('hub-system-sales-team-auth');
+  }catch(e){}
   if(window.supabase&&typeof window.supabase.createClient==='function'){
     supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{
       auth:{
         persistSession:true,
         autoRefreshToken:true,
         detectSessionInUrl:false,
-        storageKey:'hub-system-sales-team-auth'
+        storageKey:SHARED_AUTH_STORAGE_KEY
       }
+    });
+    /* sign-in / sign-out in the other version (another tab) is
+       reflected here immediately through the shared key */
+    window.addEventListener('storage',function(event){
+      if(event.key!==SHARED_AUTH_STORAGE_KEY||pendingPasswordSetup)return;
+      supabaseClient.auth.getSession().then(function(res){
+        handleSession(res.data?res.data.session:null);
+      }).catch(function(){});
     });
     supabaseClient.auth.onAuthStateChange(function(event,session){
       if(event==='PASSWORD_RECOVERY'&&session&&!pendingPasswordSetup){
@@ -9990,7 +10456,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v52: comparison rows come from assets/radar-data.js when present;
+    /* live-v53: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10524,7 +10990,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v52): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v53): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

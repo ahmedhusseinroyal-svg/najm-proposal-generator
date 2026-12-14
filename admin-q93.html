@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v52-points-1-7-parity">
+<meta name="hub-build" content="live-v53-six-points-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -927,13 +927,14 @@ button.kpi .kpi-num,button.kpi .kpi-label,button.kpi .kpi-sub{display:block}
 .sheet-search input{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
 .sheet-search input::placeholder{color:var(--muted-2);font-weight:600}
 .comparison-count{color:var(--muted);font-size:13px;font-weight:800;margin:0 0 12px}
-.comparison-table{width:100%;border-collapse:collapse;background:#fbfcfc}
+.comparison-table{width:100%;min-width:1280px;border-collapse:collapse;background:#fbfcfc}
 .comparison-table th{position:sticky;top:0;z-index:1;background:var(--navy-2);color:#fff;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;white-space:nowrap}
-.comparison-table td{padding:12px 14px;border-bottom:1px solid rgba(16,42,67,.07);vertical-align:middle;font-size:13.5px;font-weight:700;color:var(--ink)}
+.comparison-table td{padding:11px 10px;border-bottom:1px solid rgba(16,42,67,.07);vertical-align:middle;font-size:13.5px;font-weight:700;color:var(--ink)}
 .comparison-table tbody tr.picked{background:rgba(22,50,79,.055)}
 .comparison-table .ct-num{white-space:nowrap;font-variant-numeric:tabular-nums}
 .comparison-table .ct-empty{padding:22px 16px;text-align:center;color:var(--muted);font-weight:800}
 @media (max-width:900px){
+  .comparison-table{min-width:0}
   .comparison-table thead{display:none}
   .comparison-table,.comparison-table tbody,.comparison-table tr,.comparison-table td{display:block;width:100%}
   .comparison-table tr{padding:8px 4px;border-bottom:1px solid rgba(16,42,67,.09)}
@@ -943,7 +944,7 @@ button.kpi .kpi-num,button.kpi .kpi-label,button.kpi .kpi-sub{display:block}
   .comparison-table td.ct-project::before{display:none}
   .comparison-table .ct-num{white-space:normal;text-align:right}
 }
-.sheet-list{max-height:460px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc;overscroll-behavior:contain}
+.sheet-list{max-height:560px;overflow:auto;border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc;overscroll-behavior:contain}
 .sheet-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(16,42,67,.06)}
 .sheet-row:last-child{border-bottom:0}
 .sheet-row.picked{background:rgba(22,50,79,.055)}
@@ -975,6 +976,25 @@ button.kpi .kpi-num,button.kpi .kpi-label,button.kpi .kpi-sub{display:block}
 .cmp-map-caption b{color:var(--navy-2)}
 @media (prefers-reduced-motion:reduce){.cmp-map-inner{transition:none}}
 .sheet .cmp-src-title{font-size:21px;margin:18px 0 6px;color:var(--navy-2)}
+.comparison-table td.ct-compare{text-align:center}
+.coverage-line{margin:14px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.6}
+.coverage-line b{color:var(--navy-2)}
+.detail-brief{color:var(--muted);font-size:15px;font-weight:600;line-height:1.7;margin:0 0 18px}
+.detail-brief b{color:var(--ink)}
+.sheet .cmp-block-title{font-family:"Marcellus",serif;font-weight:400;font-size:21px;margin:22px 0 12px;color:var(--navy-2)}
+.detail-table{width:100%;border-collapse:collapse;font-size:14px;border:1px solid var(--line-soft)}
+.detail-table th{background:var(--navy-2);color:#fff;text-align:left;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.detail-table td{padding:11px 12px;border-bottom:1px solid rgba(16,42,67,.07);font-weight:600;background:#fbfcfc}
+.detail-table tbody tr:last-child td{border-bottom:0}
+.notes-box{margin:0 0 16px;padding:16px;border-radius:14px;background:var(--amber-soft);border:1px solid rgba(217,138,31,.35);color:#7a4d08;font-size:14px;font-weight:600;line-height:1.7}
+.notes-box[hidden]{display:none}
+@media (max-width:720px){
+  .detail-table thead{display:none}
+  .detail-table,.detail-table tbody{display:block}
+  .detail-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:13px 15px;border-bottom:1px solid rgba(16,42,67,.09);background:#fbfcfc}
+  .detail-table td{display:block;padding:0;border-bottom:0;overflow-wrap:anywhere}
+  .detail-table td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-2)}
+}
 .cmp-src-count{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px;line-height:1.55}
 .cmp-src-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
 .cmp-src-list li{background:var(--panel-3);border:1px solid var(--line-soft);border-radius:13px;padding:12px 14px}
@@ -3136,8 +3156,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital) :is(#view-proposals,#
 .sheet-close svg{width:17px;height:17px}
 .sheet .btn.full{width:100%;padding:14px;font-size:15px}
 .notif-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.notif-list li{padding:14px 16px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);font-weight:600;font-size:14.5px;line-height:1.5}
-.notif-list .f-tag{display:block;margin-bottom:3px}
+.notif-list li{position:relative;padding:14px 16px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07);font-weight:600;font-size:14.5px;line-height:1.5}
+.notif-list .f-tag{display:block;margin-bottom:3px;padding-right:58px}
+/* per-person read state, spelled out on every item (Ahmed,
+   2026-12-14): New until THIS person opens the list, Read after —
+   never cleared by somebody else opening theirs */
+.notif-state{position:absolute;top:13px;right:14px;padding:3px 9px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;line-height:1.3;
+  background:rgba(16,42,67,.10);color:var(--muted)}
+.notif-list li.unread .notif-state{background:var(--red);color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,16px);z-index:50;max-width:calc(100vw - 32px);background:#102a43;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;box-shadow:0 16px 40px rgba(16,42,67,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .bottom-nav{display:none}
@@ -3678,7 +3705,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v52 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v53 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -4248,6 +4275,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <button class="cmp-go" id="compareGoBtn" type="button">Compare</button>
         </div>
         <div class="sheet-list" id="sheetList"></div>
+        <p class="coverage-line"><b>58 projects</b> — Mostakbal City 29 · Sixth Settlement 29 · Updated 13 Dec 2026 (all-sources round; some figures originate from earlier dated sources) from diversified sources; conflicts flagged ⚠️, never hidden. Use Compare on up to 4 projects, tap a project name for details, or 📌 for its location.</p>
       </section>
     </section>
 
@@ -4375,13 +4403,13 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         <form class="visit-form orient-form" id="orientForm" novalidate>
           <div class="field"><label for="orientNum">#</label><input id="orientNum" type="text" value="26" readonly aria-readonly="true"></div>
           <div class="field"><label for="orientDay">Day</label>
-            <select id="orientDay"><option value="">Select day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></div>
-          <div class="field"><label for="orientDate">Date *</label><input id="orientDate" type="date" required aria-required="true"></div>
-          <div class="field"><label for="orientAgent">Agent *</label><input id="orientAgent" type="text" placeholder="Sign in to load your profile" autocomplete="off" readonly aria-readonly="true" required aria-required="true"></div>
-          <div class="field"><label for="orientCompany">Company Name *</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="off" required aria-required="true"></div>
+            <select id="orientDay" required aria-required="true"><option value="">Select day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></div>
+          <div class="field"><label for="orientDate">Date</label><input id="orientDate" type="date" required aria-required="true"></div>
+          <div class="field"><label for="orientAgent">Agent</label><input id="orientAgent" type="text" placeholder="Sign in first" autocomplete="name" readonly aria-readonly="true" title="Stamped from your signed-in profile" required aria-required="true"></div>
+          <div class="field"><label for="orientCompany">Company Name</label><input id="orientCompany" type="text" placeholder="Company" autocomplete="organization" required aria-required="true"></div>
           <div class="field"><label for="orientNotes">Notes</label><input id="orientNotes" type="text" placeholder="Notes" autocomplete="off"></div>
-          <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off"></div>
-          <div class="field"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time"></div>
+          <div class="field"><label for="orientLocation">Location</label><input id="orientLocation" type="text" placeholder="e.g. new cairo" autocomplete="off" required aria-required="true"></div>
+          <div class="field"><label for="orientTimeIn">Time In</label><input id="orientTimeIn" type="time" required aria-required="true"></div>
           <div class="field"><label for="orientTimeOut">Time Out</label><input id="orientTimeOut" type="time"></div>
           <p class="save-status info" id="orientSaveStatus" role="status" aria-live="polite">Sign in with an active profile to save this record.</p>
           <button class="btn" id="orientSubmitBtn" type="submit" style="grid-column:1/-1;padding:15px" disabled aria-disabled="true">Add Orientation</button>
@@ -4498,17 +4526,17 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <button class="btn ghost" id="visitAuthBtn" type="button" data-auth-open aria-haspopup="dialog">Sign in</button>
         </div>
         <form class="visit-form" id="visitForm" novalidate>
-          <div class="field"><label for="visitDay">Day *</label><input id="visitDay" type="date" required aria-required="true"></div>
-          <div class="field"><label for="visitAgent">Sales Agent *</label>
-            <input id="visitAgent" type="text" placeholder="Sign in to load your profile" autocomplete="off" readonly aria-readonly="true" required aria-required="true"></div>
-          <div class="field"><label for="visitCompany">Company Name</label><input id="visitCompany" type="text" placeholder="Company" autocomplete="off"></div>
+          <div class="field"><label for="visitDay">Day</label><input id="visitDay" type="date" required aria-required="true"></div>
+          <div class="field"><label for="visitTimeIn">Time In</label><input id="visitTimeIn" type="time" required aria-required="true"></div>
+          <div class="field"><label for="visitAgent">Sales Agent</label>
+            <input id="visitAgent" type="text" placeholder="Sign in first" autocomplete="name" readonly aria-readonly="true" title="Stamped from your signed-in profile" required aria-required="true"></div>
+          <div class="field"><label for="visitCompany">Company Name</label><input id="visitCompany" type="text" placeholder="Company" autocomplete="organization" required aria-required="true"></div>
           <div class="field"><label for="visitSource">Source</label>
-            <select id="visitSource"><option value="">Select source</option><option>Broker</option><option>Direct</option><option>Private</option></select></div>
+            <select id="visitSource" required aria-required="true"><option value="">Select source</option><option>Broker</option><option>Direct</option><option>Private</option></select></div>
           <div class="field"><label for="visitLocation">Location &amp; visit</label>
-            <select id="visitLocation"><option value="">Select location</option><option>Outdoor</option><option>Zoom</option><option>Indoor</option></select></div>
-          <div class="field"><label for="visitTimeIn">Time In</label><input id="visitTimeIn" type="time"></div>
-          <div class="field"><label for="visitClient">Client Name *</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
-          <div class="field"><label for="visitProject">Project *</label>
+            <select id="visitLocation" required aria-required="true"><option value="">Select location</option><option>Outdoor</option><option>Zoom</option><option>Indoor</option></select></div>
+          <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
+          <div class="field"><label for="visitProject">Project</label>
             <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
           <div class="field"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
@@ -5369,7 +5397,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <section class="sheet" id="notifSheet" role="dialog" aria-modal="true" aria-labelledby="notifTitle" hidden inert aria-hidden="true">
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="notifTitle">Notifications</h3>
-  <p class="sheet-sub">Latest events across the system — Facebook, WhatsApp and Outlook messages included.</p>
+  <p class="sheet-sub" id="notifOwner">Sign in first — each person&rsquo;s notifications and count are kept separate.</p>
   <ul class="notif-list" id="notifList">
     <li data-notif-id="radar-daily-brief"><span class="f-tag">Real Estate Radar</span>Daily brief is ready in Real Estate Radar</li>
     <li data-notif-id="comparison-58-projects"><span class="f-tag">Comparison</span>58-project comparison sheet updated</li>
@@ -5503,6 +5531,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
   <button class="sheet-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <h3 id="projectDetailTitle">Project</h3>
   <p class="sheet-sub" id="projectDetailSub"></p>
+  <p class="detail-brief" id="projectDetailBrief"></p>
   <h3 class="cmp-loc-title" id="cmpLocTitle">Location</h3>
   <figure class="cmp-map-figure" id="cmpMapFigure">
     <button class="cmp-map-viewport" id="cmpMapViewport" type="button">
@@ -5514,7 +5543,14 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
     </button>
     <figcaption class="cmp-map-caption" id="cmpMapCaption"></figcaption>
   </figure>
+  <h3 class="cmp-block-title">Unit Types</h3>
+  <table class="detail-table" aria-label="Unit types">
+    <thead><tr><th>Type</th><th>Area</th><th>Starting Price (EGP)</th></tr></thead>
+    <tbody id="projectDetailUnits"></tbody>
+  </table>
+  <h3 class="cmp-block-title">Payment &amp; Terms</h3>
   <div class="detail-grid" id="projectDetailBody"></div>
+  <div class="notes-box" id="projectDetailNotes" hidden></div>
   <h3 class="cmp-src-title">Sources</h3>
   <p class="cmp-src-count" id="projectDetailSrcCount"></p>
   <ul class="cmp-src-list" id="projectDetailSources"></ul>
@@ -5596,7 +5632,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v52: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v53: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5641,6 +5677,22 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     el.dataset.autoTimeIn=el.value;
   }
   window.__stampTimeIn=stampTimeIn;
+  /* Day/Date ready like the Team version (Ahmed, 2026-12-14):
+     Orientation opens with today's date and weekday, Meeting with
+     today's date. Only an empty field or a previous auto-stamp
+     refreshes — a date Ahmed picked himself stays. */
+  function stampToday(id,dayId){
+    var el=$(id); if(!el)return;
+    if(el.value&&el.dataset.autoDate!==el.value)return;
+    var now=new Date();
+    el.value=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2)
+      +'-'+('0'+now.getDate()).slice(-2);
+    el.dataset.autoDate=el.value;
+    if(dayId){var d=$(dayId); if(d)d.value=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][now.getDay()];}
+  }
+  window.__stampToday=stampToday;
+  stampToday('orientDate','orientDay');
+  stampToday('visitDay');
 
   /* view switching */
   function goView(id){
@@ -5685,8 +5737,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(id==='proposals'&&window.__bestUnitRefresh)window.__bestUnitRefresh();
     /* Time In takes the time the form is opened, never the time
        the page was loaded (Ahmed, 2026-12-14) */
-    if(id==='orientation')stampTimeIn('orientTimeIn');
-    if(id==='meeting')stampTimeIn('visitTimeIn');
+    if(id==='orientation'){stampToday('orientDate','orientDay');stampTimeIn('orientTimeIn');}
+    if(id==='meeting'){stampToday('visitDay');stampTimeIn('visitTimeIn');}
     /* Society Ads campaigns live on the server: opening the tab
        (or Campaigns itself) reloads the list from the table. */
     if((id==='society-ads'||id==='society-campaigns')&&window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
@@ -5839,26 +5891,37 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     b.addEventListener('click',function(){openSheet(b.getAttribute('data-open'));});
   });
 
-  /* Notifications: ONE counter and ONE read state in both versions
-     (Ahmed, 2026-12-14, point 5). The same three central events
-     (Radar, Comparison, Inventory, with the same ids in both
-     versions) plus the Facebook / WhatsApp / Outlook icon badges.
-     Read state is stored under one shared key per signed-in account
-     ('hub-system-sales:notifications-read:v1:<user id>'), so on the
-     same device/browser — where both versions live on the same
-     origin — opening the list in either version marks them read in
-     both, and a 'storage' event updates the other open version at
-     once. Cross-device read state needs a server table, which this
-     preview does not invent. */
+  /* Notifications are SEPARATE FOR EACH PERSON (Ahmed, 2026-12-14,
+     correcting the earlier shared-counter idea): Ahmed sees his
+     own count, every sales sees his own, and whoever has not
+     opened the list yet keeps seeing the counter until he enters
+     and looks. Read state is stored per signed-in account
+     ('hub-system-sales:notifications-read:v1:<user id>') on this
+     device/browser, so one person opening the list never clears
+     another person's count — including on a shared device, where
+     signing in as someone else loads that person's own state.
+     Signed out there is no person, so nothing is marked read and
+     no shared "guest" state is kept. Cross-device read state
+     needs a server table, which this preview does not invent. */
   var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects',
     'inventory-287-units'];
   var notifIdentity='guest';
+  var notifOwnerLabel='';
   var notifReadIds=[];
+  /* ids that were unread when the list was opened, so this viewing
+     still shows them as New while the counter already cleared */
+  var notifViewingIds=null;
   function notifStorageKey(){
     return 'hub-system-sales:notifications-read:v1:'+notifIdentity;
   }
   function loadNotifState(){
     notifReadIds=[];
+    /* channel counts belong to the person too: reset first, so the
+       previous account's badges never leak into this one's */
+    if(typeof ICON_BADGES!=='undefined'&&ICON_BADGES){
+      ICON_BADGES.facebook=0;ICON_BADGES.whatsapp=0;ICON_BADGES.outlook=0;
+    }
+    if(notifIdentity==='guest')return; /* no person, no saved state */
     try{
       var raw=window.localStorage.getItem(notifStorageKey());
       if(!raw)return;
@@ -5876,6 +5939,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }catch(e){/* storage unavailable: read state stays in-memory */}
   }
   function persistNotifState(){
+    if(notifIdentity==='guest')return; /* never a shared guest bucket */
     try{
       window.localStorage.setItem(notifStorageKey(),JSON.stringify({
         readIds:notifReadIds,
@@ -5895,10 +5959,27 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }).length;
   }
   function renderNotifList(){
+    var owner=$('notifOwner');
+    if(owner){
+      owner.textContent=notifIdentity==='guest'
+        ?'Sign in first — each person’s notifications and count are kept separate, so opening this list signed out clears nobody’s count.'
+        :'For '+(notifOwnerLabel||'your account')
+          +' — your count stays until you open this list, and only yours clears when you do.';
+    }
     document.querySelectorAll('#notifList li[data-notif-id]')
       .forEach(function(li){
-        li.classList.toggle('unread',
-          notifReadIds.indexOf(li.getAttribute('data-notif-id'))<0);
+        var id=li.getAttribute('data-notif-id');
+        var unread=notifViewingIds
+          ?notifViewingIds.indexOf(id)>=0
+          :notifReadIds.indexOf(id)<0;
+        li.classList.toggle('unread',unread);
+        var state=li.querySelector('.notif-state');
+        if(!state){
+          state=document.createElement('span');
+          state.className='notif-state';
+          li.appendChild(state);
+        }
+        state.textContent=unread?'New':'Read';
       });
   }
   function renderNotifCount(){
@@ -5915,20 +5996,23 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     document.title=(total>0?'('+total+') ':'')+'Hub System Sales';
   }
   window.__renderNotifCount=renderNotifCount;
-  /* identity follows sign-in, so each account keeps its own read
-     state and the same account shares it across both versions */
-  window.__notifSetIdentity=function(id){
+  /* identity follows sign-in: each person loads only their own
+     read state and count; nobody else's opening touches it */
+  window.__notifSetIdentity=function(id,label){
     var next=id||'guest';
-    if(next===notifIdentity)return;
+    notifOwnerLabel=next==='guest'?'':(label||'');
+    if(next===notifIdentity){renderNotifList();return;}
     notifIdentity=next;
+    notifViewingIds=null;
     loadNotifState();
     if(typeof renderIconBadges==='function')renderIconBadges();
     renderNotifList();
     renderNotifCount();
   };
-  /* the other version (or tab) marked them read: update at once */
+  /* the same person marked them read in another tab: update at once */
   window.addEventListener('storage',function(e){
-    if(e.key!==notifStorageKey())return;
+    if(notifIdentity==='guest'||e.key!==notifStorageKey())return;
+    notifViewingIds=null;
     loadNotifState();
     if(typeof renderIconBadges==='function')renderIconBadges();
     renderNotifList();
@@ -5939,8 +6023,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   renderNotifList();
   renderNotifCount();
   $('notifBtn').addEventListener('click',function(){
-    renderNotifList(); /* unread highlight shows while the list is open */
+    /* snapshot what was New for THIS person, so this viewing shows
+       it clearly; reopening later shows Read */
+    notifViewingIds=NOTIF_EVENT_IDS.filter(function(id){
+      return notifReadIds.indexOf(id)<0;
+    });
+    renderNotifList();
     openSheet('notifSheet');
+    if(notifIdentity==='guest')return; /* signed out clears nobody */
     notifReadIds=NOTIF_EVENT_IDS.slice();
     if(typeof ICON_BADGES!=='undefined'&&ICON_BADGES){
       ICON_BADGES.facebook=0;ICON_BADGES.whatsapp=0;ICON_BADGES.outlook=0;
@@ -10848,7 +10938,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v52: comparison rows come from assets/radar-data.js when present;
+  /* live-v53: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -10960,6 +11050,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     "Mee": [["Touchit Property", "Nov 2026 (Wajha price list)", "Total area not announced; units & prices; price/m²; finishing; down payment & installments; delivery; maintenance not published", 1, "⚠️ Glow starting price internally inconsistent on the source page", ""], ["Al Mal News", "~Nov 2026 (cited by Touchit)", "Built-up area (~24,000 m²)", "", "", ""], ["Abyat", "Date not recorded", "Land area figure (6,000 m²)", "", "⚠️ m²-only figures conflict; no feddan area published", ""], ["El Badr", "Date not recorded", "Land area figure (6,000 m²)", "", "⚠️ Same conflict", ""], ["IPG", "Date not recorded", "Land area figure (8,000 m²)", "", "⚠️ Same conflict", ""], ["realestate.eg", "Date not recorded", "Land area figure (8,000 m²)", "", "⚠️ Same conflict", ""], ["Bayut", "2 Dec 2026", "Hotel studio price (corroboration)", "", "", ""], ["Benaya", "Date not recorded", "Price/m² (from 105,329)", "", "", ""], ["Broker unit pages (unnamed in record)", "Date not recorded", "Cash discount (30% full cash); installments", "", "⚠️ Some broker pages up to 12 years — not priority sources", ""], ["Shary", "Updated ~29 Nov 2026 (opened/verified)", "Maintenance 12% (first published); from 3,750,000; 10% down / up to 10y; built-up 24,000 m²; 2 parking + G+9 + rooftop; handover within 4y; adds 3-bed Royal Residence Suite", "", "⚠️ From 3,750,000 vs 4,551,375 current entry", "https://shary.eg/en/project/New-Cairo/mee-new-cairo-compound?type%5B0%5D=studio"], ["Aqarlar", "Listing price updated 25 Nov 2026", "66 m² hotel apt 6,877,500 (104,205/m²), developer price list; maintenance 12% corroborated; cash discount 30%; plan shown 10%/13y; project area stated 8,000 m²", "", "⚠️ Plan 13y vs 10y; area 8,000 m² vs 6,000 m² WestCapital", "https://www.aqarlar.com/listing/3877-mee-شقة-فندقية-1-غرف-66م²"], ["WestCapital", "Updated ~4 Nov 2026", "6,000 m² plot, G+10, from 3,200,000", "", "⚠️ G+10 vs G+9; from 3,200,000 stale vs Nov 2026 figures", "https://westcapital-eg.com/en/projects/mee-new-cairo/"]],
     "Maliv": [["Masharf", "Dec 2026 (published Oct 2026, updated 3 Dec 2026)", "Total area; units & prices; price/m²; finishing (developer offers); down payment & installments; delivery. Round 13 Dec 2026: Confirms Oct 2026 table; Kulture Oct–Nov 2026 offers: fully finished flats, plans shortened to 8–9y", 1, "⚠️ Finishing, down payment and delivery conflict with other sources ⚠️ Offer plans 8–9y vs table 10%/10y", "https://masharf.com/en/new-cairo/6th-settlement/maliv"], ["realestate.eg", "Date not recorded", "Total area", "", "", ""], ["Kulture official site", "Oct 2026 (launch notice 31 Oct 2026)", "Total area", "", "⚠️ 62 acres vs 60 feddans on Masharf", ""], ["Nawy", "Date not recorded", "Total area", "", "⚠️ 62 acres vs Masharf", ""], ["realestate-capsule", "Date not recorded", "Total area; price/m²; finishing; down payment & installments", "", "⚠️ 61 feddans; residential unfinished; 5% down vs Masharf", ""], ["GPR", "Date not recorded", "Price/m². Round 13 Dec 2026: 60 acres; 54,000/m²; 5% down/12y; studio 43 m² 3,214,250; 1-bed 4,815,000; 2-bed 7,103,000; 3-bed 8,911,800; townhouse 16,250,030–18,100,000", "", "⚠️ From 54,000/m² vs Masharf ⚠️ Studio smaller/cheaper than Masharf 49 m² / 3,393,250", "https://gprproperty.com/en/project/maliv-new-cairo/"], ["6thsettlement.com", "Date not recorded", "Finishing by use; down payment; maintenance (8% residential / 10% commercial)", "", "⚠️ Finishing and 5% down vs Masharf", ""], ["The Point Property", "Date not recorded", "Maintenance. Round 13 Dec 2026: From 2,100,000 (Oct 2026); detailed plans (10% + 10% after 1y/12y; 5% variants/10–12y); maintenance 8% residential/villas, 10% commercial; finishing optional residential", "", "⚠️ From 2,100,000 far below all other starts, unexplained", "https://www.thepointproperty.com/ar/compounds/maliv"], ["Property Finder", "Date not recorded", "Construction start & expected completion; delivery", "", "⚠️ Dec 2029 completion vs Aug 2030 delivery on Masharf", ""], ["Broker unit pages (unnamed in record)", "Date not recorded", "Cash discount (35% on cash)", "", "", ""], ["R1 Properties", "Database Jul 2026", "From 3,214,250, 5%/9y, delivery 2029", "", "⚠️ Delivery 2029 vs Aug 2030 current", ""]]
     };
+    /* Project area, unit types, notes and construction — same data
+       as the Team version (Ahmed, 2026-12-14: Radar like Team). */
+    var EXTRA={"Neopolis":["545",[["2BR Apt","115–130 m²","7,385,760"],["3BR Apt","145–200 m²","8,842,900"],["4BR Apt","181–282 m²","12,147,640"],["3BR Duplex","253–260 m²","13,447,940"],["4BR Duplex","281 m²","15,785,320"]],"Construction >50%. Unit table and delivery differ on mostakbal-city.com (2028–2029). ⚠️ Area 528 feddans (Hapi 2021) vs 545 map.",">50%"],"At East":["181",[["1BR","65 m²","4,945,000"],["2BR","80 m²","5,385,000"],["3BR Penthouse","130 m²","9,900,000"],["3BR Duplex","145–160 m²","11,370,000–12,815,000"],["3BR Townhouse","165–180 m²","16,616,000–20,790,000"],["Villa","190–210 m²","from 22,094,000"],["4BR Villa","220 m²","32,956,000"],["5BR","303 m²","35,339,000"],["6BR","370 m²","42,750,000"]],"Finishing and delivery figures conflict between sources.",""],"Monark":["40",[["1BR","63 m²","4,120,000"],["2BR","125 m²","6,900,000"],["3BR","140–195 m²","from 7,980,000"],["3BR Duplex","280–323 m²","from 15,100,000"],["3BR Townhouse","216 m²","18,800,000"]],"Construction: Phase 1 ~85% complete. Royal payment terms corrected 10 Dec 2026: 50% cash discount; payment plans include 10% down with installments over 10 years. Royal official cash 50% governs over broker 40% claims.","Phase 1 ~85% complete"],"Rosail":["61",[["2BR Apt","87–97 m²","6,041,000–6,234,638"],["3BR Apt","138–207 m²","8,618,000–14,760,000"],["3BR Villa","200–450 m²","15,915,323–53,000,000"],["Twin House","416 m²","33,500,000"]],"Construction passed 50%. ⚠️ Area ~44 feddans (As-home) vs 61 map/Masharf/Invest-Gate.","Passed 50%"],"Cityzen":["94",[["1BR","62–70 m²","3,786,000–4,980,000"],["2BR","110–135 m²","from 7,012,000"],["3BR","145–200 m²","8,992,000–13,460,000"],["2BR Loft","135 m²","from 8,340,000"],["3BR Townhouse","180–190 m²","16,489,000–18,832,000"],["4BR Townhouse","220–240 m²","19,945,000–23,351,000"]],"Finishing conflict: fully finished vs core & shell — unresolved between sources.",""],"Bloomfields":["315",[["Courtyard Phase","—","from 5,840,000"],["The Vues–Terraces 2BR","125 m²","7,732,000"],["Lakeside 2BR","120 m²","7,987,000"],["Cluster Phase","—","from 10,420,000"],["The Lakes Villas","—","from 20,910,000"]],"Maintenance not yet announced by the developer. Cheapest 2BR: The Vues–Terraces, delivery Jun 2028. ⚠️ Area 415 feddans (incl. 90 educational) vs 315 on Ahmed’s map — flagged for Ahmed’s call.",""],"La Mirada":["28",[["2BR","107–130 m²","5,921,764"],["3BR","144–251 m²","7,386,840"],["Garden Apt","107–215 m²","7,566,941"],["Villa","224–300 m²","12,656,000"],["Townhouse","257–374 m²","13,051,805"],["Sky Villa","228 m²","15,125,520"],["Penthouse","226 m²","15,718,000"]],"Construction 80% at Mirasol launch; Phase One delivered and occupied. ⚠️ Area 77 acres (Invest-Gate 2018) vs 28 feddans on map; cash agent claims unconfirmed.","80% at Mirasol launch"],"Kukun":["20",[["Duplex","220–224 m²","10,869,000"],["Penthouse","307–316 m²","13,782,000"],["Townhouse","185–233 m²","16,530,000"],["Twin House","188–280 m²","19,000,000"],["Standalone Villa","266 m²","23,700,000"]],"Masharf differs: Twin 320–345 m² — 25,900,000; Villa 345–420 — 28,900,000.",""],"Talda":["30",[["1BR","89 m²","4,546,734"],["2BR","112–143 m²","6,086,811"],["3BR","147–165 m²","7,555,521"],["Townhouse","275 m²","17,835,814"]],"Prices on the 15% / 4-year plan basis. Cash 35% first named source (Platform, broker); prices are plan-basis dependent ⚠️.",""],"Red":["60",[["Apartments","59–277 m²","from 3,485,000"],["Garden Apt","73–163 m²","from 4,158,767"],["Townhouse Middle","147–240 m²","12,348,000"],["Townhouse Corner","170–253 m²","17,980,000"],["Twin House","230–300 m²","22,300,000"],["Standalone Villa","245–424 m²","25,400,000"]],"Delivery conflicts between sources.",""],"Beta Greens":["25",[["1BR","79 m²","7,850,000"],["2BR","100–127 m²","9,860,000"],["3BR","133–180 m²","9,560,000–16,630,000"]],"The developer's own shop lists different prices with 50% down. ⚠️ Area 84.7 feddans parent plan vs 25 feddans phase on map; maintenance/cash unresolved, no developer source.",""],"Il Bosco City":["130 ⚠️",[["Apartments","100–238 m²","from 7,206,000"],["Sky Villa","212–215 m²","16,100,000"],["Garden Villa","230–235 m²","23,100,000"],["Townhouse","239–266 m²","24,700,000"],["Standalone Villa","282–342 m²","31,700,000"]],"Total area: 130 feddans per the owner's map; one source states 268 — discrepancy flagged. ⚠️ Resale-only (Touchit) — Aug 2026 developer prices may not be a current developer offer; area 268 vs 130 on map.",""],"Aliva":["638",[["Apartments","115–230 m²","from 10,950,000"],["Townhouse","210–220 m²","27,187,000"],["Standalone Villa","255–350 m²","57,746,000"]],"The 1.5% / 12-year plan was a limited earlier offer; current plan 5% / 8 years.",""],"The Butterfly":["238",[["Apartments","59–164 m²","from 6,175,193"],["Pano Duplex","179 m²","13,751,982"],["S-Villa","212–240 m²","15,000,000"],["Townhouse","212–259 m²","17,000,000"],["Standalone Villa","175–248 m²","22,000,000"]],"Finishing and starting prices conflict between sources (WestCapital basis differs). ⚠️ Area 187 acres (Madinet Masr official 2024) vs 238 feddans on map/file.",""],"Nyoum":["151",[["Studio/1BR","63–67 m²","from 3,593,000"],["2BR","103–108 m²","5,873,000"],["3BR","143–148 m²","8,437,000"],["Duplexes, Penthouses, Townhouses, Twins, Villas, Palaces","up to 413 m²","—"]],"Delivery conflicts between sources.",""],"L'Avenir":["100",[["Apartments","120–160 m²","from 9,000,000"],["Penthouse","220 m²","from 12,800,000"],["Duplex","245–265 m²","from 18,375,000"]],"Masharf states developer units are sold out (resale only) — conflicts with the active-sale listing. ⚠️ Sold out / resale only (WestCapital/Capsule/Nawy/aleqaria 2024) vs active-sale row figures — not resolved.",""],"Aria":["50",[["Apartments","125–267 m²","from 8,000,000"],["Penthouses","165–230 m²","areas only"],["Duplexes","from 192 m²","areas only"],["Townhouses","from 166 m²","areas only"],["Villas","up to 500 m²","areas only"]],"Maintenance and cash discount explicitly not published. ⚠️ Resale-only evidence (Touchit/Ahlan) vs active developer sale in file; area 108 feddans vs 50 on map.",""],"Sumou Boulevard":["70",[["Hotel Studio","31–95 m²","from 2,480,000"],["1BR","55–70 m²","4,200,000"],["2BR","96–104 m²","7,680,000"],["3BR","120–150 m²","12,000,000"],["4BR","197–221 m²","15,760,000"],["Penthouse","220–300 m²","20,000,000"]],"Listed as \"Paragon\" on the owner's map — Paragon is the developer; the project is Sumou Boulevard. ⚠️ Area 70 feddans (map) vs ~119 press vs ~59.5 Masharf.",""],"Sheraton Residences":["35",[["Studio","60–62 m²","from 12,220,000"],["Apartment","132–217 m²","from 27,970,000"],["Townhouse","190 m²","38,700,000"],["Villa","295 m²","61,470,000"]],"Villas only. One source states delivery Jan 2029. ⚠️ Studios/apts from 12,220,000 (Masharf/WestCapital/Capsule) supersede villas-only baseline; delivery 2029 vs Q4 2027.",""],"Zizinia":["70",[["Apartments","96–176 m²","3,832,608–6,821,760"],["I-Villa","from 331 m²","from 8,998,599"],["Sky Roof","from 398 m² + 221 roof","from 14,259,804"]],"No current prices or payment plan published anywhere. Priced in 13 Dec 2026 round (Deedgate/WestCapital cluster 3,832,608–3,900,000); plans/delivery conflict ⚠️; maintenance still unpublished; FlatandVilla AI-forecast prices excluded.",""],"The 101":["101",[["Motion Collection — Studio","37 m²","2,500,000"],["1BR","50 m²","3,500,000"],["2BR","80 m²","5,800,000"],["3BR","110 m²","7,900,000"],["Compound — Townhouse","200 m²","from 20,200,000"],["Villa","245 m²","from 29,250,000"]],"Construction exceeded 20% (developer statement, Apr 2026); an event slide showed 5% — unresolved. Motion Collection payment: 5% down + 5% after 3 months. ⚠️ Motion delivery Apr 2029 (SIVA) vs 2029 brokers vs handovers within 4y / open 2030 (developer Nov 2026).","Exceeded 20% ⚠️"],"Montenapoleone":["110",[["1-Bed (The Spine)","39 m²","4,800,000"],["Phase 4 Apts","60–137 m²","4,746,328"],["Phase 1 Apts","80–92 m²","6,876,188"],["Apt + Garden","81–194 m²","5,731,688"],["Duplexes","83–257 m²","7,000,000–12,437,250"],["Penthouses","106–237 m²","7,100,000–8,355,638"],["Townhouses","218–336 m²","16,019,880–17,611,470"],["Sky Villa","185–239 m²","14,900,000"]],"Construction 43%.","43%"],"Green Square":["80",[["Apartments (resale)","130–225 m²","4,100,000–8,500,000"],["Duplexes (resale)","200–224 m²","from 8,850,000"],["Townhouses (resale)","264–275 m²","14,000,000–18,500,000"]],"The developer has no priced units on offer; project delivered. ⚠️ Resale-only (Touchit/Ahlan/Nawy Sold Out) vs WestCapital developer-from-9,300,000 claim — not resolved; resale figures labelled resale.",""],"The City of Odyssia":["160",[["Apartments","120–240 m²","from 9,800,000"],["Townhouses","200–312 m²","prices not published"],["Twin Houses","220–315 m²","prices not published"],["Standalone Villas","250–315 m²","prices not published"]],"Masharf states the developer is not releasing units now. ⚠️ Resale-only (Touchit/Broker Dec 2026) vs active developer pricing in file; area 528–580 vs 160 on map.",""],"The Wonder Marq":["255",[["Wonder Villa","120–175 m²","13,640,000"],["Streams Villa","225–240 m²","14,800,000"],["Absolute Villa","210–240 m²","28,900,000"],["Signature Villa","260–325 m²","37,190,000"],["Signature Standalone","260–405 m²","42,300,000"],["Exclusive Villa","525 m²","84,900,000"],["Townhouses","200–250 m²","price not published"]],"Masharf lists different starting figures and 2028 handover.",""],"Scenes":["100",[["Townhouse","165 m² + roof","14,800,000"],["Twin House","185 + roof","18,800,000"],["Standalone Villa","210 + roof","27,000,000"]],"Starting price varies by source (14.8M–16.5M). ⚠️ Finishing fully (file/Ahram 2025) vs core & shell new phase (Aqarland).",""],"The Valleys":["110",[["Townhouse 3BR","195–200 m²","27,800,000"],["Townhouse 4BR","175 m²","30,400,000"],["Twin House","188 m²","31,000,000"],["Standalone Villa","195–240 m²","38,500,000–42,400,000"],["Villa","220 m²","44,900,000"],["Villa","300 m²","57,000,000"]],"Installment term and delivery conflict between sources. Start from 3 Dec 2026 developer list (165 m² townhouse); delivery Nov 2030 vs Sep 2030/Q4 2029.",""],"Haptown":["250",[["2BR Apts","115–240 m²","11,000,000"],["3BR Apts","168–197 m²","16,500,000"],["Townhouse (Seasons)","218–262 m²","16,500,000"],["Twin Houses","270–306 m²","priced per unit"],["Standalone Villas","248–454 m²","priced per unit"]],"Masharf publishes no residential developer prices for this project. Maintenance 10% corroborated (WestCapital + Property Finder office). ⚠️ Finishing core & shell / semi / fully by phase.",""],"Park Central":["278",[["1BR","75–100 m²","7,800,000"],["2BR","102–158 m²","11,500,000"],["3BR","142–253 m²","14,900,000"],["3BR Duplex","253–275 m²","14,900,000"],["4BR Townhouse","195–200 m²","28,500,000"],["4BR Twin","200–210 m²","31,600,000"],["3BR Villa","210 m²","49,500,000"],["4BR Villa","245–275 m²","60,000,000"]],"Delivery conflicts between sources. ⚠️ Starting 7,300,000 (FLD/realestate.eg) vs 7,800,000 Masharf factsheet.",""],"ZED East":["360",[["Studio","65 m²","8,900,000"],["1BR","from 86 m²","11,700,000"],["2BR","114–145 m²","16,000,000"],["3BR","193 m²","31,000,000"],["Duplex","174–206 m²","27,000,000"],["Townhouse","215 m²","38,000,000"],["Villa","250–290 m²","57,000,000"]],"Total area conflicts: 360 vs 380 vs 400 feddans across sources. New Levora Tower phase (Nawy): serviced residences from 13,500,000.",""],"Hyde Park Central":["220",[["1BR","63–93 m²","6,410,000"],["2BR","101–117 m²","9,110,000"],["3BR","130–156 m²","11,230,000"],["Duplex","185–211 m²","16,480,000"],["Townhouse","212–217 m²","25,520,000"],["Villa","265 m²","50,140,000"],["Central Water 1BR","—","from 5,900,000"]],"Maintenance and cash discount from secondary sources. ⚠️ Area 215/220/250 feddans by source; finishing by phase unresolved.",""],"Grounds":["~50",[["1BR","80–90 m²","4,511,000"],["2BR","116–125 m²","6,466,000"],["3BR","144–213 m²","8,132,000"],["Duplex","213–234 m²","11,480,000"],["Penthouse","255–263 m²","13,432,000"]],"Finishing and maintenance from secondary sources. Cash 37% from single Aqarlar listing (CloserONspot arithmetic agrees) — not developer-confirmed; maintenance 10% corroborated.",""],"Alca":["33",[["1BR","86 m²","5,500,000"],["2BR","132–140 m²","6,000,000"],["3BR","167–189 m²","8,800,000"],["Penthouse","185–227 m²","10,000,000–13,000,000"]],"Construction over 90%. Delivery: ready per Masharf vs 2027 elsewhere. ⚠️ Two price/plan sets co-exist (5,500,000/7y vs 7,738,000/10y, cash 30% vs 38%) — not merged.","Over 90%"],"Patio Vida":["51",[["3BR Apt","158–214 m²","11,500,000"],["Penthouse","158–214 m²","14,700,000"],["Duplex","336 m²","27,600,000"]],"Maintenance from secondary sources.",""],"Nest":["51",[["1BR","80 m²","6,818,000"],["2BR","115–165 m²","7,495,000"],["3BR","157–320 m²","11,404,000"],["Loft","130 m²","9,980,000"],["Duplex","285 m²","22,394,000"]],"Delivery ranges 2028–2030 across sources. Plan-linked discounts only; no straight cash %; standing plan unresolved ⚠️.",""],"Tierra":["104",[["1BR","75–95 m²","5,000,000"],["2BR","109–123 m²","7,006,000"],["3BR","138–155 m²","8,876,000"],["Duplex","186–211 m²","12,630,000"]],"Down payment plans conflict (0–5%). Villa types sold out.",""],"Illume":["17.5",[["Studio","57–60 m²","~2,607,110"],["1BR","58–66 m²","2,436,000"],["2BR","107 m²","3,959,000"],["3BR","141–174 m²","5,358,000"],["4BR","216 m²","7,982,000"]],"Cash discount not on Masharf. ⚠️ Finishing core & shell (GPR) vs semi-finished; two price inventories.",""],"Vea":["100",[["Townhouse","180 m²","18,000,000–18,227,343"],["Townhouse Corner","190 m²","~19,000,000"],["Villa","220 m²","~26,037,598"],["Villa","250 m²","27,500,000"],["Villa","275 m²","30,000,000"]],"Construction ~70% at launch (Feb 2026), not updated since. Construction ~70% is Feb 2026 launch figure, not updated.","~70% at launch (Feb 2026)"],"Glen":["200",[["2BR Apt","130 m²","8,303,412"],["3BR Apt","160 m²","10,720,544"],["Penthouse","171 m²","13,606,093"],["Villas","areas only (Townhouse 180/190","—"],["Quad 210","","—"],["Villa 220/250/275)","","—"]],"Villa prices not published on Masharf.",""],"Patio Riva":["75",[["2BR","112–137 m²","8,700,000"],["3BR","156–212 m²","11,200,000"],["Penthouse","from 125 m²","10,400,000"],["1BR","85 m²","5,945,000 (launch data)"]],"Delivery month disputed (Jan–Apr 2030). Maintenance 8% (6thsettlement.com + Capsule); 1BR launch 5,945,000, current availability from 8,830,000 (Touchit).",""],"Ever East":["128.8",[["1BR","63–78 m²","5,057,300"],["2BR","104–110 m²","8,500,500"],["Townhouse","165–228 m²","15,747,400"],["Twin","211–318 m²","22,840,300"],["Villa","230–480 m²","30,186,900"]],"Finishing conflicts (fully vs semi for apartments). Cash claims are resale/broker listings, not developer policy.",""],"Crescent Walk":["118",[["Apartments","89–287 m²","8,464,000"],["Penthouse","243–303 m²","23,957,000"],["Townhouse","206 m²","27,033,000"],["Twin","268–273 m²","34,411,000"],["Villa","240–403 m²","39,796,000"]],"Maintenance and cash discount from secondary sources. Maintenance 9% corroborated; ⚠️ cash 35–41% by source; finishing fully vs semi unresolved.",""],"Lusail":["30",[["2BR","92–136 m²","5,851,200"],["3BR","174–189 m²","10,750,740"],["Loft","247–298 m²","15,486,900"],["1BR","70–78 m²","~4,200,000–4,468,000"]],"Finishing conflicts (fully vs semi). Down is the current offer; broader plans from 5%.",""],"Cairova":["18.1",[["Service Apt","46–66 m²","~2,708,000"],["1BR","76–107 m²","~3,240,000"],["2BR","111–118 m²","~4,995,000"],["3BR","135–143 m²","~6,075,000"],["Duplex","160 m²","~6,530,000"],["Townhouse","222–228 m²","17,600,000"]],"Starting price and finishing directly contradicted across sources; no developer or Masharf price list exists. ⚠️ Masharf page exists (start 5,200,000) contradicting earlier no-list note; delivery 2028/2029/2030; start unsettled by unit type.",""],"Home Residence":["23",[["Studio","39 m²","2,353,000"],["1-Bed","67 m²","4,118,000"],["2-Bed","107 m²","5,229,000"],["3-Bed","138–151 m²","7,876,000–7,972,000"]],"Finishing and down payment conflict between sources. Maintenance 8% corroborated (Shary); Phase 2 Eleve found (New Heights) — separate phase, verify.",""],"Jiwar":["~20",[["1-Bed","71 m²","3,450,600"],["2-Bed","101 m²","5,959,000"],["3-Bed","138 m²","6,775,800"],["4-Bed","171 m²","9,370,800"],["Duplex 3-Bed","142 m²","9,677,200"],["Duplex 4-Bed","202 m²","11,012,600"]],"Price/m² conflicts across sources (38,900–54,000). ⚠️ Starts 2,911,000–3,834,000 by source/date/plan basis; maintenance 8% (Capsule/Shary) vs 10% (Bayut).",""],"Najm":["~17",[["1-Bed","75 m²","3,583,333–4,200,000"],["2-Bed","115–130 m²","5,463,333–7,617,422"],["3-Bed","140–195 m²","8,018,333–11,988,850"],["4-Bed Loft","285 m²","15,142,050"]],"Maintenance not published. Royal payment terms corrected 10 Dec 2026: 50% cash discount; payment plans include 10% down with installments over 10 years. Royal official cash 50% governs over broker 40% headline. ⚠️ Finishing core & shell most (Touchit) vs fully finished (Masharf).",""],"Golf Town":["⚠️ 28 / 42 / 43 / 45",[["Apartments 1–3BR","49–146 m²","from 3,333,000"],["Studio","48.6–51.85 m²","from 3,333,000"],["1BR","71.5–93 m²","from 4,399,000"],["Hotel Apts 2–3BR","115–145 m²","from 6,581,000"],["Townhouse","277 m²","17,900,000"],["Twin House","289 m²","21,200,000"]],"Area, down payment, installment term and finishing all conflict between sources; launch prices superseded. ⚠️ Area 28/42/43/45 feddans unresolved; studio 3,333,000 vs 4,300,000 current-phase price unresolved.",""],"Sa'ada Boutique":["66",[["1BR","74–86 m²","from 7,676,000"],["2BR","108–124 m²","from 9,843,000"],["3BR","133–180 m²","from 11,978,000"],["Duplex 2BR","150 m²","from 15,753,000"],["Duplex 3BR","230 m²","21,882,000"],["Penthouse 2BR","105–127 m²","from 9,460,000"],["Penthouse 4BR","255 m²","26,562,000"],["Townhouse 3BR","185–263 m²","from 24,154,000"],["Townhouse 4BR","263 m²","28,845,000"],["Villa 4BR","270–376 m²","from 38,238,000"],["Villa 6BR","380 m²","61,051,000–70,611,000"]],"Delivery conflicts (2030 vs 2028). Maintenance 10% derived from one Shary listing — needs developer confirmation.",""],"Vallis":["75",[["Apartments","65–155 m²","from 3,700,000"],["2BR","110–120 m²","from ~6,300,000"],["3BR","125–155 m²","from ~7,100,000"],["Penthouse","75–170 m²","from 4,300,000 ⚠️"],["Duplex","from 200 m²","from 14,000,000"],["Townhouse","170–185 m²","from 15,000,000"],["Villa","from 220 m²","from 25,000,000"]],"Finishing conflict: core & shell vs semi-finished. Penthouse entry price conflicts (4.3M vs 5.3M). Maintenance 8% (6thsettlement.com); cash 27% single listing only.",""],"Midtown East":["~58",[["Townhouse","305 m²","23,656,869"],["Twinhouse","420 m²","40,334,541"],["Villa","450 m²","60,159,016"]],"Finishing not published by the developer. ⚠️ Townhouse 18,963,500 (Touchit Dec) vs 23,656,869 (Masharf Oct) — price basis unreconciled.",""],"Acasa Alma":["16",[["2-Bed Apt","130 m²","price in compound range"],["Duplex","247–255 m²","price in range"],["Townhouse","187–204 m²","price in range"],["Townhouse","256–287 m²","price in range"],["Compound range","—","8,217,000–24,250,000"]],"Per-type prices not published in the developer offer (whole-compound range only). Starting price published: 8,217,000 (Masharf Nov 2026) / 8,054,000 (Aqarmap Oct 2026); per-type developer prices still unpublished; studio existence unresolved ⚠️.",""],"Noll":["90",[["Studio","75 m²","4,925,000"],["2-Bed","116–158 m²","7,065,334"],["1-Bed","120 m²","7,288,400"],["3-Bed","120–209 m²","7,400,000"],["4-Bed","250 m²","16,173,250"],["Duplex 3-Bed","280 m²","18,585,200"],["Duplex 4-Bed","381 m²","25,451,840"]],"Discounts are plan-linked; no standalone cash figure.",""],"Grand Lane":["98",[["1-Bed","73–94 m²","from 3,713,012"],["2-Bed","107–133 m²","from 5,167,086"],["3-Bed","138–163 m²","from 7,043,452"],["Penthouse","185 m²","from 9,534,583"],["Townhouse","169–199 m²","from 11,745,625"],["Villa","235–251 m²","from 23,857,376"]],"Cash discount from a single broker listing. Cash 35% corroborated by realestate.eg + CloserONspot.",""],"Aurevia":["19",[["1-Bed","50–57 m²","from 2,900,000"],["2-Bed","97–117 m²","from 4,530,000"],["3-Bed","145–169 m²","from 6,780,000"],["4-Bed","189–215 m²","from 10,500,000"],["Duplex","205 m²","10,437,000"],["Penthouse","160 m²","8,735,000"]],"Maintenance conflicts (8% vs 10%). ⚠️ Maintenance 8% vs 10%; possible WV Community rebrand unverified.",""],"Waterway East":["63",[["1-Bed","82 m²","from 5,330,000"],["2-Bed","from 165 m²","from 10,725,000"],["3-Bed","215–240 m²","13,975,000–15,600,000"],["4-Bed","from 275 m²","from 17,875,000"]],"One source lists lower (cash-basis) starting prices. ⚠️ Down 1% (Touchit) vs 10% baseline — basis confusion likely.",""],"Mee":["—",[["Mee Glow 1-Bed Hotel Apt","32.5–37.5 m²","from 4,551,375"],["Mee Lodge 1-Bed","57.25 m²","~6,447,500"],["Mee Shell 1-Bed","58.5–65.5 m²","price on request"],["Bloom Suite 2-Bed","74–78.5 m²","~8,321,000"]],"Total land area not announced by the developer. The Glow starting price is internally inconsistent on the source page (also listed 3,250,000). Maintenance 12% (Shary + Aqarlar); cash 30% corroborated.",""],"Maliv":["60",[["Studio","49–57 m²","from 3,393,250"],["1-Bed","76–95 m²","from 4,251,000"],["2-Bed","99–137 m²","from 5,521,750"],["3-Bed","136–173 m²","from 6,908,500"],["Duplex 3-Bed","225–254 m²","from 11,837,500"],["Duplex 4-Bed","298 m²","15,150,000"],["Townhouse 4-Bed","185–225 m²","from 16,450,000"]],"Finishing conflicts between sources. ⚠️ Unexplained 2,100,000 start (The Point Property) vs 3,393,250 current.",""]};
+    function extraOf(r){return EXTRA[r[0]]||['\u2014',[],'',''];}
     function sourcesOf(r){return SOURCES[r[0]]||[];}
     function primarySource(r){var list=sourcesOf(r);for(var i=0;i<list.length;i++){if(list[i][3])return list[i];}return list[0]||null;}
     function sourceLine(r){
@@ -11000,18 +11094,35 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
        the side-by-side table. Destination sits directly under
        Developer. All comparison text stays English. */
     var selected=[], detailIdx=null;
+    function firstNum(s){var m=String(s==null?'':s).replace(/,/g,'').match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):null;}
+    function deliveryScore(s){
+      if(/delivered|ready/i.test(s))return 2026;
+      var years=String(s==null?'':s).match(/20\d\d/g);
+      if(years){
+        var y=Math.min.apply(null,years.map(Number));
+        var months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+        var mm=String(s==null?'':s).toLowerCase().match(/jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec/);
+        var q=String(s==null?'':s).match(/Q([1-4])/);
+        return y+(mm?months[mm[0]]/12:(q?(Number(q[1])-1)/4:0.5));
+      }
+      var yrs=String(s).match(/(\d+)\s*[\u2013-]\s*\d+\s*Years/i);
+      if(yrs)return 2026+Number(yrs[1]);
+      return null;
+    }
     var FIELDS=[
       ['Developer',function(r){return r[1];}],
       ['Destination',function(r){return r[2];}],
       ['Sources',function(r){return sourcesSummary(r);}],
-      ['Starting Price',function(r){return money(r[3]);},3],
-      ['Price per m\u00B2',function(r){return r[4]?('EGP '+Number(r[4]).toLocaleString('en-US')):'—';},4],
-      ['Down Payment',function(r){return r[5]||'—';}],
-      ['Installments',function(r){return r[6]||'—';}],
-      ['Delivery',function(r){return r[7]||'—';}],
-      ['Maintenance',function(r){return r[8]||'—';}],
-      ['Cash Discount',function(r){return r[9]||'—';}],
-      ['Finishing',function(r){return r[10]||'—';}]
+      ['Area (feddans)',function(r){return extraOf(r)[0]+' feddans';}],
+      ['Starting Price (EGP)',function(r){return r[3]?Number(r[3]).toLocaleString('en-US'):'\u2014';},function(r){return Number(r[3])||null;}],
+      ['Price/m\u00B2 (EGP)',function(r){return r[4]?Number(r[4]).toLocaleString('en-US'):'\u2014';},function(r){return Number(r[4])||null;}],
+      ['Finishing',function(r){return r[10]||'\u2014';}],
+      ['Down',function(r){return r[5]||'\u2014';},function(r){return firstNum(r[5]);}],
+      ['Installments',function(r){return r[6]||'\u2014';}],
+      ['Delivery',function(r){return r[7]||'\u2014';},function(r){return deliveryScore(r[7]);}],
+      ['Maintenance',function(r){return r[8]||'\u2014';}],
+      ['Cash Discount',function(r){return r[9]||'\u2014';}],
+      ['Unit Types',function(r){return extraOf(r)[1].map(function(u){return u[0];}).join(' \u00B7 ')||'\u2014';}]
     ];
     function isPicked(idx){return selected.indexOf(idx)>=0;}
     function updateBar(){
@@ -11033,29 +11144,36 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var rc=$('radarSearchCount');
       if(rc)rc.textContent=rows.length+(rows.length===1?' project':' projects')
         +(searchQuery?' matching your search':'');
-      var head='<table class="comparison-table"><thead><tr>'
-        +'<th scope="col">Project</th><th scope="col">Destination</th>'
-        +'<th scope="col">Starting Price</th><th scope="col">Price / m\u00B2</th>'
-        +'<th scope="col">Down Payment</th><th scope="col">Installments</th>'
-        +'<th scope="col">Delivery</th><th scope="col">Compare</th>'
+      var head='<table class="comparison-table" aria-label="58-project comparison sheet"><thead><tr>'
+        +'<th scope="col">Compare</th><th scope="col">Project</th><th scope="col">Developer</th>'
+        +'<th scope="col">Destination</th><th scope="col">Area (feddans)</th>'
+        +'<th scope="col">Starting Price (EGP)</th><th scope="col">Price/m\u00B2 (EGP)</th>'
+        +'<th scope="col">Finishing</th><th scope="col">Down</th><th scope="col">Installments</th>'
+        +'<th scope="col">Delivery</th><th scope="col">Maintenance</th><th scope="col">Cash Discount</th>'
+        +'<th scope="col">Source / Date</th>'
         +'</tr></thead><tbody>';
       var body=rows.length?rows.map(function(r){
-        var idx=ROWS.indexOf(r), picked=isPicked(idx);
+        var idx=ROWS.indexOf(r), picked=isPicked(idx), ex=extraOf(r);
         return '<tr'+(picked?' class="picked"':'')+'>'
+          +'<td class="ct-compare" data-label="Compare"><button type="button" class="cmp-toggle" data-compare="'+idx+'" aria-pressed="'+picked+'" aria-label="'+(picked?'Remove ':'Add ')+esc(r[0])+(picked?' from':' to')+' comparison">'+(picked?'\u2713 Comparing':'Compare')+'</button></td>'
           +'<td class="ct-project" data-label="Project">'
-          +'<div class="sr-name-row"><button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">&rsaquo;</span></button>'
-          +'<button type="button" class="loc-link" data-location="'+idx+'" aria-haspopup="dialog" title="Location" aria-label="Location of '+esc(r[0])+'">📌</button></div>'
-          +'<div class="sr-dev">'+esc(r[1])+'</div>'
-          +'<div class="sr-source">'+esc(sourceLine(r))+'</div></td>'
-          +'<td data-label="Destination"><span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span></td>'
-          +'<td class="ct-num" data-label="Starting Price">'+money(r[3])+'</td>'
-          +'<td class="ct-num" data-label="Price / m\u00B2">'+(r[4]?('EGP '+Number(r[4]).toLocaleString('en-US')):'—')+'</td>'
-          +'<td data-label="Down Payment">'+esc(r[5]||'—')+'</td>'
-          +'<td data-label="Installments">'+esc(r[6]||'—')+'</td>'
-          +'<td data-label="Delivery">'+esc(r[7]||'—')+'</td>'
-          +'<td data-label="Compare"><button type="button" class="cmp-toggle" data-compare="'+idx+'" aria-pressed="'+picked+'" aria-label="'+(picked?'Remove ':'Add ')+esc(r[0])+(picked?' from':' to')+' comparison">'+(picked?'✓ Comparing':'Compare')+'</button></td></tr>';
+          +'<div class="sr-name-row"><button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">\u203A</span></button>'
+          +'<button type="button" class="loc-link" data-location="'+idx+'" aria-haspopup="dialog" title="Location" aria-label="Location of '+esc(r[0])+'">\uD83D\uDCCC</button></div></td>'
+          +'<td data-label="Developer">'+esc(r[1])+'</td>'
+          +'<td data-label="Destination">'+esc(r[2])+'</td>'
+          +'<td class="ct-num" data-label="Area (feddans)">'+esc(ex[0])+'</td>'
+          +'<td class="ct-num" data-label="Starting Price (EGP)">'+(r[3]?Number(r[3]).toLocaleString('en-US'):'\u2014')+'</td>'
+          +'<td class="ct-num" data-label="Price/m\u00B2 (EGP)">'+(r[4]?Number(r[4]).toLocaleString('en-US'):'\u2014')+'</td>'
+          +'<td data-label="Finishing">'+esc(r[10]||'\u2014')+'</td>'
+          +'<td data-label="Down">'+esc(r[5]||'\u2014')+'</td>'
+          +'<td data-label="Installments">'+esc(r[6]||'\u2014')+'</td>'
+          +'<td data-label="Delivery">'+esc(r[7]||'\u2014')+'</td>'
+          +'<td data-label="Maintenance">'+esc(r[8]||'\u2014')+'</td>'
+          +'<td data-label="Cash Discount">'+esc(r[9]||'\u2014')+'</td>'
+          +'<td data-label="Source / Date">'+esc(sourceLine(r))+'</td>'
+          +'</tr>';
       }).join('')
-        :'<tr><td class="ct-empty" colspan="8">No projects match your search. Try another project or developer name.</td></tr>';
+        :'<tr><td class="ct-empty" colspan="14">No projects match your search. Try another project or developer name.</td></tr>';
       list.innerHTML=head+body+'</tbody></table>';
       list.scrollTop=st;
       list.querySelectorAll('[data-detail]').forEach(function(b){
@@ -11102,10 +11220,30 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       $('cmpPinLabel').textContent=r[0];
       $('cmpMapCaption').innerHTML='📌 <b>'+esc(r[0])+'</b> — '+esc(r[2])
         +' map. The pin marks the project plot as drawn on the map.';
-      $('projectDetailBody').innerHTML=FIELDS.filter(function(f){return f[0]!=='Sources';}).map(function(f){
-        return '<div'+(f[0]==='Finishing'?' class="wide-cell"':'')
-          +'><small>'+esc(f[0])+'</small><b>'+esc(f[1](r))+'</b></div>';
+      var ex=extraOf(r);
+      $('projectDetailBrief').innerHTML='<b>'+esc(r[1])+'</b> \u00B7 '+esc(ex[0])+' feddans \u00B7 '+esc(r[2])
+        +(r[3]?' \u00B7 Starting price <b>'+Number(r[3]).toLocaleString('en-US')+' EGP</b>':'')
+        +(r[4]?' \u00B7 '+Number(r[4]).toLocaleString('en-US')+' EGP/m\u00B2':'');
+      $('projectDetailUnits').innerHTML=ex[1].length?ex[1].map(function(u){
+        return '<tr><td data-label="Type">'+esc(u[0])+'</td>'
+          +'<td data-label="Area">'+esc(u[1])+'</td>'
+          +'<td data-label="Starting Price (EGP)">'+esc(u[2])+'</td></tr>';
+      }).join(''):'<tr><td colspan="3">Unit types not published.</td></tr>';
+      var terms=[['Developer',r[1]],['Destination',r[2]],
+        ['Area (feddans)',ex[0]],
+        ['Starting Price',r[3]?(Number(r[3]).toLocaleString('en-US')+' EGP'):'\u2014'],
+        ['Price per m\u00B2',r[4]?(Number(r[4]).toLocaleString('en-US')+' EGP/m\u00B2'):'\u2014'],
+        ['Down Payment',r[5]||'\u2014'],['Installments',r[6]||'\u2014'],
+        ['Maintenance',r[8]||'\u2014'],['Cash Discount',r[9]||'\u2014'],
+        ['Delivery',r[7]||'\u2014'],['Finishing',r[10]||'\u2014']];
+      if(ex[3])terms.push(['Construction',ex[3]]);
+      $('projectDetailBody').innerHTML=terms.map(function(t){
+        return '<div'+(t[0]==='Finishing'?' class="wide-cell"':'')
+          +'><small>'+esc(t[0])+'</small><b>'+esc(t[1])+'</b></div>';
       }).join('');
+      var notesEl=$('projectDetailNotes');
+      if(ex[2]){notesEl.hidden=false;notesEl.innerHTML='<b>Notes:</b> '+esc(ex[2]);}
+      else notesEl.hidden=true;
       var srcList=sourcesOf(r);
       $('projectDetailSrcCount').textContent=srcList.length===1
         ? 'Only 1 source recorded for this project.'
@@ -11140,18 +11278,18 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     $('compareGoBtn').addEventListener('click',function(){
       if(selected.length<2){toast('Pick at least 2 projects to compare.');return;}
       var rows=selected.map(function(i){return ROWS[i];});
-      $('compareResultSub').textContent=rows.length+' projects side by side — best starting price and price per m\u00B2 are marked.';
+      $('compareResultSub').textContent=rows.length+' projects side by side — Best marks the lowest starting price, lowest price per m\u00B2, lowest down payment and earliest delivery.';
       var html='<div class="cmp-row cmp-head" style="--cmp-n:'+rows.length+'"><div class="cmp-label">Project</div>'
         +rows.map(function(r){return '<div>'+esc(r[0])+'</div>';}).join('')+'</div>';
       FIELDS.forEach(function(f){
-        var best=null;
-        if(f[2]!=null){
-          var nums=rows.map(function(r){return Number(r[f[2]])||0;}).filter(function(n){return n>0;});
+        var best=null, scores=f[2]?rows.map(f[2]):null;
+        if(scores){
+          var nums=scores.filter(function(n){return n!==null&&n!==undefined;});
           if(nums.length>1)best=Math.min.apply(null,nums);
         }
         html+='<div class="cmp-row" style="--cmp-n:'+rows.length+'"><div class="cmp-label">'+esc(f[0])+'</div>'
           +rows.map(function(r){
-            var isBest=best!=null&&(Number(r[f[2]])||0)===best;
+            var isBest=best!=null&&scores[rows.indexOf(r)]===best;
             return '<div'+(isBest?' class="cmp-best"':'')+'>'+esc(f[1](r))
               +(isBest?'<span class="best-tag">Best</span>':'')+'</div>';
           }).join('')+'</div>';
@@ -11178,11 +11316,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       });
     });
     function tableHtml(){
-      var head=['Project','Developer','Destination','Starting Price (EGP)','Price per m\u00B2 (EGP)','Down Payment','Installments','Delivery','Maintenance','Cash Discount','Finishing','Sources'];
+      var head=['Project','Developer','Destination','Area (feddans)','Starting Price (EGP)','Price per m\u00B2 (EGP)','Down Payment','Installments','Delivery','Maintenance','Cash Discount','Finishing','Sources'];
       var rows=visibleRows();
       var h='<table class="print-table"><thead><tr>'+head.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
       rows.forEach(function(r){
-        var cells=[r[0],r[1],r[2],r[3]?Number(r[3]).toLocaleString('en-US'):'—',r[4]?Number(r[4]).toLocaleString('en-US'):'—',r[5],r[6],r[7],r[8],r[9],r[10],sourcesOf(r).map(function(src){return src[0]+(src[1]?' — '+src[1]:'')+': '+src[2]+(src[4]?' '+src[4]:'')+(src[5]?' '+src[5]:'');}).join(' | ')];
+        var cells=[r[0],r[1],r[2],extraOf(r)[0],r[3]?Number(r[3]).toLocaleString('en-US'):'—',r[4]?Number(r[4]).toLocaleString('en-US'):'—',r[5],r[6],r[7],r[8],r[9],r[10],sourcesOf(r).map(function(src){return src[0]+(src[1]?' — '+src[1]:'')+': '+src[2]+(src[4]?' '+src[4]:'')+(src[5]?' '+src[5]:'');}).join(' | ')];
         h+='<tr>'+cells.map(function(c){return '<td>'+esc(c||'—')+'</td>';}).join('')+'</tr>';
       });
       return h+'</tbody></table>';
@@ -11321,6 +11459,49 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      server and writes the correction — or the deletion — into the
      sheet row itself. */
   var ORIENTATION_UPDATE_URL='https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/orientation-update';
+  /* ONE shared sign-in in both versions (Ahmed, 2026-12-14,
+     point 3): Manager and Team live on the same origin, so both
+     must persist the Supabase session under this exact storage
+     key — signing in (or out) in either version is then the same
+     session in the other. The Team version previously used its
+     own 'hub-system-sales-team-auth' key, which is why a sign-in
+     there never showed here. A session still sitting under that
+     old Team key is adopted once below (only when it is the
+     newer sign-in), then the old key is removed so a later
+     sign-out can never resurrect it. */
+  var SHARED_AUTH_STORAGE_KEY='hub-system-sales-auth';
+  var LEGACY_TEAM_AUTH_STORAGE_KEY='hub-system-sales-team-auth';
+  function storedSessionExpiry(raw){
+    try{
+      var parsed=JSON.parse(raw);
+      if(!parsed||typeof parsed.access_token!=='string'
+          ||typeof parsed.refresh_token!=='string')return -1;
+      return Number(parsed.expires_at)||0;
+    }catch(e){return -1;}
+  }
+  function adoptLegacyTeamSession(){
+    try{
+      var legacy=window.localStorage.getItem(LEGACY_TEAM_AUTH_STORAGE_KEY);
+      if(!legacy)return;
+      var legacyExpiry=storedSessionExpiry(legacy);
+      var shared=window.localStorage.getItem(SHARED_AUTH_STORAGE_KEY);
+      var sharedExpiry=shared?storedSessionExpiry(shared):-1;
+      if(legacyExpiry>=0&&legacyExpiry>sharedExpiry){
+        window.localStorage.setItem(SHARED_AUTH_STORAGE_KEY,legacy);
+        var legacyUser=window.localStorage
+          .getItem(LEGACY_TEAM_AUTH_STORAGE_KEY+'-user');
+        if(legacyUser){
+          window.localStorage
+            .setItem(SHARED_AUTH_STORAGE_KEY+'-user',legacyUser);
+        }
+      }
+      window.localStorage.removeItem(LEGACY_TEAM_AUTH_STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_TEAM_AUTH_STORAGE_KEY+'-user');
+      window.localStorage
+        .removeItem(LEGACY_TEAM_AUTH_STORAGE_KEY+'-code-verifier');
+    }catch(e){/* storage unavailable: sign-in still works in-page */}
+  }
+  adoptLegacyTeamSession();
   var supabaseClient=null;
   try{
     if(window.supabase&&window.supabase.createClient){
@@ -11329,7 +11510,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           persistSession:true,
           autoRefreshToken:true,
           detectSessionInUrl:!(authLink.type&&authLink.refreshToken),
-          storageKey:'hub-system-sales-auth'
+          storageKey:SHARED_AUTH_STORAGE_KEY
         }
       });
     }
@@ -11344,7 +11525,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     sessionReady:false,message:null};
   var authProfilePromise=null,authProfileUserId=null,lastAuthRenderKey='';
   var authReturnFocus=null,saveForms=[];
-  var adminProfiles=[],adminProfilesLoadedFor='',adminProfilesLoading=false;
+  var adminProfiles=[],adminProfilesLoadedFor='',adminProfilesLoading=false,
+    adminProfilesLoadFailed=false;
 
   function profileDisplayName(profile){
     return profile&&typeof profile.display_name==='string'?profile.display_name.trim():'';
@@ -11673,7 +11855,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     renderSessionMeta();
     if(admin)loadAuditLog(false);
     if(!admin&&adminProfilesLoadedFor){
-      adminProfiles=[];adminProfilesLoadedFor='';
+      adminProfiles=[];adminProfilesLoadedFor='';adminProfilesLoadFailed=false;
       renderTeamPreview();
       var list=$('adminProfileList');if(list)list.innerHTML='';
       var status=$('adminProfilesStatus');
@@ -11686,7 +11868,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
     lastAuthRenderKey=key;
     if(keyChanged&&window.__notifSetIdentity){
-      window.__notifSetIdentity(user?user.id:'guest');
+      window.__notifSetIdentity(user?user.id:'guest',
+        user?authDisplayName():'');
     }
     if(keyChanged&&window.__dataStatusAuthChanged){
       window.__dataStatusAuthChanged();
@@ -12057,10 +12240,14 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       empty.className='team-empty';
       var title=document.createElement('b');
       title.textContent=adminProfilesLoading
-        ?'Loading team members…':'No team members yet';
+        ?'Loading team members…'
+        :adminProfilesLoadFailed?'Team members could not load'
+        :'No team members yet';
       var sub=document.createElement('span');
       sub.textContent=adminProfilesLoading
         ?'Checking the team accounts.'
+        :adminProfilesLoadFailed
+        ?'Check the connection and refresh to see the team.'
         :'Team members will appear here by name once their accounts are added.';
       empty.appendChild(title);empty.appendChild(sub);
       wrap.appendChild(empty);
@@ -12204,7 +12391,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     if(!authIsAdmin()||adminProfilesLoading||!supabaseClient)return;
     var userId=authState.user.id;
     if(!force&&adminProfilesLoadedFor===userId)return;
-    adminProfilesLoading=true;adminProfilesLoadedFor=userId;
+    adminProfilesLoading=true;adminProfilesLoadFailed=false;
+    adminProfilesLoadedFor=userId;
     var refresh=$('adminProfilesRefresh');
     if(refresh)refresh.disabled=true;
     setAdminStatus('','Loading team profiles…');
@@ -12226,12 +12414,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         +(adminProfiles.length===1?'':'s')+' loaded. Role and active changes save only after confirmation.');
     }catch(error){
       if(authIsAdmin()&&authState.user&&authState.user.id===userId){
-        adminProfiles=[];renderAdminProfiles();
+        adminProfiles=[];adminProfilesLoadFailed=true;renderAdminProfiles();
         setAdminStatus('error','Team profiles could not load. Check the connection and refresh.');
       }
     }finally{
       adminProfilesLoading=false;
       if(refresh)refresh.disabled=!authIsAdmin();
+      /* re-render once loading ends, so the Team preview settles on
+         the real member cards — or the clear "No team members yet"
+         message — instead of staying on "Loading team members…" */
+      renderAdminProfiles();
     }
   }
   var adminSearch=$('adminProfileSearch');
@@ -12401,6 +12593,38 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         passwordSetup.sessionReady=true;passwordSetup.message=null;
       }
       setTimeout(function(){handleAuthSession(session,event);},0);
+    });
+    /* Shared sign-in, live (point 3): the Team version persists
+       the same session under SHARED_AUTH_STORAGE_KEY on this
+       origin, so signing in or out there writes/removes that
+       key and this open page follows at once — profile, saving,
+       Notifications identity and the sync status all re-derive
+       from the one session through renderAuthUI. A plain token
+       refresh by the other version keeps the same user and
+       changes nothing on screen. */
+    var sharedSessionTimer=null;
+    window.addEventListener('storage',function(e){
+      if(passwordSetup.pending||authBusy)return;
+      if(e.key!==SHARED_AUTH_STORAGE_KEY&&e.key!==null)return;
+      if(sharedSessionTimer)clearTimeout(sharedSessionTimer);
+      sharedSessionTimer=setTimeout(async function(){
+        sharedSessionTimer=null;
+        if(passwordSetup.pending||authBusy)return;
+        var previousUserId=authState.user?authState.user.id:'';
+        try{
+          var result=await supabaseClient.auth.getSession();
+          if(result.error)throw result.error;
+          var session=result.data?result.data.session:null;
+          var nextUserId=session&&session.user?session.user.id:'';
+          await handleAuthSession(session,
+            nextUserId?'SIGNED_IN':'SIGNED_OUT');
+          if(nextUserId&&nextUserId!==previousUserId){
+            toast('Signed in — the same session is shared with the Team version.');
+          }else if(!nextUserId&&previousUserId){
+            toast('Signed out — the shared session ended in both versions.');
+          }
+        }catch(err){/* keep the current UI; the next load re-checks */}
+      },60);
     });
     if(passwordSetup.pending)openAuthSheet($('accountBtn'));
     try{
@@ -12864,11 +13088,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
   }
 
-  /* One sync status in both versions (Ahmed, 2026-12-14, point 4):
-     the same states and the same wording as the Team version —
-     Checking… / Sign in required / Refreshing… / Synced /
-     Sync needs attention / Could not verify — reading the same
-     shared data_sync_status row. */
+  /* One sync status in both versions (Ahmed, 2026-12-14,
+     points 3–4): the same states and the same wording as the
+     Team version — Checking… / Sign in required / Refreshing… /
+     Synced / Sync needs attention / Could not verify — driven
+     by the one shared sign-in session and reading the same
+     shared data_sync_status row, so both versions always say
+     the same thing about the same numbers. */
   var dataStatus={state:'checking',text:'Checking…',
     note:'Sign in to verify the shared inventory and pricing source.',
     lastUpdated:DATA_LAST_UPDATED,updatedBy:'Official Sheets Sync',
@@ -12923,7 +13149,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     setDataStatus('checking','Refreshing…',
       'Checking the shared Official Sheets + Supabase source…');
     try{
-      if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+      /* Side refreshes ride along, but they must never decide the
+         sync verdict: the one shared status below depends only
+         on the shared session and the shared data_sync_status
+         row, exactly as in the Team version — otherwise one
+         version could say Synced while the other says it failed
+         on the same numbers. */
+      try{
+        if(window.__societyCampaignsRefresh)window.__societyCampaignsRefresh();
+      }catch(e){}
       if(!supabaseClient)throw new Error('unavailable');
       var sessionResult=await supabaseClient.auth.getSession();
       if(sessionResult.error||!sessionResult.data.session){
@@ -12932,7 +13166,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       authState.session=sessionResult.data.session;
       authState.user=sessionResult.data.session.user;
       renderSessionMeta();
-      if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+      try{
+        if(authIsAdmin()){loadAdminProfiles(true);loadAuditLog(true);}
+      }catch(e){}
       /* same shared sync row the Team version reads */
       var syncResult=await supabaseClient.from('data_sync_status')
         .select('*').order('updated_at',{ascending:false})
@@ -13100,8 +13336,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var day=$('visitDay').value, agent=profileDisplayName(authState.profile),
           client=$('visitClient').value.trim(), project=$('visitProject').value;
       if(!day){setSaveStatus(saveStatus,'error','Pick the visit day first.');toast('Pick the visit day first.');$('visitDay').focus();return;}
+      if(!$('visitTimeIn').value){setSaveStatus(saveStatus,'error','Add the time in first.');toast('Add the time in first.');$('visitTimeIn').focus();return;}
+      if(!$('visitCompany').value.trim()){setSaveStatus(saveStatus,'error','Write the company name first.');toast('Write the company name first.');$('visitCompany').focus();return;}
+      if(!$('visitSource').value){setSaveStatus(saveStatus,'error','Select the source first.');toast('Select the source first.');$('visitSource').focus();return;}
+      if(!$('visitLocation').value){setSaveStatus(saveStatus,'error','Select the location & visit first.');toast('Select the location & visit first.');$('visitLocation').focus();return;}
       if(!client){setSaveStatus(saveStatus,'error','Write the client name first.');toast('Write the client name first.');$('visitClient').focus();return;}
-      if(!project){setSaveStatus(saveStatus,'error','Select the project.');toast('Select the project.');$('visitProject').focus();return;}
+      if(!project){setSaveStatus(saveStatus,'error','Select the project first.');toast('Select the project first.');$('visitProject').focus();return;}
       var situation=$('visitSituation').value, source=$('visitSource').value, loc=$('visitLocation').value;
       var fields={
         day:day, salesAgent:agent, companyName:$('visitCompany').value.trim(),
@@ -13147,6 +13387,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         $('pendingVisitList').appendChild(li);
         $('pendingVisits').classList.add('show');
         form.reset();
+        if(window.__stampToday)window.__stampToday('visitDay');
         if(window.__stampTimeIn)window.__stampTimeIn('visitTimeIn');
         renderSaveForm(saveEntry,false);
         setSaveStatus(saveStatus,'success','Saved successfully.');
@@ -13289,6 +13530,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         location:r[6],timeIn:r[7],timeOut:r[8]};
     }
     $('orientDate').addEventListener('change',function(){
+      delete this.dataset.autoDate;
       if(!this.value)return;
       $('orientDay').value=days[new Date(this.value+'T00:00:00').getDay()];
     });
@@ -13356,12 +13598,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       form.reset();
       var agentEl=$('orientAgent');
       agentEl.readOnly=true;agentEl.setAttribute('aria-readonly','true');
-      agentEl.placeholder='Sign in to load your profile';
+      agentEl.placeholder='Sign in first';
       $('orientFormTitle').textContent='Add Orientation';
       $('orientFormTag').textContent='12-2026';
       $('orientFormSub').textContent='Same fields as the Orientation sheet, in the same order. The Agent comes from your signed-in profile, and the record is added only after the sheet confirms it was saved.';
       $('orientCancelEditBtn').hidden=true;
       $('orientNum').value=nextNum();
+      if(window.__stampToday)window.__stampToday('orientDate','orientDay');
       if(window.__stampTimeIn)window.__stampTimeIn('orientTimeIn');
       renderSaveForm(saveEntry,true);
     }
@@ -13642,8 +13885,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       }
       var date=$('orientDate').value, company=$('orientCompany').value.trim(),
           agent=profileDisplayName(authState.profile);
+      if(!$('orientDay').value){setSaveStatus(saveStatus,'error','Select the day first.');toast('Select the day first.');$('orientDay').focus();return;}
       if(!date){setSaveStatus(saveStatus,'error','Pick the orientation date first.');toast('Pick the orientation date first.');$('orientDate').focus();return;}
       if(!company){setSaveStatus(saveStatus,'error','Write the company name first.');toast('Write the company name first.');$('orientCompany').focus();return;}
+      if(!$('orientLocation').value.trim()){setSaveStatus(saveStatus,'error','Write the location first.');toast('Write the location first.');$('orientLocation').focus();return;}
+      if(!$('orientTimeIn').value){setSaveStatus(saveStatus,'error','Add the time in first.');toast('Add the time in first.');$('orientTimeIn').focus();return;}
+      if($('orientTimeOut').value&&$('orientTimeOut').value<$('orientTimeIn').value){setSaveStatus(saveStatus,'error','Time Out cannot be before Time In.');toast('Time Out cannot be before Time In.');$('orientTimeOut').focus();return;}
       var day=days[new Date(date+'T00:00:00').getDay()];
       var fields={
         day:day, date:date, agent:agent,
@@ -13675,6 +13922,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         $('pendingOrientList').appendChild(li);
         $('pendingOrient').classList.add('show');
         form.reset();
+        if(window.__stampToday)window.__stampToday('orientDate','orientDay');
         if(window.__stampTimeIn)window.__stampTimeIn('orientTimeIn');
         $('orientNum').value=nextNum();
         renderSaveForm(saveEntry,false);
@@ -13801,7 +14049,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v52): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v53): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
