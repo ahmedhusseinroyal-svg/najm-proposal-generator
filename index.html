@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v50-team-social-parity">
+<meta name="hub-build" content="live-v51-social-radar-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -633,9 +633,13 @@ body.day-evening .home-note{color:#c9d8e6}
    Facebook and LinkedIn. Numbers are real or an honest
    zero — a platform that is not synced into the system yet shows
    0 with its connection status, never an invented figure. */
-.social-switch{margin:0 0 18px;flex-wrap:wrap;border-radius:22px}
-.social-panel[hidden]{display:none}
-.social-panel{margin-bottom:18px}
+/* Social Media is ONE page like the manager version — no
+   subtabs (Ahmed, 2026-12-14 point 3); only permissions differ:
+   manager ads never show here, each sales sees only his own. */
+.sm-owner-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.sm-owner-block:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.sm-owner-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:16px;color:var(--navy-2)}
+.sm-owner-title .tag{margin-left:0}
 .conn-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .conn-list li{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-top:1px solid var(--line-soft)}
 .conn-list li:first-child{border-top:0;padding-top:2px}
@@ -654,8 +658,6 @@ body.day-evening .home-note{color:#c9d8e6}
 #broadcastText{min-height:260px;font-size:15px}
 @media(max-width:760px){
   .social-cols,.broadcast-grid{grid-template-columns:1fr}
-  .social-switch{display:flex;width:100%}
-  .social-switch button{flex:1 1 0;padding:10px 4px;font-size:13px}
 }
 .campaign-thumb{width:84px;height:84px;flex:0 0 84px;object-fit:cover;border-radius:14px;
   border:1px solid var(--line-soft);background:rgba(16,42,67,.06)}
@@ -2816,7 +2818,7 @@ main :is(p,li,td,th,h1,h2,h3,span,b,strong,small,a,button,label){overflow-wrap:b
   .bottom-nav button{padding:7px 0;min-height:60px}
   /* seven destinations since Society Ads left the menu (Ahmed,
      2026-12-13); Social Media stays */
-  .bottom-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.12fr) minmax(0,1.22fr) minmax(0,.85fr) minmax(0,.8fr)}
+  .bottom-nav{grid-template-columns:minmax(0,1fr) minmax(0,1.02fr) minmax(0,1.02fr) minmax(0,1.08fr) minmax(0,1.14fr) minmax(0,.82fr) minmax(0,1.06fr)}
   .bottom-nav button>span:not(.nav-notif-badge){display:block;max-width:100%;
     overflow-wrap:normal;word-break:normal;text-align:center}
   .toast{bottom:calc(var(--bottom-clearance) + 6px);width:max-content}
@@ -3714,6 +3716,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <h3 class="block-title">Sources</h3>
         <ul class="sources-list" id="cmpDetailSources"></ul>
         <p class="detail-source" id="cmpDetailSource"></p>
+        <button class="btn" id="cmpDetailCompareBtn" type="button" aria-pressed="false" style="width:100%;margin-top:16px">Add to Compare</button>
       </section>
 
       <section class="card cmp-subpanel" id="cmpVersusPanel" hidden>
@@ -3835,7 +3838,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <p>Campaigns saved on the server will appear here.</p>
         </div>
         <ul class="campaign-list" id="societyCampaignList"></ul>
-        <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. Campaigns are created and managed by the manager and saved on the server.</p>
+        <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. You only see your own campaigns here — the manager's ads and other sales agents' ads never appear in the Team version.</p>
       </section>
       <section class="card society-panel" id="societySchedulePanel" role="tabpanel" aria-labelledby="societyTabSchedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
@@ -3950,7 +3953,9 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <!-- society ads progress -->
       <section class="card sm-card" aria-label="Society Ads progress">
         <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
-        <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
+        <div class="sm-owner-block" aria-label="My Ads">
+          <h3 class="sm-owner-title">My Ads <span class="tag">Only yours</span></h3>
+        <p class="sm-society-name" id="smSocietyName">Sign in to load your campaigns from the server</p>
         <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
         <div class="cycle-bar" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
         <div class="sm-notif-grid sm-society-stats">
@@ -3958,6 +3963,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
           <div><b id="smSocietyRunning">0</b><span>Running</span></div>
           <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+        </div>
         </div>
         <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
         <div class="sm-actions">
@@ -3998,7 +4004,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   </button>
   <button type="button" data-nav="social-media">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
-    <span>Social</span>
+    <span>Social Media</span>
   </button>
 </nav>
 
@@ -4165,7 +4171,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v50: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v51: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4528,7 +4534,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      same three central notifications (Radar, Comparison,
      Inventory), so both versions open on the same count;
      opening the list marks them read */
-  /* live-v50: central notifications come from assets/radar-data.js;
+  /* live-v51: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5253,9 +5259,16 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
 
   /* ---- Society Ads (Team, read-only): campaigns are saved on the
-     server in Supabase public.society_campaigns (RLS: own rows +
-     admin) and listed here with name / status / schedule /
-     progress. No management or publishing controls in the Team
+     server in Supabase public.society_campaigns and listed here
+     with name / status / schedule / progress. OWN ADS ONLY
+     (Ahmed, 2026-12-14): the query is filtered to
+     owner_id = the signed-in sales agent, rows are re-filtered
+     client-side, and a manager/admin account signed into the
+     Team version sees NO campaigns at all — the manager's ads
+     never appear here, and each sales agent sees only his own.
+     The Social Media summary reads this same filtered list, so
+     its counts and progress are own-ads-only too. No management
+     or publishing controls in the Team
      version, and no local placeholder is ever shown as server
      data: signed out shows a sign-in prompt, an empty table shows
      an empty state, and a failed load shows an error with retry. */
@@ -5363,7 +5376,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       d.perDay&&d.days ? d.perDay+' groups / day · '+d.days+' days' : 'Not set yet'));
     schedule.appendChild(societyEl('small','',
       d.total ? d.total+' groups total · '+d.lastDay+' on the last day'
-              : 'The manager has not set the group schedule yet.'));
+              : 'The group schedule has not been set yet.'));
     meta.appendChild(schedule);
 
     var progress=societyEl('div','');
@@ -5414,7 +5427,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(!societyCampaigns||!societyCampaigns.length){
       content.hidden=true;
       setSocietyState(state,'No campaign schedule yet',
-        'Once the manager saves a campaign on the server, its schedule and progress will appear here.');
+        'Once you have a campaign saved on the server, its schedule and progress will appear here.');
       return;
     }
     var chosen=null;
@@ -5507,8 +5520,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return;
     }
     if(!societyCampaigns||!societyCampaigns.length){
-      bothStates('No campaigns saved yet',
-        'There are no Society Ads campaigns on the server yet. Once the manager saves one, it will appear here with its schedule and progress.');
+      if(authProfile&&authProfile.role==='admin'){
+        bothStates('No campaigns in the Team version',
+          'Manager ads do not appear in the Team version. Each sales agent signed in here sees only his own campaigns; your ads stay in your manager version.');
+      }else{
+        bothStates('No campaigns of yours yet',
+          'You have no Society Ads campaigns saved on the server yet. Once you have one, it will appear here with its schedule and progress. Other agents\' ads never appear here.');
+      }
       return;
     }
     if(societyCampaignsError){
@@ -5533,6 +5551,14 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(societyCampaignsUserId!==userId){
       societyCampaigns=null; societyCampaignsError=false; societyCampaignsUserId=userId;
     }
+    if(!authProfile||authProfile.role!=='sales'){
+      /* manager/admin (or unknown role) in the Team version:
+         no campaigns are loaded or shown at all */
+      societyCampaigns=[]; societyCampaignsError=false;
+      societyCampaignsLoadedAt=Date.now();
+      renderSocietyCampaigns();
+      return;
+    }
     if(societyCampaignsLoading){ renderSocietyCampaigns(); return; }
     if(!force&&(societyCampaigns!==null||societyCampaignsError)){
       renderSocietyCampaigns();
@@ -5543,13 +5569,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     societyCampaignsLoading=true;
     renderSocietyCampaigns();
     supabaseClient.from('society_campaigns')
-      .select('id,name,ad_text,image_url,whatsapp_link,status,groups_per_day,total_groups,posted_count,created_at,updated_at')
+      .select('id,owner_id,name,ad_text,image_url,whatsapp_link,status,groups_per_day,total_groups,posted_count,created_at,updated_at')
+      .eq('owner_id',userId)
       .order('updated_at',{ascending:false})
       .then(function(res){
         if(request!==societyCampaignsRequest)return;
         if(!authSession||!authSession.user||authSession.user.id!==userId)return;
         if(res.error)throw res.error;
-        societyCampaigns=Array.isArray(res.data)?res.data:[];
+        societyCampaigns=(Array.isArray(res.data)?res.data:[])
+          .filter(function(c){return c&&c.owner_id===userId;});
         societyCampaignsError=false;
         societyCampaignsLoadedAt=Date.now();
       })
@@ -5569,7 +5597,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
   $('dataStatusRefresh').addEventListener('click',function(){ refreshDataStatus(true); });
   /* entering the tab re-checks the server (at most every 30s), so
-     progress updated by the manager shows without a page reload */
+     progress on your own campaigns shows without a page reload */
   document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab],[data-nav="social-media"],[data-goto="social-media"]')
     .forEach(function(b){
       b.addEventListener('click',function(){
@@ -5624,10 +5652,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     if(typeof authReady==='undefined'||!authReady||!authSession
         ||!canAccessTeam()){
       setText('smStatusFacebook','Sign in to load Society Ads progress');
-      setText('smSocietyName','Sign in to load campaigns from the server');
+      setText('smSocietyName','Sign in to load your campaigns from the server');
     }else if(societyCampaignsLoading&&!societyCampaigns){
       setText('smStatusFacebook','Loading Society Ads progress\u2026');
-      setText('smSocietyName','Loading campaigns from the server\u2026');
+      setText('smSocietyName','Loading your campaigns from the server\u2026');
     }else if(societyCampaignsError&&!societyCampaigns){
       setText('smStatusFacebook','Campaigns could not be loaded');
       setText('smSocietyName',
@@ -5641,7 +5669,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }else{
       setText('smStatusFacebook',
         'No running campaign \u00b7 0 of 461 groups published');
-      setText('smSocietyName','No running Society Ads campaign yet');
+      setText('smSocietyName','No running campaign of yours yet');
     }
     setText('smSocietyDay',active&&posted&&d&&d.days
       ?'Day '+d.dayNow+' of '+d.days+' \u00b7 '
@@ -9882,7 +9910,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v50: comparison rows come from assets/radar-data.js when present;
+    /* live-v51: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10030,7 +10058,15 @@ window.OfficialProposalPdf = OfficialPdf;
       $('openCompareBtn').setAttribute('aria-expanded','true');
       renderSheet();
     }
+    var cmpDetailIdx=null;
+    function refreshDetailCompareBtn(){
+      var btn=$('cmpDetailCompareBtn');
+      var picked=cmpDetailIdx!=null&&cmpState.selected.indexOf(cmpDetailIdx)!==-1;
+      btn.setAttribute('aria-pressed',picked?'true':'false');
+      btn.textContent=picked?'✓ In Comparison — Tap to Remove':'Add to Compare';
+    }
     function openDetail(i,focusLocation){
+      cmpDetailIdx=i;
       var p=PROJECTS[i], pin=PINS[p.name]||[50,50];
       var viewport=$('cmpMapViewport');
       viewport.classList.remove('zoomed');
@@ -10056,7 +10092,10 @@ window.OfficialProposalPdf = OfficialPdf;
           +'<td data-label="Area">'+esc(u[1])+'</td>'
           +'<td data-label="Starting Price (EGP)">'+esc(u[2])+'</td></tr>';
       }).join('');
-      var terms=[['Down Payment',p.down],['Installments',p.inst],['Maintenance',p.maint],
+      var terms=[['Developer',p.dev],['Destination',p.city],
+        ['Area (feddans)',p.fed],['Starting Price',p.start+' EGP'],
+        ['Price per m\u00B2',p.ppm+' EGP/m\u00B2'],
+        ['Down Payment',p.down],['Installments',p.inst],['Maintenance',p.maint],
         ['Cash Discount',p.cash],['Delivery',p.delivery],['Finishing',p.fin]];
       if(p.construction)terms.push(['Construction',p.construction]);
       $('cmpDetailTerms').innerHTML=terms.map(function(t){
@@ -10080,6 +10119,7 @@ window.OfficialProposalPdf = OfficialPdf;
       $('comparisonSheetCard').hidden=true;
       $('cmpVersusPanel').hidden=true;
       $('cmpDetailPanel').hidden=false;
+      refreshDetailCompareBtn();
       updateTray();
       if(focusLocation)scrollToPanel($('cmpMapFigure'));
       else scrollToPanel($('cmpDetailPanel'));
@@ -10175,6 +10215,18 @@ window.OfficialProposalPdf = OfficialPdf;
     $('cmpClear').addEventListener('click',function(){
       cmpState.selected=[];
       renderSheet();
+    });
+    $('cmpDetailCompareBtn').addEventListener('click',function(){
+      if(cmpDetailIdx==null)return;
+      var at=cmpState.selected.indexOf(cmpDetailIdx);
+      if(at!==-1)cmpState.selected.splice(at,1);
+      else if(cmpState.selected.length>=4){toast('Maximum 4 projects to compare.');return;}
+      else cmpState.selected.push(cmpDetailIdx);
+      refreshDetailCompareBtn();
+      renderSheet();
+      toast(cmpState.selected.length>=2
+        ? cmpState.selected.length+' projects selected — Back to Sheet, then Compare.'
+        : 'Added. Pick at least one more project to compare.');
     });
     $('cmpDetailBack').addEventListener('click',function(){
       showSheet();
@@ -10392,7 +10444,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v50): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v51): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

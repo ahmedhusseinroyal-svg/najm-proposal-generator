@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v50-team-social-parity">
+<meta name="hub-build" content="live-v51-social-radar-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -847,6 +847,28 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .sheet-scope{color:var(--muted);font-size:13.5px;font-weight:700;margin:0 0 14px}
 .sheet-scope b{color:var(--navy-2)}
 .sheet-hint{color:var(--muted);font-size:13px;font-weight:700;margin:0 0 12px;line-height:1.55}
+/* Radar & Compare as a table + Search, like the Team version
+   (Ahmed, 2026-12-14); project details, sources and map stay. */
+.sheet-search{flex:1 1 240px;min-width:min(220px,100%)}
+.sheet-search input{width:100%;min-height:48px;padding:12px 16px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.92);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+.sheet-search input::placeholder{color:var(--muted-2);font-weight:600}
+.comparison-count{color:var(--muted);font-size:13px;font-weight:800;margin:0 0 12px}
+.comparison-table{width:100%;border-collapse:collapse;background:#fbfcfc}
+.comparison-table th{position:sticky;top:0;z-index:1;background:var(--navy-2);color:#fff;text-align:left;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;white-space:nowrap}
+.comparison-table td{padding:12px 14px;border-bottom:1px solid rgba(16,42,67,.07);vertical-align:middle;font-size:13.5px;font-weight:700;color:var(--ink)}
+.comparison-table tbody tr.picked{background:rgba(22,50,79,.055)}
+.comparison-table .ct-num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.comparison-table .ct-empty{padding:22px 16px;text-align:center;color:var(--muted);font-weight:800}
+@media (max-width:900px){
+  .comparison-table thead{display:none}
+  .comparison-table,.comparison-table tbody,.comparison-table tr,.comparison-table td{display:block;width:100%}
+  .comparison-table tr{padding:8px 4px;border-bottom:1px solid rgba(16,42,67,.09)}
+  .comparison-table td{border-bottom:0;padding:6px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+  .comparison-table td::before{content:attr(data-label);color:var(--muted-2);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;flex:0 0 118px}
+  .comparison-table td.ct-project{display:block}
+  .comparison-table td.ct-project::before{display:none}
+  .comparison-table .ct-num{white-space:normal;text-align:right}
+}
 .sheet-list{max-height:460px;overflow-y:auto;border:1px solid var(--line-soft);border-radius:16px;background:#fbfcfc;overscroll-behavior:contain}
 .sheet-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(16,42,67,.06)}
 .sheet-row:last-child{border-bottom:0}
@@ -1284,6 +1306,21 @@ body.day-night .hero-slogan{color:#e8d5a8}
   background:var(--amber-soft);border:1px solid rgba(217,138,31,.4)}
 .campaign-local-head h3{margin:0;font-size:16px;color:#543705}
 .campaign-local-head p{margin:6px 0 0;font-size:13.5px;font-weight:700;line-height:1.55;color:#6d4708}
+/* My Ads vs Team Ads (Ahmed, 2026-12-14): his ads and the team's
+   ads are separate sections in his Social Media; team ads are
+   visible to him for follow-up, with the owner's name on each. */
+.campaign-owner-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:8px}
+.campaign-owner-head h3{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:24px;color:var(--navy-2)}
+.campaign-owner-head span{color:var(--muted);font-size:13px;font-weight:800}
+.campaign-owner-empty{padding:16px 18px;border:1px dashed var(--line);border-radius:16px;color:var(--muted);font-size:14px;font-weight:700;line-height:1.55;background:rgba(255,255,255,.6)}
+.status-pill.owner-mine{background:rgba(22,50,79,.1);color:var(--navy-2)}
+.status-pill.owner-team{background:rgba(196,154,63,.2);color:#7a5a12}
+.campaign-filters .scope-sep{flex-basis:100%;height:0}
+.sm-owner-block{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.sm-owner-block:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.sm-owner-title{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:16px;color:var(--navy-2)}
+.sm-owner-title .tag{margin-left:0}
+.campaign-actions>span{font-size:13.5px;font-weight:800;color:var(--muted)}
 @media (max-width:760px){
   .campaign-card{padding:17px 16px}
   .campaign-schedule{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -3543,7 +3580,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v50 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v51 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -4047,14 +4084,17 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
             <button type="button" data-area="Mostakbal City" aria-pressed="false">Mostakbal City</button>
             <button type="button" data-area="Sixth Settlement" aria-pressed="false">Sixth Settlement</button>
           </div>
-          <span class="spacer"></span>
+          <div class="sheet-search">
+            <input id="comparisonSearch" type="search" placeholder="Search project or developer…" aria-label="Search projects by name or developer" autocomplete="off">
+          </div>
           <button class="download-btn" id="downloadCompareBtn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20h16"/></svg>
             Download
           </button>
         </div>
         <p class="sheet-scope" id="sheetScope"></p>
-        <p class="sheet-hint">Tap a project name for its details, or 📌 to see it on the map. Use Compare on 2 to 4 projects, then open the side-by-side comparison.</p>
+        <p class="sheet-hint">Search by project or developer. Tap a project name for its details and sources, or 📌 to see it on the map. Use Compare on 2 to 4 projects, then open the side-by-side comparison.</p>
+        <p class="comparison-count" id="comparisonCount" role="status"></p>
         <div class="compare-bar" id="compareBar" hidden>
           <span class="cb-count" id="compareCount" role="status"></span>
           <span class="spacer"></span>
@@ -4414,7 +4454,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         </button>
         <div>
           <h1>Campaigns</h1>
-          <p>Society Ads · saved ad templates · <strong>24 groups / day · 20 days · 461 groups</strong></p>
+          <p>Society Ads · <strong>My Ads</strong> and <strong>Team Ads</strong> · 24 groups / day · 20 days · 461 groups</p>
         </div>
       </div>
 
@@ -4987,14 +5027,29 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       <!-- society ads progress -->
       <section class="card sm-card" aria-label="Society Ads progress">
         <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
-        <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
-        <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
-        <div class="cycle-bar" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
-        <div class="sm-notif-grid sm-society-stats">
-          <div><b id="smSocietyPublished">0</b><span>Published</span></div>
-          <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
-          <div><b id="smSocietyRunning">0</b><span>Running</span></div>
-          <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+        <div class="sm-owner-block" aria-label="My Ads">
+          <h3 class="sm-owner-title">My Ads <span class="tag">Ahmed</span></h3>
+          <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
+          <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
+          <div class="cycle-bar" role="progressbar" aria-label="My Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
+          <div class="sm-notif-grid sm-society-stats">
+            <div><b id="smSocietyPublished">0</b><span>Published</span></div>
+            <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
+            <div><b id="smSocietyRunning">0</b><span>Running</span></div>
+            <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+          </div>
+        </div>
+        <div class="sm-owner-block" aria-label="Team Ads">
+          <h3 class="sm-owner-title">Team Ads <span class="tag">Visible to you</span></h3>
+          <p class="sm-society-name" id="smTeamName">Sign in to load team campaigns from the server</p>
+          <div class="campaign-progress-row"><span id="smTeamDay">Day 0 · Not started</span><b id="smTeamCount">0 / 461 groups</b></div>
+          <div class="cycle-bar" role="progressbar" aria-label="Team Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smTeamBar"><i id="smTeamFill" style="width:0%"></i></div>
+          <div class="sm-notif-grid sm-society-stats">
+            <div><b id="smTeamPublished">0</b><span>Published</span></div>
+            <div><b id="smTeamPending">0</b><span>Pending groups</span></div>
+            <div><b id="smTeamRunning">0</b><span>Running</span></div>
+            <div><b id="smTeamDrafts">0</b><span>Draft / Approved</span></div>
+          </div>
         </div>
         <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
         <div class="sm-actions">
@@ -5397,7 +5452,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v50: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v51: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -9113,6 +9168,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var TOTAL=461, PER_DAY=24, DAYS=20;
     var STATUSES=['Draft','Approved','Running','Paused','Completed','Archived'];
     var campaigns=[], localOnly=[], filter='All', query='', editingId=null;
+    var scope='All', ownerNames={};
     var loadState='loading', loadMessage='', statusMsg=null;
     var busy=false, busyLabel='', loadPromise=null, loadedForUserId=null;
 
@@ -9154,6 +9210,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       return (typeof authState!=='undefined'&&authState)?authState.status:'loading';
     }
     function canWrite(){return authReady()&&authAdmin();}
+    /* My Ads vs Team Ads (Ahmed, 2026-12-14): a campaign whose
+       owner_id is the signed-in manager is his; every other
+       owner's campaign is a Team Ad, shown to him here with the
+       owner's name. His ads never mix into the team section. */
+    function isMine(c){return !c.ownerId||c.ownerId===userId();}
+    function ownerLabel(c){
+      if(isMine(c))return 'My Ad';
+      return ownerNames[c.ownerId]||'Team member';
+    }
     function requireWrite(trigger){
       if(!client()){
         setStatus('error','Sign-in is unavailable, so campaigns cannot save to the server yet. Check the connection and refresh the page.');
@@ -9257,6 +9322,20 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           if(res.error)throw res.error;
           campaigns=(res.data||[]).map(mapRow);
           loadedForUserId=userId();loadState='ready';loadMessage='';
+          if(authAdmin()){
+            try{
+              var pres=await client().from('profiles').select('*');
+              if(!pres.error&&Array.isArray(pres.data)){
+                ownerNames={};
+                pres.data.forEach(function(pr){
+                  var nm=typeof pr.display_name==='string'?pr.display_name.trim():'';
+                  if(!nm)return;
+                  if(pr.id)ownerNames[pr.id]=nm;
+                  if(pr.user_id)ownerNames[pr.user_id]=nm;
+                });
+              }
+            }catch(e){/* names are a label only; ads still load */}
+          }
         }catch(e){
           loadState='error';loadMessage=friendlyError(e);campaigns=[];
         }
@@ -9270,19 +9349,29 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     window.__societyCampaignsRefresh=function(){loadCampaigns();};
     /* real campaign numbers for the Social Media tab */
-    window.__societySummary=function(){
-      var live=campaigns.filter(function(c){return c.status!=='Archived';});
+    function summarize(list){
+      var live=list.filter(function(c){return c.status!=='Archived';});
       var active=live.filter(function(c){
         return c.status==='Running'||c.status==='Approved'||c.status==='Paused';
       }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0]||null;
       function n(status){return live.filter(function(c){return c.status===status;}).length;}
-      return {loadState:loadState,total:live.length,
+      return {total:live.length,
         running:n('Running'),approved:n('Approved'),draft:n('Draft'),
         paused:n('Paused'),completed:n('Completed'),
-        localOnly:localOnly.length,
-        active:active?{name:active.name,status:active.status,
+        active:active?{name:active.name,status:active.status,owner:ownerLabel(active),
           posted:active.publishedGroups||0,totalGroups:active.totalGroups||TOTAL,
           dayLabel:dayLabel(active)}:null};
+    }
+    window.__societySummary=function(){
+      var mine=summarize(campaigns.filter(isMine));
+      var team=summarize(campaigns.filter(function(c){return !isMine(c);}));
+      /* top-level fields stay = My Ads, so the manager's own
+         numbers never silently become a team member's */
+      return {loadState:loadState,total:mine.total,
+        running:mine.running,approved:mine.approved,draft:mine.draft,
+        paused:mine.paused,completed:mine.completed,
+        localOnly:localOnly.length,active:mine.active,
+        mine:mine,team:team};
     };
 
     function auditCampaign(action,oldRow,newRow){
@@ -9369,12 +9458,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         return;
       }
       var live=campaigns.filter(function(c){return c.status!=='Archived';});
-      if(!live.length){
-        meta.textContent='Saved ad templates on the server · no campaigns yet'+
-          (localOnly.length?' · '+localOnly.length+' on this device only':'');
-        return;
-      }
-      var parts=[live.length+(live.length===1?' saved template':' saved templates')];
+      var mine=live.filter(isMine).length, team=live.length-mine;
+      var parts=['My Ads: '+mine,'Team Ads: '+team];
       ['Running','Paused','Approved','Draft'].forEach(function(s){
         var n=live.filter(function(c){return c.status===s;}).length;
         if(n)parts.push(n+' '+s.toLowerCase());
@@ -9384,7 +9469,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     function syncQueue(){
       var active=campaigns.filter(function(c){
-        return c.status==='Approved'||c.status==='Running'||c.status==='Paused';
+        return isMine(c)&&(c.status==='Approved'||c.status==='Running'||c.status==='Paused');
       }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0];
       if(!active)return;
       var t=$('queueAdTitle'),s=$('queueAdSub'),st=$('queueAdStatus'),qm=$('societyQueueMeta');
@@ -9402,6 +9487,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     /* ----- filters ----- */
     function renderFilters(){
       var wrap=$('campaignFilters'); wrap.innerHTML='';
+      [['All','All Ads'],['Mine','My Ads'],['Team','Team Ads']].forEach(function(pair){
+        var live=campaigns.filter(function(c){return c.status!=='Archived';});
+        var n=pair[0]==='All'?live.length
+          :live.filter(function(c){return pair[0]==='Mine'?isMine(c):!isMine(c);}).length;
+        var b=el('button',scope===pair[0]?'active':'');
+        b.type='button';
+        b.setAttribute('aria-pressed',scope===pair[0]?'true':'false');
+        b.appendChild(document.createTextNode(pair[1]+' '));
+        b.appendChild(el('span','n',String(n)));
+        b.addEventListener('click',function(){scope=pair[0];render();});
+        wrap.appendChild(b);
+      });
+      wrap.appendChild(el('span','scope-sep'));
       ['All'].concat(STATUSES).forEach(function(s){
         var n=s==='All'
           ? campaigns.filter(function(c){return c.status!=='Archived';}).length
@@ -9443,6 +9541,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var head=el('div','campaign-head');
       head.appendChild(el('h3','',c.name));
       head.appendChild(el('span','status-pill '+c.status.toLowerCase(),c.status));
+      if(!local)head.appendChild(el('span',
+        'status-pill '+(isMine(c)?'owner-mine':'owner-team'),
+        isMine(c)?'My Ad':'Team Ad · '+ownerLabel(c)));
       if(local)head.appendChild(el('span','status-pill paused','On this device only'));
       card.appendChild(head);
       if(c.imageUrl&&validHttpUrl(c.imageUrl)){
@@ -9498,7 +9599,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         });
         acts.appendChild(dropB);
         card.appendChild(acts);
-      }else if(canWrite()){
+      }else if(canWrite()&&isMine(c)){
         actionsFor(c).forEach(function(a){
           if(a[0]==='archive')acts.appendChild(el('span','spacer'));
           var b=el('button','btn '+(a[2]?'primary-action':'ghost'),
@@ -9509,6 +9610,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           acts.appendChild(b);
         });
         card.appendChild(acts);
+      }else if(!local&&!isMine(c)){
+        var note=el('div','campaign-actions');
+        note.appendChild(el('span','','Team ad — shown here for your follow-up.'));
+        card.appendChild(note);
       }
       var dates='Created '+fmtDate(c.createdAt)+' · Updated '+fmtDate(c.updatedAt);
       if(local)dates+=' · Not saved to the server yet';
@@ -9564,11 +9669,30 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var visible=campaigns.filter(function(c){
         if(filter==='All'&&c.status==='Archived')return false;
         if(filter!=='All'&&c.status!==filter)return false;
-        if(query&&(c.name+' '+c.text).toLowerCase().indexOf(query)===-1)return false;
+        if(query&&(c.name+' '+c.text+' '+ownerLabel(c)).toLowerCase().indexOf(query)===-1)return false;
         return true;
       }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));});
-      if(!visible.length)listEl.appendChild(emptyState());
-      visible.forEach(function(c){listEl.appendChild(campaignCard(c,false));});
+      if(loadState!=='ready'){
+        listEl.appendChild(emptyState());
+      }else{
+        [['Mine','My Ads','Your ads — only you manage these here.',
+          'No ads of yours match yet. Create your first campaign above.'],
+         ['Team','Team Ads','Your team\u2019s ads, shown to you for follow-up.',
+          'No team ads yet — when a team member saves an ad, it appears here under their name.']
+        ].forEach(function(sec){
+          if(scope!=='All'&&scope!==sec[0])return;
+          var rows=visible.filter(function(c){
+            return sec[0]==='Mine'?isMine(c):!isMine(c);
+          });
+          var head=el('div','campaign-owner-head');
+          head.appendChild(el('h3','',sec[1]));
+          head.appendChild(el('span','',rows.length+(rows.length===1?' ad':' ads')+' · '+sec[2]));
+          listEl.appendChild(head);
+          if(!rows.length)listEl.appendChild(el('div','campaign-owner-empty',
+            query||filter!=='All'?'No '+sec[1].toLowerCase()+' match this filter.':sec[3]));
+          rows.forEach(function(c){listEl.appendChild(campaignCard(c,false));});
+        });
+      }
       if(localOnly.length){
         var head=el('div','campaign-local-head');
         head.appendChild(el('h3','','On this device only — not saved to the server yet'));
@@ -9593,6 +9717,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     /* ----- manager actions: every one writes to the server ----- */
     async function runAction(id,action,btn){
       var c=byId(id); if(!c||busy)return;
+      if(!isMine(c)){toast('Team ads are for follow-up here — only their owner manages them.');return;}
       if(action==='edit'){openForm(c);return;}
       if(!requireWrite(btn))return;
       var transitions={
@@ -9668,6 +9793,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       else{prev.removeAttribute('src');prev.hidden=true;}
     }
     function openForm(c){
+      if(c&&!isMine(c)){toast('Team ads are for follow-up here — only their owner manages them.');return;}
       if(authReady()&&!authAdmin()){
         toast('Campaigns are read-only for your account.');
         return;
@@ -9767,7 +9893,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         throw new Error('Campaigns could not load from the server. '+loadMessage);
       }
       var existing=campaigns.filter(function(c){
-        return c.status!=='Archived'&&c.status!=='Completed'&&
+        return isMine(c)&&c.status!=='Archived'&&c.status!=='Completed'&&
           c.name.toLowerCase()===String(data.name||'').toLowerCase();
       })[0];
       return withBusy('Saving to server…',async function(){
@@ -9987,31 +10113,52 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         waShared+(waShared===1?' ad':' ads')+' shared · '
         +waQueued+' in queue · broadcast inside WhatsApp');
       setText('smStatusLinkedin','Not synced yet — counts stay 0');
-      /* society ads progress from the server campaigns */
+      /* Society Ads progress, split My Ads / Team Ads (Ahmed,
+         2026-12-14): his ads in his version, and the team's ads
+         shown to him too — never merged into one number. */
+      var mine=soc&&soc.mine?soc.mine:soc;
+      var team=soc&&soc.team?soc.team:null;
+      function fillOwner(ids,sum,emptyName){
+        var act=sum&&sum.active?sum.active:null;
+        var p=act?act.posted:0, t=act?act.totalGroups:461;
+        if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'){
+          setText(ids.name,'Sign in to load campaigns from the server');
+        }else if(soc.loadState==='loading'){
+          setText(ids.name,'Loading campaigns from the server…');
+        }else if(act){
+          setText(ids.name,act.name+' — '+act.status
+            +(act.owner&&act.owner!=='My Ad'?' · '+act.owner:''));
+        }else{
+          setText(ids.name,emptyName);
+        }
+        setText(ids.day,act?act.dayLabel:'Day 0 · Not started');
+        setText(ids.count,p+' / '+t+' groups');
+        var b=$(ids.bar),f=$(ids.fill);
+        if(b){b.setAttribute('aria-valuemax',String(t));
+          b.setAttribute('aria-valuenow',String(p));}
+        if(f)f.style.width=Math.min(100,t?p/t*100:0)+'%';
+        setText(ids.published,String(p));
+        setText(ids.pending,String(Math.max(0,t-p)));
+        setText(ids.running,String(sum?sum.running:0));
+        setText(ids.drafts,String(sum?sum.draft+sum.approved:0));
+      }
+      fillOwner({name:'smSocietyName',day:'smSocietyDay',count:'smSocietyCount',
+        bar:'smSocietyBar',fill:'smSocietyFill',published:'smSocietyPublished',
+        pending:'smSocietyPending',running:'smSocietyRunning',drafts:'smSocietyDrafts'},
+        mine,'No running ad of yours yet');
+      fillOwner({name:'smTeamName',day:'smTeamDay',count:'smTeamCount',
+        bar:'smTeamBar',fill:'smTeamFill',published:'smTeamPublished',
+        pending:'smTeamPending',running:'smTeamRunning',drafts:'smTeamDrafts'},
+        team,'No team ads yet — they will appear here');
       if(!soc||soc.loadState==='signed-out'||soc.loadState==='profile'){
         setText('smStatusFacebook','Sign in to load Society Ads progress');
-        setText('smSocietyName','Sign in to load campaigns from the server');
       }else if(soc.loadState==='loading'){
         setText('smStatusFacebook','Loading Society Ads progress…');
-        setText('smSocietyName','Loading campaigns from the server…');
-      }else if(soc.active){
-        setText('smStatusFacebook',soc.active.status+' · '+posted+' of '
-          +totalGroups+' groups published · '+pendingGroups+' pending');
-        setText('smSocietyName',soc.active.name+' — '+soc.active.status);
       }else{
-        setText('smStatusFacebook','No running campaign · 0 of 461 groups published');
-        setText('smSocietyName','No running Society Ads campaign yet');
+        setText('smStatusFacebook',
+          'My Ads: '+(mine?mine.total:0)+' · Team Ads: '+(team?team.total:0)
+          +' · '+posted+' of '+totalGroups+' groups published (yours)');
       }
-      setText('smSocietyDay',soc&&soc.active?soc.active.dayLabel:'Day 0 · Not started');
-      setText('smSocietyCount',posted+' / '+totalGroups+' groups');
-      var bar=$('smSocietyBar'),fill=$('smSocietyFill');
-      if(bar){bar.setAttribute('aria-valuemax',String(totalGroups));
-        bar.setAttribute('aria-valuenow',String(posted));}
-      if(fill)fill.style.width=Math.min(100,totalGroups?posted/totalGroups*100:0)+'%';
-      setText('smSocietyPublished',String(posted));
-      setText('smSocietyPending',String(pendingGroups));
-      setText('smSocietyRunning',String(soc?soc.running:0));
-      setText('smSocietyDrafts',String(soc?soc.draft+soc.approved:0));
     }
     window.__socialRefresh=refreshSocial;
 
@@ -10421,7 +10568,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v50: comparison rows come from assets/radar-data.js when present;
+  /* live-v51: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -10546,10 +10693,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         return src[0]+(src[1]?' ('+src[1]+')':'')+(src[4]?' ⚠️':'');
       }).join(' · ');
     }
-    var area='all';
+    var area='all', searchQuery='';
     function esc(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
     function money(v){return v?('EGP '+Number(v).toLocaleString('en-US')):'—';}
     function filtered(){return area==='all'?ROWS:ROWS.filter(function(r){return r[2]===area;});}
+    /* Search (like the Team version) narrows the table only;
+       Download keeps the destination scope above. */
+    function visibleRows(){
+      var rows=filtered();
+      if(!searchQuery)return rows;
+      return rows.filter(function(r){
+        return (r[0]+' '+r[1]+' '+r[2]).toLowerCase().indexOf(searchQuery)!==-1;
+      });
+    }
     function scopeText(){
       var n=filtered().length;
       return area==='all'
@@ -10586,20 +10742,36 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       go.textContent='Compare ('+selected.length+')';
     }
     function render(){
-      var rows=filtered(), list=$('sheetList'), st=list.scrollTop;
+      var rows=visibleRows(), list=$('sheetList'), st=list.scrollTop;
       $('sheetScope').innerHTML=scopeText();
-      list.innerHTML=rows.map(function(r){
+      var countEl=$('comparisonCount');
+      if(countEl)countEl.textContent='Showing '+rows.length+' of '+filtered().length
+        +' projects'+(searchQuery?' matching your search':'')
+        +(area==='all'?'':' in '+area)+'.';
+      var head='<table class="comparison-table"><thead><tr>'
+        +'<th scope="col">Project</th><th scope="col">Destination</th>'
+        +'<th scope="col">Starting Price</th><th scope="col">Price / m\u00B2</th>'
+        +'<th scope="col">Down Payment</th><th scope="col">Installments</th>'
+        +'<th scope="col">Delivery</th><th scope="col">Compare</th>'
+        +'</tr></thead><tbody>';
+      var body=rows.length?rows.map(function(r){
         var idx=ROWS.indexOf(r), picked=isPicked(idx);
-        return '<div class="sheet-row'+(picked?' picked':'')+'"><div>'
+        return '<tr'+(picked?' class="picked"':'')+'>'
+          +'<td class="ct-project" data-label="Project">'
           +'<div class="sr-name-row"><button type="button" class="sr-name-btn" data-detail="'+idx+'" aria-haspopup="dialog" aria-label="Open details of '+esc(r[0])+'">'+esc(r[0])+'<span class="sr-chev" aria-hidden="true">&rsaquo;</span></button>'
           +'<button type="button" class="loc-link" data-location="'+idx+'" aria-haspopup="dialog" title="Location" aria-label="Location of '+esc(r[0])+'">📌</button></div>'
           +'<div class="sr-dev">'+esc(r[1])+'</div>'
-          +'<div class="sr-source">'+esc(sourceLine(r))+'</div></div>'
-          +'<div class="sr-cell"><small>Starting Price</small>'+money(r[3])+'</div>'
-          +'<div class="sr-cell"><small>Payment</small>'+esc(r[5]||'—')+' down · '+esc(r[6]||'—')+'</div>'
-          +'<div class="sr-side"><span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span>'
-          +'<button type="button" class="cmp-toggle" data-compare="'+idx+'" aria-pressed="'+picked+'" aria-label="'+(picked?'Remove ':'Add ')+esc(r[0])+(picked?' from':' to')+' comparison">'+(picked?'✓ Comparing':'Compare')+'</button></div></div>';
-      }).join('');
+          +'<div class="sr-source">'+esc(sourceLine(r))+'</div></td>'
+          +'<td data-label="Destination"><span class="dest-chip'+(r[2]==='Sixth Settlement'?' sixth':'')+'">'+esc(r[2])+'</span></td>'
+          +'<td class="ct-num" data-label="Starting Price">'+money(r[3])+'</td>'
+          +'<td class="ct-num" data-label="Price / m\u00B2">'+(r[4]?('EGP '+Number(r[4]).toLocaleString('en-US')):'—')+'</td>'
+          +'<td data-label="Down Payment">'+esc(r[5]||'—')+'</td>'
+          +'<td data-label="Installments">'+esc(r[6]||'—')+'</td>'
+          +'<td data-label="Delivery">'+esc(r[7]||'—')+'</td>'
+          +'<td data-label="Compare"><button type="button" class="cmp-toggle" data-compare="'+idx+'" aria-pressed="'+picked+'" aria-label="'+(picked?'Remove ':'Add ')+esc(r[0])+(picked?' from':' to')+' comparison">'+(picked?'✓ Comparing':'Compare')+'</button></td></tr>';
+      }).join('')
+        :'<tr><td class="ct-empty" colspan="8">No projects match your search. Try another project or developer name.</td></tr>';
+      list.innerHTML=head+body+'</tbody></table>';
       list.scrollTop=st;
       list.querySelectorAll('[data-detail]').forEach(function(b){
         b.addEventListener('click',function(){openDetail(+b.getAttribute('data-detail'),false);});
@@ -10701,6 +10873,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       });
       $('compareResultBody').innerHTML=html;
       openSheet('compareResultSheet');
+    });
+    var searchInput=$('comparisonSearch');
+    if(searchInput)searchInput.addEventListener('input',function(){
+      searchQuery=this.value.trim().toLowerCase(); render();
     });
     document.querySelectorAll('.area-filter button').forEach(function(b){
       b.addEventListener('click',function(){
@@ -13181,7 +13357,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v50): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v51): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
