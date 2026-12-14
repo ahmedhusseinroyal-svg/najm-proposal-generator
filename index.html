@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v55-overview-reserved-sync">
+<meta name="hub-build" content="live-v56-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3204,6 +3204,134 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 .cycle-bar{height:10px;border-radius:99px;background:rgba(16,42,67,.10);margin:16px 0 8px;overflow:hidden}
 .cycle-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1877f2,#35d07f);transition:width .6s ease}
 .ads-note{margin:13px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.55}
+
+/* ===== Compact Overview cards (Ahmed, 2026-12-14): after the
+   shortcut cards came out, the cards left on Overview were still
+   big. Preview only — every remaining Overview card (profile,
+   Today's Wins, the KPI strip, What changed / Market Brief) is
+   smaller and lighter: less padding, smaller photo / icons /
+   numbers, tighter gaps. Scoped to #view-overview so no other
+   tab changes; all content, numbers and actions stay the same. */
+#view-overview .hero{margin:14px 0 16px}
+#view-overview .hero h1{font-size:clamp(30px,4.2vw,44px)}
+#view-overview .hero-slogan{margin-top:9px;font-size:clamp(16px,2vw,20px)}
+#view-overview .royal-website{margin-top:14px;padding:9px 16px;font-size:13.5px}
+#view-overview .faith{margin-bottom:16px}
+#view-overview .profile{padding:18px 20px;margin-bottom:14px;border-radius:18px;
+  box-shadow:0 10px 24px rgba(16,42,67,.18)}
+#view-overview .profile::after{font-size:120px}
+#view-overview .profile-in{gap:18px}
+#view-overview .winners-photo{width:76px;height:76px;flex-basis:76px}
+#view-overview .winners-photo>svg{width:32px;height:32px}
+#view-overview .winners-photo .plus{width:24px;height:24px;font-size:16px}
+#view-overview .profile-role{font-size:10.5px;margin-bottom:3px}
+#view-overview .profile-name{font-size:24px;max-width:320px;padding-bottom:4px}
+#view-overview .profile-hint{margin-top:6px;font-size:12.5px}
+#view-overview .account-icons{gap:10px}
+#view-overview .account-icon{width:46px;height:46px;min-height:46px}
+#view-overview .account-icon svg{width:22px;height:22px}
+#view-overview .account-icon.fingerprint img,
+#view-overview .account-icon.crm img{width:46px;height:46px}
+#view-overview .quick-row{gap:10px;margin-top:16px}
+#view-overview .quick-tile{min-height:62px;padding:9px 14px;gap:12px;border-radius:14px}
+#view-overview .quick-tile .q-logo{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+#view-overview .quick-tile b{font-size:18px}
+#view-overview .quick-tile small{margin-top:2px;font-size:11.5px}
+#view-overview .wins{padding:18px 20px;margin-bottom:14px;border-radius:18px;
+  box-shadow:0 10px 24px rgba(16,42,67,.18)}
+#view-overview .wins::after{font-size:110px}
+#view-overview .wins-head{margin-bottom:10px;gap:10px}
+#view-overview .wins-head h2{font-size:21px}
+#view-overview .wins-head span{font-size:12px}
+#view-overview .win{gap:10px;padding:2px 16px}
+#view-overview .win:first-child{padding-left:0}
+#view-overview .win-ico{width:32px;height:32px;flex-basis:32px}
+#view-overview .win-ico svg{width:16px;height:16px}
+#view-overview .win .win-title{font-size:14.5px;margin-bottom:2px}
+#view-overview .win p{font-size:12.5px;line-height:1.4}
+#view-overview .kpis{margin-bottom:14px;border-radius:18px;padding:2px 0;
+  box-shadow:0 10px 24px rgba(16,42,67,.08)}
+#view-overview .kpi{padding:14px 18px 12px}
+#view-overview .kpi-num{font-size:34px}
+#view-overview .kpi-label{margin-top:6px;font-size:11px}
+#view-overview .kpi-sub{margin-top:3px;font-size:12.5px}
+#view-overview .kpi-sync{margin-top:9px;padding-top:9px}
+#view-overview .kpi-sync-note{margin-top:6px}
+#view-overview .kpi-reserved-codes{font-size:12.5px;line-height:1.45}
+#view-overview .grid-even{gap:12px}
+#view-overview .card{padding:18px;border-radius:18px;
+  box-shadow:0 10px 24px rgba(16,42,67,.08)}
+#view-overview .card-head{margin-bottom:10px}
+#view-overview .card-head h2{font-size:20px}
+#view-overview .feed li{padding:8px 0 8px 26px}
+#view-overview .feed li::before{top:14px}
+#view-overview .feed .f-text{font-size:14.5px}
+#view-overview .brief-ar{font-size:16.5px;line-height:1.65;padding:12px 14px;border-radius:12px}
+#view-overview .brief-foot{margin-top:10px}
+#view-overview .brief-foot .btn{padding:9px 18px;font-size:14px}
+#view-overview .home-note{margin-top:14px;font-size:12.5px}
+@media (max-width:860px){
+  #view-overview .profile{padding:16px}
+  #view-overview .profile-in{gap:14px}
+  #view-overview .winners-photo{width:68px;height:68px;flex-basis:68px}
+  #view-overview .profile-name{font-size:22px}
+  #view-overview .wins{padding:16px}
+  #view-overview .win{padding:9px 0}
+  #view-overview .win:first-child{padding-top:2px}
+  #view-overview .kpi{padding:12px 14px 10px}
+  #view-overview .kpi-num{font-size:30px}
+  #view-overview .card{padding:16px}
+}
+@media (max-width:560px){
+  #view-overview .quick-tile{min-height:58px;padding:8px 11px;gap:10px}
+  #view-overview .quick-tile .q-logo{width:40px;height:40px;flex-basis:40px}
+  #view-overview .quick-tile b{font-size:17px}
+}
+
+/* ===== Manager-style Overview top, smaller (Ahmed, 2026-12-14,
+   "نفذ عليها"): the Sales Overview opens like the Manager one —
+   the agent's photo up top beside the greeting, date, slogan and
+   Royal Website — but a step smaller than the Manager photo, so
+   the top stays light. The photo keeps its upload behaviour and
+   IDs; the profile card below keeps name, accounts, Tools and
+   Outlook. The KPI strip is tightened again and its numbers start
+   at the top instead of floating mid-card. */
+#view-overview .hero{display:flex;align-items:center;gap:26px;margin:10px 0 14px}
+#view-overview .hero-main{flex:1;min-width:0}
+#view-overview .hero-photo{width:172px;height:136px;flex:0 0 172px;border-radius:20px;
+  border:2px dashed rgba(185,151,91,.85);
+  background:linear-gradient(135deg,#102a43,#1d4066);
+  box-shadow:0 12px 26px rgba(16,42,67,.28)}
+#view-overview .hero-photo:hover{border-color:var(--gold-soft);background:linear-gradient(135deg,#143453,#24507e)}
+#view-overview .hero-photo>svg{width:42px;height:42px}
+#view-overview .hero-photo img{border-radius:17px}
+#view-overview .hero-photo.has-photo{border-style:solid;border-color:rgba(255,255,255,.92)}
+#view-overview .hero-photo .plus{right:8px;bottom:8px;width:26px;height:26px;font-size:17px}
+#view-overview .profile{padding:16px 20px}
+#view-overview .kpi{display:flex;flex-direction:column;align-items:flex-start;
+  padding:12px 16px 10px}
+#view-overview .kpi-num{font-size:32px}
+#view-overview .kpi-sync{width:100%;margin-top:8px;padding-top:8px}
+#view-overview .kpi-sync-note{width:100%;margin-top:5px;line-height:1.4}
+#view-overview .data-status-refresh{min-height:32px;padding:5px 12px}
+@media (max-width:860px){
+  #view-overview .hero{gap:16px}
+  #view-overview .profile-in{flex-direction:column;align-items:stretch;gap:12px}
+  #view-overview .profile-body{min-width:0}
+  #view-overview .hero-photo{width:118px;height:96px;flex-basis:118px;border-radius:16px}
+  #view-overview .hero-photo img{border-radius:13px}
+  #view-overview .hero-photo>svg{width:34px;height:34px}
+  #view-overview .kpi{padding:11px 13px 9px}
+  #view-overview .kpi-num{font-size:29px}
+}
+@media (max-width:560px){
+  #view-overview .hero{gap:12px;margin:6px 0 12px}
+  #view-overview .hero h1{font-size:27px}
+  #view-overview .hero-slogan{font-size:15px;margin-top:7px}
+  #view-overview .royal-website{margin-top:11px;padding:8px 13px;font-size:12.5px;min-height:38px}
+  #view-overview .hero-photo{width:96px;height:84px;flex-basis:96px}
+  #view-overview .hero-photo .plus{width:22px;height:22px;font-size:15px;right:6px;bottom:6px}
+}
 </style>
 
 <style>
@@ -3322,14 +3450,22 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <section class="view active" id="view-overview">
       <span class="tab-r" aria-hidden="true"></span>
       <div class="hero">
-        <p class="greet-date" id="greetDate"></p>
-        <h1><span id="greetWord">Good morning</span><span id="greetNameWrap" hidden>, <em id="greetName"></em></span></h1>
-        <p class="hero-slogan">Building experiences... Inspiring futures</p>
-        <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
-          Royal Website
-          <svg class="rw-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
-        </a>
+        <div class="hero-main">
+          <p class="greet-date" id="greetDate"></p>
+          <h1><span id="greetWord">Good morning</span><span id="greetNameWrap" hidden>, <em id="greetName"></em></span></h1>
+          <p class="hero-slogan">Building experiences... Inspiring futures</p>
+          <a class="royal-website" href="https://royaldev.com/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
+            Royal Website
+            <svg class="rw-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>
+          </a>
+        </div>
+        <label class="winners-photo hero-photo" id="winnersPhoto" title="Add your photo">
+          <input type="file" id="winnersPhotoInput" accept="image/*" aria-label="Add your photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
+          <img id="winnersPhotoImg" alt="Your profile photo">
+          <span class="plus" aria-hidden="true">+</span>
+        </label>
       </div>
 
       <section class="faith" lang="ar" dir="rtl">
@@ -3345,16 +3481,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 
       <section class="profile" aria-label="Your profile">
         <div class="profile-in">
-          <label class="winners-photo" id="winnersPhoto" title="Add your photo">
-            <input type="file" id="winnersPhotoInput" accept="image/*" aria-label="Add your photo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-            <img id="winnersPhotoImg" alt="Your profile photo">
-            <span class="plus" aria-hidden="true">+</span>
-          </label>
           <div class="profile-body">
             <p class="profile-role" id="profileRole">Sales Agent · Royal Developments</p>
             <input class="profile-name" id="profileName" type="text" placeholder="Sign in" autocomplete="name" aria-label="Your name" readonly>
-            <p class="profile-hint" id="profileHint">Sign in with your Royal account to save Orientation and Meeting entries. Tap the circle to add your photo.</p>
+            <p class="profile-hint" id="profileHint">Sign in with your Royal account to save Orientation and Meeting entries. Tap the photo at the top to add your photo.</p>
           </div>
           <div class="account-icons">
             <button type="button" class="account-icon fb" id="fbBtn" data-notif="facebook" aria-label="Add Facebook account" title="Add Facebook account">
@@ -3446,64 +3576,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <div class="brief-foot"><span class="date">Thursday, 10 December 2026</span><span class="spacer"></span><button class="btn ghost" type="button" data-goto="market">Open Radar</button></div>
         </section>
       </div>
-
-      <div class="launchers">
-        <button type="button" class="launcher" data-goto="proposals">
-          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></span>
-          <span>
-            <b>Proposals</b>
-            <small data-inventory-line="available">286 available units · NAJM 194 · Monark 92</small>
-          </span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher" data-goto="inventory">
-          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2"/></svg></span>
-          <span>
-            <b>Inventory</b>
-            <small data-inventory-line="available">286 available units · NAJM 194 · Monark 92</small>
-          </span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher" data-goto="market">
-          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 12 18.5 5.5"/><path d="M7.5 4.5a10 10 0 1 0 12 12"/><path d="M8.8 7.2a6.5 6.5 0 1 0 8 8"/></svg></span>
-          <span>
-            <b>Radar &amp; Compare</b>
-            <small>58 projects tracked · daily market brief</small>
-          </span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher" data-goto="orientation">
-          <span class="l-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
-          </span>
-          <span>
-            <b>Orientation</b>
-            <small id="orientMeta">Add an orientation visit</small>
-          </span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher wide" data-goto="meeting">
-          <span class="l-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
-          </span>
-          <span>
-            <b>Meeting</b>
-            <small id="meetingMeta">Record a client visit</small>
-          </span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher wide" data-goto="society-ads">
-          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
-          <span><b>Society Ads</b><small>24 groups per day · 20 days · 461 groups · 10:00–19:00 EET</small></span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-        <button type="button" class="launcher wide" data-goto="social-media">
-          <span class="l-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg></span>
-          <span><b>Social Media</b><small>WhatsApp · Facebook · LinkedIn — Society Ads and broadcast</small></span>
-          <span class="l-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
-        </button>
-      </div>
-
       <p class="home-note" id="authHomeNote">Sign in with your Royal account to save Orientation and Meeting entries.</p>
     </section>
 
@@ -4426,7 +4498,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v55-overview-reserved-sync: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v56-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5662,10 +5734,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('profileRole').textContent=(authProfile?roleLabel(authProfile.role):'Sales Agent')
       +' · Royal Developments';
     $('profileHint').textContent=canSave()
-      ? 'Signed in as '+name+' ('+roleLabel(authProfile.role)+'). Proposals, available units, Orientation, Meeting, and your Society Ads campaigns are available. Tap the circle to add your photo.'
+      ? 'Signed in as '+name+' ('+roleLabel(authProfile.role)+'). Proposals, available units, Orientation, Meeting, and your Society Ads campaigns are available. Tap the photo at the top to add your photo.'
       : (signedIn||pendingPasswordSetup)
         ? authBlockReason()
-        : 'Sign in with your Royal account to open Proposals, Inventory, Orientation, Meeting, Society Ads, and Social Media. Tap the circle to add your photo.';
+        : 'Sign in with your Royal account to open Proposals, Inventory, Orientation, Meeting, Society Ads, and Social Media. Tap the photo at the top to add your photo.';
     $('authHomeNote').textContent=canSave()
       ? 'Signed in as '+name+' — '+sessionExpiryText()
       : 'Sign in with your Royal account to open the protected Team sections.';
@@ -7416,7 +7488,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var receipt=$('orientReceipt');
       receipt.hidden=false; receipt.classList.add('show');
       sent.orientation++;
-      $('orientMeta').textContent=sent.orientation+(sent.orientation===1?' orientation':' orientations')+' saved this session · add another';
+      var orientMetaEl=$('orientMeta'); if(orientMetaEl)orientMetaEl.textContent=sent.orientation+(sent.orientation===1?' orientation':' orientations')+' saved this session · add another';
       $('orientForm').reset(); setDefaults();
       if(lastName)$('orientAgent').value=lastName;
       receipt.scrollIntoView({behavior:'smooth',block:'start'});
@@ -7476,7 +7548,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var receipt=$('visitReceipt');
       receipt.hidden=false; receipt.classList.add('show');
       sent.meeting++;
-      $('meetingMeta').textContent=sent.meeting+(sent.meeting===1?' visit':' visits')+' saved this session · record another';
+      var meetingMetaEl=$('meetingMeta'); if(meetingMetaEl)meetingMetaEl.textContent=sent.meeting+(sent.meeting===1?' visit':' visits')+' saved this session · record another';
       $('visitForm').reset(); setDefaults();
       if(lastName)$('visitAgent').value=lastName;
       receipt.scrollIntoView({behavior:'smooth',block:'start'});
@@ -10647,7 +10719,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v55-overview-reserved-sync: comparison rows come from assets/radar-data.js when present;
+    /* live-v56-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -11181,7 +11253,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v55-overview-reserved-sync): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v56-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
