@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v49-fixes-1-5">
+<meta name="hub-build" content="live-v50-team-social-parity">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3013,6 +3013,75 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   .bottom-nav button svg{width:17px;height:17px;flex-basis:17px}
 }
 
+/* ---------- Social Media tab (Ahmed, 2026-12-13): WhatsApp /
+   Facebook / LinkedIn in one control centre (Instagram removed, Ahmed 2026-12-13).
+   Numbers are real system numbers or an honest zero.
+   Copied from the manager version 2026-12-14 so the team tab
+   matches it exactly; team permissions stay view-only. ---------- */
+.sm-honest{margin:0 0 16px;padding:13px 16px;border-radius:14px;background:#fff8e6;border:1px solid rgba(184,134,11,.4);color:#6b4e08;font-size:13.5px;font-weight:700;line-height:1.6}
+.sm-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.sm-platform{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(247,250,252,.96));border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px;box-shadow:0 12px 32px rgba(16,42,67,.07);display:flex;flex-direction:column}
+.sm-platform-head{display:flex;align-items:center;gap:11px}
+.sm-platform-head h2{font-size:17px;margin:0;color:var(--navy-2)}
+.sm-platform-head small{display:block;color:var(--muted);font-weight:700;font-size:11.5px;line-height:1.4}
+.sm-ico{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.sm-ico svg{width:24px;height:24px}
+.sm-ico.wa{background:#1faa55}.sm-ico.fb{background:#1877f2}.sm-ico.li{background:#0a66c2}
+.sm-count{margin-left:auto;flex:0 0 auto;min-width:34px;height:34px;padding:0 8px;border-radius:99px;display:grid;place-items:center;background:rgba(16,42,67,.08);color:var(--muted);font-weight:900;font-size:15px;font-variant-numeric:tabular-nums}
+.sm-count.live{background:#d64541;color:#fff}
+.sm-platform-status{color:var(--muted);font-weight:700;font-size:13px;line-height:1.55;margin:12px 0 14px;flex:1}
+.sm-platform-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sm-platform-actions .btn{flex:1 1 auto;padding:10px 8px;font-size:13px;text-decoration:none;white-space:normal;text-align:center}
+.sm-card{margin-bottom:14px}
+.sm-notif-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sm-notif-grid div{text-align:center;padding:14px 6px;border-radius:14px;background:rgba(16,42,67,.045);border:1px solid rgba(16,42,67,.07)}
+.sm-notif-grid b{display:block;font-size:26px;color:var(--navy-2);font-variant-numeric:tabular-nums}
+.sm-notif-grid span{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+#view-social-media .field textarea{width:100%;padding:13px 15px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(16,42,67,.045);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+#view-social-media .field textarea{resize:vertical;font-weight:600;line-height:1.55}
+.sm-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.sm-actions .btn{text-decoration:none;white-space:normal;text-align:center}
+.sm-actions .btn.wa-share,.sm-prepare{background:linear-gradient(160deg,#22b45e,#178a45);color:#fff;box-shadow:0 10px 22px rgba(31,170,85,.28)}
+.sm-society-name{color:var(--navy-2);font-weight:900;font-size:16px;margin:0 0 10px;overflow-wrap:anywhere}
+.sm-society-stats{margin-top:14px}
+/* WhatsApp Broadcast lives INSIDE the WhatsApp card (Ahmed,
+   2026-12-13): tapping its button opens the panel in the card and
+   the card takes the full row so the 3-in-1 unit image (building +
+   layout + place on the master plan) stays big and readable. */
+.sm-platform.wa.open{grid-column:1/-1}
+.sm-broadcast-toggle[aria-expanded="true"]{background:linear-gradient(160deg,#22b45e,#178a45);color:#fff;border-color:transparent;box-shadow:0 10px 22px rgba(31,170,85,.28)}
+.sm-broadcast-panel{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.sm-broadcast-panel[hidden]{display:none}
+.sm-broadcast-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sm-broadcast-head h3{margin:0;font-size:17px;color:var(--navy-2)}
+.sm-broadcast-intro{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.sm-broadcast-form{display:flex;gap:11px;align-items:flex-end;flex-wrap:wrap}
+.sm-broadcast-form .field{flex:1 1 240px}
+.sm-broadcast-form input{text-transform:uppercase}
+.sm-prepare{padding:14px 20px}
+.sm-prepare[disabled]{opacity:.65;cursor:wait}
+.sm-broadcast-result{display:flex;gap:18px;margin-top:16px;align-items:flex-start}
+.sm-broadcast-result[hidden]{display:none}
+.sm-broadcast-figure{flex:0 1 440px;min-width:min(100%,300px);margin:0}
+.sm-broadcast-img{display:block;width:100%;height:auto;aspect-ratio:1600/2048;object-fit:contain;background:var(--navy-2);border:1px solid rgba(16,42,67,.18);border-radius:18px;box-shadow:0 18px 40px rgba(16,42,67,.22)}
+.sm-broadcast-figure figcaption{color:var(--muted);font-weight:800;font-size:12.5px;line-height:1.55;margin-top:9px;text-align:center}
+.sm-broadcast-body{flex:1;min-width:0}
+.sm-broadcast-body>b{color:var(--navy-2);font-size:17px}
+.sm-broadcast-body>p{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.6;margin:5px 0 12px}
+.sm-broadcast-status{color:#14663a;font-weight:800;font-size:13px;line-height:1.55;margin:10px 0 0}
+@media (max-width:760px){.sm-platforms{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .sm-platforms{grid-template-columns:minmax(0,1fr)}
+  .sm-notif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sm-broadcast-result{flex-direction:column}
+  .sm-broadcast-figure{flex:none;width:100%}
+}
+.campaign-progress-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:13px;font-weight:800;color:var(--muted)}
+.campaign-progress-row b{color:var(--navy-2);font-variant-numeric:tabular-nums}
+.cycle-bar{height:10px;border-radius:99px;background:rgba(16,42,67,.10);margin:16px 0 8px;overflow:hidden}
+.cycle-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1877f2,#35d07f);transition:width .6s ease}
+.ads-note{margin:13px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.55}
 </style>
 
 <style>
@@ -3792,94 +3861,110 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </div>
       </section>
     </section>
-    <!-- ============ SOCIAL MEDIA (Ahmed, 2026-12-13): WhatsApp,
-         Facebook and LinkedIn in one centre. Every
-         number is real or an honest zero with its connection
-         status. The system tracks Society Ads and prepares
-         WhatsApp broadcast; it does
-         NOT auto-post to Facebook Groups and does NOT auto-send
-         WhatsApp Broadcast — group posting runs on the manager's
-         daily schedule, and broadcast sending needs the official
-         WhatsApp Business Platform or a manual send. ============ -->
-    <section class="view" id="view-social-media" hidden inert aria-hidden="true">
+    <!-- ============ SOCIAL MEDIA: identical to the manager
+         version in form and content (Ahmed, 2026-12-14), with
+         team permissions preserved — Society Ads stays
+         view-only here (Campaigns opens the read-only list)
+         and WhatsApp Groups publishing stays manager-managed.
+         One control centre for WhatsApp / Facebook / LinkedIn.
+         Numbers are real system numbers or an honest zero until
+         a platform sync is connected. This tab does NOT
+         auto-post Facebook Groups (publishing runs on the daily
+         schedule) and does NOT bulk-send WhatsApp broadcast
+         (that needs the official WhatsApp Business Platform). ============ -->
+    <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
       <span class="tab-r" aria-hidden="true"></span>
-      <div class="view-head">
-        <h1>Social Media</h1>
-        <p>WhatsApp · Facebook · LinkedIn — Society Ads and broadcast in one place</p>
-      </div>
-      <div class="project-switch social-switch" role="tablist" aria-label="Social Media sections">
-        <button type="button" role="tab" class="active" data-social-tab="overview" aria-selected="true">Overview</button>
-        <button type="button" role="tab" data-social-tab="society" aria-selected="false">Society Ads</button>
-        <button type="button" role="tab" data-social-tab="whatsapp" aria-selected="false">WhatsApp</button>
-      </div>
+      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn</p></div>
 
-      <!-- Overview -->
-      <div class="social-panel" data-social-panel="overview">
-        <section class="card social-panel"><div class="society-stats progress" style="margin:0;grid-template-columns:1fr">
-          <div><strong id="socialStatGroups">—</strong><span>Society groups reached</span></div>
-        </div></section>
-        <section class="card social-panel">
-          <div class="card-head"><h2>Connection status</h2></div>
-          <ul class="conn-list">
-            <li><span class="conn-dot on" aria-hidden="true"></span><div><b>Society Ads campaigns — connected</b><span id="socialConnSociety">Campaign progress loads live from the server after sign-in.</span></div></li>
-            <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>Facebook sync — not connected yet</b><span>Followers, messages and engagement will appear here as real numbers once the sync is set up. Until then they show 0.</span></div></li>
-            <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>LinkedIn sync — not connected yet</b><span>Followers and post performance will appear here once the sync is set up. Until then they show 0.</span></div></li>
-            <li><span class="conn-dot wait" aria-hidden="true"></span><div><b>WhatsApp official link — not connected yet</b><span>The system prepares broadcast content now. Sending to a broadcast list is manual, or automatic only through the official WhatsApp Business Platform.</span></div></li>
-          </ul>
-          <p class="social-note">Straight talk: this tab prepares, organises and tracks everything, but it does not auto-post to Facebook Groups and does not auto-send WhatsApp Broadcast. Facebook group posting runs on the manager&rsquo;s daily schedule (24 groups a day), and WhatsApp broadcast sending is manual until the official link is connected.</p>
-        </section>
-      </div>
+      <p class="sm-honest" role="note"><b>Honest numbers:</b> every count below is a real system number, or <b>0</b> until that platform is synced. Facebook Groups publishing runs on the daily schedule — the system itself does not auto-post groups. WhatsApp Broadcast lives inside the WhatsApp card and prepares the message with its 3-in-1 unit image; bulk sending needs the official WhatsApp Business Platform.</p>
 
-      <!-- Society Ads -->
-      <div class="social-panel" data-social-panel="society" hidden inert aria-hidden="true">
-        <section class="card social-panel">
-          <div class="card-head"><h2>Society Ads progress</h2><span class="spacer"></span><span class="tag">Live from server</span></div>
-          <div id="socialSocietyBody">
-            <div class="society-state"><h3>Checking sign-in…</h3><p>Campaign progress saved on the server will appear here.</p></div>
+      <!-- platforms -->
+      <div class="sm-platforms" aria-label="Platforms">
+        <article class="sm-platform wa" id="smWhatsappCard">
+          <div class="sm-platform-head"><span class="sm-ico wa" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg></span>
+          <div><h2>WhatsApp</h2><small>Groups · Broadcast preparation</small></div>
+          <span class="sm-count" id="smCountWhatsapp" aria-label="WhatsApp notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusWhatsapp">0 ads shared · 0 in queue</p>
+          <div class="sm-platform-actions">
+            <button class="btn ghost sm-broadcast-toggle" id="smBroadcastToggle" type="button" aria-expanded="false" aria-controls="smBroadcastPanel">WhatsApp Broadcast</button>
+            <button class="btn ghost" type="button" id="smWhatsappGroups">WhatsApp Groups</button>
+            <a class="btn ghost" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
           </div>
-          <div class="social-actions">
-            <button type="button" class="btn" data-goto="society-ads">Open Society Ads tab</button>
-          </div>
-          <p class="social-note">Group posting runs on the manager&rsquo;s daily schedule — Facebook does not allow the system itself to auto-post into groups. This section shows the real progress of that schedule.</p>
-        </section>
-      </div>
-
-      <!-- WhatsApp Broadcast -->
-      <div class="social-panel" data-social-panel="whatsapp" hidden inert aria-hidden="true">
-        <section class="card social-panel">
-          <div class="card-head"><h2>WhatsApp Broadcast — prepare unit content</h2><span class="spacer"></span><span class="tag">287 available units</span></div>
-          <div class="broadcast-grid">
-            <div>
-              <div class="social-cols">
-                <div class="field"><label for="broadcastProject">Project</label>
-                  <select id="broadcastProject"><option>NAJM</option><option>Monark</option></select></div>
-                <div class="field"><label for="broadcastCode">Unit code</label>
-                  <input id="broadcastCode" type="text" list="broadcastCodes" placeholder="NJ-C01-A45" autocomplete="off" autocapitalize="characters">
-                  <datalist id="broadcastCodes"></datalist></div>
-              </div>
-              <div class="social-actions">
-                <button type="button" class="btn" id="broadcastGenerate">Prepare message</button>
-              </div>
-              <p class="form-sub" id="broadcastStatus" role="status" aria-live="polite" style="margin:14px 0 0">Pick a unit and the system builds the message plus one combined image: unit layout, its place on the master plan, and the building.</p>
-              <img class="broadcast-img" id="broadcastImg" alt="Combined unit image: layout, master-plan location and building" hidden style="margin-top:16px">
-              <div class="social-actions">
-                <a class="btn ghost" id="broadcastImgLink" href="#" download hidden>Download combined image</a>
-                <button type="button" class="btn ghost" id="broadcastImgCopy" hidden>Copy image</button>
-                <button type="button" class="btn" id="broadcastImgShare" hidden>Share image + message</button>
+          <!-- WhatsApp Broadcast, inside WhatsApp (Ahmed, 2026-12-13):
+               preparing a unit also builds ONE attractive 3-in-1 image
+               for the client — the building, the unit layout, and the
+               unit's exact place pinned on the master plan — copied /
+               shared together with the message. -->
+          <div class="sm-broadcast-panel" id="smBroadcastPanel" hidden>
+            <div class="sm-broadcast-head"><h3>WhatsApp Broadcast</h3><span class="tag">3-in-1 Unit Image</span></div>
+            <p class="sm-broadcast-intro">Pick a unit and the system prepares its broadcast from real inventory data: the message, plus one 3-in-1 image with the building, the unit layout and its exact place pinned on the master plan. Copy or share them together to the client. Bulk sending to a client list needs the official WhatsApp Business Platform; this prepares the content only.</p>
+            <div class="sm-broadcast-form">
+              <div class="field"><label for="smBroadcastCode">Unit Code</label>
+                <input id="smBroadcastCode" type="text" placeholder="NJ-A09-A02 or MK-D03-B14" autocomplete="off" list="smBroadcastUnits">
+                <datalist id="smBroadcastUnits"></datalist></div>
+              <button class="btn wa-share sm-prepare" id="smBroadcastPrepare" type="button">Prepare Broadcast</button>
+            </div>
+            <div class="sm-broadcast-result" id="smBroadcastResult" hidden>
+              <figure class="sm-broadcast-figure">
+                <img id="smBroadcastImg" class="sm-broadcast-img" alt="">
+                <figcaption id="smBroadcastCaption">Building · Unit layout · Place on the master plan — 3 images in one</figcaption>
+              </figure>
+              <div class="sm-broadcast-body">
+                <b id="smBroadcastTitle"></b>
+                <p id="smBroadcastFacts"></p>
+                <div class="field"><label for="smBroadcastText">Broadcast message (editable)</label>
+                  <textarea id="smBroadcastText" rows="9"></textarea></div>
+                <div class="sm-actions">
+                  <button class="btn" id="smBroadcastCopy" type="button">Copy Message + Image</button>
+                  <button class="btn wa-share" id="smBroadcastShare" type="button">Share on WhatsApp</button>
+                  <button class="btn ghost" id="smBroadcastDownload" type="button">Download Image</button>
+                  <button class="btn ghost" id="smBroadcastPdf" type="button">Proposal PDF</button>
+                </div>
+                <p class="sm-broadcast-status" id="smBroadcastStatus" role="status" aria-live="polite"></p>
+                <p class="ads-note">On a phone, Share on WhatsApp sends the 3-in-1 image with the message and you pick the chat or broadcast list there. On a computer, copy or download the image and attach it in WhatsApp Web.</p>
               </div>
             </div>
-            <div>
-              <div class="field"><label for="broadcastText">Broadcast message</label>
-                <textarea id="broadcastText" dir="rtl" lang="ar" placeholder="رسالة البرودكاست هتظهر هنا بعد اختيار الوحدة…"></textarea></div>
-              <div class="social-actions">
-                <button type="button" class="btn" id="broadcastCopy">Copy message</button>
-                <a class="btn ghost" id="broadcastOpen" href="https://wa.me/?text=" target="_blank" rel="noopener noreferrer">Open in WhatsApp</a>
-              </div>
-              <p class="social-note">The system prepares the content — one combined image (layout, master-plan location, building), unit details and payment systems. Sending to a broadcast list is manual from WhatsApp Business, or automatic only through the official WhatsApp Business Platform, which is not connected yet. Nothing is auto-sent from here.</p>
-            </div>
           </div>
-        </section>
+        </article>
+        <article class="sm-platform fb">
+          <div class="sm-platform-head"><span class="sm-ico fb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></span>
+          <div><h2>Facebook</h2><small>Society Ads · 461 groups</small></div>
+          <span class="sm-count" id="smCountFacebook" aria-label="Facebook notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusFacebook">Sign in to load Society Ads progress</p>
+          <div class="sm-platform-actions">
+            <button class="btn ghost" type="button" data-goto="society-ads">Society Ads</button>
+            <a class="btn ghost" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
+          </div>
+        </article>
+        <article class="sm-platform li">
+          <div class="sm-platform-head"><span class="sm-ico li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></span>
+          <div><h2>LinkedIn</h2><small>Posts 10–11 AM · daily comments</small></div>
+          <span class="sm-count" id="smCountLinkedin" aria-label="LinkedIn notifications">0</span></div>
+          <p class="sm-platform-status" id="smStatusLinkedin">Not synced yet — counts stay 0</p>
+          <div class="sm-platform-actions">
+            <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
+          </div>
+        </article>
       </div>
+
+      <!-- society ads progress -->
+      <section class="card sm-card" aria-label="Society Ads progress">
+        <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
+        <p class="sm-society-name" id="smSocietyName">Sign in to load campaigns from the server</p>
+        <div class="campaign-progress-row"><span id="smSocietyDay">Day 0 · Not started</span><b id="smSocietyCount">0 / 461 groups</b></div>
+        <div class="cycle-bar" role="progressbar" aria-label="Society Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smSocietyBar"><i id="smSocietyFill" style="width:0%"></i></div>
+        <div class="sm-notif-grid sm-society-stats">
+          <div><b id="smSocietyPublished">0</b><span>Published</span></div>
+          <div><b id="smSocietyPending">0</b><span>Pending groups</span></div>
+          <div><b id="smSocietyRunning">0</b><span>Running</span></div>
+          <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
+        </div>
+        <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
+        <div class="sm-actions">
+          <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
+          <button class="btn ghost" type="button" data-goto="society-ads">Campaigns</button>
+        </div>
+      </section>
 
     </section>
   </main>
@@ -4080,7 +4165,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v49: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v50: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -4443,7 +4528,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      same three central notifications (Radar, Comparison,
      Inventory), so both versions open on the same count;
      opening the list marks them read */
-  /* live-v49: central notifications come from assets/radar-data.js;
+  /* live-v50: central notifications come from assets/radar-data.js;
      unread state is per-device (opening the list marks all read) */
   var NOTIF_READ_KEY='royalWinners.notifRead.v1';
   var notifReadIds=[];
@@ -5485,408 +5570,603 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   $('dataStatusRefresh').addEventListener('click',function(){ refreshDataStatus(true); });
   /* entering the tab re-checks the server (at most every 30s), so
      progress updated by the manager shows without a page reload */
-  document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab],[data-nav="social-media"],[data-goto="social-media"],[data-social-tab]')
+  document.querySelectorAll('[data-nav="society-ads"],[data-goto="society-ads"],[data-society-tab],[data-nav="social-media"],[data-goto="social-media"]')
     .forEach(function(b){
       b.addEventListener('click',function(){
         if(Date.now()-societyCampaignsLoadedAt>30000)syncSocietyCampaigns(true);
       });
     });
 
-  /* ---- Social Media tab (Ahmed, 2026-12-13): sub-sections,
-     live Society Ads progress mirrored from the server data and
-     WhatsApp Broadcast content prepared from the real unit
-     inventory. No auto-posting to Facebook Groups and no
-     auto-send WhatsApp Broadcast is claimed anywhere here. ---- */
-  document.querySelectorAll('[data-social-tab]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var tab=b.getAttribute('data-social-tab');
-      document.querySelectorAll('[data-social-tab]').forEach(function(x){
-        var on=x===b;
-        x.classList.toggle('active', on);
-        x.setAttribute('aria-selected', on?'true':'false');
-      });
-      document.querySelectorAll('[data-social-panel]').forEach(function(panel){
-        var on=panel.getAttribute('data-social-panel')===tab;
-        panel.hidden=!on;
-        if(on){panel.removeAttribute('inert');panel.removeAttribute('aria-hidden');}
-        else{panel.setAttribute('inert','');panel.setAttribute('aria-hidden','true');}
-      });
-      if(tab==='whatsapp')fillBroadcastCodes();
-    });
-  });
-
-  function socialStateBox(title,text){
-    var box=societyEl('div','society-state');
-    box.appendChild(societyEl('h3','',title));
-    box.appendChild(societyEl('p','',text));
-    return box;
-  }
+  /* ---- Social Media tab: identical to the manager version in
+     form and content (Ahmed, 2026-12-14), team permissions
+     preserved — Society Ads progress is view-only here and
+     WhatsApp Groups publishing stays manager-managed. One
+     control centre for WhatsApp / Facebook / LinkedIn. Every
+     number is a real system number (server Society campaigns)
+     or an honest zero until that platform is synced. Nothing
+     here auto-posts Facebook Groups or bulk-sends WhatsApp
+     broadcast — broadcast content is prepared here, and
+     publishing/sending stays on the agreed routes. ---- */
   function renderSocialSociety(){
-    var body=$('socialSocietyBody');
-    if(!body)return;
-    var statGroups=$('socialStatGroups'), conn=$('socialConnSociety');
-    function setStats(groups){
-      if(statGroups)statGroups.textContent=groups;
-    }
-    body.innerHTML='';
-    if(!authReady){
-      setStats('—');
-      body.appendChild(socialStateBox('Checking sign-in…',
-        'Campaign progress saved on the server will appear here.'));
-      return;
-    }
-    if(!authSession||!canAccessTeam()){
-      setStats('—');
-      body.appendChild(socialStateBox('Sign in to see Society Ads progress',
-        'Campaigns are saved on the server. Sign in with your Royal account and the real progress will load here.'));
-      return;
-    }
-    if(societyCampaignsLoading&&!societyCampaigns){
-      body.appendChild(socialStateBox('Loading campaigns…',
-        'Loading the campaigns saved on the server.'));
-      return;
-    }
-    if(societyCampaignsError&&!societyCampaigns){
-      setStats('—');
-      body.appendChild(socialStateBox('Campaigns could not be loaded',
-        'The server did not return the campaigns. Open the Society Ads tab and try Refresh.'));
-      return;
-    }
-    if(!societyCampaigns||!societyCampaigns.length){
-      setStats('0');
-      body.appendChild(socialStateBox('No campaigns saved yet',
-        'Once the manager saves a campaign on the server, its schedule and progress will appear here.'));
-      return;
-    }
-    var chosen=null;
-    societyCampaigns.forEach(function(c){
-      if(!chosen&&/active|running|publishing|in.progress/i.test(String(c.status||'')))chosen=c;
+    function setText(id,text){var el=$(id);if(el)el.textContent=text;}
+    var campaigns=(typeof societyCampaigns!=='undefined'&&societyCampaigns)
+      ?societyCampaigns:[];
+    var live=campaigns.filter(function(c){
+      return societyStatusLabel(c.status)!=='Archived';
     });
-    if(!chosen)chosen=societyCampaigns[0];
-    var d=societyDerived(chosen);
-    setStats(d.total ? d.posted+' / '+d.total : String(d.posted));
-    if(conn)conn.textContent=(chosen.name||'Campaign')+' · '+societyStatusLabel(chosen.status)
-      +(d.total ? ' · '+d.posted+' of '+d.total+' groups reached, '+d.remaining+' remaining.'
-                : ' · '+d.posted+' groups posted.');
-    var stats=societyEl('div','society-stats progress');
-    [[d.days?'Day '+d.dayNow+' / '+d.days:'—','Current day'],
-     [d.total?d.posted+' / '+d.total:String(d.posted),'Groups reached'],
-     [d.total?String(d.remaining):'—','Groups remaining']].forEach(function(pair){
-      var cell=societyEl('div','');
-      cell.appendChild(societyEl('strong','',pair[0]));
-      cell.appendChild(societyEl('span','',pair[1]));
-      stats.appendChild(cell);
+    var active=live.filter(function(c){
+      var s=societyStatusLabel(c.status);
+      return s==='Running'||s==='Approved'||s==='Paused';
+    }).sort(function(a,b){
+      return String(b.updated_at||b.created_at||'')
+        .localeCompare(String(a.updated_at||a.created_at||''));
+    })[0]||null;
+    var d=active?societyDerived(active):null;
+    var posted=d?d.posted:0;
+    var totalGroups=(d&&d.total)?d.total:461;
+    var pendingGroups=Math.max(0,totalGroups-posted);
+    function countStatus(s){
+      return live.filter(function(c){
+        return societyStatusLabel(c.status)===s;
+      }).length;
+    }
+    /* platform counts: no platform sync is connected in the team
+       version yet, so the counts stay an honest 0 */
+    [['Facebook',0],['Whatsapp',0],['Linkedin',0]].forEach(function(pair){
+      setText('smCount'+pair[0],String(pair[1]));
+      var c=$('smCount'+pair[0]);
+      if(c)c.classList.toggle('live',pair[1]>0);
     });
-    body.appendChild(societyEl('p','form-sub',
-      (chosen.name||'Untitled campaign')+' · '+societyStatusLabel(chosen.status)
-      +(d.perDay?' · '+d.perDay+' groups per day':'')
-      +(societyCampaigns.length>1?' · '+societyCampaigns.length+' campaigns on the server':'')
-      +'.'));
-    body.appendChild(stats);
-    var barWrap=societyEl('div','society-progress');
-    barWrap.setAttribute('role','progressbar');
-    barWrap.setAttribute('aria-label','Society Ads publishing progress');
-    barWrap.setAttribute('aria-valuemin','0');
-    barWrap.setAttribute('aria-valuemax',String(d.total||0));
-    barWrap.setAttribute('aria-valuenow',String(d.posted));
-    var bar=document.createElement('i');
-    bar.style.width=d.pct+'%';
-    barWrap.appendChild(bar);
-    body.appendChild(barWrap);
+    setText('smStatusWhatsapp',
+      '0 ads shared \u00b7 0 in queue \u00b7 broadcast inside WhatsApp');
+    setText('smStatusLinkedin','Not synced yet \u2014 counts stay 0');
+    /* society ads progress from the server campaigns (view-only) */
+    if(typeof authReady==='undefined'||!authReady||!authSession
+        ||!canAccessTeam()){
+      setText('smStatusFacebook','Sign in to load Society Ads progress');
+      setText('smSocietyName','Sign in to load campaigns from the server');
+    }else if(societyCampaignsLoading&&!societyCampaigns){
+      setText('smStatusFacebook','Loading Society Ads progress\u2026');
+      setText('smSocietyName','Loading campaigns from the server\u2026');
+    }else if(societyCampaignsError&&!societyCampaigns){
+      setText('smStatusFacebook','Campaigns could not be loaded');
+      setText('smSocietyName',
+        'Campaigns could not be loaded \u2014 open Society Ads and try Refresh');
+    }else if(active){
+      var status=societyStatusLabel(active.status);
+      setText('smStatusFacebook',status+' \u00b7 '+posted+' of '
+        +totalGroups+' groups published \u00b7 '+pendingGroups+' pending');
+      setText('smSocietyName',
+        (active.name||'Untitled campaign')+' \u2014 '+status);
+    }else{
+      setText('smStatusFacebook',
+        'No running campaign \u00b7 0 of 461 groups published');
+      setText('smSocietyName','No running Society Ads campaign yet');
+    }
+    setText('smSocietyDay',active&&posted&&d&&d.days
+      ?'Day '+d.dayNow+' of '+d.days+' \u00b7 '
+        +societyStatusLabel(active.status)
+      :'Day 0 \u00b7 Not started');
+    setText('smSocietyCount',posted+' / '+totalGroups+' groups');
+    var bar=$('smSocietyBar'),fill=$('smSocietyFill');
+    if(bar){bar.setAttribute('aria-valuemax',String(totalGroups));
+      bar.setAttribute('aria-valuenow',String(posted));}
+    if(fill)fill.style.width
+      =Math.min(100,totalGroups?posted/totalGroups*100:0)+'%';
+    setText('smSocietyPublished',String(posted));
+    setText('smSocietyPending',String(pendingGroups));
+    setText('smSocietyRunning',String(countStatus('Running')));
+    setText('smSocietyDrafts',
+      String(countStatus('Draft')+countStatus('Approved')));
   }
+  window.__socialRefresh=renderSocialSociety;
 
-  function copyText(text,doneMsg){
-    function fallback(){
+  (function(){
+    var broadcastHit=null;
+    function setText(id,text){var el=$(id);if(el)el.textContent=text;}
+    function copyText(text,okMsg){
+      function done(){toast(okMsg);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(function(){
+          fallbackCopy(text);done();
+        });
+      }else{fallbackCopy(text);done();}
+    }
+    function fallbackCopy(text){
       var ta=document.createElement('textarea');
-      ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); toast(doneMsg); }
-      catch(e){ toast('Copy failed — select the text and copy it manually.'); }
+      ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');}catch(e){}
       ta.remove();
     }
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); },fallback);
-    }else fallback();
-  }
-  /* WhatsApp Broadcast: message prepared from the real unit */
-  function fillBroadcastCodes(){
-    var list=$('broadcastCodes'), project=$('broadcastProject');
-    if(!list||!project||typeof allUnits!=='function')return;
-    var units=allUnits(project.value);
-    list.innerHTML='';
-    units.forEach(function(u){
-      var opt=document.createElement('option');
-      opt.value=u.code;
-      opt.label=u.sub+' · '+u.area+' m² · '+money(u.price);
-      list.appendChild(opt);
-    });
-  }
-  function broadcastFloorAr(f){
-    if(f==='L')return 'البدروم (Lower Ground)';
-    if(f===0)return 'الأرضي';
-    if(f===8)return 'Star House';
-    return 'الدور '+f;
-  }
-  function prepareBroadcast(){
-    var project=$('broadcastProject').value;
-    var code=$('broadcastCode').value.trim();
-    var status=$('broadcastStatus');
-    if(!code){ status.textContent='Type or pick a unit code first.'; $('broadcastCode').focus(); return; }
-    var unit=null, units=allUnits(project);
-    for(var i=0;i<units.length;i++){
-      if(normalizeCode(units[i].code)===normalizeCode(code)){ unit=units[i]; break; }
-    }
-    if(!unit){
-      status.textContent=code+' is not an available '+project+' unit. Pick a code from the list.';
-      return;
-    }
-    var location=project==='NAJM'?'التجمع السادس':'مدينة المستقبل';
-    var lines=[];
-    lines.push('🏠 وحدة مميزة في '+project+' — Royal Developments');
-    lines.push('📍 '+location);
-    lines.push('');
-    lines.push('كود الوحدة: '+unit.code);
-    lines.push('النوع: '+unit.sub+' · '+unit.type);
-    lines.push('المساحة: '+unit.area+' م²'+(unit.garden?' + جاردن '+unit.garden+' م²':''));
-    lines.push('الدور: '+broadcastFloorAr(unit.floor));
-    lines.push('السعر: '+Math.round(unit.price).toLocaleString('en-US')+' جنيه');
-    lines.push('الاستلام: '+(unit.delivery==='2 Years'?'سنتين':'4 سنوات'));
-    var plans=[];
-    try{ plans=paymentPlans(unit)||[]; }catch(e){ plans=[]; }
-    if(plans.length){
-      lines.push('');
-      lines.push('أنظمة السداد:');
-      plans.forEach(function(pl){
-        var rows=pl.rows.map(function(r){ return r.replace(/<[^>]+>/g,''); }).join('، ');
-        lines.push('• '+pl.name+': '+rows);
-      });
-    }
-    lines.push('');
-    lines.push('للتفاصيل والحجز تواصل معانا 📲');
-    lines.push('Royal Developments — Building experiences... Inspiring futures');
-    var msg=lines.join('\n');
-    $('broadcastText').value=msg;
-    updateBroadcastOpen();
-    status.textContent='Message prepared for '+unit.code+'. Building the combined image — layout, master-plan location and building…';
-    buildBroadcastImage(project,unit).then(function(){
-      status.textContent='Ready for '+unit.code+': message + one combined image (layout · master-plan location · building). Copy or share them to your broadcast list — sending stays manual.';
-      toast('Broadcast ready for '+unit.code+' — message and combined image.');
-    }).catch(function(){
-      status.textContent='Message prepared for '+unit.code+', but the combined image could not be built. Try Prepare again.';
-    });
-  }
-  /* ---- WhatsApp Broadcast combined image (Ahmed, 2026-12-13):
-     ONE attractive image per unit — its layout, its exact place
-     on the master plan (pin on the unit's real mapped spot), and
-     its building — composed on a canvas from the system's own
-     images, ready to download, copy or share with the message. */
-  var broadcastImgBlob=null,broadcastImgName='',broadcastSeq=0,broadcastCanvas=null;
-  function loadBroadcastImg(src){
-    return new Promise(function(resolve,reject){
-      var im=new Image();
-      im.onload=function(){ resolve(im); };
-      im.onerror=function(){ reject(new Error(src)); };
-      im.src=src;
-    });
-  }
-  function broadcastPin(project,unit){
-    try{
-      if(project==='Monark')return MONARK_PINS[unit.code]||null;
-      var m=/^NJ-([A-Z]\d+)-([A-Z])(?:L|\d)(\d)$/.exec(unit.code);
-      if(!m)return null;
-      var kind=unit.floor==='L'?'lower':unit.floor===8?'star':unit.floor===0?'ground':'typical';
-      var byB=NAJM_PINS[kind]&&NAJM_PINS[kind][m[1]];
-      var byE=byB&&byB[m[2]];
-      return (byE&&byE[m[3]])||null;
-    }catch(e){ return null; }
-  }
-  function broadcastPlanSrc(project,unit){
-    if(project==='Monark')return 'assets/monark-masterplan-numbered.jpg';
-    if(unit.floor==='L')return 'assets/najm-lower-ground.jpg';
-    if(unit.floor===8)return 'assets/najm-star-house-floor.jpg';
-    if(unit.floor===0)return 'assets/najm-ground-floor.jpg';
-    return 'assets/najm-typical-floor.jpg';
-  }
-  function drawCover(ctx,im,x,y,w,h){
-    var s=Math.max(w/im.naturalWidth,h/im.naturalHeight);
-    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-    ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);ctx.restore();
-    return {scale:s,ox:x+(w-dw)/2,oy:y+(h-dh)/2};
-  }
-  /* cover-crop centred on a focus point (the unit pin), clamped
-     so the crop never leaves the image — the pin stays visible */
-  function drawCoverFocus(ctx,im,x,y,w,h,fx,fy){
-    var s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*1.25;
-    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-    var ox=x+w/2-fx*dw, oy=y+h/2-fy*dh;
-    ox=Math.min(x,Math.max(x+w-dw,ox));
-    oy=Math.min(y,Math.max(y+h-dh,oy));
-    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-    ctx.drawImage(im,ox,oy,dw,dh);ctx.restore();
-    return {scale:s,ox:ox,oy:oy};
-  }
-  function drawContain(ctx,im,x,y,w,h){
-    var s=Math.min(w/im.naturalWidth,h/im.naturalHeight);
-    var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
-    ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
-  }
-  function broadcastChip(ctx,text,x,y){
-    ctx.font='600 34px "IBM Plex Sans Arabic",Manrope,sans-serif';
-    var w=ctx.measureText(text).width+44;
-    ctx.fillStyle='rgba(16,42,67,.88)';
-    ctx.beginPath();ctx.roundRect(x,y,w,56,28);ctx.fill();
-    ctx.fillStyle='#e8d5a8';ctx.textAlign='center';ctx.textBaseline='middle';
-    ctx.fillText(text,x+w/2,y+30);
-  }
-  function buildBroadcastImage(project,unit){
-    var seq=++broadcastSeq;
-    var building=(typeof buildingImageForUnit==='function')?buildingImageForUnit(unit):null;
-    var layoutP=loadBroadcastImg(layoutPath(unit.code))
-      .catch(function(){ return loadBroadcastImg(layoutPath(unit.code)); })
-      .catch(function(){ return null; });
-    var planP=loadBroadcastImg(broadcastPlanSrc(project,unit)).catch(function(){ return null; });
-    var bldP=building?loadBroadcastImg(building.src).catch(function(){ return null; }):Promise.resolve(null);
-    var fonts=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-    return Promise.all([layoutP,planP,bldP,fonts]).then(function(r){
-      if(seq!==broadcastSeq)return;
-      var layout=r[0],plan=r[1],bld=r[2];
-      var W=1600,H=1790,HEAD=200,FOOT=190,BODY=H-HEAD-FOOT;
-      var canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
-      var ctx=canvas.getContext('2d');
-      var navy='#102a43',gold='#b9975b',goldSoft='#e8d5a8';
-      ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
-      /* header */
-      ctx.fillStyle=navy;ctx.fillRect(0,0,W,HEAD);
-      ctx.fillStyle=gold;ctx.fillRect(0,HEAD-6,W,6);
-      ctx.textBaseline='middle';
-      ctx.fillStyle='#ffffff';ctx.textAlign='left';
-      ctx.font='700 74px Manrope,sans-serif';
-      ctx.fillText(project,56,HEAD/2-26);
-      ctx.font='600 36px "IBM Plex Sans Arabic",Manrope,sans-serif';
-      ctx.fillStyle=goldSoft;
-      ctx.fillText(project==='NAJM'?'التجمع السادس':'مدينة المستقبل',58,HEAD/2+48);
-      ctx.textAlign='right';ctx.fillStyle='#ffffff';
-      ctx.font='800 64px Manrope,sans-serif';
-      ctx.fillText(unit.code,W-56,HEAD/2-26);
-      ctx.font='600 36px Manrope,sans-serif';ctx.fillStyle=goldSoft;
-      ctx.fillText(unit.sub+' · '+unit.area+' m²'+(unit.garden?' + Garden '+unit.garden+' m²':''),W-56,HEAD/2+48);
-      /* body: building banner on top; layout + master plan below */
-      var BH=520,RY=HEAD+BH,RH=BODY-BH,LW=880,RX=LW,RW=W-LW;
-      if(bld)drawCover(ctx,bld,0,HEAD,W,BH);
-      else{ ctx.fillStyle=navy;ctx.fillRect(0,HEAD,W,BH); }
-      broadcastChip(ctx,'شكل المبنى',28,HEAD+28);
-      ctx.fillStyle='#f7f5f0';ctx.fillRect(0,RY,LW,RH);
-      if(layout)drawContain(ctx,layout,24,RY+24,LW-48,RH-48);
-      else{
-        ctx.fillStyle=navy;ctx.textAlign='center';
-        ctx.font='600 44px "IBM Plex Sans Arabic",sans-serif';
-        ctx.fillText('تقسيمة الوحدة',LW/2,RY+RH/2-40);
-        ctx.font='800 56px Manrope,sans-serif';
-        ctx.fillText(unit.code,LW/2,RY+RH/2+36);
-      }
-      broadcastChip(ctx,'تقسيمة الوحدة',28,RY+28);
-      if(plan){
-        var pin=broadcastPin(project,unit);
-        var t=pin?drawCoverFocus(ctx,plan,RX,RY,RW,RH,pin[0]/100,pin[1]/100)
-                 :drawCover(ctx,plan,RX,RY,RW,RH);
-        if(pin){
-          var px=t.ox+pin[0]/100*plan.naturalWidth*t.scale;
-          var py=t.oy+pin[1]/100*plan.naturalHeight*t.scale;
-          px=Math.max(RX+34,Math.min(RX+RW-34,px));
-          py=Math.max(RY+64,Math.min(RY+RH-20,py));
-          ctx.beginPath();ctx.arc(px,py,34,0,Math.PI*2);
-          ctx.fillStyle='rgba(185,151,91,.4)';ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(px,py);ctx.lineTo(px-22,py-58);
-          ctx.arc(px,py-58,22,Math.PI,0);ctx.closePath();
-          ctx.fillStyle='#c0392b';ctx.fill();
-          ctx.lineWidth=4;ctx.strokeStyle='#ffffff';ctx.stroke();
-          ctx.beginPath();ctx.arc(px,py-58,9,0,Math.PI*2);
-          ctx.fillStyle='#ffffff';ctx.fill();
-        }
-      }else{ ctx.fillStyle=navy;ctx.fillRect(RX,RY,RW,RH); }
-      broadcastChip(ctx,'مكانها على الماستر بلان',RX+28,RY+28);
-      ctx.fillStyle=gold;ctx.fillRect(0,RY-3,W,6);
-      ctx.fillRect(LW-3,RY,6,RH);
-      /* footer */
-      var FY=H-FOOT;
-      ctx.fillStyle=navy;ctx.fillRect(0,FY,W,FOOT);
-      ctx.fillStyle=gold;ctx.fillRect(0,FY,W,6);
-      ctx.textAlign='left';ctx.fillStyle='#ffffff';
-      ctx.font='800 58px Manrope,sans-serif';
-      ctx.fillText('EGP '+Math.round(unit.price).toLocaleString('en-US'),56,FY+FOOT/2-28);
-      ctx.font='600 34px "IBM Plex Sans Arabic",Manrope,sans-serif';ctx.fillStyle=goldSoft;
-      ctx.fillText('الدور: '+broadcastFloorAr(unit.floor)+' · الاستلام: '+(unit.delivery==='2 Years'?'سنتين':'4 سنوات'),58,FY+FOOT/2+44);
-      ctx.textAlign='right';ctx.fillStyle='#ffffff';
-      ctx.font='600 40px Marcellus,serif';
-      ctx.fillText('Royal Developments',W-56,FY+FOOT/2-28);
-      ctx.font='italic 30px Marcellus,serif';ctx.fillStyle=goldSoft;
-      ctx.fillText('Building experiences... Inspiring futures',W-56,FY+FOOT/2+44);
-      return new Promise(function(resolve,reject){
-        canvas.toBlob(function(blob){
-          if(!blob){ reject(new Error('canvas')); return; }
-          if(seq!==broadcastSeq){ resolve(); return; }
-          broadcastImgBlob=blob;broadcastCanvas=canvas;
-          broadcastImgName=unit.code+'-whatsapp.jpg';
-          var url=URL.createObjectURL(blob);
-          var img=$('broadcastImg'),link=$('broadcastImgLink');
-          img.alt='Combined image for unit '+unit.code+': layout, master-plan location and building';
-          img.src=url;img.hidden=false;
-          link.href=url;link.setAttribute('download',broadcastImgName);link.hidden=false;
-          $('broadcastImgCopy').hidden=false;
-          $('broadcastImgShare').hidden=false;
-          resolve();
-        },'image/jpeg',0.92);
-      });
-    });
-  }
-  function updateBroadcastOpen(){
-    var open=$('broadcastOpen');
-    if(open)open.href='https://wa.me/?text='+encodeURIComponent($('broadcastText').value);
-  }
-  if($('broadcastProject')){
-    $('broadcastProject').addEventListener('change',function(){
-      $('broadcastCode').value='';
-      $('broadcastCode').placeholder=this.value==='NAJM'?'NJ-C01-A45':'MK-D03-B14';
-      fillBroadcastCodes();
-    });
-    $('broadcastGenerate').addEventListener('click',prepareBroadcast);
-    $('broadcastCode').addEventListener('keydown',function(e){
-      if(e.key==='Enter'){ e.preventDefault(); prepareBroadcast(); }
-    });
-    $('broadcastText').addEventListener('input',updateBroadcastOpen);
-    $('broadcastCopy').addEventListener('click',function(){
-      var text=$('broadcastText').value.trim();
-      if(!text){ toast('Prepare the message first.'); return; }
-      copyText(text,'Broadcast message copied.');
-    });
-    $('broadcastImgCopy').addEventListener('click',function(){
-      if(!broadcastImgBlob){ toast('Prepare the unit first.'); return; }
-      if(navigator.clipboard&&window.ClipboardItem&&broadcastCanvas){
-        try{
-          var png=new Promise(function(resolve,reject){
-            broadcastCanvas.toBlob(function(b){ b?resolve(b):reject(new Error('png')); },'image/png');
+    /* ----- WhatsApp Broadcast, inside WhatsApp (Ahmed,
+       2026-12-13): preparing a unit builds the message AND one
+       3-in-1 image for the client — the building, the unit layout,
+       and the unit's exact place pinned on the master plan (the
+       same real pin coordinates the Live Map uses; NAJM pins sit
+       on that floor's numbered image). Copy and Share carry the
+       image together with the message. Preparation only: bulk
+       sending still needs the official WhatsApp Business
+       Platform, and Ahmed picks the chat / broadcast list. ----- */
+    var broadcastImage=null; /* {blob,fileName,url,canvas} */
+    var broadcastSeq=0;
+    var broadcastUnitsFilled=false;
+    function fillBroadcastUnits(){
+      if(broadcastUnitsFilled||typeof BUILDINGS==='undefined')return;
+      var dl=$('smBroadcastUnits');
+      if(!dl)return;
+      var opts=[];
+      ['najm','monark'].forEach(function(pk){
+        (BUILDINGS[pk]||[]).forEach(function(b){
+          b.units.forEach(function(u){
+            opts.push('<option value="'+u.code+'">'
+              +(pk==='najm'?'NAJM':'Monark')+'</option>');
           });
-          navigator.clipboard.write([new ClipboardItem({'image/png':png})])
-            .then(function(){ toast('Combined image copied — paste it in WhatsApp.'); })
-            .catch(function(){ toast('Copy was blocked — use Download combined image instead.'); });
-        }catch(e){ toast('Copy was blocked — use Download combined image instead.'); }
-      }else toast('Image copy is not supported here — use Download combined image.');
-    });
-    $('broadcastImgShare').addEventListener('click',function(){
-      if(!broadcastImgBlob){ toast('Prepare the unit first.'); return; }
-      var file=new File([broadcastImgBlob],broadcastImgName,{type:'image/jpeg'});
-      var data={files:[file],text:$('broadcastText').value};
-      if(navigator.canShare&&navigator.canShare(data)){
-        navigator.share(data).catch(function(){});
-      }else{
-        toast('Sharing is not available here — download the image, copy the message, then send both in WhatsApp.');
+        });
+      });
+      dl.innerHTML=opts.join('');
+      broadcastUnitsFilled=true;
+    }
+    function findBroadcastUnit(raw){
+      var q=normalizeCode(raw);
+      if(!q||typeof BUILDINGS==='undefined')return null;
+      var keys=['najm','monark'];
+      for(var k=0;k<keys.length;k++){
+        var pk=keys[k],list=BUILDINGS[pk]||[];
+        for(var i=0;i<list.length;i++){
+          var b=list[i];
+          for(var j=0;j<b.units.length;j++){
+            if(normalizeCode(b.units[j].code)===q)
+              return {unit:b.units[j],projectKey:pk,
+                project:pk==='najm'?'NAJM':'Monark',building:b};
+          }
+        }
+      }
+      return null;
+    }
+    function unitAreaText(u){
+      return u.area+' m\u00b2'+(u.garden?' + '+u.garden+' m\u00b2 Garden':'');
+    }
+    function floorText(u,project){
+      if(u.floor==='L')return 'Lower Ground';
+      if(u.floor===0)return 'Ground Floor';
+      if(u.floor===8&&project==='NAJM')return 'Star House Floor';
+      return 'Floor '+u.floor;
+    }
+    /* the manager version's broadcast message, word for word,
+       built from this version's official plans data */
+    function broadcastMessage(hit){
+      var project=hit.project,code=hit.unit.code;
+      var info=(typeof OfficialPdf!=='undefined')
+        ?OfficialPdf.plansFor(project,code):null;
+      if(!info||!info.unit)return project+' \u2014 Unit '+code;
+      var u=info.unit;
+      function fmtNum(n){return Math.round(n).toLocaleString('en-US');}
+      var lines=[project+' \u2014 Unit '+code];
+      if(u.type)lines.push('Type: '+u.type+(u.beds?' ('+u.beds+')':''));
+      if(u.total!=null)lines.push('Area: '+u.total+' m\u00b2');
+      if(u.price!=null)lines.push('Price: EGP '+fmtNum(u.price));
+      lines.push('Delivery: '
+        +(project==='Monark'&&u.twoYear?'2 Years':'4 Years'));
+      var plans=(info.calc&&info.calc.plans)?info.calc.plans:[];
+      if(plans.length){
+        lines.push('Payment systems:');
+        plans.forEach(function(p){
+          var name=(p.band?p.band+' \u2014 ':'')
+            +p.title.replace(/\|/g,' \u2014 ');
+          lines.push('\u2022 '+name+': '+p.rows.map(function(r){
+            return r.label+' EGP '+fmtNum(r.value);
+          }).join(', '));
+        });
+      }
+      lines.push('Proposal PDF attached.');
+      return lines.join('\n');
+    }
+    /* the panel opens inside the WhatsApp card; the card takes the
+       full row while it is open so the image stays readable */
+    $('smBroadcastToggle').addEventListener('click',function(){
+      var panel=$('smBroadcastPanel'),card=$('smWhatsappCard');
+      var open=panel.hidden;
+      panel.hidden=!open;
+      card.classList.toggle('open',open);
+      this.setAttribute('aria-expanded',open?'true':'false');
+      if(open){
+        fillBroadcastUnits();
+        $('smBroadcastCode').focus({preventScroll:true});
+        card.scrollIntoView({behavior:'smooth',block:'nearest'});
       }
     });
-    fillBroadcastCodes();
-  }
-
+    /* building shape for every unit: Monark reuses the Live Map
+       feature mapping; NAJM always shows its building type image
+       (Star House units too — the terrace is not the building) */
+    /* WhatsApp Groups publishing is manager-managed; the team
+       prepares broadcasts here in the WhatsApp card */
+    var waGroupsBtn=$('smWhatsappGroups');
+    if(waGroupsBtn)waGroupsBtn.addEventListener('click',function(){
+      toast('WhatsApp Groups publishing is managed by the manager. '
+        +'Prepare your broadcast here in the WhatsApp card.');
+    });
+    function broadcastBuilding(hit){
+      var u=hit.unit;
+      if(hit.projectKey==='monark'){
+        if(u.typeKey==='Quattro')
+          return {src:MONARK_TYPE_Q_SRC,title:'Type Q Building'};
+        if(u.typeKey==='Townhouse')
+          return {src:MONARK_TOWNHOUSE_SRC,title:'Townhouse Building'};
+        if(/^MK-E1[789]-/.test(u.code))
+          return {src:MONARK_TYPE_E_SRC,title:'Type E Building'};
+        if(/^MK-D0[234]-/.test(u.code))
+          return {src:MONARK_TYPE_D_SRC,title:'Type D Building'};
+        if(/^MK-C11-/.test(u.code))
+          return {src:MONARK_TYPE_C_SRC,title:'Type C Building'};
+        if(/^MK-B10-/.test(u.code))
+          return {src:MONARK_TYPE_B_SRC,title:'Type B Building'};
+        if(/^MK-A07-/.test(u.code))
+          return {src:MONARK_TYPE_A_SRC,title:'Type A Building'};
+        return null;
+      }
+      if(u.code.indexOf('NJ-A09-')===0)
+        return {src:TYPE_A_BUILDING_SRC,title:'Type A Building'};
+      if(u.code.indexOf('NJ-B10-')===0)
+        return {src:TYPE_B_BUILDING_SRC,title:'Type B Building'};
+      return {src:TYPE_C_BUILDING_SRC,title:'Type C Building'};
+    }
+    /* master plan + the unit's exact pin (% of that image) */
+    function broadcastPlan(hit){
+      var u=hit.unit;
+      if(hit.projectKey==='monark'){
+        return {src:'assets/monark-masterplan-numbered.jpg',
+          pin:MONARK_PINS[u.code]||null,label:'Monark Master Plan'};
+      }
+      var kind=u.floor==='L'?'lower':u.floor===8?'star'
+        :u.floor===0?'ground':'typical';
+      var floor=null;
+      NAJM_FLOORS.forEach(function(f){if(f.id===kind)floor=f;});
+      var m=/^NJ-([A-Z]\d+)-([A-Z])(?:L|\d)(\d)$/.exec(u.code);
+      var pin=null;
+      if(m&&NAJM_PINS[kind]&&NAJM_PINS[kind][m[1]]
+          &&NAJM_PINS[kind][m[1]][m[2]])
+        pin=NAJM_PINS[kind][m[1]][m[2]][m[3]]||null;
+      return {src:floor?floor.img:'',pin:pin,
+        label:'NAJM '+(floor?floor.label:'Master Plan')};
+    }
+    function loadBroadcastImage(src){
+      return new Promise(function(resolve){
+        if(!src){resolve(null);return;}
+        var im=new Image();
+        im.onload=function(){resolve(im);};
+        im.onerror=function(){resolve(null);};
+        im.src=src;
+      });
+    }
+    function rr(ctx,x,y,w,h,r){
+      ctx.beginPath();
+      ctx.moveTo(x+r,y);
+      ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+      ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);
+      ctx.closePath();
+    }
+    function drawCover(ctx,img,x,y,w,h){
+      var sc=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+      var sw=w/sc,sh=h/sc;
+      ctx.drawImage(img,(img.naturalWidth-sw)/2,
+        (img.naturalHeight-sh)/2,sw,sh,x,y,w,h);
+    }
+    function drawContain(ctx,img,x,y,w,h){
+      var sc=Math.min(w/img.naturalWidth,h/img.naturalHeight);
+      var dw=img.naturalWidth*sc,dh=img.naturalHeight*sc;
+      ctx.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);
+    }
+    function panelChip(ctx,x,y,text){
+      ctx.font='800 34px Manrope, sans-serif';
+      var w=ctx.measureText(text).width+44;
+      ctx.save();
+      ctx.shadowColor='rgba(4,16,30,.35)';ctx.shadowBlur=14;
+      ctx.shadowOffsetY=4;
+      ctx.fillStyle='rgba(16,42,67,.92)';
+      rr(ctx,x,y,w,58,29);ctx.fill();
+      ctx.restore();
+      ctx.fillStyle='#e8d5a8';ctx.textBaseline='middle';
+      ctx.fillText(text,x+22,y+31);
+    }
+    function panelMissing(ctx,x,y,w,h,title,sub){
+      ctx.fillStyle='#eef3f6';ctx.fillRect(x,y,w,h);
+      ctx.fillStyle='#102a43';ctx.textAlign='center';
+      ctx.font='800 44px Manrope, sans-serif';
+      ctx.fillText(title,x+w/2,y+h/2-26);
+      ctx.fillStyle='#4d6175';ctx.font='700 34px Manrope, sans-serif';
+      ctx.fillText(sub,x+w/2,y+h/2+34);
+      ctx.textAlign='left';
+    }
+    /* the 3-in-1 client image: building on top, layout and the
+       pinned master plan below, price + facts in the footer */
+    function composeBroadcastImage(hit){
+      var u=hit.unit,building=broadcastBuilding(hit),
+          plan=broadcastPlan(hit);
+      var layoutSrc=NO_LAYOUT[u.code]?null
+        :layoutPath(u.code);
+      var fonts=(document.fonts&&document.fonts.ready)
+        ?document.fonts.ready:Promise.resolve();
+      return Promise.all([fonts,
+        loadBroadcastImage(building?building.src:null),
+        loadBroadcastImage(layoutSrc),
+        loadBroadcastImage(plan.src)
+      ]).then(function(res){
+        var bImg=res[1],lImg=res[2],pImg=res[3];
+        var W=1600,H=2048,M=48;
+        var cv=document.createElement('canvas');
+        cv.width=W;cv.height=H;
+        var ctx=cv.getContext('2d');
+        var grad=ctx.createLinearGradient(0,0,0,H);
+        grad.addColorStop(0,'#16324f');grad.addColorStop(1,'#0b1f33');
+        ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+        /* header: project + unit code, building + type */
+        ctx.textBaseline='alphabetic';
+        ctx.fillStyle='#ffffff';
+        ctx.font='92px Marcellus, serif';
+        ctx.fillText(hit.project.toUpperCase(),M,118);
+        ctx.font='800 40px Manrope, sans-serif';
+        var codeW=ctx.measureText(u.code).width+52;
+        ctx.fillStyle='#22b45e';
+        rr(ctx,W-M-codeW,44,codeW,76,38);ctx.fill();
+        ctx.fillStyle='#ffffff';ctx.textBaseline='middle';
+        ctx.fillText(u.code,W-M-codeW+26,84);
+        ctx.fillStyle='#c9d8e6';ctx.font='700 38px Manrope, sans-serif';
+        ctx.fillText(hit.building.label+' '+hit.building.id
+          +'  ·  '+u.type,M,178);
+        ctx.fillStyle='#e8d5a8';ctx.fillRect(M,204,W-2*M,4);
+        /* 1 — the building */
+        var by=232,bh=584;
+        ctx.save();rr(ctx,M,by,W-2*M,bh,28);ctx.clip();
+        if(bImg)drawCover(ctx,bImg,M,by,W-2*M,bh);
+        else panelMissing(ctx,M,by,W-2*M,bh,'Building image',
+          'not in the system yet');
+        ctx.restore();
+        panelChip(ctx,M+24,by+24,'THE BUILDING'
+          +(building?' · '+building.title.replace(' Building',''):''));
+        /* 2 + 3 — layout and pinned master plan */
+        var ry=by+bh+24,rh=952,pw=(W-2*M-24)/2;
+        ctx.save();rr(ctx,M,ry,pw,rh,28);ctx.clip();
+        ctx.fillStyle='#ffffff';ctx.fillRect(M,ry,pw,rh);
+        if(lImg)drawContain(ctx,lImg,M+18,ry+18,pw-36,rh-36);
+        else panelMissing(ctx,M,ry,pw,rh,'Unit layout',
+          'not in the system yet');
+        ctx.restore();
+        panelChip(ctx,M+24,ry+24,'UNIT LAYOUT');
+        var px=M+pw+24;
+        ctx.save();rr(ctx,px,ry,pw,rh,28);ctx.clip();
+        if(pImg&&plan.pin){
+          /* zoom into the unit's place on the plan, pin centred
+             where the plan allows, so the client sees exactly
+             where the unit sits among its neighbours */
+          var cropW=pImg.naturalWidth*0.46;
+          var cropH=cropW*rh/pw;
+          if(cropH>pImg.naturalHeight){
+            cropH=pImg.naturalHeight;cropW=cropH*pw/rh;
+          }
+          var cx=plan.pin[0]/100*pImg.naturalWidth;
+          var cy=plan.pin[1]/100*pImg.naturalHeight;
+          var sx=Math.min(Math.max(cx-cropW/2,0),
+            pImg.naturalWidth-cropW);
+          var sy=Math.min(Math.max(cy-cropH/2,0),
+            pImg.naturalHeight-cropH);
+          ctx.drawImage(pImg,sx,sy,cropW,cropH,px,ry,pw,rh);
+          var pinX=px+(cx-sx)/cropW*pw;
+          var pinY=ry+(cy-sy)/cropH*rh;
+          /* halo + teardrop pin, tip on the unit's exact number */
+          ctx.beginPath();ctx.arc(pinX,pinY,54,0,Math.PI*2);
+          ctx.fillStyle='rgba(214,69,65,.28)';ctx.fill();
+          ctx.save();
+          ctx.shadowColor='rgba(4,16,30,.45)';ctx.shadowBlur=16;
+          ctx.shadowOffsetY=6;
+          ctx.beginPath();
+          ctx.moveTo(pinX,pinY);
+          ctx.bezierCurveTo(pinX-40,pinY-52,pinX-34,pinY-104,
+            pinX,pinY-104);
+          ctx.bezierCurveTo(pinX+34,pinY-104,pinX+40,pinY-52,
+            pinX,pinY);
+          ctx.fillStyle='#d64541';ctx.fill();
+          ctx.restore();
+          ctx.beginPath();ctx.arc(pinX,pinY-70,17,0,Math.PI*2);
+          ctx.fillStyle='#ffffff';ctx.fill();
+          /* unit code label above the pin, kept inside the panel */
+          ctx.font='800 36px Manrope, sans-serif';
+          var lw=ctx.measureText(u.code).width+44;
+          var lx=Math.min(Math.max(pinX-lw/2,px+14),px+pw-lw-14);
+          var ly=Math.max(pinY-196,ry+96);
+          ctx.save();
+          ctx.shadowColor='rgba(4,16,30,.4)';ctx.shadowBlur=14;
+          ctx.shadowOffsetY=4;
+          ctx.fillStyle='#102a43';rr(ctx,lx,ly,lw,62,31);ctx.fill();
+          ctx.restore();
+          ctx.fillStyle='#ffffff';ctx.textBaseline='middle';
+          ctx.fillText(u.code,lx+22,ly+33);
+        }else if(pImg){
+          drawCover(ctx,pImg,px,ry,pw,rh);
+        }else{
+          panelMissing(ctx,px,ry,pw,rh,'Master plan',
+            'not in the system yet');
+        }
+        ctx.restore();
+        panelChip(ctx,px+24,ry+24,'ON THE MASTER PLAN');
+        /* footer: price + the facts a client asks first */
+        var fy=ry+rh+44;
+        ctx.fillStyle='#e8d5a8';ctx.font='800 64px Manrope, sans-serif';
+        ctx.textBaseline='alphabetic';
+        ctx.fillText('EGP '+fmt(u.price),M,fy+52);
+        ctx.fillStyle='#ffffff';ctx.font='700 38px Manrope, sans-serif';
+        ctx.fillText(unitAreaText(u)+'  ·  '+floorText(u,hit.project)
+          +'  ·  Delivery '+u.delivery,M,fy+122);
+        ctx.fillStyle='#93a9bd';ctx.font='700 32px Manrope, sans-serif';
+        var royal='Royal Developments';
+        ctx.fillText(royal,W-M-ctx.measureText(royal).width,fy+122);
+        return new Promise(function(resolve){
+          cv.toBlob(function(blob){
+            resolve({blob:blob,canvas:cv,
+              fileName:u.code+'-whatsapp.jpg',
+              hasLayout:!!lImg,hasBuilding:!!bImg,
+              hasPlan:!!(pImg&&plan.pin)});
+          },'image/jpeg',0.9);
+        });
+      });
+    }
+    function prepareBroadcast(){
+      var code=$('smBroadcastCode').value.trim();
+      if(!code){toast('Write the unit code first.');$('smBroadcastCode').focus();return;}
+      if(typeof isReservedCode==='function'&&isReservedCode(code)){
+        toast('Unit '+code.toUpperCase()+' is Reserved — broadcast preparation is blocked.');
+        return;
+      }
+      fillBroadcastUnits();
+      var hit=findBroadcastUnit(code);
+      if(!hit){
+        toast('Unit "'+code.toUpperCase()+'" is not in the available NAJM / Monark inventory.');
+        $('smBroadcastCode').focus();return;
+      }
+      broadcastHit=hit;
+      var u=hit.unit,seq=++broadcastSeq;
+      $('smBroadcastCode').value=u.code;
+      setText('smBroadcastTitle',hit.project+' — Unit '+u.code);
+      setText('smBroadcastFacts',hit.building.label+' '+hit.building.id
+        +' · '+u.type+' · '+unitAreaText(u)+' · '+floorText(u,hit.project)
+        +' · Delivery '+u.delivery+' · EGP '+fmt(u.price));
+      $('smBroadcastText').value=broadcastMessage(hit);
+      $('smBroadcastResult').hidden=false;
+      setText('smBroadcastStatus','Building the 3-in-1 image…');
+      var btn=$('smBroadcastPrepare');
+      btn.disabled=true;btn.textContent='Preparing…';
+      composeBroadcastImage(hit).then(function(img){
+        if(seq!==broadcastSeq)return;
+        btn.disabled=false;btn.textContent='Prepare Broadcast';
+        if(broadcastImage&&broadcastImage.url)
+          URL.revokeObjectURL(broadcastImage.url);
+        broadcastImage=img;
+        broadcastImage.url=img.blob
+          ?URL.createObjectURL(img.blob):'';
+        var el=$('smBroadcastImg');
+        el.src=broadcastImage.url;
+        el.alt='3-in-1 image for unit '+u.code
+          +': the building, the unit layout, and its place pinned '
+          +'on the master plan';
+        var missing=[];
+        if(!img.hasLayout)missing.push('layout');
+        if(!img.hasBuilding)missing.push('building image');
+        if(!img.hasPlan)missing.push('master-plan pin');
+        setText('smBroadcastCaption','Building · Unit layout · '
+          +'Place on the master plan — 3 images in one');
+        setText('smBroadcastStatus',missing.length
+          ?'Image ready — note: '+missing.join(', ')
+            +' not in the system for this unit yet.'
+          :'3-in-1 image ready: building + layout + master-plan '
+            +'location. Copy or share it with the message.');
+        $('smBroadcastResult').scrollIntoView(
+          {behavior:'smooth',block:'nearest'});
+        toast('Broadcast ready for '+u.code
+          +' — message + 3-in-1 image.');
+      }).catch(function(){
+        if(seq!==broadcastSeq)return;
+        btn.disabled=false;btn.textContent='Prepare Broadcast';
+        setText('smBroadcastStatus',
+          'The image could not be built — the message is ready to copy.');
+        toast('Could not build the 3-in-1 image for '+u.code+'.');
+      });
+    }
+    $('smBroadcastPrepare').addEventListener('click',prepareBroadcast);
+    $('smBroadcastCode').addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault();prepareBroadcast();}
+    });
+    /* copy carries the image WITH the message where the browser
+       allows it; otherwise the message copies and Ahmed is told
+       plainly to download / share the image */
+    $('smBroadcastCopy').addEventListener('click',function(){
+      var text=$('smBroadcastText').value;
+      function textOnly(note){
+        copyText(text,note||'Broadcast message copied.');
+      }
+      if(!broadcastImage||!broadcastImage.canvas
+          ||!navigator.clipboard||!navigator.clipboard.write
+          ||typeof ClipboardItem==='undefined'){
+        textOnly('Message copied — download the image to attach it.');
+        return;
+      }
+      broadcastImage.canvas.toBlob(function(png){
+        if(!png){
+          textOnly('Message copied — download the image to attach it.');
+          return;
+        }
+        var item;
+        try{
+          item=new ClipboardItem({
+            'image/png':png,
+            'text/plain':new Blob([text],{type:'text/plain'})
+          });
+        }catch(e){
+          textOnly('Message copied — download the image to attach it.');
+          return;
+        }
+        navigator.clipboard.write([item]).then(function(){
+          toast('Message + 3-in-1 image copied — paste in WhatsApp.');
+        }).catch(function(){
+          navigator.clipboard.write([new ClipboardItem(
+            {'image/png':png})]).then(function(){
+            toast('3-in-1 image copied — paste it, then copy the message.');
+          }).catch(function(){
+            textOnly('Message copied — download the image to attach it.');
+          });
+        });
+      },'image/png');
+    });
+    $('smBroadcastDownload').addEventListener('click',function(){
+      if(!broadcastImage||!broadcastImage.blob){
+        toast('Prepare the broadcast first.');return;
+      }
+      var a=document.createElement('a');
+      a.href=broadcastImage.url;
+      a.download=broadcastImage.fileName;
+      document.body.appendChild(a);a.click();a.remove();
+      toast('3-in-1 image downloaded: '+broadcastImage.fileName);
+    });
+    $('smBroadcastShare').addEventListener('click',function(){
+      var text=$('smBroadcastText').value.trim();
+      if(!text)return;
+      /* on a phone the share sheet carries the 3-in-1 image with
+         the message into WhatsApp; Ahmed picks the chat or
+         broadcast list there. Desktop opens WhatsApp with the
+         text and the image is attached from the download. */
+      var file=null,canShare=false;
+      if(broadcastImage&&broadcastImage.blob&&navigator.share
+          &&navigator.canShare&&window.matchMedia
+          &&window.matchMedia('(pointer:coarse)').matches){
+        try{
+          file=new File([broadcastImage.blob],
+            broadcastImage.fileName,{type:'image/jpeg'});
+          canShare=!!navigator.canShare({files:[file]});
+        }catch(e){canShare=false;}
+      }
+      if(canShare){
+        try{
+          navigator.share({files:[file],text:text,
+            title:broadcastImage.fileName}).catch(function(err){
+            if(err&&err.name==='AbortError')return;
+            window.open('https://wa.me/?text='
+              +encodeURIComponent(text),'_blank','noopener');
+            toast('WhatsApp opened with the message — attach the downloaded image there.');
+          });
+          return;
+        }catch(e){/* fall through to WhatsApp text */}
+      }
+      window.open('https://wa.me/?text='+encodeURIComponent(text),
+        '_blank','noopener');
+      if(broadcastImage)
+        toast('WhatsApp opened with the message — attach the 3-in-1 image there (Download Image).');
+    });
+    $('smBroadcastPdf').addEventListener('click',function(){
+      if(!broadcastHit)return;
+      goto('proposals');
+      createFromCode(broadcastHit.unit.code);
+    });
+    renderSocialSociety();
+  })();
 
   /* ---- auth sheet open/close (same sheet pattern as the rest) ---- */
   var authCloseTimer=null;
@@ -9602,7 +9882,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v49: comparison rows come from assets/radar-data.js when present;
+    /* live-v50: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -10112,7 +10392,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v49): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v50): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
