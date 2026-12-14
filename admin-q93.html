@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v53-six-points-parity">
+<meta name="hub-build" content="live-v54-sync-notifications-overview">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -592,38 +592,14 @@ body.day-night .hero-slogan{color:#e8d5a8}
 .overview-lower .feed li:first-child{padding-top:4px}
 .overview-lower .feed li:first-child::before{top:12px}
 
-/* ===== Overview like the Team version (Ahmed, 2026-12-14, point 4):
-   profile card + Data Status on Overview, greeting name from the
-   signed-in profile, one sync status wording in both versions.
-   Manager identity (portrait hero, slogan) and permissions stay. */
+/* ===== Overview (Ahmed, 2026-12-14): greeting name from the
+   signed-in profile, Data Status on Overview, one sync status
+   wording in both versions. No navy profile rectangle on the
+   Manager Overview (Ahmed, 2026-12-14) — the portrait hero already
+   carries his name/photo and the account icons live in Social Media. */
 #greetingNameWrap[hidden]{display:none}
-.overview-profile{position:relative;overflow:hidden;background:linear-gradient(135deg,#102a43,#1d4066);color:#fff;
-  border-radius:24px;padding:30px 32px;margin-bottom:28px;box-shadow:0 14px 34px rgba(16,42,67,.22)}
-.overview-profile::after{content:"R" / "";position:absolute;right:14px;top:50%;transform:translateY(-54%);
-  font-family:"Marcellus",serif;font-size:170px;line-height:1;color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
-.overview-profile-in{position:relative;z-index:1;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
-.overview-avatar{width:112px;height:112px;flex:0 0 112px;border-radius:50%;display:grid;place-items:center;
-  font-family:"Marcellus",serif;font-size:38px;color:#e8d5a8;
-  border:2px solid rgba(232,213,168,.75);background:rgba(255,255,255,.07)}
-.overview-profile-body{flex:1;min-width:220px}
-.overview-profile-role{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#e8d5a8}
-.overview-profile-name{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:30px;line-height:1.2;color:#fff;overflow-wrap:anywhere}
-.overview-profile-hint{margin:10px 0 0;font-size:13.5px;font-weight:600;color:#c9d8e6;line-height:1.5}
-.overview-signin{margin-top:14px}
-.overview-signin[hidden]{display:none}
-.overview-profile .account-icons{gap:14px;align-items:center}
-.overview-profile .account-icon{width:56px;height:56px;min-height:56px}
-.overview-profile .account-icon svg{width:27px;height:27px}
-.overview-profile .account-icon.attendance{background:linear-gradient(150deg,#b98a2f,#8a6a35);text-decoration:none}
-.overview-profile .account-icon.crm-link{background:linear-gradient(150deg,#e07b39,#c65a1e);text-decoration:none}
-.overview-profile .account-icon.attendance svg,.overview-profile .account-icon.crm-link svg{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:640px){
-  .overview-profile{padding:24px 20px}
-  .overview-avatar{width:84px;height:84px;flex-basis:84px;font-size:30px}
-  .overview-profile-name{font-size:25px}
-}
 /* Data Status on Overview — same card, pill and wording as Team */
-.data-status{margin:0 0 28px}
+.data-status{margin:18px 0 28px}
 .data-status-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
 .data-status-head h2{margin:0;font-family:"Marcellus",serif;font-weight:400;font-size:24px;color:var(--navy-2)}
 .data-status-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:700;line-height:1.5}
@@ -3705,7 +3681,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v53 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v54 */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -3904,37 +3880,20 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       </section>
 
 
-      <!-- Profile + Data Status on Overview, like the Team version
-           (Ahmed, 2026-12-14): name and role come from the signed-in
-           profile; sync status is the one shared status. -->
-      <section class="overview-profile" aria-label="Your profile">
-        <div class="overview-profile-in">
-          <div class="overview-avatar" id="overviewAvatar" aria-hidden="true">HS</div>
-          <div class="overview-profile-body">
-            <p class="overview-profile-role" id="overviewProfileRole">Sales Manager · Royal Developments</p>
-            <p class="overview-profile-name" id="overviewProfileName">Sign in</p>
-            <p class="overview-profile-hint" id="overviewProfileHint">Sign in with your Royal account to open the full Manager system.</p>
-            <button class="btn ghost overview-signin" id="overviewSignInBtn" type="button" data-auth-open>Sign in</button>
-          </div>
-          <div class="account-icons">
-            <button type="button" class="account-icon fb" data-account="Facebook" aria-label="Add Facebook account, 0 notifications" title="Add Facebook account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg><span class="icon-badge" data-icon-badge="facebook" aria-hidden="true">0</span></button>
-            <button type="button" class="account-icon wa" data-account="WhatsApp" aria-label="Add WhatsApp account, 0 notifications" title="Add WhatsApp account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg><span class="icon-badge" data-icon-badge="whatsapp" aria-hidden="true">0</span></button>
-            <a class="account-icon attendance" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1.5 6.5"/><path d="M9 14c0 3-.6 5.4-1.8 7.2"/><path d="M5.6 10.5A8 8 0 0 1 19 8.6c.7 1.6 1 3.4.8 5.4-.2 2-.8 4-1.7 5.7"/><path d="M4.2 13.5c.2 2.6-.3 5-1.4 7"/><path d="M12 5a7 7 0 0 1 7 7"/></svg></a>
-            <a class="account-icon crm-link" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5"/><path d="M3 13h18"/></svg></a>
-          </div>
-        </div>
-      </section>
-
+      <!-- Data Status on Overview (Ahmed, 2026-12-14): sync status is
+           the one shared status. The navy profile rectangle was removed
+           from the Manager Overview at Ahmed's request — his portrait
+           and name are in the hero above, account icons in Social Media. -->
       <section class="card data-status" id="dataStatusCard" aria-label="Data status">
         <div class="data-status-head">
           <div>
             <h2>Data Status</h2>
-            <p>NAJM 193 &middot; Monark 94 &middot; 287 available units — snapshot verified 11 Dec 2026 from the same Official Sheets source used by both versions. Refresh verifies Supabase sync status; it does not replace the embedded inventory or prices in this preview.</p>
+            <p>NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">94</span> &middot; <span data-inv-count="total">288</span> available units — counted from the Official Sheets inventory in this system, the same source used by both versions. Any sheet change appears in Notifications first, these numbers follow it, and the unit is ready in Creation Proposal.</p>
           </div>
           <button class="data-status-refresh" id="dataRefreshBtn" type="button">Refresh</button>
         </div>
         <div class="data-status-grid">
-          <div class="data-status-item"><small>Last updated</small><b id="dataLastUpdated">11 Dec 2026</b></div>
+          <div class="data-status-item"><small>Last updated</small><b id="dataLastUpdated">14 Dec 2026</b></div>
           <div class="data-status-item"><small>Updated by</small><b id="dataUpdatedBy">Official Sheets Sync</b></div>
           <div class="data-status-item"><small>Data source</small><b>Official NAJM/Monark sheets + Supabase</b></div>
           <div class="data-status-item"><small>Sync status</small><b><span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span></b></div>
@@ -3951,7 +3910,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           </button>
           <button type="button" class="win" data-goto="inventory">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-            <span><span class="win-title">287 units available</span><p>NAJM 193 &middot; Monark 94 — shared-source snapshot</p></span>
+            <span><span class="win-title"><span data-inv-count="total">288</span> units available</span><p>NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">94</span> — shared-source inventory</p></span>
           </button>
           <button type="button" class="win" data-goto="market">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
@@ -3961,7 +3920,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       </section>
 
       <section class="kpis" aria-label="Key numbers">
-        <button type="button" class="kpi" data-goto="inventory"><span class="kpi-num navy" data-count="287">287</span><span class="kpi-label">Available Units</span><span class="kpi-sub">NAJM 193 &middot; Monark 94</span></button>
+        <button type="button" class="kpi" data-goto="inventory"><span class="kpi-num navy" id="kpiAvailableUnits" data-count="288">288</span><span class="kpi-label">Available Units</span><span class="kpi-sub">NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">94</span></span></button>
         <div class="kpi"><div class="kpi-num" data-count="0">0</div><div class="kpi-label">Reserved</div><div class="kpi-sub">No reserved units</div></div>
         <button type="button" class="kpi" data-goto="proposals"><span class="kpi-num" data-count="3">3</span><span class="kpi-label">Projects</span><span class="kpi-sub">Capital Prime coming soon</span></button>
         <button type="button" class="kpi" data-goto="market"><span class="kpi-num" data-count="58">58</span><span class="kpi-label">Market Projects Tracked</span><span class="kpi-sub">Mostakbal City &middot; Sixth Settlement</span></button>
@@ -3987,7 +3946,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <ul class="feed">
             <li><span class="f-tag">Real Estate Radar</span><div class="f-text">Daily brief is ready in Real Estate Radar</div></li>
             <li><span class="f-tag">Comparison</span><div class="f-text">58-project comparison sheet updated</div></li>
-            <li><span class="f-tag">Inventory</span><div class="f-text">287 units available — NAJM 193 &middot; Monark 94</div></li>
+            <li><span class="f-tag">Inventory</span><div class="f-text" id="feedInventoryText">New unit NJ-C08-B42 added from the official sheet — <span data-inv-count="total">288</span> units available (NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">94</span>)</div></li>
           </ul>
         </section>
 
@@ -4007,7 +3966,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <img class="logo-monark" src="assets/monark-logo.png" alt="" aria-hidden="true">
           <img class="logo-capital" src="assets/capital-prime-mark.png" alt="" aria-hidden="true">
         </span>
-        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong>287</strong> available units &middot; NAJM 193 &middot; Monark 94</p></div>
+        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong data-inv-count="total">288</strong> available units &middot; NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">94</span></p></div>
         <div class="najm-brand" aria-hidden="true">
           <div class="najm-logo"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/></svg>NAJM</div>
           <div class="najm-by">BY <b>ROYAL DEVELOPMENTS</b></div>
@@ -4035,8 +3994,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <div class="card-head"><h2>Creation Proposal</h2></div>
           <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="pageProjectSeg" role="group" aria-label="Project">
-              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
-              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">194</span> Units</span></span></button>
+              <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; <span data-inv-count="monark">94</span> Units</span></span></button>
               <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
             </div>
           </div>
@@ -5401,7 +5360,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
   <ul class="notif-list" id="notifList">
     <li data-notif-id="radar-daily-brief"><span class="f-tag">Real Estate Radar</span>Daily brief is ready in Real Estate Radar</li>
     <li data-notif-id="comparison-58-projects"><span class="f-tag">Comparison</span>58-project comparison sheet updated</li>
-    <li data-notif-id="inventory-287-units"><span class="f-tag">Inventory</span>287 units available — NAJM 193 · Monark 94</li>
+    <li data-notif-id="inventory-added-NJ-C08-B42-8623000"><span class="f-tag">Inventory</span>New unit NJ-C08-B42 added from the official sheet — NAJM · 145 m² · EGP 8,623,000 · Proposal ready · 288 units available (NAJM 194 · Monark 94)</li>
   </ul>
 </section>
 
@@ -5476,8 +5435,8 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
   <p class="sheet-sub">Type a unit code &mdash; the full official proposal PDF is generated in seconds.</p>
   <div class="field proposal-project-field"><label>Project</label>
     <div class="seg" id="projectSeg" role="group" aria-label="Project">
-      <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; 193 Units</span></span></button>
-      <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; 94 Units</span></span></button>
+      <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">194</span> Units</span></span></button>
+      <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; <span data-inv-count="monark">94</span> Units</span></span></button>
       <button type="button" disabled aria-disabled="true"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
     </div>
   </div>
@@ -5632,7 +5591,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v53: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v54: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5735,6 +5694,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        so the units are always there for the selected project —
        never an empty card (Ahmed, 2026-12-11). */
     if(id==='proposals'&&window.__bestUnitRefresh)window.__bestUnitRefresh();
+    /* opening a tab that carries sheet-change events clears its
+       badge for THIS person only (central keeps the rest) */
+    if((id==='inventory'||id==='proposals')
+        &&window.__markInventoryEventsRead)window.__markInventoryEventsRead();
     /* Time In takes the time the form is opened, never the time
        the page was loaded (Ahmed, 2026-12-14) */
     if(id==='orientation'){stampToday('orientDate','orientDay');stampTimeIn('orientTimeIn');}
@@ -5762,6 +5725,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       if(sec.id==='overview'){b.className='active';b.setAttribute('aria-current','page');}
       b.innerHTML='<span class="nav-ico">'+ICONS[sec.id]
         +(sec.badge?'<span class="icon-badge" data-icon-badge="'+sec.badge+'" aria-hidden="true">0</span>':'')
+        +((sec.id==='inventory'||sec.id==='proposals')
+          ?'<span class="icon-badge" data-inv-badge aria-hidden="true">0</span>':'')
         +'</span><span>'+(bottom&&sec.short?sec.short:sec.label)+'</span>';
       b.addEventListener('click',function(){goView(sec.id);});
       container.appendChild(b);
@@ -5903,8 +5868,12 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      Signed out there is no person, so nothing is marked read and
      no shared "guest" state is kept. Cross-device read state
      needs a server table, which this preview does not invent. */
-  var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects',
-    'inventory-287-units'];
+  var NOTIF_EVENT_IDS=['radar-daily-brief','comparison-58-projects'];
+  /* Sheet-change events (unit added / price changed / unit removed)
+     register here once the inventory data is loaded below, so each
+     one is a real per-person notification with its own unread
+     state — never a hard-coded count that can drift from the sheet. */
+  var INVENTORY_NOTIF_IDS=[];
   var notifIdentity='guest';
   var notifOwnerLabel='';
   var notifReadIds=[];
@@ -5982,6 +5951,58 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         state.textContent=unread?'New':'Read';
       });
   }
+  function inventoryUnreadCount(){
+    return INVENTORY_NOTIF_IDS.filter(function(id){
+      return notifReadIds.indexOf(id)<0;
+    }).length;
+  }
+  function renderInventoryTabBadges(){
+    var n=inventoryUnreadCount();
+    document.querySelectorAll('[data-inv-badge]').forEach(function(el){
+      el.textContent=n>99?'99+':String(n);
+      el.classList.toggle('live',n>0);
+    });
+  }
+  /* the inventory module below hands over the sheet-change events:
+     they enter the list first (newest on top), join the unread
+     counter, and light the Inventory / Proposals tab badges */
+  window.__registerInventoryEvents=function(events){
+    var list=$('notifList'); if(!list)return;
+    INVENTORY_NOTIF_IDS=(events||[]).map(function(ev){return ev.id;});
+    NOTIF_EVENT_IDS=INVENTORY_NOTIF_IDS.concat(
+      ['radar-daily-brief','comparison-58-projects']);
+    /* drop any stale inventory item the data no longer supports */
+    list.querySelectorAll('li[data-notif-id^="inventory-"]')
+      .forEach(function(li){
+        if(INVENTORY_NOTIF_IDS.indexOf(li.getAttribute('data-notif-id'))<0)
+          li.remove();
+      });
+    (events||[]).slice().reverse().forEach(function(ev){
+      var li=list.querySelector('li[data-notif-id="'+ev.id+'"]');
+      if(!li){
+        li=document.createElement('li');
+        li.setAttribute('data-notif-id',ev.id);
+      }
+      /* sheet changes first: newest event on top of the list */
+      list.insertBefore(li,list.firstChild);
+      li.innerHTML='<span class="f-tag">Inventory</span>';
+      li.appendChild(document.createTextNode(ev.text));
+    });
+    loadNotifState();
+    renderNotifList();
+    renderNotifCount();
+  };
+  window.__markInventoryEventsRead=function(){
+    if(notifIdentity==='guest')return; /* signed out clears nobody */
+    var changed=false;
+    INVENTORY_NOTIF_IDS.forEach(function(id){
+      if(notifReadIds.indexOf(id)<0){notifReadIds.push(id);changed=true;}
+    });
+    if(!changed)return;
+    persistNotifState();
+    renderNotifList();
+    renderNotifCount();
+  };
   function renderNotifCount(){
     var total=centralUnreadCount()
       +(typeof ICON_BADGES!=='undefined'&&ICON_BADGES
@@ -5994,6 +6015,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     $('notifBtn').setAttribute('aria-label','Notifications'
       +(total>0?', '+total+' unread':''));
     document.title=(total>0?'('+total+') ':'')+'Hub System Sales';
+    renderInventoryTabBadges();
   }
   window.__renderNotifCount=renderNotifCount;
   /* identity follows sign-in: each person loads only their own
@@ -6332,7 +6354,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var PROJECTS={
     monark:{name:'Monark',location:'Mostakbal City',available:'94',reserved:'0',sold:'0',
       types:['All','Apartment','Quattro','Townhouse','Spin Villa']},
-    najm:{name:'NAJM',location:'Sixth Settlement',available:'193',reserved:'0',sold:'0',
+    najm:{name:'NAJM',location:'Sixth Settlement',available:'194',reserved:'0',sold:'0',
       types:['All','Apartment','Star House','Loft Garden']},
     capital:{name:'Capital Prime',location:'New Administrative Capital',available:'0',reserved:'0',sold:'0',
       types:['All']}
@@ -6415,7 +6437,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   };
   /* Exact unit-number positions (% of the numbered image), from the
      offer pin maps: Monark monark-pin-map.json (94/94 units) and NAJM
-     dashboard pin-map.json per floor image (193/193 units). A unit
+     dashboard pin-map.json per floor image (194/194 units). A unit
      with no mapped coordinate gets no pin — never an approximate one. */
   var MONARK_PINS={"MK-A07-B11":[49.5,15.0],"MK-B10-A13":[23.1,31.1],"MK-B10-B03":[24.2,33.6],"MK-C11-B12":[33.4,45.6],"MK-D02-A01":[86.2,51.1],"MK-D02-A04":[86.6,54.1],"MK-D02-A11":[86.2,51.1],"MK-D02-A12":[83.5,51.7],"MK-D02-A13":[84.0,54.0],"MK-D02-A14":[86.6,54.1],"MK-D02-A15":[86.4,52.6],"MK-D02-A21":[86.2,51.1],"MK-D02-A23":[84.0,54.0],"MK-D02-A24":[86.6,54.1],"MK-D02-A41":[86.2,51.1],"MK-D02-A42":[83.5,51.7],"MK-D02-A43":[84.0,54.0],"MK-D02-A44":[86.6,54.1],"MK-D02-A51":[86.2,51.1],"MK-D02-A52":[83.5,51.7],"MK-D02-A53":[84.0,54.0],"MK-D02-A54":[86.6,54.1],"MK-D02-A61":[86.2,51.1],"MK-D02-A62":[83.5,51.7],"MK-D02-A63":[84.0,54.0],"MK-D02-A64":[86.6,54.1],"MK-D03-A01":[84.4,37.9],"MK-D03-A04":[85.0,40.7],"MK-D03-A34":[85.0,40.7],"MK-D03-A44":[85.0,40.7],"MK-D03-A51":[84.4,37.9],"MK-D03-A52":[81.8,38.2],"MK-D03-A61":[84.4,37.9],"MK-D03-A62":[81.8,38.2],"MK-D03-B01":[86.0,46.1],"MK-D03-B04":[85.4,42.8],"MK-D03-B11":[86.0,46.1],"MK-D03-B14":[85.4,42.8],"MK-D03-B21":[86.0,46.1],"MK-D03-B24":[85.4,42.8],"MK-D03-B31":[86.0,46.1],"MK-D03-B34":[85.4,42.8],"MK-D03-B54":[85.4,42.8],"MK-D03-B61":[86.0,46.1],"MK-D03-B62":[83.4,46.3],"MK-D03-B64":[85.4,42.8],"MK-D04-A61":[82.9,24.9],"MK-D04-B01":[84.3,32.8],"MK-D04-B04":[83.9,29.7],"MK-D04-B21":[84.3,32.8],"MK-D04-B31":[84.3,32.8],"MK-D04-B61":[84.3,32.8],"MK-D04-B62":[81.7,33.4],"MK-D04-B64":[83.9,29.7],"MK-E17-B03":[77.5,51.6],"MK-E17-B12":[76.9,49.8],"MK-E17-B13":[77.5,51.6],"MK-E17-B15":[74.0,53.1],"MK-E17-B22":[76.9,49.8],"MK-E17-B23":[77.5,51.6],"MK-E17-B24":[77.4,53.7],"MK-E17-B25":[74.0,53.1],"MK-E17-B31":[73.5,50.8],"MK-E17-B32":[76.9,49.8],"MK-E17-B33":[77.5,51.6],"MK-E17-B35":[74.0,53.1],"MK-E17-B51":[73.5,50.8],"MK-E17-B53":[77.5,51.6],"MK-E17-B61":[73.5,50.8],"MK-E17-B62":[76.9,49.8],"MK-E17-B63":[77.5,51.6],"MK-E17-B65":[74.0,53.1],"MK-E18-A02":[76.1,43.8],"MK-E18-A04":[72.6,41.5],"MK-E18-A12":[76.1,43.8],"MK-E18-A14":[72.6,41.5],"MK-E18-A23":[76.0,41.9],"MK-E18-A33":[76.0,41.9],"MK-E18-A42":[76.1,43.8],"MK-E18-A53":[76.0,41.9],"MK-E18-A62":[76.1,43.8],"MK-E18-A63":[76.0,41.9],"MK-E18-B05":[72.3,40.1],"MK-E18-B13":[75.5,38.2],"MK-E18-B22":[75.3,36.3],"MK-E18-B61":[71.8,37.3],"MK-E18-B62":[75.3,36.3],"MK-E19-A11":[71.5,31.5],"MK-E19-A12":[74.6,30.8],"MK-E19-A14":[71.0,29.0],"MK-E19-B61":[70.3,24.5],"MK-Q22-C21":[52.5,23.0],"MK-T35-X03":[60.0,48.0],"MK-T36-X04":[67.2,47.2]};
   /* NAJM: floor image -> building -> entrance -> unit digit -> [x,y]% */
@@ -8457,6 +8479,195 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(normCode(ALL_UNITS[i].unit.code)===q)return ALL_UNITS[i];
     return null;
   }
+
+  /* ---------- Sheet-change chain (Ahmed, 2026-12-14) ----------
+     Any change in the official sheet must surface in this order:
+     (1) a Notifications event, (2) the dashboard numbers move,
+     (3) the unit is ready for a Proposal — in both versions.
+     The old failure: the sync updated the unit data (NJ-C08-B42
+     arrived) while every count and the inventory notification
+     were hard-coded text, so they stayed at 193 / 287.
+     Now nothing is hard-coded: counts are counted from the unit
+     data itself, and sheet changes are detected by comparing the
+     current inventory with the snapshot this device last saw —
+     a unit added, a price changed, or a unit removed (Reserved,
+     proposal blocked, gone after 20 days) each becomes its own
+     per-person notification event. The seeded log below covers
+     the change that already happened before this fix; an entry
+     is shown only while the data still supports it, so it can
+     never outlive the sheet. */
+  /* SYNC CONTRACT: whenever the official-sheet sync publishes new
+     unit data into this file (and the Team version), it appends
+     the change here too — {kind:'added'|'price'|'removed', code,
+     project, price, oldPrice} — so even a first visit on a new
+     device opens with the event in Notifications. The snapshot
+     diff below is the safety net that catches any change the log
+     missed on devices that have opened the system before. */
+  var SHEET_CHANGE_LOG=[
+    {id:'inventory-added-NJ-C08-B42-8623000',kind:'added',
+     code:'NJ-C08-B42',project:'NAJM',price:8623000}
+  ];
+  var INV_SNAPSHOT_KEY='hub-system-sales:inventory-snapshot:v1';
+  function invCurrentMap(){
+    var map={};
+    ALL_UNITS.forEach(function(hit){
+      if(hit.unit.status!=='available')return;
+      map[hit.unit.code]={project:hit.project,price:hit.unit.price,
+        area:hit.unit.area};
+    });
+    return map;
+  }
+  function invCounts(map){
+    var counts={najm:0,monark:0,total:0};
+    Object.keys(map).forEach(function(code){
+      if(map[code].project==='NAJM')counts.najm++;
+      else if(map[code].project==='Monark')counts.monark++;
+      counts.total++;
+    });
+    return counts;
+  }
+  function fmtEGP(n){
+    return 'EGP '+String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+  }
+  function proposalReadyFor(project,code){
+    try{
+      return !!(typeof OfficialPDF!=='undefined'&&OfficialPDF
+        &&OfficialPDF.officialUnit(project,code));
+    }catch(e){return false;}
+  }
+  function sheetEventText(ev,counts){
+    var tail=' · '+counts.total+' units available (NAJM '
+      +counts.najm+' · Monark '+counts.monark+')';
+    if(ev.kind==='added'){
+      return 'New unit '+ev.code+' added from the official sheet — '
+        +ev.project+(ev.area?' · '+ev.area+' m²':'')
+        +' · '+fmtEGP(ev.price)
+        +(proposalReadyFor(ev.project,ev.code)
+          ?' · Proposal ready':' · Proposal data pending')+tail;
+    }
+    if(ev.kind==='price'){
+      return 'Price changed: '+ev.code+' ('+ev.project+') '
+        +fmtEGP(ev.oldPrice)+' → '+fmtEGP(ev.price)
+        +(proposalReadyFor(ev.project,ev.code)
+          ?' · Proposal ready with the new price':'')+tail;
+    }
+    return 'Unit '+ev.code+' removed from the official sheet — '
+      +ev.project+' · Reserved, proposal generation blocked'+tail;
+  }
+  (function applySheetChangeChain(){
+    var current=invCurrentMap();
+    var counts=invCounts(current);
+    /* (2) every dashboard number follows the unit data */
+    PROJECTS.najm.available=String(counts.najm);
+    PROJECTS.monark.available=String(counts.monark);
+    document.querySelectorAll('[data-inv-count]').forEach(function(el){
+      var key=el.getAttribute('data-inv-count');
+      if(counts[key]!=null)el.textContent=counts[key];
+    });
+    var kpi=$('kpiAvailableUnits');
+    if(kpi){kpi.setAttribute('data-count',counts.total);
+      kpi.textContent=counts.total;}
+    if(typeof state!=='undefined'&&state&&PROJECTS[state.project]){
+      var total=$('mapUnitTotal'),stat=$('statAvailable');
+      if(total)total.textContent=PROJECTS[state.project].available+' units';
+      if(stat)stat.textContent=PROJECTS[state.project].available;
+    }
+    /* (1) detect what changed since this device last saw the sheet */
+    var stored=null;
+    try{
+      var raw=window.localStorage.getItem(INV_SNAPSHOT_KEY);
+      if(raw)stored=JSON.parse(raw);
+    }catch(e){stored=null;}
+    var events=(stored&&Array.isArray(stored.events))?stored.events:[];
+    var known={};
+    events.forEach(function(ev){known[ev.id]=true;});
+    var fresh=[];
+    if(stored&&stored.snapshot){
+      Object.keys(current).forEach(function(code){
+        var now=current[code],before=stored.snapshot[code];
+        if(!before){
+          fresh.push({id:'inventory-added-'+code+'-'+now.price,
+            kind:'added',code:code,project:now.project,
+            price:now.price,area:now.area,
+            firstSeen:new Date().toISOString()});
+        }else if(before.price!==now.price){
+          fresh.push({id:'inventory-price-'+code+'-'+now.price,
+            kind:'price',code:code,project:now.project,
+            price:now.price,oldPrice:before.price,area:now.area,
+            firstSeen:new Date().toISOString()});
+        }
+      });
+      Object.keys(stored.snapshot).forEach(function(code){
+        if(!current[code]){
+          var before=stored.snapshot[code];
+          fresh.push({id:'inventory-removed-'+code+'-'+before.price,
+            kind:'removed',code:code,project:before.project,
+            price:before.price,area:before.area,
+            firstSeen:new Date().toISOString()});
+        }
+      });
+    }
+    fresh.forEach(function(ev){
+      if(!known[ev.id]){events.unshift(ev);known[ev.id]=true;}
+    });
+    /* seeded change that predates this fix — only while true */
+    SHEET_CHANGE_LOG.forEach(function(ev){
+      var now=current[ev.code];
+      var supported=ev.kind==='removed'?!now
+        :!!(now&&now.price===ev.price&&now.project===ev.project);
+      if(supported&&!known[ev.id]){
+        var seeded={id:ev.id,kind:ev.kind,code:ev.code,
+          project:ev.project,price:ev.price,
+          area:now?now.area:null,firstSeen:null};
+        events.unshift(seeded);known[ev.id]=true;
+      }
+      if(!supported){
+        events=events.filter(function(e){return e.id!==ev.id;});
+      }
+    });
+    /* a removed unit is Reserved for 20 days, then it disappears */
+    var cutoff=Date.now()-20*24*60*60*1000;
+    events=events.filter(function(ev){
+      if(ev.kind!=='removed')return true;
+      if(current[ev.code])return false; /* back in the sheet: reopened */
+      return !ev.firstSeen||new Date(ev.firstSeen).getTime()>=cutoff;
+    }).slice(0,20);
+    try{
+      window.localStorage.setItem(INV_SNAPSHOT_KEY,JSON.stringify({
+        snapshot:current,events:events,
+        savedAt:new Date().toISOString()}));
+    }catch(e){/* storage unavailable: seeded events still show */}
+    /* removed units block proposal generation while Reserved */
+    if(window.__setReservedUnitCodes){
+      window.__setReservedUnitCodes(events
+        .filter(function(ev){return ev.kind==='removed';})
+        .map(function(ev){return ev.code;}));
+    }
+    var rendered=events.map(function(ev){
+      return {id:ev.id,text:sheetEventText(ev,counts)};
+    });
+    if(window.__registerInventoryEvents)
+      window.__registerInventoryEvents(rendered);
+    /* Overview feed names the latest sheet change, with live counts */
+    var feed=$('feedInventoryText');
+    if(feed){
+      feed.textContent=rendered.length?rendered[0].text
+        :counts.total+' units available — NAJM '+counts.najm
+          +' · Monark '+counts.monark;
+    }
+    /* probe hook: the whole chain, verifiable in one read */
+    window.__inventorySyncCheck=function(){
+      var ready={};
+      events.forEach(function(ev){
+        if(ev.kind!=='removed')
+          ready[ev.code]=proposalReadyFor(ev.project,ev.code);
+      });
+      return {najm:counts.najm,monark:counts.monark,
+        total:counts.total,
+        events:rendered.map(function(ev){return ev.text;}),
+        proposalReady:ready};
+    };
+  })();
   function unitAreaText(u){
     return u.area+' m²'+(u.garden?' + '+u.garden+' m² Garden':'');
   }
@@ -10938,7 +11149,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v53: comparison rows come from assets/radar-data.js when present;
+  /* live-v54: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -11708,9 +11919,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var settingsBtn=$('settingsAuthBtn');
     if(settingsBtn)settingsBtn.textContent=user?'Account':'Sign in';
 
-    /* Overview like the Team version (point 4): the greeting and the
-       profile card use the signed-in profile's name and role — no
-       hard-coded name, and no name at all before sign-in. */
+    /* Overview greeting uses the signed-in profile's name — no
+       hard-coded name, and no name at all before sign-in. (The navy
+       profile rectangle was removed from Manager Overview,
+       Ahmed 2026-12-14; sign-in stays on the top account button.) */
     var displayName=profileDisplayName(profile);
     var firstName=displayName?displayName.split(/\s+/)[0]:'';
     var greetWrap=$('greetingNameWrap'),greetName=$('greetingName');
@@ -11718,27 +11930,6 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       greetName.textContent=firstName;
       greetWrap.hidden=!firstName;
     }
-    var ovName=$('overviewProfileName'),ovRole=$('overviewProfileRole'),
-        ovHint=$('overviewProfileHint'),ovAvatar=$('overviewAvatar'),
-        ovSignIn=$('overviewSignInBtn');
-    if(ovName){
-      ovName.textContent=displayName
-        ||(authState.status==='loading'||authState.status==='loading-profile'
-          ?'Checking your session…':'Sign in');
-    }
-    if(ovRole){
-      ovRole.textContent=(profile?roleLabel(profileRole(profile))
-        :'Sales Manager')+' · Royal Developments';
-    }
-    if(ovHint){
-      ovHint.textContent=ready
-        ?'Signed in as '+displayName+' ('+roleLabel(profileRole(profile))
-          +'). Proposals, Inventory, Radar, Social Media and Team & Analysis are available.'
-        :user?copy.text
-        :'Sign in with your Royal account to open the full Manager system.';
-    }
-    if(ovAvatar)ovAvatar.textContent=profileInitials(displayName||'HS');
-    if(ovSignIn)ovSignIn.hidden=ready;
     if(user){
       setProfileSummary('settings',authDisplayName(),
         (user.email||'')+(user.email?' · ':'')+copy.text,
@@ -12685,7 +12876,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      embedded inventory snapshot both versions show was verified
      11 Dec 2026 from the Official Sheets; Refresh reads the same
      data_sync_status row the Team version reads */
-  var DATA_LAST_UPDATED='11 Dec 2026';
+  var DATA_LAST_UPDATED='14 Dec 2026';
 
   function fmtDateTime(value){
     if(!value)return '—';
@@ -13106,6 +13297,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     var date=d.toLocaleDateString('en-GB',
       {day:'numeric',month:'short',year:'numeric'});
     if(/^\d{4}-\d{2}-\d{2}$/.test(String(value)))return date;
+    if(/^[A-Za-z]{3,} \d{4}$/.test(String(value).trim())
+        ||/^\d{1,2} [A-Za-z]{3,} \d{4}$/.test(String(value).trim()))
+      return String(value).trim();
     return date+' · '+d.toLocaleTimeString('en-GB',
       {hour:'2-digit',minute:'2-digit'});
   }
@@ -13195,7 +13389,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         failed?'Sync needs attention':'Synced',
         failed
           ?'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
-          :'Supabase reports the Official Sheets sync as current. Refresh verified the sync status; this preview still shows its embedded inventory and pricing snapshot.');
+          :'Supabase reports the Official Sheets sync as current. Sheet changes appear in Notifications, the numbers above follow the inventory, and new units are ready in Creation Proposal.');
       if(manual)toast('Data refreshed.');
       return !failed;
     }catch(e){
@@ -13203,7 +13397,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       setDataStatus(authIsReady()?'failed':'locked',
         authIsReady()?'Could not verify':'Sign in required',
         authIsReady()
-          ?'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
+          ?'Supabase sync status could not be verified. Showing the last verified inventory; do not treat it as freshly synced.'
           :'Sign in with an active Royal account to verify the shared inventory and pricing source.');
       if(manual)toast('Refresh failed — last verified data stays shown.');
       return false;
@@ -14049,7 +14243,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v53): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v54): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
