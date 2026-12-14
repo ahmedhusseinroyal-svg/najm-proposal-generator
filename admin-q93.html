@@ -8187,7 +8187,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     if(!file||!waCanSharePdf(file)){
       if(afterBuild){
         waDirectState='ready';
-        toast('PDF ready — tap WhatsApp again to share it.');
+        waFallbackDownload(entry);
       }else waFallbackDownload(entry);
       return;
     }
@@ -8207,7 +8207,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       }
       if(afterBuild||(err&&err.name==='NotAllowedError')){
         waDirectState='ready';
-        toast('PDF ready — tap WhatsApp again to share it.');
+        waFallbackDownload(entry);
         return;
       }
       waFallbackDownload(entry);
