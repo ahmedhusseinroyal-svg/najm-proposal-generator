@@ -9276,7 +9276,7 @@ window.OfficialProposalPdf = OfficialPdf;
         if(result==='blocked'&&waCanShareFile(pdf)){
           /* the build outlasted the tap: the PDF is ready now,
              so the next WhatsApp tap shares it instantly */
-          waDownloadAndOpenWhatsApp(pdf,text);
+          toast('PDF جاهز ✅ اضغط زرار WhatsApp مرة تانية لإرساله');
           return;
         }
         waDownloadAndOpenWhatsApp(pdf,text);

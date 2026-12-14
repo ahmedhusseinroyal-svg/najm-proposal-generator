@@ -9378,9 +9378,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         waDirectState='ready';
         return;
       }
-      if(afterBuild||(err&&err.name==='NotAllowedError')){
+      if(afterBuild&&err&&err.name==='NotAllowedError'){
+        /* the build outlasted the tap: keep the ready PDF, the
+           next tap shares the file itself */
         waDirectState='ready';
-        waFallbackDownload(entry);
+        toast('PDF جاهز ✅ اضغط زرار WhatsApp مرة تانية لإرساله');
         return;
       }
       waFallbackDownload(entry);
