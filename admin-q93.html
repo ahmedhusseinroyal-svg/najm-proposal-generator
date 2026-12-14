@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="admin-manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v59-overview-compact">
+<meta name="hub-build" content="live-v60-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3815,7 +3815,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .reserved-tag{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:999px;background:var(--amber-soft);color:#8a5a10;font-weight:800;font-size:12.5px;border:1px solid rgba(217,138,31,.4)}
 .reserved-tag[hidden]{display:none!important}
 </style>
-<style>/* live-v59-overview-compact */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
+<style>/* live-v60-overview-compact */ .orient-back[data-goto="team"]{color:#fff!important}.orient-back[data-goto="team"] svg{color:#fff!important;stroke:#fff!important}</style>
 </head>
 <body>
 <!-- official app logos (Tools + Outlook), drawn once and reused -->
@@ -5418,7 +5418,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 
           <div class="security-panel" id="paymentSystemsPanel" aria-label="Payment Systems settings">
             <h3>Payment Systems</h3>
-            <p>NAJM and Monark payment terms used by this Manager version&rsquo;s proposals. Admin-only: saving writes to the server and is verified by reading it back before it applies. The Team version keeps the official defaults.</p>
+            <p>NAJM and Monark payment terms used by this Manager version&rsquo;s proposals. Admin-only: saving writes to the server and is verified by reading it back before it applies, and every saved change adds a Payment Plans notification showing what changed. The Team version keeps the official defaults.</p>
             <div class="settings-actions">
               <button class="btn" id="paySaveBtn" type="button">Save to server</button>
               <button class="btn ghost" id="payReloadBtn" type="button">Reload from server</button>
@@ -5469,7 +5469,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
             <button class="btn ghost" data-setting="Payment Systems" aria-label="Open Payment Systems">Open</button>
           </div>
           <div class="row">
-            <div class="r-body"><div class="r-name">Notifications</div><div class="r-sub">Inventory · Radar · Comparison · Admin only · Saved on server</div></div>
+            <div class="r-body"><div class="r-name">Notifications</div><div class="r-sub">Inventory · Radar · Comparison · Payment Plans · Admin only · Saved on server</div></div>
             <button class="btn ghost" data-setting="Notifications" aria-label="Open Notifications">Open</button>
           </div>
           <div class="row">
@@ -5756,7 +5756,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v59-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v60-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -6039,6 +6039,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      one is a real per-person notification with its own unread
      state — never a hard-coded count that can drift from the sheet. */
   var INVENTORY_NOTIF_IDS=[];
+  /* Payment Plans edits register here too (Ahmed, 2026-12-14):
+     every Payment Systems save on the server becomes a real
+     notification with what changed — see the settings module. */
+  var PAYMENT_NOTIF_IDS=[];
   var notifIdentity='guest';
   var notifOwnerLabel='';
   var notifReadIds=[];
@@ -6052,9 +6056,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      values replace them after Admin sign-in, and signing out
      restores these defaults so nobody inherits Ahmed's. */
   var NOTIF_SETTINGS_DEFAULTS={inventory:true,radar:true,
-    comparison:true,markReadOnOpen:true};
+    comparison:true,payment:true,markReadOnOpen:true};
   var notifSettings=Object.assign({},NOTIF_SETTINGS_DEFAULTS);
   function notifCategory(id){
+    if(String(id).indexOf('payment-')===0)return 'payment';
     if(String(id).indexOf('inventory-')===0)return 'inventory';
     if(id==='radar-daily-brief')return 'radar';
     if(id==='comparison-58-projects')return 'comparison';
@@ -6066,7 +6071,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   window.__applyNotifSettings=function(settings){
     notifSettings=Object.assign({},NOTIF_SETTINGS_DEFAULTS);
     if(settings&&typeof settings==='object'){
-      ['inventory','radar','comparison','markReadOnOpen']
+      ['inventory','radar','comparison','payment','markReadOnOpen']
         .forEach(function(key){
           if(typeof settings[key]==='boolean')
             notifSettings[key]=settings[key];
@@ -6170,8 +6175,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   window.__registerInventoryEvents=function(events){
     var list=$('notifList'); if(!list)return;
     INVENTORY_NOTIF_IDS=(events||[]).map(function(ev){return ev.id;});
-    NOTIF_EVENT_IDS=INVENTORY_NOTIF_IDS.concat(
-      ['radar-daily-brief','comparison-58-projects']);
+    NOTIF_EVENT_IDS=PAYMENT_NOTIF_IDS.concat(INVENTORY_NOTIF_IDS)
+      .concat(['radar-daily-brief','comparison-58-projects']);
     /* drop any stale inventory item the data no longer supports */
     list.querySelectorAll('li[data-notif-id^="inventory-"]')
       .forEach(function(li){
@@ -6192,6 +6197,40 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     loadNotifState();
     renderNotifList();
     renderNotifCount();
+  };
+  /* The settings module hands over Payment Plans events built
+     from the server audit rows: they enter the list first
+     (newest on top), join the unread counter, and keep their
+     own per-person read state. Signing out clears the items
+     (they are read under Admin access) without touching the
+     saved read state, so they return as they were on the next
+     Admin sign-in. */
+  window.__registerPaymentEvents=function(events){
+    var list=$('notifList'); if(!list)return;
+    PAYMENT_NOTIF_IDS=(events||[]).map(function(ev){return ev.id;});
+    NOTIF_EVENT_IDS=PAYMENT_NOTIF_IDS.concat(INVENTORY_NOTIF_IDS)
+      .concat(['radar-daily-brief','comparison-58-projects']);
+    list.querySelectorAll('li[data-notif-id^="payment-"]')
+      .forEach(function(li){
+        if(PAYMENT_NOTIF_IDS.indexOf(li.getAttribute('data-notif-id'))<0)
+          li.remove();
+      });
+    (events||[]).slice().reverse().forEach(function(ev){
+      var li=list.querySelector('li[data-notif-id="'+ev.id+'"]');
+      if(!li){
+        li=document.createElement('li');
+        li.setAttribute('data-notif-id',ev.id);
+      }
+      list.insertBefore(li,list.firstChild);
+      li.innerHTML='<span class="f-tag">Payment Plans</span>';
+      li.appendChild(document.createTextNode(ev.text));
+    });
+    loadNotifState();
+    renderNotifList();
+    renderNotifCount();
+  };
+  window.__clearPaymentEvents=function(){
+    window.__registerPaymentEvents([]);
   };
   window.__markInventoryEventsRead=function(){
     if(notifIdentity==='guest')return; /* signed out clears nobody */
@@ -11414,7 +11453,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      filter downloads only that subset. ---------- */
   (function(){
     var ROWS=[["Neopolis","Wadi Degla","Mostakbal City",7385760,53150,"5%","12 years","Aug 2030 ⚠️","—","Up to 40%","Semi or fully finished by phase","Masharf, Oct 2026"],["At East","Al Ahly Sabbour","Mostakbal City",4945000,67300,"5%","Up to 13 years ⚠️","Jan 2030 ⚠️","10%","Up to 45% ⚠️","⚠️ Core-and-shell / 4-5BR villas fully finished","Masharf, Nov 2026"],["Monark","Royal Developments","Mostakbal City",4120000,53929,"10%","Up to 10 years","Jul 2027 (Phase 1)","8% ⚠️","50%","Apartments fully finished; villas/townhouses core & shell","Masharf, Oct 2026 + Royal official correction, 10 Dec 2026"],["Rosail","Khaled Sabry Holding","Mostakbal City",6041000,62449,"5%","Up to 12 years","End 2026 (villas) ⚠️","8%","Up to 50% ⚠️","Apartments fully finished; villas not published","Masharf, Nov 2026"],["Cityzen","AlQamzi","Mostakbal City",3786000,61000,"5%","Up to 10 years ⚠️","Jan 2030","10%","—","⚠️ Fully finished vs core & shell","Masharf, Nov 2026"],["Bloomfields","Tatweer Misr","Mostakbal City",5840000,66600,"5%","10 years","Sep 2026–Nov 2030 by phase","—","—","Semi-finished","Masharf, Oct 2026"],["La Mirada","Grand Plaza","Mostakbal City",5921764,50785,"0%","Up to 10 years","Ready (Phase One)","7%","—","Semi-finished; fully-finished option on selected units","mostakbal-city.com, Aug 2026"],["Kukun","TLD","Mostakbal City",10869000,44893,"0–2% ⚠️","Up to 10.5 years ⚠️","Q4 2028 ⚠️","8%","—","Fully or semi-finished, buyer's choice","mostakbal-city.com, Aug 2026"],["Talda","HDP","Mostakbal City",4546734,51087,"0%","Up to 12 years","Aug 2027","8%","—","Apartments semi-finished; townhouses unfinished (red brick)","Masharf, Nov 2026"],["Red","Cornerstone","Mostakbal City",3485000,56963,"5–30%","Up to 10 years","2029 ⚠️","8%","Up to 42%","80% finished (Flexi Finishing)","mostakbal-city.com, Aug 2026"],["Beta Greens","Beta Egypt","Mostakbal City",7850000,71880,"10% ⚠️","Up to 7 years","Ready","— ⚠️","— ⚠️","1BR fully finished; 2/3BR choice of levels","Masharf, Oct 2026"],["Il Bosco City","Misr Italia","Mostakbal City",7206000,72060,"5%","Up to 12 years ⚠️","2025–2028 by phase","—","—","Core & shell with developer full-finishing option ⚠️","mostakbal-city.com, Aug 2026"],["Aliva","Mountain View","Mostakbal City",10950000,95217,"1.5% ⚠️","Up to 12 years ⚠️","2027 ⚠️","— ⚠️","—","Core & shell standard ⚠️","mostakbal-city.com, Aug 2026"],["The Butterfly","Madinet Masr","Mostakbal City",6175193,70755,"0–10%","Up to 12 years","2028","—","Up to 54% ⚠️","⚠️ Fully finished vs semi / core & shell","mostakbal-city.com, Dec 2026"],["Nyoum","Arab Developers Holding","Mostakbal City",3593000,56213,"0–5%","Up to 14 years","2027 ⚠️","10%","25–30%","Core & shell","mostakbal-city.com, Aug 2026"],["L'Avenir","Al Ahly Sabbour","Mostakbal City",9000000,58182,"20%","Up to 66 months","Ready / 2028 ⚠️","—","—","Semi-finished","mostakbal-city.com, Oct 2026"],["Aria","LMD","Mostakbal City",8000000,64000,"5–20% ⚠️","5–8 years ⚠️","Ready (Phase 1)–2028","—","—","Semi-finished (Phase 1); fully finished (Phase 2/new releases)","mostakbal-city.com, 2026"],["Sumou Boulevard","Paragon Developments + Adeer","Mostakbal City",2480000,76364,"5%","8, 10 or 12 years","2030","10%","Up to 15%","Fully finished with AC; studios fully furnished ⚠️","mostakbal-city.com, Aug 2026"],["Sheraton Residences","Margins Developments + El Rabwa Group","Mostakbal City",24000000,124309,"5–10%","Up to 8 years","Q4 2027 ⚠️","10%","— ⚠️","Fully finished with AC + fitted kitchens","mostakbal-city.com, Aug 2026"],["Zizinia","ARDIC","Mostakbal City","","","—","—","—","—","—","—","Masharf, Oct 2026"],["The 101","Biography Developments","Mostakbal City",2500000,101000,"5%","Up to 10 years ⚠️","May 2028 (villas) ⚠️","10% (Motion Collection)","—","Varies by unit/phase ⚠️","Masharf, Nov 2026"],["Montenapoleone","Reportage Egypt","Mostakbal City",4746328,53562,"10% ⚠️","Up to 10 years ⚠️","Q4 2026 (Phases 1–2)","~10%","10%","Fully finished, ultra super lux","mostakbal-city.com, 2026"],["Green Square","Al Ahly Sabbour","Mostakbal City","","","—","—","Ready","—","—","Semi-finished for most types ⚠️","Masharf, Nov 2026"],["The City of Odyssia","Al Ahly Sabbour","Mostakbal City",9800000,81667,"5%","Up to 10 years","Ready (some phases)–2030 ⚠️","—","—","Fully or semi-finished by phase","mostakbal-city.com, Aug 2026"],["The Wonder Marq","The Marq Communities","Mostakbal City",13640000,65778,"0–20% ⚠️","Up to 12 years ⚠️","2029 ⚠️","10%","Up to 50%","Fully finished with AC","mostakbal-city.com, Aug 2026"],["Scenes","Tatweer Misr","Mostakbal City",14800000,89697,"5%","Up to 10 years","2028 ⚠️","— ⚠️","—","Fully finished; semi option on selected units ⚠️","mostakbal-city.com, Aug 2026"],["The Valleys","Hassan Allam Properties","Mostakbal City",27800000,142500,"5%","Up to 10 years ⚠️","Sep 2030 ⚠️","10%","Up to 37%","Fully finished","Masharf, Nov 2026"],["Haptown","Hassan Allam Properties","Mostakbal City",11000000,75000,"5–10%","Up to 9 years","From 2026 by phase","—","Up to 30%","Semi-finished ⚠️","mostakbal-city.com, Aug 2026"],["Park Central","Hassan Allam Properties","Mostakbal City",7800000,104000,"5%","10 years","Oct 2030 ⚠️","10% (Villas phase)","—","Fully finished","Masharf, Nov 2026"],["ZED East","Ora","Sixth Settlement",8900000,136047,"5%","Up to 10 years","Oct 2030","7.5–10% ⚠️","—","Fully finished","Masharf, Nov 2026"],["Hyde Park Central","Hyde Park","Sixth Settlement",6410000,86400,"5% (+5% after 3 months)","Up to 10 years","2030","8%","25%","Core & shell","Masharf, Nov 2026"],["Grounds","One of One","Sixth Settlement",4511000,52675,"From 0%","Up to 12 years","Dec 2029","10%","—","Core & shell","Masharf, Oct 2026"],["Alca","SAG","Sixth Settlement",5500000,45450,"10%","7 years","Ready ⚠️","10%","Up to 30% ⚠️","Semi-finished","Masharf / RealEstate-Capsule, Nov 2026"],["Patio Vida","La Vista","Sixth Settlement",11500000,72785,"5%","8 years","Aug 2029 ⚠️","8%","25% ⚠️","Semi-finished","La Vista official, Dec 2026"],["Nest","N Developments","Sixth Settlement",6818000,65200,"From 4% ⚠️","Up to 8–10 years ⚠️","Dec 2029 ⚠️","8%","—","Fully finished","Masharf, Oct 2026"],["Tierra","SED","Sixth Settlement",5000000,59500,"0–5% ⚠️","Up to 10 years","Dec 2029–Dec 2030","8%","—","Semi-finished / core & shell","Masharf, Nov 2026"],["Illume","Illume Societies","Sixth Settlement",2436000,37000,"5% (+5% after 3 months)","Up to 10–11 years","2029","10%","35%","Semi-finished","Touchit / GPR, Nov–Dec 2026"],["Vea","Il Cazar","Sixth Settlement",18000000,100000,"From 2.5% ⚠️","Up to 10 years","2028 (first phases)","8%","Up to 31%","Core & shell","6thsettlement.com / Touchit, Sep–Dec 2026"],["Glen","Il Cazar","Sixth Settlement",8303412,63900,"2.5%","10 years","Q4 2028–Oct 2030","—","—","Core & shell","Masharf, Dec 2026"],["Patio Riva","La Vista","Sixth Settlement",8700000,71800,"5%","8 years (extendable to 10)","2030 ⚠️","8%","—","Semi-finished","Masharf, Nov 2026"],["Ever East","Cred","Sixth Settlement",5057300,80000,"From 0% ⚠️","Up to 12 years ⚠️","Feb 2028–Dec 2030","8%","—","Apartments fully/semi-finished ⚠️; villas core & shell","Masharf, Nov 2026"],["Crescent Walk","Marakez","Sixth Settlement",8464000,86861,"5–8%","8 years","Jun 2029–Sep 2030","9%","Up to 40.1%","Apartments/penthouses fully finished; villas semi-finished ⚠️","Masharf, Nov 2026"],["Lusail","Margins","Sixth Settlement",5851200,61800,"From 5% ⚠️","8–10 years","Sep–Dec 2030","10%","35%","Fully finished ⚠️","Masharf, Oct 2026"],["Cairova","RNA","Sixth Settlement",2708000,39600,"From 5%","Up to 12 years","Dec 2029","8%","20%","Fully finished ⚠️","Aqarmap / Deedgate, 2026"],["Home Residence","Home Town","Sixth Settlement",2353000,54933,"From 2.5% ⚠️","8–12 years ⚠️","Oct 2030 ⚠️","8%","Up to 40% ⚠️","Fully finished ⚠️","Masharf, Dec 2026"],["Jiwar","Concrete","Sixth Settlement",3450600,48600,"5–10% ⚠️","8–10 years ⚠️","Jul 2030 ⚠️","10%","36%","Semi-finished","Masharf, Oct 2026"],["Najm","Royal Developments","Sixth Settlement",3583333,47507,"10%","Up to 10 years","Oct 2030 ⚠️","—","50%","Fully finished ⚠️","Masharf, Dec 2026 + Royal official correction, 10 Dec 2026"],["Golf Town","Modon","Sixth Settlement",3333000,57226,"From 0% ⚠️","Up to 15 years ⚠️","Sep 2029 ⚠️","10%","30%","Apartments semi-finished; villas/twins/service core & shell ⚠️","Masharf, Nov 2026"],["Sa'ada Boutique","Horizon Egypt","Sixth Settlement",7676000,99000,"From 0% ⚠️","Up to 9 years ⚠️","Within 4 years (2030) ⚠️","—","Up to 40%","Fully finished","Deedgate, Dec 2026"],["Vallis","Sky AD","Sixth Settlement",3700000,56000,"5%","Up to 10 years","2030 ⚠️","—","—","Core & shell ⚠️","Deedgate, 2026"],["Midtown East","Better Home","Sixth Settlement",23656869,77564,"10%","Up to 10 years","Apr 2030","10%","Up to 49%","Core & shell ⚠️","Masharf, Oct 2026"],["Acasa Alma","Dar Al Alamia","Sixth Settlement","",60792,"5% (+5% after 3 months)","10 years","Oct 2029","—","35% ⚠️","Core & shell ⚠️","Masharf, Dec 2026"],["Noll","Kleek","Sixth Settlement",4925000,60900,"From 0%","Up to 12 years","Jul 2029 ⚠️","8%","Up to 35% ⚠️","Fully finished","Masharf, Nov 2026"],["Grand Lane","HDP","Sixth Settlement",3713012,48291,"From 5%","Up to 14 years","Feb 2030","8%","35% ⚠️","Apartments semi-finished; townhouses/villas core & shell","Masharf, Nov 2026"],["Aurevia","Winvestor","Sixth Settlement",2900000,42000,"From 5%","Up to 10 years","2030","8% ⚠️","40%","Semi-finished","GPR Property, Dec 2026"],["Waterway East","Waterway","Sixth Settlement",5330000,65000,"10% ⚠️","Up to 9 years","Q4 2029–early 2030","8%","15%","Semi-finished / Flexi Finished","jre-eg.com, Dec 2026"],["Mee","Wajha","Sixth Settlement",3250000,100000,"10%","10–12 years ⚠️","Q4 2029 ⚠️","—","30% ⚠️","Fully finished + fully furnished","Touchit, Nov 2026"],["Maliv","Kulture","Sixth Settlement",3393250,50798,"5–15% ⚠️","Up to 12 years ⚠️","Aug 2030 ⚠️","8% residential/villas; 10% commercial","35% ⚠️","Conflicting by source ⚠️","Masharf, Dec 2026"]];
-  /* live-v59-overview-compact: comparison rows come from assets/radar-data.js when present;
+  /* live-v60-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     ROWS = window.RADAR_DATA.projects.map(function(p){
@@ -13779,13 +13818,90 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   function sanitizeNotifSettings(input){
     var out=window.__notifSettingsDefaults
       ?window.__notifSettingsDefaults()
-      :{inventory:true,radar:true,comparison:true,markReadOnOpen:true};
+      :{inventory:true,radar:true,comparison:true,payment:true,
+        markReadOnOpen:true};
     if(input&&typeof input==='object'){
       Object.keys(out).forEach(function(key){
         if(typeof input[key]==='boolean')out[key]=input[key];
       });
     }
     return out;
+  }
+  /* Payment Plans notification (Ahmed, 2026-12-14): editing the
+     payment terms must announce itself in Notifications. The
+     event is built from the server audit row itself
+     (old_value -> new_value), so the same notification — with
+     the exact changes — is rebuilt on every Admin sign-in and
+     survives reloads; nothing lives only on this device. A
+     save that changed nothing produces no notification. */
+  var paymentNotifEvents=[];
+  function paymentPct(rate){return pctDisplay(rate)+'%';}
+  function paymentChangeSummary(oldSystems,newSystems){
+    var changes=[];
+    if(!oldSystems||!newSystems)return changes;
+    Object.keys(newSystems).forEach(function(sysKey){
+      var before=oldSystems[sysKey],after=newSystems[sysKey];
+      if(!before||!after)return;
+      var sysLabel=after.label||sysKey;
+      function note(where,from,to){
+        if(from!==to)
+          changes.push(sysLabel+' · '+where+' '+from+' → '+to);
+      }
+      note('Maintenance',paymentPct(before.maintenanceRate),
+        paymentPct(after.maintenanceRate));
+      if(after.basisRate!=null&&before.basisRate!=null)
+        note('Basis',paymentPct(before.basisRate),
+          paymentPct(after.basisRate));
+      Object.keys(after.fees||{}).forEach(function(feeKey){
+        var name=feeKey.charAt(0).toUpperCase()+feeKey.slice(1)+' fee';
+        note(name,
+          'EGP '+Number((before.fees||{})[feeKey]||0)
+            .toLocaleString('en-US'),
+          'EGP '+Number(after.fees[feeKey]||0)
+            .toLocaleString('en-US'));
+      });
+      (after.plans||[]).forEach(function(plan,planIndex){
+        var oldPlan=(before.plans||[])[planIndex];
+        if(!oldPlan)return;
+        var planLabel=plan.title.replace(/\|/g,' — ');
+        note(planLabel+' · Price factor',
+          paymentPct(oldPlan.priceFactor),
+          paymentPct(plan.priceFactor));
+        (plan.rows||[]).forEach(function(row,rowIndex){
+          var oldRow=(oldPlan.rows||[])[rowIndex];
+          if(!oldRow)return;
+          if(row.kind==='rate')
+            note(planLabel+' · '+row.label,
+              paymentPct(oldRow.rate),paymentPct(row.rate));
+          else
+            note(planLabel+' · '+row.label+' installments',
+              String(oldRow.n),String(row.n));
+        });
+      });
+    });
+    return changes;
+  }
+  function paymentNotifEventFromRow(row){
+    if(!row)return null;
+    var oldSystems=sanitizePaymentSettings(
+      auditJsonObject(row.old_value));
+    var newSystems=sanitizePaymentSettings(
+      auditJsonObject(row.new_value));
+    if(!newSystems)return null;
+    var changes=paymentChangeSummary(oldSystems,newSystems);
+    if(!changes.length)return null;
+    var shown=changes.slice(0,4).join(' · ');
+    if(changes.length>4)
+      shown+=' · +'+(changes.length-4)+' more changes';
+    return {
+      id:'payment-'+String(row.id!=null?row.id:(row.created_at||'')),
+      text:'Payment Plans updated by '+(row.actor_name||'Admin')
+        +' · '+fmtDateTime(row.created_at)+' — '+shown
+    };
+  }
+  function publishPaymentNotifs(){
+    if(window.__registerPaymentEvents)
+      window.__registerPaymentEvents(paymentNotifEvents);
   }
   function setHubSettingStatus(id,kind,text){
     var el=$(id);if(!el)return;
@@ -13931,6 +14047,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       'The daily East Cairo Radar brief.'],
     ['comparison','Comparison notifications',
       'Updates to the 58-project comparison.'],
+    ['payment','Payment Plans notifications',
+      'When Payment Systems terms are edited and saved on the server, with what changed.'],
     ['markReadOnOpen','Mark all as read when I open Notifications',
       'Off keeps items marked New after you open the list.']
   ];
@@ -13987,7 +14105,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     try{
       var result=await supabaseClient.from('audit_log').select('*')
         .in('action',['settings.payment_systems','settings.notifications'])
-        .order('created_at',{ascending:false}).limit(20);
+        .order('created_at',{ascending:false}).limit(40);
       if(result.error)throw result.error;
       if(!authIsAdmin()||!authState.user
           ||authState.user.id!==userId)return false;
@@ -14005,6 +14123,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       hubSettings.notifications.meta=hubSettingMeta(notifRow);
       hubSettings.loadedFor=userId;
       applyHubSettings();
+      /* the last Payment Plans edits on the server, newest
+         first, as notifications (see paymentNotifEventFromRow) */
+      paymentNotifEvents=(result.data||[])
+        .filter(function(row){
+          return row.action==='settings.payment_systems';
+        })
+        .map(paymentNotifEventFromRow)
+        .filter(function(ev){return !!ev;})
+        .slice(0,10);
+      publishPaymentNotifs();
       renderPaymentEditor(hubSettings.payment.value);
       renderNotifEditor(hubSettings.notifications.value);
       setHubSettingStatus('payStatus','success',payRow
@@ -14082,14 +14210,34 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       slot.meta=hubSettingMeta(check.data);
       hubSettings.loadedFor=authState.user.id;
       applyHubSettings();
-      if(isPayment)renderPaymentEditor(slot.value);
-      else renderNotifEditor(slot.value);
+      var paymentNotifAdded=false;
+      if(isPayment){
+        renderPaymentEditor(slot.value);
+        /* announce the edit in Notifications immediately, from
+           the verified server row — the same event the next
+           sign-in rebuilds, so it is never duplicated */
+        var notifEvent=paymentNotifEventFromRow(check.data);
+        if(notifEvent){
+          paymentNotifEvents=paymentNotifEvents.filter(function(ev){
+            return ev.id!==notifEvent.id;
+          });
+          paymentNotifEvents.unshift(notifEvent);
+          paymentNotifEvents=paymentNotifEvents.slice(0,10);
+          publishPaymentNotifs();
+          paymentNotifAdded=true;
+        }
+      }else renderNotifEditor(slot.value);
       setHubSettingStatus(statusId,'success',
         'Saved on the server and verified. '+slot.meta
         +(isPayment
           ?'. Proposals in this Manager version now use these terms.'
+            +(paymentNotifAdded
+              ?' A Payment Plans notification with the changes was added to Notifications.'
+              :' Nothing changed, so no notification was added.')
           :'. Your notifications now use these settings.'));
-      toast(label+' saved on the server.');
+      toast(paymentNotifAdded
+        ?'Payment Systems saved — notification added.'
+        :label+' saved on the server.');
       loadAuditLog(true);
     }catch(e){
       setHubSettingStatus(statusId,'error',
@@ -14103,6 +14251,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     hubSettings.loadedFor='';
     hubSettings.payment={value:null,meta:''};
     hubSettings.notifications={value:null,meta:''};
+    paymentNotifEvents=[];
+    if(window.__clearPaymentEvents)window.__clearPaymentEvents();
     if(window.__hubPaymentSystems){
       window.__hubPaymentSystems.apply(
         window.__hubPaymentSystems.defaults());
@@ -15329,7 +15479,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v59-audit-log live-v59-overview-compact): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v60-audit-log live-v60-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */

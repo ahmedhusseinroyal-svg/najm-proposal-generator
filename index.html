@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v59-overview-compact">
+<meta name="hub-build" content="live-v60-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -4498,7 +4498,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v59-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v60-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5691,6 +5691,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     dataStatus.refreshing=true;
     setDataStatus('checking','Refreshing…',
       'Checking the shared Official Sheets + Supabase source…');
+    /* Payment Plans: pick up Ahmed's latest saved terms and
+       announce the change; a hiccup here must never break the
+       inventory sync Refresh either */
+    try{ syncPaymentPlans(!!manual); }catch(e){}
     /* a Society Ads hiccup must never break the sync Refresh */
     try{ syncSocietyCampaigns(true); }catch(e){}
     return fetchProfile(userId).then(function(profile){
@@ -5741,6 +5745,218 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return false;
     });
   }
+  /* ---- Payment Plans change notification (Ahmed, 2026-12-14):
+     when Ahmed edits Payment Systems in his Manager version,
+     the save lands on the server as an audit_log event
+     (action 'settings.payment_systems', old_value/new_value =
+     the terms before/after). This Team version reads the
+     latest such event while signed in — on sign-in, on manual
+     Refresh, every 5 minutes and when the tab becomes visible
+     again (the same cadence as the inventory sync above) —
+     applies the saved terms to proposals, and prepends ONE
+     Payment Plans notification per saved change (stable id
+     from the server row, unread per person until that person
+     opens Notifications, exactly like inventory changes).
+     A save that changed nothing raises no notification.
+     Reading needs one RLS policy on public.audit_log letting
+     active accounts select ONLY these rows (the rest of the
+     Audit Log stays Admin-only):
+       create policy "active accounts read payment systems"
+         on public.audit_log for select to authenticated
+         using (action = 'settings.payment_systems' and exists
+           (select 1 from public.profiles
+            where id = auth.uid() and active));
+     Until that policy exists, a sales account simply reads no
+     row: the official defaults stay applied and no
+     notification is invented. Signed out, defaults apply. */
+  var paymentPlansAppliedId='';
+  var paymentPlansCheckedAt=0;
+  var paymentPlansLoading=false;
+  var paymentPlansUserId='';
+  function paymentJsonObject(value){
+    if(value&&typeof value==='object')return value;
+    if(typeof value==='string'&&value.trim().charAt(0)==='{'){
+      try{var parsed=JSON.parse(value);
+        return parsed&&typeof parsed==='object'?parsed:null;
+      }catch(e){return null;}
+    }
+    return null;
+  }
+  function paySettingNumber(value,min,max,fallback){
+    var n=Number(value);
+    return isFinite(n)&&n>=min&&n<=max?n:fallback;
+  }
+  /* Only numeric terms overlay the official structure: titles,
+     labels, plan/row counts always come from the defaults, so
+     a stored value can never inject structure into proposals.
+     Same sanitising as the Manager settings editor. */
+  function sanitizePaymentSystems(input){
+    var out=window.__hubPaymentSystems
+      ?window.__hubPaymentSystems.defaults():null;
+    if(!out)return null;
+    if(!input||typeof input!=='object')return out;
+    Object.keys(out).forEach(function(sysKey){
+      var src=input[sysKey],dst=out[sysKey];
+      if(!src||typeof src!=='object')return;
+      dst.maintenanceRate=paySettingNumber(src.maintenanceRate,0,0.5,
+        dst.maintenanceRate);
+      if(dst.basisRate!=null){
+        dst.basisRate=paySettingNumber(src.basisRate,0.5,1,dst.basisRate);
+      }
+      if(src.fees&&typeof src.fees==='object'){
+        Object.keys(dst.fees).forEach(function(feeKey){
+          dst.fees[feeKey]=Math.round(paySettingNumber(
+            src.fees[feeKey],0,10000000,dst.fees[feeKey]));
+        });
+      }
+      if(Array.isArray(src.plans)){
+        dst.plans.forEach(function(plan,planIndex){
+          var srcPlan=src.plans[planIndex];
+          if(!srcPlan||typeof srcPlan!=='object')return;
+          plan.priceFactor=paySettingNumber(srcPlan.priceFactor,0.1,1,
+            plan.priceFactor);
+          if(Array.isArray(srcPlan.rows)){
+            plan.rows.forEach(function(row,rowIndex){
+              var srcRow=srcPlan.rows[rowIndex];
+              if(!srcRow||typeof srcRow!=='object')return;
+              if(row.kind==='rate'){
+                row.rate=paySettingNumber(srcRow.rate,0,1,row.rate);
+              }else if(row.kind==='rest'){
+                row.n=Math.round(paySettingNumber(srcRow.n,1,120,row.n));
+              }
+            });
+          }
+        });
+      }
+    });
+    return out;
+  }
+  function payPct(rate){
+    var v=Math.round((Number(rate)||0)*10000)/100;
+    return (Number.isInteger(v)?v:v.toFixed(2).replace(/0$/,''))+'%';
+  }
+  /* Human-readable list of what actually changed between the
+     terms before and after the save, for the notification. */
+  function paymentPlanChanges(before,after){
+    var names={najm:'NAJM',monark4:'Monark (4-Year)',
+      monark2:'Monark (2-Year)'};
+    var changes=[];
+    Object.keys(after).forEach(function(sysKey){
+      var oldSys=before[sysKey],newSys=after[sysKey];
+      if(!oldSys||!newSys)return;
+      var name=names[sysKey]||newSys.label||sysKey;
+      if(oldSys.maintenanceRate!==newSys.maintenanceRate)
+        changes.push(name+': Maintenance '
+          +payPct(oldSys.maintenanceRate)+' \u2192 '
+          +payPct(newSys.maintenanceRate));
+      if(oldSys.basisRate!=null&&newSys.basisRate!=null
+          &&oldSys.basisRate!==newSys.basisRate)
+        changes.push(name+': Basis '+payPct(oldSys.basisRate)
+          +' \u2192 '+payPct(newSys.basisRate));
+      Object.keys(newSys.fees||{}).forEach(function(feeKey){
+        if((oldSys.fees||{})[feeKey]!==newSys.fees[feeKey])
+          changes.push(name+': '
+            +feeKey.charAt(0).toUpperCase()+feeKey.slice(1)
+            +' fee EGP '+Number((oldSys.fees||{})[feeKey]||0)
+              .toLocaleString('en-US')
+            +' \u2192 EGP '+Number(newSys.fees[feeKey])
+              .toLocaleString('en-US'));
+      });
+      (newSys.plans||[]).forEach(function(plan,planIndex){
+        var oldPlan=(oldSys.plans||[])[planIndex];
+        if(!oldPlan)return;
+        var title=name+' \u2014 '+String(plan.title||'')
+          .replace(/\|/g,' \u2014 ');
+        if(oldPlan.priceFactor!==plan.priceFactor)
+          changes.push(title+': Price factor '
+            +payPct(oldPlan.priceFactor)+' \u2192 '
+            +payPct(plan.priceFactor));
+        (plan.rows||[]).forEach(function(row,rowIndex){
+          var oldRow=(oldPlan.rows||[])[rowIndex];
+          if(!oldRow)return;
+          if(row.kind==='rate'&&oldRow.rate!==row.rate)
+            changes.push(title+': '+row.label+' '
+              +payPct(oldRow.rate)+' \u2192 '+payPct(row.rate));
+          else if(row.kind==='rest'&&oldRow.n!==row.n)
+            changes.push(title+': '+row.label+' installments '
+              +oldRow.n+' \u2192 '+row.n);
+        });
+      });
+    });
+    return changes;
+  }
+  function resetPaymentPlans(){
+    if(!paymentPlansAppliedId)return;
+    paymentPlansAppliedId='';
+    paymentPlansCheckedAt=0;
+    paymentPlansUserId='';
+    if(window.__hubPaymentSystems)
+      window.__hubPaymentSystems.apply(
+        window.__hubPaymentSystems.defaults());
+  }
+  function syncPaymentPlans(force){
+    if(!supabaseClient||!canAccessTeam())return Promise.resolve(false);
+    var userId=authSession.user.id;
+    if(paymentPlansLoading)return Promise.resolve(false);
+    if(!force&&paymentPlansUserId===userId
+        &&Date.now()-paymentPlansCheckedAt<60000)
+      return Promise.resolve(false);
+    paymentPlansLoading=true;
+    paymentPlansUserId=userId;
+    return supabaseClient.from('audit_log')
+      .select('id,actor_name,old_value,new_value,created_at')
+      .eq('action','settings.payment_systems')
+      .order('created_at',{ascending:false})
+      .limit(1)
+      .maybeSingle()
+      .then(function(res){
+        paymentPlansCheckedAt=Date.now();
+        if(!authSession||!authSession.user
+            ||authSession.user.id!==userId||!canAccessTeam())
+          return false;
+        /* no row readable (never saved yet, or the read policy
+           above is not in place): defaults/current terms stay,
+           nothing is announced */
+        if(!res||res.error||!res.data)return false;
+        var row=res.data;
+        var rowId=String(row.id||row.created_at||'');
+        if(rowId&&rowId===paymentPlansAppliedId)return true;
+        var after=sanitizePaymentSystems(
+          paymentJsonObject(row.new_value));
+        if(!after)return false;
+        var before=sanitizePaymentSystems(
+          paymentJsonObject(row.old_value));
+        var changes=before?paymentPlanChanges(before,after):[];
+        /* terms first, so the notification's "proposals now use
+           the updated terms" is already true when it is read */
+        window.__hubPaymentSystems.apply(after);
+        paymentPlansAppliedId=rowId;
+        if(changes.length){
+          var shown=changes.slice(0,6);
+          var extra=changes.length-shown.length;
+          var actor=String(row.actor_name||'').trim();
+          var when=row.created_at?formatDataDate(row.created_at):'';
+          addCentralEvent('Payment Plans',
+            'Payment Plans updated'+(actor?' by '+actor:'')
+            +(when?' \u00b7 '+when:'')+' \u2014 '+shown.join('; ')
+            +(extra>0?'; and '+extra+' more change'
+              +(extra===1?'':'s'):'')
+            +'. Proposals now use the updated terms.',
+            'payment-plans-'+rowId);
+        }
+        return true;
+      })
+      .catch(function(){
+        paymentPlansCheckedAt=Date.now();
+        return false;
+      })
+      .then(function(result){
+        paymentPlansLoading=false;
+        return result;
+      });
+  }
+  window.__syncPaymentPlans=syncPaymentPlans;
+
   function applyAuthUI(){
     var signedIn=!!authSession;
     /* Notifications are per person: the counter and read state
@@ -5868,10 +6084,15 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }else if(!canAccessTeam()){
       dataStatus.checkedForUserId='';
       dataStatus.lastUpdated='';
+      /* signed out / no Team access: official payment defaults */
+      resetPaymentPlans();
       if(!dataStatus.refreshing)
         setDataStatus('locked','Sign in required',SYNC_LOCKED_NOTE);
     }else{
       renderDataStatus();
+      /* latest Payment Plans Ahmed saved in Manager, applied
+         to proposals with a notification when they changed */
+      syncPaymentPlans(false);
       if(dataStatus.checkedForUserId!==authSession.user.id&&!dataStatus.refreshing)
         refreshDataStatus(false);
     }
@@ -7790,6 +8011,25 @@ const PAY_DEFAULTS = {
   }
 };
 const PAY_SYSTEMS = (typeof structuredClone === "function") ? structuredClone(PAY_DEFAULTS) : JSON.parse(JSON.stringify(PAY_DEFAULTS));
+/* Bridge for the Payment Plans Ahmed saves in the Manager
+   version (Admin-only there, saved on the server as an
+   audit_log 'settings.payment_systems' event): the Team
+   version reads the latest saved terms, applies the validated
+   numeric overlay in place — so every proposal calculation
+   below uses the updated terms — and raises a Payment Plans
+   notification (see syncPaymentPlans in the auth block).
+   Structure, titles and labels always stay the official ones;
+   signed out, the official defaults above apply. */
+window.__hubPaymentSystems = {
+  defaults: function(){ return (typeof structuredClone === "function") ? structuredClone(PAY_DEFAULTS) : JSON.parse(JSON.stringify(PAY_DEFAULTS)); },
+  current: function(){ return (typeof structuredClone === "function") ? structuredClone(PAY_SYSTEMS) : JSON.parse(JSON.stringify(PAY_SYSTEMS)); },
+  apply: function(systems){
+    var next = (typeof structuredClone === "function") ? structuredClone(systems) : JSON.parse(JSON.stringify(systems));
+    Object.keys(PAY_SYSTEMS).forEach(function(k){ delete PAY_SYSTEMS[k]; });
+    Object.assign(PAY_SYSTEMS, next);
+    return window.__hubPaymentSystems.current();
+  }
+};
 
 const pctStr = r => { const v = Math.round(r * 10000) / 100; return (Number.isInteger(v) ? v : v.toFixed(2).replace(/0$/, "")) + "%"; };
 function feeVal(sysKey, u, key){
@@ -10782,7 +11022,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v59-overview-compact: comparison rows come from assets/radar-data.js when present;
+    /* live-v60-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -11316,7 +11556,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v59-audit-log live-v59-overview-compact): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v60-audit-log live-v60-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
