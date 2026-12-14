@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#102a43">
-<meta name="hub-build" content="live-v56-overview-compact">
+<meta name="hub-build" content="live-v57-overview-compact">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -3550,7 +3550,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <button type="button" class="kpi-main" data-goto="inventory" aria-label="Available units — open Inventory"><span class="kpi-num navy" data-unit-count="total">286</span><span class="kpi-label" style="display:block">Available Units</span><span class="kpi-sub" style="display:block" data-inventory-line="breakdown">NAJM 194 &middot; Monark 92</span></button>
           <div class="kpi-sync">
             <span class="data-status-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span>
-            <span class="kpi-sync-date">Last updated <span id="dataLastUpdated">14 Dec 2026</span></span>
+            <span class="kpi-sync-date">Last updated <span id="dataLastUpdated">Not confirmed yet</span></span>
             <button class="data-status-refresh" id="dataStatusRefresh" type="button">Refresh</button>
           </div>
           <p class="kpi-sync-note" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</p>
@@ -4498,7 +4498,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <script src="assets/radar-data.js"></script>
 <script src="assets/units-status.js"></script>
 <script>
-/* live-v56-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
+/* live-v57-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
@@ -5372,12 +5372,22 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   /* ONE sync status in both versions (Ahmed, 2026-12-14 point 3):
      the exact Manager states and wording — Checking… / Sign in
      required / Refreshing… / Synced / Sync needs attention /
-     Could not verify — reading the same shared data_sync_status
-     row, so both versions always say the same thing. */
+     Could not verify — so both versions always say the same
+     thing. REAL verification only (Ahmed, 2026-12-14 evening):
+     Refresh reads the singleton row public.data_sync_status
+     (id = 1) from Supabase, written by the Official Sheets
+     sync pipeline every 30 minutes. "Synced" is shown ONLY
+     when that row was fetched, reports sync_status 'synced',
+     its NAJM/Monark/total counts equal the available counts
+     embedded in this system, and last_checked_at is fresh
+     (<= 75 minutes). The embedded REAL_UNITS counts alone
+     never prove sync. Until the table/row exists on the
+     server, "Could not verify" is the honest state. */
   var SYNC_CHECKING_NOTE='Sign in to verify the shared inventory and pricing source.';
   var SYNC_LOCKED_NOTE='Sign in with an active Royal account to verify the shared inventory and pricing source.';
+  var SYNC_FRESH_MS=75*60*1000;
   var dataStatus={
-    lastUpdated:'2026-12-14', updatedBy:'Official Sheets Sync',
+    lastUpdated:'', updatedBy:'Official Sheets Sync',
     state:'checking', text:'Checking…',
     note:SYNC_CHECKING_NOTE,
     refreshing:false, checkedForUserId:''
@@ -5606,6 +5616,68 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     dataStatus.note=note;
     renderDataStatus();
   }
+  /* Judge the server sync-status row against the counts this
+     system shows. Pure decision, no local tautology: without a
+     fetched row there is nothing to verify, and "Synced"
+     requires status 'synced' + equal counts + a fresh
+     last_checked_at (pipeline runs every 30 minutes, so
+     75 minutes allows one missed run). */
+  function evaluateSyncRow(row,shown,nowMs){
+    if(!row||!shown)
+      return {ok:false,state:'failed',text:'Could not verify',
+        note:'The sync status could not be read from Supabase \u2014 check your connection and tap Refresh again. Showing the inventory already in the system; do not treat it as freshly synced.'};
+    function num(v){ var n=Number(v); return isFinite(n)?n:null; }
+    function show(v){ return v==null?'\u2014':String(v); }
+    var server={najm:num(row.najm_count),monark:num(row.monark_count),
+      total:num(row.total_count)};
+    var serverLine='NAJM '+show(server.najm)+' \u00b7 Monark '
+      +show(server.monark)+' = '+show(server.total)+' available';
+    var shownLine='NAJM '+shown.najm+' \u00b7 Monark '+shown.monark
+      +' = '+shown.total+' available';
+    var checkedAt=Date.parse(row.last_checked_at||'');
+    var checkedText=isFinite(checkedAt)
+      ? formatDataDate(row.last_checked_at) : 'an unknown time';
+    var ageMs=isFinite(checkedAt)?nowMs-checkedAt:null;
+    var fresh=ageMs!=null&&ageMs<=SYNC_FRESH_MS&&ageMs>=-5*60*1000;
+    var status=String(row.sync_status||'');
+    var countsMatch=server.najm===shown.najm
+      &&server.monark===shown.monark&&server.total===shown.total;
+    var base={lastUpdated:row.last_synced_at||'',
+      updatedBy:row.updated_by||'Official Sheets Sync'};
+    if(status==='synced'&&countsMatch&&fresh){
+      base.ok=true; base.state='synced'; base.text='Synced';
+      base.note='Verified from Supabase: '+(row.updated_by||'Official Sheets Sync')
+        +' reports '+serverLine+', matching this system. Last checked '
+        +checkedText+'; last synced '+formatDataDate(row.last_synced_at)+'.';
+      return base;
+    }
+    base.ok=false; base.state='failed'; base.text='Sync needs attention';
+    if(status!=='synced')
+      base.note='Supabase reports the Official Sheets sync as '
+        +(status?'\u201C'+status+'\u201D':'unknown')+' (last checked '
+        +checkedText+'; server counts '+serverLine+'; this system shows '
+        +shownLine+'). Showing the inventory already in the system; do not treat it as freshly synced.';
+    else if(!countsMatch)
+      base.note='Supabase reports '+serverLine+' (last checked '
+        +checkedText+'), but this system shows '+shownLine
+        +'. The counts do not match yet \u2014 do not treat the shown inventory as freshly synced.';
+    else if(ageMs==null)
+      base.note='Supabase does not report when the Official Sheets were last checked (server counts '
+        +serverLine+'; this system shows '+shownLine
+        +'). Do not treat the shown inventory as freshly synced.';
+    else if(ageMs<0)
+      base.note='Supabase reports a last check in the future ('+checkedText
+        +'; server counts '+serverLine+'; this system shows '+shownLine
+        +'). Do not treat the shown inventory as freshly synced.';
+    else
+      base.note='Supabase last checked the Official Sheets at '
+        +checkedText+', more than 75 minutes ago, reporting '
+        +serverLine+'; this system shows '+shownLine
+        +'. The sync pipeline may be delayed \u2014 do not treat the shown inventory as freshly synced.';
+    if(row.change_summary)
+      base.note+=' Latest server note: '+String(row.change_summary);
+    return base;
+  }
   function refreshDataStatus(manual){
     if(!canAccessTeam()){
       dataStatus.refreshing=false;
@@ -5619,7 +5691,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     dataStatus.refreshing=true;
     setDataStatus('checking','Refreshing…',
       'Checking the shared Official Sheets + Supabase source…');
-    syncSocietyCampaigns(true);
+    /* a Society Ads hiccup must never break the sync Refresh */
+    try{ syncSocietyCampaigns(true); }catch(e){}
     return fetchProfile(userId).then(function(profile){
       if(!authSession||!authSession.user||authSession.user.id!==userId)
         throw new Error('session changed');
@@ -5627,52 +5700,41 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       authProfileError=profile?'':'This account has no profile yet — ask your manager to activate it.';
       authReady=true;
       if(!canAccessTeam())throw new Error('not authorized');
+      /* the one real source: singleton row id = 1, written by
+         the sync pipeline; RLS lets active accounts read it */
       return supabaseClient.from('data_sync_status')
-        .select('*')
-        .order('updated_at',{ascending:false})
-        .limit(1)
-        .maybeSingle()
-        .then(function(res){
-          if(res&&res.error){
-            return supabaseClient.from('data_sync_status')
-              .select('*').limit(1).maybeSingle();
-          }
-          return res;
-        });
+        .select('id,sync_status,najm_count,monark_count,total_count,reserved_count,change_summary,updated_by,last_synced_at,last_checked_at,updated_at')
+        .eq('id',1)
+        .maybeSingle();
     }).then(function(res){
       if(!authSession||!authSession.user||authSession.user.id!==userId)return false;
-      if(res&&res.error)throw res.error;
-      var row=res&&res.data ? res.data : null;
-      if(!row)throw new Error('sync status unavailable');
-      dataStatus.lastUpdated=row.last_updated_at||row.last_synced_at
-        ||row.synced_at||row.updated_at||row.created_at||dataStatus.lastUpdated;
-      dataStatus.updatedBy=row.updated_by||row.updatedBy||'Official Sheets Sync';
-      var rawStatus=String(row.sync_status||row.status||row.state||'synced');
-      var failed=/fail|error|stale|offline/i.test(rawStatus);
-      dataStatus.refreshing=false;
-      /* a sheet change reported by the sync source becomes a
-         per-person notification first; counts re-derive from the
-         synced inventory and Proposal reads the same units */
-      var changeText=row.change_summary||row.latest_change
-        ||row.change_event||row.notification_text||'';
-      if(changeText&&!failed)addCentralEvent('Inventory — Official Sheet',
-        String(changeText),
-        'sheet-change-'+String(row.id||row.updated_at||row.last_synced_at||changeText));
+      /* table missing, empty, blocked, or any server error:
+         no row was fetched, so nothing is verified */
+      if(!res||res.error||!res.data)throw (res&&res.error)||new Error('no sync status row');
+      var row=res.data;
       syncInventoryCounts();
-      setDataStatus(failed?'failed':'synced',
-        failed?'Sync needs attention':'Synced',
-        failed
-          ? 'The shared source reports a sync problem. Showing the last verified inventory; do not treat it as freshly updated.'
-          : 'Supabase reports the Official Sheets sync as current. Any sheet change appears in Notifications first, the dashboard counts update from the same synced inventory, and the unit is ready in Proposal.');
+      var verdict=evaluateSyncRow(row,inventoryCounts(),Date.now());
+      dataStatus.lastUpdated=verdict.lastUpdated||dataStatus.lastUpdated;
+      dataStatus.updatedBy=verdict.updatedBy||dataStatus.updatedBy;
+      dataStatus.refreshing=false;
+      /* a sheet change reported by a verified sync becomes a
+         per-person notification first; counts re-derive from
+         the synced inventory and Proposal reads the same units */
+      if(verdict.ok&&row.change_summary)
+        addCentralEvent('Inventory — Official Sheet',
+          String(row.change_summary),
+          'sheet-change-'+String(row.id||1)+'-'
+            +String(row.updated_at||row.last_synced_at||row.change_summary));
+      setDataStatus(verdict.state,verdict.text,verdict.note);
       applyAuthUI();
-      return !failed;
+      return verdict.ok;
     }).catch(function(){
       if(authSession&&authSession.user&&authSession.user.id===userId){
         dataStatus.refreshing=false;
         setDataStatus(canAccessTeam()?'failed':'locked',
           canAccessTeam()?'Could not verify':'Sign in required',
           canAccessTeam()
-            ? 'Supabase sync status could not be verified. Showing the last verified inventory in this preview; do not treat it as freshly synced.'
+            ? 'The sync status could not be read from Supabase \u2014 check your connection and tap Refresh again. Showing the inventory already in the system; do not treat it as freshly synced.'
             : SYNC_LOCKED_NOTE);
         applyAuthUI();
       }
@@ -5805,6 +5867,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         setDataStatus('checking','Checking…',SYNC_CHECKING_NOTE);
     }else if(!canAccessTeam()){
       dataStatus.checkedForUserId='';
+      dataStatus.lastUpdated='';
       if(!dataStatus.refreshing)
         setDataStatus('locked','Sign in required',SYNC_LOCKED_NOTE);
     }else{
@@ -10719,7 +10782,7 @@ window.OfficialProposalPdf = OfficialPdf;
     'Grand Lane': [44.7, 75.9], 'Aurevia': [40.6, 78.8], 'Waterway East': [37.2, 74.8],
     'Mee': [30.8, 80.1], 'Maliv': [32.5, 77.8]
   };
-    /* live-v56-overview-compact: comparison rows come from assets/radar-data.js when present;
+    /* live-v57-overview-compact: comparison rows come from assets/radar-data.js when present;
      the embedded snapshot above is only an offline fallback */
   if (window.RADAR_DATA && window.RADAR_DATA.projects && window.RADAR_DATA.projects.length){
     var fmtN=function(v){return v==null?'—':Number(v).toLocaleString('en-US');};
@@ -11253,7 +11316,7 @@ window.OfficialProposalPdf = OfficialPdf;
 </script>
 
 <script>
-/* ===== Live wiring overlay (live-v56-overview-compact): Radar digest + Unit Status/reserved.
+/* ===== Live wiring overlay (live-v57-refresh-sync live-v57-overview-compact): Radar digest + Unit Status/reserved.
    Data: assets/radar-data.js (window.RADAR_DATA) and
    assets/units-status.js (window.UNITS_STATUS), both already live and
    updated by their own jobs. Additive only; preview logic untouched. */
