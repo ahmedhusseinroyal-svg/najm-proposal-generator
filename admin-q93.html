@@ -5378,12 +5378,70 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       #view-hunting .hunt-score i{display:block;height:100%;background:#102a43;border-radius:99px}
       #view-hunting .hunt-empty{padding:28px;text-align:center;color:#5a6b7a;background:#fff;border-radius:12px}
       #view-hunting .hunt-note{font-size:12px;color:#5a6b7a;margin-top:10px}
+      #view-hunting .hunt-destinations{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+      #view-hunting .hunt-destinations .hunt-dest-label{width:100%;font-size:12px;color:#5a6b7a}
+      #view-hunting .hunt-chip{padding:8px 14px;border:1px solid #c9d4de;border-radius:99px;background:#fff;color:#102a43;font-size:13px;cursor:pointer}
+      #view-hunting .hunt-chip:hover{border-color:#102a43}
+      #view-hunting .hunt-chip.active{background:#102a43;color:#fff;border-color:#102a43;font-weight:600}
+      #view-hunting .hunt-dropdown{position:relative;min-width:260px}
+      #view-hunting .hunt-dest-btn{width:100%;padding:10px 14px;border:1px solid #c9d4de;border-radius:8px;background:#fff;color:#102a43;font-size:14px;cursor:pointer;text-align:left;display:flex;justify-content:space-between}
+      #view-hunting .hunt-dest-list{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:320px;overflow:auto;background:#fff;border:1px solid #c9d4de;border-radius:10px;box-shadow:0 12px 28px rgba(16,42,67,.18);padding:6px}
+      #view-hunting .hunt-dest-option{display:block;width:100%;padding:9px 12px;border:0;border-radius:6px;background:#fff;color:#102a43;font-size:14px;cursor:pointer;text-align:left}
+      #view-hunting .hunt-dest-option:hover{background:#eef3f8}
+      #view-hunting .hunt-dest-option.active{background:#102a43;color:#fff;font-weight:600}
       </style>
+      <div class="hunt-destinations">
+        <label class="hunt-dest-label" for="huntDestBtn">Destination — pick where to hunt; companies there are researched for you</label>
+        <div class="hunt-dropdown">
+          <button type="button" id="huntDestBtn" class="hunt-dest-btn" aria-haspopup="listbox" aria-expanded="false">All destinations <span aria-hidden="true">▾</span></button>
+          <div id="huntDestList" class="hunt-dest-list" role="listbox" aria-label="Destination" hidden>
+        <button type="button" role="option" class="hunt-dest-option active" data-hunt-destination="" aria-selected="true">All destinations</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New Cairo" aria-selected="false">New Cairo</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Fifth Settlement" aria-selected="false">Fifth Settlement</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Sixth Settlement" aria-selected="false">Sixth Settlement</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Mostakbal City" aria-selected="false">Mostakbal City</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New Capital" aria-selected="false">New Capital</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New Obour" aria-selected="false">New Obour</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Obour" aria-selected="false">Obour</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Shorouk" aria-selected="false">Shorouk</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Madinaty" aria-selected="false">Madinaty</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Rehab" aria-selected="false">Rehab</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Nasr City" aria-selected="false">Nasr City</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Heliopolis" aria-selected="false">Heliopolis</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New Heliopolis" aria-selected="false">New Heliopolis</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Maadi" aria-selected="false">Maadi</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Mokattam" aria-selected="false">Mokattam</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Zayed" aria-selected="false">Zayed</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Sheikh Zayed" aria-selected="false">Sheikh Zayed</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New Zayed" aria-selected="false">New Zayed</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="6th October" aria-selected="false">6th October</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="New October" aria-selected="false">New October</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="October Gardens" aria-selected="false">October Gardens</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Giza" aria-selected="false">Giza</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="First Settlement" aria-selected="false">First Settlement</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Third Settlement" aria-selected="false">Third Settlement</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Katameya" aria-selected="false">Katameya</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Badr City" aria-selected="false">Badr City</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="10th of Ramadan" aria-selected="false">10th of Ramadan</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Ain Shams" aria-selected="false">Ain Shams</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Shubra" aria-selected="false">Shubra</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Downtown Cairo" aria-selected="false">Downtown Cairo</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Zamalek" aria-selected="false">Zamalek</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Garden City" aria-selected="false">Garden City</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Dokki" aria-selected="false">Dokki</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Mohandessin" aria-selected="false">Mohandessin</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Agouza" aria-selected="false">Agouza</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Imbaba" aria-selected="false">Imbaba</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Haram" aria-selected="false">Haram</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Faisal" aria-selected="false">Faisal</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Hadayek Al Ahram" aria-selected="false">Hadayek Al Ahram</button>
+        <button type="button" role="option" class="hunt-dest-option" data-hunt-destination="Sphinx City" aria-selected="false">Sphinx City</button>
+          </div>
+        </div>
+      </div>
       <div class="hunt-filters">
-        <label>Area<select id="huntArea"><option value="">All areas</option><option>New Cairo</option><option>New Capital</option><option>Mostakbal City</option><option>Sixth Settlement</option></select></label>
         <label>Experience<select id="huntExp"><option value="">All experience</option><option value="0">0–2 years</option><option value="3">3–5 years</option><option value="6">6+ years</option></select></label>
         <label>Open to Work<select id="huntOpen"><option value="">All</option><option value="1">Open to Work only</option></select></label>
-        <label>Company<input id="huntCompany" type="search" placeholder="Search company"></label>
       </div>
       <div class="hunt-kpis">
         <div class="hunt-kpi"><b id="huntKpiNew">0</b><span>New Candidates</span></div>
@@ -15732,15 +15790,14 @@ if (typeof window.__proposalCreate === "function"){
   "use strict";
   var CANDIDATES=[]; /* filled by daily morning research after review */
   var STAGES=['New','Contacted','Replied','Interview','Hired','Rejected'];
+  var destination=''; /* '' = All destinations */
   function $(id){return document.getElementById(id);}
   function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function filtered(){
-    var area=$('huntArea').value, exp=$('huntExp').value, open=$('huntOpen').value,
-        comp=$('huntCompany').value.trim().toLowerCase();
+    var exp=$('huntExp').value, open=$('huntOpen').value;
     return CANDIDATES.filter(function(c){
-      if(area&&c.area!==area)return false;
+      if(destination&&(c.destination||c.area)!==destination)return false;
       if(open&&!c.openToWork)return false;
-      if(comp&&String(c.company||'').toLowerCase().indexOf(comp)<0)return false;
       if(exp!==''){var y=+c.experienceYears||0;
         if(exp==='0'&&y>2)return false;
         if(exp==='3'&&(y<3||y>5))return false;
@@ -15755,13 +15812,13 @@ if (typeof window.__proposalCreate === "function"){
     $('huntKpiReplied').textContent=CANDIDATES.filter(function(c){return c.stage==='Replied';}).length;
     $('huntKpiInterview').textContent=CANDIDATES.filter(function(c){return c.stage==='Interview';}).length;
     if(!rows.length){
-      $('huntTableWrap').innerHTML='<div class="hunt-empty">No candidates yet. Daily morning research will add real, reviewed candidates here.</div>';
+      $('huntTableWrap').innerHTML='<div class="hunt-empty">No candidates yet'+(destination?' in '+esc(destination):'')+'. Daily morning research will add real, reviewed candidates here.</div>';
       return;
     }
-    var html='<table><thead><tr><th>Name</th><th>Company</th><th>Area</th><th>Experience</th><th>Open to Work</th><th>Match Score</th><th>Stage</th><th>LinkedIn</th><th>Approve Email</th></tr></thead><tbody>';
+    var html='<table><thead><tr><th>Name</th><th>Company</th><th>Destination</th><th>Experience</th><th>Open to Work</th><th>Match Score</th><th>Stage</th><th>LinkedIn</th><th>Approve Email</th></tr></thead><tbody>';
     rows.forEach(function(c,i){
       var score=Math.max(0,Math.min(100,+c.matchScore||0));
-      html+='<tr><td>'+esc(c.name)+'</td><td>'+esc(c.company)+'</td><td>'+esc(c.area)+'</td>'
+      html+='<tr><td>'+esc(c.name)+'</td><td>'+esc(c.company)+'</td><td>'+esc(c.destination||c.area)+'</td>'
         +'<td>'+esc(c.experienceYears)+' years</td>'
         +'<td>'+(c.openToWork?'<span class="hunt-badge">Open to Work</span>':'—')+'</td>'
         +'<td><div class="hunt-score"><i style="width:'+score+'%"></i></div>'+score+'%</td>'
@@ -15782,8 +15839,29 @@ if (typeof window.__proposalCreate === "function"){
       });
     });
   }
-  ['huntArea','huntExp','huntOpen','huntCompany'].forEach(function(id){
+  ['huntExp','huntOpen'].forEach(function(id){
     $(id).addEventListener('input',render); $(id).addEventListener('change',render);
+  });
+  var destBtn=$('huntDestBtn'), destList=$('huntDestList');
+  function closeDest(){destList.hidden=true;destBtn.setAttribute('aria-expanded','false');}
+  destBtn.addEventListener('click',function(){
+    var open=destList.hidden; destList.hidden=!open;
+    destBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!destList.hidden&&!e.target.closest('.hunt-dropdown'))closeDest();
+  });
+  document.querySelectorAll('[data-hunt-destination]').forEach(function(opt){
+    opt.addEventListener('click',function(){
+      destination=opt.getAttribute('data-hunt-destination');
+      document.querySelectorAll('[data-hunt-destination]').forEach(function(other){
+        var active=other===opt;
+        other.classList.toggle('active',active);
+        other.setAttribute('aria-selected',active?'true':'false');
+      });
+      destBtn.innerHTML=(destination||'All destinations')+' <span aria-hidden="true">\u25BE</span>';
+      closeDest(); render();
+    });
   });
   window.__huntingRender=render;
   render();
