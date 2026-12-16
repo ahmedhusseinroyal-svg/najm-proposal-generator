@@ -5359,6 +5359,42 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 
     </section>
 
+    <!-- ============ HUNTING (Manager only, preview) ============ -->
+    <section class="view" id="view-hunting" aria-label="Talent Hunt" hidden inert aria-hidden="true">
+      <div class="view-head"><h1>Talent Hunt</h1><p>Sales talent research &middot; Manager only &middot; Preview</p></div>
+      <style>
+      #view-hunting .hunt-filters{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+      #view-hunting .hunt-filters label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5a6b7a}
+      #view-hunting select,#view-hunting input{padding:8px 10px;border:1px solid #c9d4de;border-radius:8px;background:#fff;color:#102a43}
+      #view-hunting .hunt-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+      #view-hunting .hunt-kpi{background:#102a43;color:#fff;border-radius:12px;padding:14px}
+      #view-hunting .hunt-kpi b{font-size:26px;display:block}
+      #view-hunting .hunt-kpi span{font-size:12px;color:#b9c9d8}
+      #view-hunting table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+      #view-hunting th{background:#243b53;color:#fff;text-align:left;padding:10px;font-size:12px}
+      #view-hunting td{padding:10px;border-bottom:1px solid #e3ebf2;font-size:13px;color:#243b53}
+      #view-hunting .hunt-badge{background:#e6f4ea;color:#137333;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600}
+      #view-hunting .hunt-score{height:8px;background:#e3ebf2;border-radius:99px;min-width:70px}
+      #view-hunting .hunt-score i{display:block;height:100%;background:#102a43;border-radius:99px}
+      #view-hunting .hunt-empty{padding:28px;text-align:center;color:#5a6b7a;background:#fff;border-radius:12px}
+      #view-hunting .hunt-note{font-size:12px;color:#5a6b7a;margin-top:10px}
+      </style>
+      <div class="hunt-filters">
+        <label>Area<select id="huntArea"><option value="">All areas</option><option>New Cairo</option><option>New Capital</option><option>Mostakbal City</option><option>Sixth Settlement</option></select></label>
+        <label>Experience<select id="huntExp"><option value="">All experience</option><option value="0">0–2 years</option><option value="3">3–5 years</option><option value="6">6+ years</option></select></label>
+        <label>Open to Work<select id="huntOpen"><option value="">All</option><option value="1">Open to Work only</option></select></label>
+        <label>Company<input id="huntCompany" type="search" placeholder="Search company"></label>
+      </div>
+      <div class="hunt-kpis">
+        <div class="hunt-kpi"><b id="huntKpiNew">0</b><span>New Candidates</span></div>
+        <div class="hunt-kpi"><b id="huntKpiContacted">0</b><span>Contacted</span></div>
+        <div class="hunt-kpi"><b id="huntKpiReplied">0</b><span>Replied</span></div>
+        <div class="hunt-kpi"><b id="huntKpiInterview">0</b><span>Interview</span></div>
+      </div>
+      <div id="huntTableWrap"></div>
+      <p class="hunt-note">Daily morning research adds real candidates here after review. Approve Email only marks Ahmed's approval — nothing is sent from this preview.</p>
+    </section>
+
     <section class="view" id="view-settings" aria-label="Settings" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Settings</h1><p>System control</p></div>
       <section class="card account-card" id="accountCard" aria-label="Account and access">
@@ -5785,12 +5821,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     'whatsapp-groups':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.38-.02-.53-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.9 7c0 5.45-4.45 9.87-9.9 9.87zm8.42-18.3A11.82 11.82 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.47-8.41z"/></svg>',
     'social-media':'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>',
     team:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-5.8 6.5-5.8s6.5 2.2 6.5 5.8"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.1"/><path d="M18.6 14.6c1.7.8 2.9 2.6 2.9 5.4"/></svg>',
+    hunting:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>',
     settings:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'
   };
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
     {id:'inventory',label:'Inventory'},{id:'market',label:'Radar &amp; Compare'},
-    {id:'crm',label:'CRM'},{id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team &amp; Analysis'},{id:'settings',label:'Settings'}
+    {id:'crm',label:'CRM'},{id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team &amp; Analysis'},{id:'hunting',label:'Talent Hunt'},{id:'settings',label:'Settings'}
   ];
   function $(id){return document.getElementById(id);}
   var toastEl=$('toast'), toastTimer=null;
@@ -15686,6 +15723,70 @@ if (typeof window.__proposalCreate === "function"){
  }
  poll(); setInterval(poll,5000);
  window.__dsrPoll=poll;
+})();
+</script>
+<script>
+/* Talent Hunt preview (Manager only): real candidates only.
+   No saved candidates exist yet, so the list starts honestly empty. */
+(function(){
+  "use strict";
+  var CANDIDATES=[]; /* filled by daily morning research after review */
+  var STAGES=['New','Contacted','Replied','Interview','Hired','Rejected'];
+  function $(id){return document.getElementById(id);}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function filtered(){
+    var area=$('huntArea').value, exp=$('huntExp').value, open=$('huntOpen').value,
+        comp=$('huntCompany').value.trim().toLowerCase();
+    return CANDIDATES.filter(function(c){
+      if(area&&c.area!==area)return false;
+      if(open&&!c.openToWork)return false;
+      if(comp&&String(c.company||'').toLowerCase().indexOf(comp)<0)return false;
+      if(exp!==''){var y=+c.experienceYears||0;
+        if(exp==='0'&&y>2)return false;
+        if(exp==='3'&&(y<3||y>5))return false;
+        if(exp==='6'&&y<6)return false;}
+      return true;
+    });
+  }
+  function render(){
+    var rows=filtered();
+    $('huntKpiNew').textContent=CANDIDATES.filter(function(c){return c.stage==='New';}).length;
+    $('huntKpiContacted').textContent=CANDIDATES.filter(function(c){return c.stage==='Contacted';}).length;
+    $('huntKpiReplied').textContent=CANDIDATES.filter(function(c){return c.stage==='Replied';}).length;
+    $('huntKpiInterview').textContent=CANDIDATES.filter(function(c){return c.stage==='Interview';}).length;
+    if(!rows.length){
+      $('huntTableWrap').innerHTML='<div class="hunt-empty">No candidates yet. Daily morning research will add real, reviewed candidates here.</div>';
+      return;
+    }
+    var html='<table><thead><tr><th>Name</th><th>Company</th><th>Area</th><th>Experience</th><th>Open to Work</th><th>Match Score</th><th>Stage</th><th>LinkedIn</th><th>Approve Email</th></tr></thead><tbody>';
+    rows.forEach(function(c,i){
+      var score=Math.max(0,Math.min(100,+c.matchScore||0));
+      html+='<tr><td>'+esc(c.name)+'</td><td>'+esc(c.company)+'</td><td>'+esc(c.area)+'</td>'
+        +'<td>'+esc(c.experienceYears)+' years</td>'
+        +'<td>'+(c.openToWork?'<span class="hunt-badge">Open to Work</span>':'—')+'</td>'
+        +'<td><div class="hunt-score"><i style="width:'+score+'%"></i></div>'+score+'%</td>'
+        +'<td><select data-hunt-stage="'+i+'">'+STAGES.map(function(st){
+            return '<option'+(st===c.stage?' selected':'')+'>'+st+'</option>';}).join('')+'</select></td>'
+        +'<td>'+(c.linkedin?'<a href="'+esc(c.linkedin)+'" target="_blank" rel="noopener noreferrer">Profile</a>':'—')+'</td>'
+        +'<td><button type="button" data-hunt-approve="'+i+'"'+(c.emailApproved?' disabled':'')+'>'
+        +(c.emailApproved?'Approved':'Approve Email')+'</button></td></tr>';
+    });
+    $('huntTableWrap').innerHTML=html+'</tbody></table>';
+    document.querySelectorAll('[data-hunt-stage]').forEach(function(sel){
+      sel.addEventListener('change',function(){rows[+sel.getAttribute('data-hunt-stage')].stage=sel.value;render();});
+    });
+    document.querySelectorAll('[data-hunt-approve]').forEach(function(btn){
+      btn.addEventListener('click',function(){
+        /* approval mark only — no email is sent from the preview */
+        rows[+btn.getAttribute('data-hunt-approve')].emailApproved=true;render();
+      });
+    });
+  }
+  ['huntArea','huntExp','huntOpen','huntCompany'].forEach(function(id){
+    $(id).addEventListener('input',render); $(id).addEventListener('change',render);
+  });
+  window.__huntingRender=render;
+  render();
 })();
 </script>
 </body>
