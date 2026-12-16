@@ -11876,8 +11876,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'
-</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
       var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'});
       var a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
