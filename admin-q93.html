@@ -4532,7 +4532,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           Back to Team
         </button>
         <div>
-          <h1>Meeting</h1>
+          <h1>Daily Sales Report</h1>
           <p>Visits analysis · record the visit when the client arrives</p>
         </div>
       </div>
@@ -4640,11 +4640,23 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
             <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
           <div class="field"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
+          <div class="field half"><label for="visitClientStatus">Client Status</label>
+            <select id="visitClientStatus" required><option value="">Select status</option><option>Visit</option><option>Interested</option><option>Reserved</option><option>Sold</option><option>Not Interested</option></select></div>
+          <div class="field half"><label for="visitUnitCode">Unit Code</label><input id="visitUnitCode" type="text" placeholder="e.g. NJ-C08-B16" autocomplete="off"></div>
+          <div class="field half"><label for="visitPrice">Price (EGP)</label><input id="visitPrice" type="text" readonly placeholder="Auto from available inventory"></div>
           <div class="field full"><label for="visitNotes">Notes</label><textarea id="visitNotes" placeholder="Visit notes"></textarea></div>
           <div class="field full"><label for="visitComments">Comments</label><textarea id="visitComments" placeholder="Comments"></textarea></div>
           <p class="save-status info" id="visitSaveStatus" role="status" aria-live="polite">Sign in with an active profile to save this record.</p>
           <button class="btn" id="visitSubmitBtn" type="submit" style="grid-column:1/-1;padding:15px" disabled aria-disabled="true">Record Visit</button>
         </form>
+      <section class="card" id="dsrAnalysis" style="margin-top:16px;background:#f4f6f8;border:1px solid #c9d2dc">
+        <div class="form-head"><h2 style="color:#122f4d">Team Analysis</h2><span class="tag">Daily Sales Report</span></div>
+        <p class="form-sub">Full team: visits, reservations, sales and conversion from saved entries.</p>
+        <div id="dsrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px"></div>
+        <div id="dsrChart" style="margin-top:14px"></div>
+        <p class="form-sub"><span id="dsrSync">Loading live report data…</span></p>
+      </section>
+
         <div class="pending-visits" id="pendingVisits" aria-live="polite">
           <h4>Saved records</h4>
           <ul id="pendingVisitList"></ul>
@@ -11864,7 +11876,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'
+</body></html>';
       var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'});
       var a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
@@ -14780,7 +14793,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         day:day, salesAgent:agent, companyName:$('visitCompany').value.trim(),
         source:source, location:loc, timeIn:$('visitTimeIn').value,
         clientName:client, notes:$('visitNotes').value.trim(), project:project,
-        situation:situation, comments:$('visitComments').value.trim()
+        situation:situation, comments:$('visitComments').value.trim(),
+        clientStatus:$('visitClientStatus').value, unitCode:$('visitUnitCode').value.trim().toUpperCase(),
+        price:$('visitPrice').value.replace(/[^0-9]/g,'')
       };
       var lengthError=validateFieldLengths(fields,{
         day:'Day',salesAgent:'Sales Agent',companyName:'Company Name',source:'Source',
@@ -15623,6 +15638,55 @@ if (typeof window.__proposalCreate === "function"){
     tag.hidden = !byCode[norm(inp.value)];
   });
 });
+})();
+</script>
+
+<script>
+/* Daily Sales Report preview: charts from full Meeting sheet data,
+   refreshed by polling the authenticated sheet-append read endpoint
+   every 5 seconds (near-realtime; labeled honestly in the UI). */
+(function(){
+ var code=document.getElementById('visitUnitCode'),price=document.getElementById('visitPrice'),proj=document.getElementById('visitProject');
+ function lookup(){
+   var c=(code.value||'').trim().toUpperCase(); if(!c){price.value='';return;}
+   var txt=''; document.querySelectorAll('script').forEach(function(sc){txt+=sc.textContent;});
+   var re=new RegExp('\\["'+c.replace(/[-]/g,'\\-')+'","[^"]+","[^"]+",[0-9]+,[0-9]+,(?:"[^"]+"|[0-9]+),([0-9]+),');
+   var m=txt.match(re);
+   if(m){price.value=Number(m[1]).toLocaleString('en-US'); if(proj)proj.value=c.indexOf('NJ-')===0?'NAJM':(c.indexOf('MK-')===0?'Monark':proj.value);}
+   else price.value='Unit not in available inventory';
+ }
+ if(code){code.addEventListener('input',lookup);code.addEventListener('change',lookup);}
+ var lastSync=document.getElementById('dsrSync');
+ function render(rows){
+   var k=document.getElementById('dsrKpis'),ch=document.getElementById('dsrChart'); if(!k)return;
+   var v=rows.length,
+       r=rows.filter(function(x){return x.clientStatus==='Reserved'||x.situation==='Reservation';}).length,
+       so=rows.filter(function(x){return x.clientStatus==='Sold'||x.situation==='Contract';}).length;
+   var conv=v?Math.round((r+so)/v*100):0;
+   k.innerHTML=[['Visits',v],['Reservations',r],['Sales',so],['Conversion',conv+'%']].map(function(x){return '<div style="background:#fff;border:1px solid #d5dde6;border-radius:10px;padding:12px"><b style="color:#122f4d;font-size:22px">'+x[1]+'</b><br><span style="color:#5a6b7c">'+x[0]+'</span></div>'}).join('');
+   var byAgent={}; rows.forEach(function(x){var a=x.salesAgent||'Unknown';byAgent[a]=(byAgent[a]||0)+1;});
+   var agents=Object.keys(byAgent).sort(function(a,b){return byAgent[b]-byAgent[a];}).slice(0,8);
+   var max=Math.max.apply(null,agents.map(function(a){return byAgent[a];}).concat([1]));
+   ch.innerHTML=agents.map(function(a){return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:130px;color:#33475e">'+a+'</span><div style="height:18px;background:#122f4d;width:'+Math.round(byAgent[a]/max*55)+'%;min-width:2px;border-radius:4px"></div><b>'+byAgent[a]+'</b></div>'}).join('')
+     +[['Reservations',r,'#7d8fa3'],['Sales',so,'#b8c4d1']].map(function(x){return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:130px;color:#33475e">'+x[0]+'</span><div style="height:18px;background:'+x[2]+';width:'+Math.round(x[1]/Math.max(v,1)*55)+'%;min-width:2px;border-radius:4px"></div><b>'+x[1]+'</b></div>'}).join('');
+ }
+ function token(){
+   try{var raw=localStorage.getItem('hub-system-sales-auth');var o=JSON.parse(raw||'{}');
+     return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}
+ }
+ function poll(){
+   var t=token(); if(!t){if(lastSync)lastSync.textContent='Sign in to load live report data.';return;}
+   fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{
+     method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},
+     body:JSON.stringify({action:'meeting-read',clientId:'dsr-'+Date.now()})
+   }).then(function(res){return res.json();}).then(function(d){
+     if(d&&d.ok&&Array.isArray(d.rows)){render(d.rows);
+       if(lastSync)lastSync.textContent='Live from Meeting sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds';}
+     else if(lastSync)lastSync.textContent='Live read not deployed yet — deploy updated sheet-append to activate.';
+   }).catch(function(){if(lastSync)lastSync.textContent='Live read unavailable right now.';});
+ }
+ poll(); setInterval(poll,5000);
+ window.__dsrPoll=poll;
 })();
 </script>
 </body>
