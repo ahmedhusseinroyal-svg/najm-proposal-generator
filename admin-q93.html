@@ -5397,6 +5397,17 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
       #view-hunting .hunt-searching{padding:36px;text-align:center;color:#334e68;background:#fff;border-radius:12px;font-size:14px}
       #view-hunting .hunt-spinner{display:inline-block;width:18px;height:18px;margin-inline-end:10px;vertical-align:-4px;border:3px solid #d9e2ec;border-top-color:#102a43;border-radius:50%;animation:hunt-spin .8s linear infinite}
       @keyframes hunt-spin{to{transform:rotate(360deg)}}
+      #view-hunting .hunt-message{margin-top:18px;background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:18px}
+      #view-hunting .hunt-message h2{margin:0 0 4px;color:#102a43;font-size:19px}
+      #view-hunting .hunt-message p{margin:0 0 12px;color:#5a6b7a;font-size:13px}
+      #view-hunting .hunt-templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:12px}
+      #view-hunting .hunt-template{text-align:right;direction:rtl;padding:13px;border:1px solid #c9d4de;border-radius:11px;background:#f4f7fa;color:#243b53;font:inherit;font-size:14px;line-height:1.7;cursor:pointer}
+      #view-hunting .hunt-template.active{background:#102a43;color:#fff;border-color:#102a43}
+      #view-hunting .hunt-template b{display:block;margin-bottom:5px;font-size:12px}
+      #view-hunting .hunt-message textarea{width:100%;box-sizing:border-box;min-height:105px;padding:13px;border:1px solid #c9d4de;border-radius:11px;direction:rtl;text-align:right;font:inherit;font-size:15px;line-height:1.7;color:#102a43}
+      #view-hunting .hunt-send-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+      #view-hunting .hunt-send-btn{padding:11px 30px;border:0;border-radius:9px;background:#102a43;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+      #view-hunting .hunt-send-status{font-size:13px;color:#5a6b7a}
       </style>
       <div class="hunt-destinations">
         <label class="hunt-dest-label" for="huntDestBtn">Destination — pick where to hunt; companies there are researched for you</label>
@@ -5460,7 +5471,22 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         <div class="hunt-kpi"><b id="huntKpiInterview">0</b><span>Interview</span></div>
       </div>
       <div id="huntTableWrap"></div>
-      <p class="hunt-note">Daily morning research adds real candidates here after review. Approve Email only marks Ahmed's approval — nothing is sent from this preview.</p>
+      <div class="hunt-message" aria-label="Candidate message">
+        <h2>Message to Candidates</h2>
+        <p>Daily morning research runs automatically and brings candidates here. Pick a template, edit it, then you press Send yourself — nothing is sent automatically.</p>
+        <div class="hunt-templates" role="group" aria-label="Message templates">
+          <button type="button" class="hunt-template active" data-hunt-template="أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم."><b>Template 1</b>أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم.</button>
+          <button type="button" class="hunt-template" data-hunt-template="أهلًا، شفت بروفايلك وخبرتك في العقارات، وعندنا فرصة في فريق المبيعات. تحب تعرف التفاصيل؟"><b>Template 2</b>أهلًا، شفت بروفايلك وخبرتك في العقارات، وعندنا فرصة في فريق المبيعات. تحب تعرف التفاصيل؟</button>
+          <button type="button" class="hunt-template" data-hunt-template="أهلًا، بنوسع فريق المبيعات في Royal Developments وبندور على كفاءات. لو بتفكر في خطوة جديدة، خلينا نتكلم."><b>Template 3</b>أهلًا، بنوسع فريق المبيعات في Royal Developments وبندور على كفاءات. لو بتفكر في خطوة جديدة، خلينا نتكلم.</button>
+        </div>
+        <label for="huntMessageText" style="display:block;font-size:12px;color:#5a6b7a;margin-bottom:6px">Your message — edit before sending</label>
+        <textarea id="huntMessageText">أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم.</textarea>
+        <div class="hunt-send-row">
+          <button type="button" id="huntSendBtn" class="hunt-send-btn">Send</button>
+          <span class="hunt-send-status" id="huntSendStatus" role="status" aria-live="polite">Preview only — Send is a placeholder and does not send anything yet.</span>
+        </div>
+      </div>
+      <p class="hunt-note">Daily morning research adds real candidates here after review. You choose and edit the message, and you press Send yourself.</p>
     </section>
 
     <section class="view" id="view-settings" aria-label="Settings" hidden inert aria-hidden="true">
@@ -15893,6 +15919,17 @@ if (typeof window.__proposalCreate === "function"){
       searchStatus.textContent='Search complete in '+where+' — '+count+' candidate'+(count===1?'':'s')+' found. Daily morning research keeps adding real, reviewed candidates.';
       searchBtn.disabled=false; searchBtn.textContent='Search';
     },1400);
+  });
+  document.querySelectorAll('[data-hunt-template]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('[data-hunt-template]').forEach(function(o){o.classList.toggle('active',o===btn);});
+      $('huntMessageText').value=btn.getAttribute('data-hunt-template');
+      $('huntSendStatus').textContent='Template selected — edit it, then press Send yourself.';
+    });
+  });
+  $('huntSendBtn').addEventListener('click',function(){
+    /* Preview placeholder only: Ahmed presses Send himself; no actual sending. */
+    $('huntSendStatus').textContent='Preview only — nothing was sent. Sending will be connected only after Ahmed approves.';
   });
   window.__huntingRender=render;
   render();
