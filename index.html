@@ -3343,6 +3343,9 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 .att-circle:active .att-ring{transform:scale(.97)}
 .att-circle b{font-size:12.5px;font-weight:800;letter-spacing:.04em}
 @media (max-width:560px){.att-circle .att-ring{width:54px;height:54px}.att-circle b{font-size:11px}}
+.sm-open-society-top{margin-left:auto;padding:7px 12px;font-size:12.5px;border-radius:999px;white-space:nowrap}
+@media(max-width:560px){.sm-card .card-head{gap:8px}.sm-card .card-head h2{font-size:20px}.sm-card .card-head .tag{font-size:10px;padding:4px 8px}.sm-open-society-top{padding:7px 11px;font-size:12px}}
+.sm-card .card-head h2{order:1}.sm-card .card-head .sm-open-society-top{order:2}.sm-card .card-head .tag{order:3}.sm-card .card-head .spacer{order:2;flex:1}
 </style>
 
 <style>
@@ -4262,7 +4265,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 
       <!-- society ads progress -->
       <section class="card sm-card" aria-label="Society Ads progress">
-        <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span></div>
+        <div class="card-head"><h2>Society Ads</h2><span class="tag">Facebook Groups</span><span class="spacer"></span><button class="btn sm-open-society-top" type="button" data-goto="society-ads">Open Society Ads</button></div>
         <div class="sm-owner-block" aria-label="My Ads">
           <h3 class="sm-owner-title">My Ads <span class="tag">Only yours</span></h3>
         <p class="sm-society-name" id="smSocietyName">Sign in to load your campaigns from the server</p>
@@ -4276,9 +4279,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </div>
         </div>
         <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
-        <div class="sm-actions">
-          <button class="btn" type="button" data-goto="society-ads">Open Society Ads</button>
-        </div>
       </section>
 
     </section>
