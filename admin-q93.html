@@ -16188,5 +16188,112 @@ if (typeof window.__proposalCreate === "function"){
   }
 })();
 </script>
+<!-- Lamp cord screen lock (Ahmed idea 2026-12-18): pull cord = light on + unlock (opens sign-in when signed out), pull again = light off + screen lock only, no sign-out. -->
+<style>
+#lampLockOverlay{position:fixed;inset:0;z-index:9990;background:rgba(4,13,26,.80);backdrop-filter:blur(2.5px) saturate(.55);-webkit-backdrop-filter:blur(2.5px) saturate(.55);transition:opacity .65s ease;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+body.lamp-on #lampLockOverlay{opacity:0;pointer-events:none}
+#lampLockCard{text-align:center;color:#eaf2fa;padding:26px 30px;border-radius:24px;background:rgba(10,28,48,.55);border:1px solid rgba(232,213,168,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);max-width:300px;margin:0 20px}
+#lampLockCard svg{width:40px;height:40px;color:#e8d5a8;margin-bottom:10px}
+#lampLockCard b{display:block;font-size:21px;letter-spacing:.04em}
+#lampLockCard span{display:block;margin-top:7px;font-size:14px;color:rgba(234,242,250,.78);line-height:1.5}
+#lampWrap{position:fixed;top:0;right:34px;z-index:9999;width:118px;height:252px;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(2,10,20,.35))}
+#lampWire{position:absolute;top:0;left:50%;width:3px;height:52px;margin-left:-1.5px;background:linear-gradient(#8a6a35,#5d451d);border-radius:2px}
+#lampShade{position:absolute;top:50px;left:50%;width:104px;height:62px;margin-left:-52px;background:linear-gradient(165deg,#274b73 0%,#102a43 55%,#0a1e33 100%);clip-path:polygon(30% 0,70% 0,100% 100%,0 100%);border-radius:6px;transition:filter .5s ease}
+#lampShade::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#8a6a35,#e8d5a8,#8a6a35)}
+body.lamp-on #lampShade{filter:brightness(1.35) saturate(1.1)}
+#lampBulb{position:absolute;top:104px;left:50%;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#5b6b7c,#2c3a49 70%);transition:all .5s ease}
+body.lamp-on #lampBulb{background:radial-gradient(circle at 38% 34%,#fff7dd,#ffd873 55%,#f5a623 100%);box-shadow:0 0 34px 14px rgba(255,205,92,.85),0 0 90px 44px rgba(255,190,70,.38)}
+#lampCone{position:absolute;top:112px;left:50%;width:230px;height:300px;margin-left:-115px;background:linear-gradient(rgba(255,214,110,.34),rgba(255,214,110,0) 78%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);opacity:0;transition:opacity .65s ease;pointer-events:none}
+body.lamp-on #lampCone{opacity:1}
+#lampCordBtn{position:absolute;top:104px;right:2px;width:34px;height:132px;background:none;border:0;padding:0;cursor:grab;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#lampCordBtn:active{cursor:grabbing}
+#lampCord{position:absolute;top:0;left:50%;width:3px;height:96px;margin-left:-1.5px;background:repeating-linear-gradient(#c9a45c 0 5px,#8a6a35 5px 10px);border-radius:2px;transform-origin:top center;transition:height .28s cubic-bezier(.34,1.56,.64,1)}
+#lampKnob{position:absolute;top:94px;left:50%;width:17px;height:24px;margin-left:-8.5px;border-radius:9px 9px 11px 11px;background:linear-gradient(160deg,#e8d5a8,#b9975b 60%,#8a6a35);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 1px 2px rgba(255,255,255,.7);transition:top .28s cubic-bezier(.34,1.56,.64,1)}
+#lampCordBtn.pulling #lampCord{height:118px}
+#lampCordBtn.pulling #lampKnob{top:116px}
+#lampHint{position:fixed;top:244px;right:16px;z-index:9999;background:rgba(10,28,48,.88);color:#f2e7cd;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(232,213,168,.5);box-shadow:0 10px 24px rgba(2,10,20,.35);transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
+@media (max-width:560px){#lampWrap{right:20px;transform:scale(.92);transform-origin:top right}#lampHint{top:228px;right:10px}}
+</style>
+<div id="lampLockOverlay" aria-hidden="true">
+  <div id="lampLockCard">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg>
+    <b>Locked</b>
+    <span>Pull the lamp cord to turn the light on and open your account.</span>
+  </div>
+</div>
+<div id="lampWrap" aria-hidden="false">
+  <div id="lampCone"></div>
+  <div id="lampWire"></div>
+  <div id="lampShade"></div>
+  <div id="lampBulb"></div>
+  <button id="lampCordBtn" type="button" aria-pressed="false" aria-label="Pull the lamp cord to unlock">
+    <span id="lampCord"></span><span id="lampKnob"></span>
+  </button>
+</div>
+<div id="lampHint">Pull the cord</div>
+<script>
+(function(){
+  var btn=document.getElementById('lampCordBtn'),hint=document.getElementById('lampHint'),hintTimer=null,lastPull=0;
+  function authKnownState(){
+    var label=document.getElementById('accountBtnLabel')||document.getElementById('authBtnLabel');
+    var text=label?(label.textContent||'').trim():'';
+    if(text==='Sign in')return 'out';
+    if(text&&text.indexOf('Checking')!==0)return 'in';
+    try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');
+      if(o.access_token||(o.currentSession&&o.currentSession.access_token))return 'in';}catch(e){}
+    return text?'checking':'out';
+  }
+  function openSignIn(){
+    var tries=0;
+    (function check(){
+      if(!document.body.classList.contains('lamp-on'))return;
+      var state=authKnownState();
+      if(state==='out'){
+        var b=document.getElementById('accountBtn')||document.getElementById('authBtn');
+        if(b)b.click();
+        setTimeout(function(){
+          var sheet=document.getElementById('authSheet');
+          if(sheet&&sheet.hidden&&document.body.classList.contains('lamp-on')){
+            sheet.hidden=false;sheet.removeAttribute('inert');sheet.removeAttribute('aria-hidden');
+            sheet.classList.add('open');sheet.classList.add('show');
+            var ov=document.getElementById('overlay');
+            if(ov){ov.classList.add('open');ov.classList.add('show');}
+            var em=document.getElementById('authEmail');if(em)em.focus();
+          }
+        },450);
+        return;
+      }
+      if(state==='checking'&&++tries<12)setTimeout(check,350);
+    })();
+  }
+  function setLamp(on){
+    document.body.classList.toggle('lamp-on',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    btn.setAttribute('aria-label',on?'Pull the lamp cord to lock the screen':'Pull the lamp cord to unlock');
+    hint.textContent=on?'Unlocked — pull again to lock':'Pull the cord';
+    hint.style.opacity='1';
+    clearTimeout(hintTimer);
+    if(on){hintTimer=setTimeout(function(){hint.style.opacity='0';},3500);openSignIn();}
+  }
+  function pull(){
+    var now=Date.now(); if(now-lastPull<450)return; lastPull=now;
+    btn.classList.add('pulling');
+    setTimeout(function(){
+      btn.classList.remove('pulling');
+      setLamp(!document.body.classList.contains('lamp-on'));
+    },190);
+  }
+  var startY=null,pulled=false;
+  btn.addEventListener('pointerdown',function(e){startY=e.clientY;pulled=false;try{btn.setPointerCapture(e.pointerId);}catch(err){}});
+  btn.addEventListener('pointermove',function(e){
+    if(startY===null)return;
+    if(e.clientY-startY>26&&!pulled){pulled=true;pull();}
+  });
+  btn.addEventListener('pointerup',function(){if(startY!==null&&!pulled)pull();startY=null;});
+  btn.addEventListener('pointercancel',function(){startY=null;});
+  btn.addEventListener('click',function(e){if(e.detail===0)pull();});
+  window.__lampSet=setLamp;
+})();
+</script>
 </body>
 </html>
