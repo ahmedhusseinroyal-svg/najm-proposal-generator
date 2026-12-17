@@ -3332,6 +3332,17 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   #view-overview .hero-photo{width:96px;height:84px;flex-basis:96px}
   #view-overview .hero-photo .plus{width:22px;height:22px;font-size:15px;right:6px;bottom:6px}
 }
+
+/* Ahmed preview: fingerprint/attendance circle beside Outlook,
+   Royal logo, circular crop; moved out of profile icons */
+.quick-row{grid-template-columns:1fr 1fr auto;align-items:stretch}
+.att-circle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:#fff;background:linear-gradient(160deg,#f97316,#ea580c);border-radius:18px;padding:10px 12px}
+.att-circle .att-ring{width:72px;height:72px;border-radius:50%;overflow:hidden;display:block;box-shadow:0 10px 24px rgba(2,10,20,.4);border:3px solid rgba(255,255,255,.85);transition:transform .15s}
+.att-circle .att-ring img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12)}
+.att-circle:hover .att-ring{transform:scale(1.04)}
+.att-circle:active .att-ring{transform:scale(.97)}
+.att-circle b{font-size:12.5px;font-weight:800;letter-spacing:.04em}
+@media (max-width:560px){.att-circle .att-ring{width:54px;height:54px}.att-circle b{font-size:11px}}
 </style>
 
 <style>
@@ -3498,9 +3509,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
               <span class="notif-badge" hidden aria-hidden="true">0</span>
               <span class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></svg></span>
             </button>
-            <a class="account-icon fingerprint" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas">
-              <img src="assets/icon-royal-system.png" alt="" aria-hidden="true">
-            </a>
             <a class="account-icon crm" id="crmBtn" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
               <img src="assets/icon-valu-business.png" alt="" aria-hidden="true">
             </a>
@@ -3522,6 +3530,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
             <span><b>Outlook</b><small>Mail &amp; calendar</small></span>
             <span class="q-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
             <span class="notif-badge" hidden aria-hidden="true">0</span>
+          </a>
+          <a class="att-circle" href="https://app.paynas.com:8443/overview" target="_blank" rel="noopener noreferrer" aria-label="Attendance — open Paynas" title="Attendance — Paynas">
+            <span class="att-ring"><img src="assets/icon-royal-system.png" alt="" aria-hidden="true"></span>
+            <b>Attendance</b>
           </a>
         </div>
       </section>
