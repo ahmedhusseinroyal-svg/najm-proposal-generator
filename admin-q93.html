@@ -2094,7 +2094,7 @@ body.identity-monark .pr-progress i{background:linear-gradient(90deg,#2ea36b,#08
 .pr-file{margin-top:11px;color:var(--navy-2);font-size:13px;font-weight:800;overflow-wrap:anywhere}
 
 /* ---------- Social Media tab (Ahmed, 2026-12-13): WhatsApp /
-   Facebook / LinkedIn in one control centre (Instagram removed, Ahmed 2026-12-13).
+   Facebook in one control centre (LinkedIn removed, Ahmed 2026-12-17).
    Numbers are real system numbers or an honest zero. ---------- */
 .sm-honest{margin:0 0 16px;padding:13px 16px;border-radius:14px;background:#fff8e6;border:1px solid rgba(184,134,11,.4);color:#6b4e08;font-size:13.5px;font-weight:700;line-height:1.6}
 .sm-platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
@@ -5340,7 +5340,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 
     <!-- ============ SETTINGS ============ -->
     <!-- ============ SOCIAL MEDIA: one control centre for
-         WhatsApp / Facebook / LinkedIn (Instagram removed, Ahmed 2026-12-13). Numbers are
+         WhatsApp / Facebook (Instagram removed, Ahmed 2026-12-13). Numbers are
          real system numbers or an honest zero until a platform
          sync is connected. The Content list was removed entirely
          (Ahmed, 2026-12-13) — each platform keeps its own work.
@@ -5349,7 +5349,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
          broadcast (that needs the official WhatsApp Business
          Platform) — Ahmed was told both limits plainly. ============ -->
     <section class="view" id="view-social-media" aria-label="Social Media" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook · LinkedIn</p></div>
+      <div class="view-head"><h1>Social Media</h1><p>WhatsApp · Facebook</p></div>
 
       <!-- society ads progress -->
       <section class="card sm-card" aria-label="Society Ads progress">
@@ -5446,15 +5446,6 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <div class="sm-platform-actions">
             <button class="btn ghost" type="button" data-goto="society-ads">Society Ads</button>
             <a class="btn ghost" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
-          </div>
-        </article>
-        <article class="sm-platform li">
-          <div class="sm-platform-head"><span class="sm-ico li" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg></span>
-          <div><h2>LinkedIn</h2><small>Posts 10–11 AM · daily comments</small></div>
-          <span class="sm-count" id="smCountLinkedin" aria-label="LinkedIn notifications">0</span></div>
-          <p class="sm-platform-status" id="smStatusLinkedin">Not synced yet — counts stay 0</p>
-          <div class="sm-platform-actions">
-            <a class="btn ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">Open LinkedIn</a>
           </div>
         </article>
       </div>
@@ -5577,12 +5568,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         <h2>Message to Candidates</h2>
         <p>Daily morning research runs automatically and brings candidates here. Pick a template, edit it, then you press Send yourself — nothing is sent automatically.</p>
         <div class="hunt-templates" role="group" aria-label="Message templates">
-          <button type="button" class="hunt-template active" data-hunt-template="أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم."><b>Template 1</b>أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم.</button>
-          <button type="button" class="hunt-template" data-hunt-template="أهلًا، شفت بروفايلك وخبرتك في العقارات، وعندنا فرصة في فريق المبيعات. تحب تعرف التفاصيل؟"><b>Template 2</b>أهلًا، شفت بروفايلك وخبرتك في العقارات، وعندنا فرصة في فريق المبيعات. تحب تعرف التفاصيل؟</button>
-          <button type="button" class="hunt-template" data-hunt-template="أهلًا، بنوسع فريق المبيعات في Royal Developments وبندور على كفاءات. لو بتفكر في خطوة جديدة، خلينا نتكلم."><b>Template 3</b>أهلًا، بنوسع فريق المبيعات في Royal Developments وبندور على كفاءات. لو بتفكر في خطوة جديدة، خلينا نتكلم.</button>
+          <button type="button" class="hunt-template active" data-hunt-template="Hello, I’m Ahmed Hussein, Sales Manager at Royal Developments. We’re expanding our sales team and I’d like to connect."><b>Template 1</b>Hello, I’m Ahmed Hussein, Sales Manager at Royal Developments. We’re expanding our sales team and I’d like to connect.</button>
+          <button type="button" class="hunt-template" data-hunt-template="Hello, I noticed your real estate experience. We have an opportunity in our sales team — would you like the details?"><b>Template 2</b>Hello, I noticed your real estate experience. We have an opportunity in our sales team — would you like the details?</button>
+          <button type="button" class="hunt-template" data-hunt-template="Hello, we’re hiring real estate sales professionals at Royal Developments. If you’re open to a new step, let’s talk."><b>Template 3</b>Hello, we’re hiring real estate sales professionals at Royal Developments. If you’re open to a new step, let’s talk.</button>
         </div>
         <label for="huntMessageText" style="display:block;font-size:12px;color:#5a6b7a;margin-bottom:6px">Your message — edit before sending</label>
-        <textarea id="huntMessageText">أهلًا، أنا أحمد حسين مدير مبيعات في Royal Developments، وبندور على سيلز عقارات ينضم لفريقنا. لو مهتم، يسعدني نتكلم.</textarea>
+        <textarea id="huntMessageText">Hello, I’m Ahmed Hussein, Sales Manager at Royal Developments. We’re expanding our sales team and I’d like to connect.</textarea>
         <div class="hunt-send-row">
           <button type="button" id="huntSendBtn" class="hunt-send-btn">Send</button>
           <span class="hunt-send-status" id="huntSendStatus" role="status" aria-live="polite">Preview only — Send is a placeholder and does not send anything yet.</span>
@@ -11200,7 +11191,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   })();
 
   /* ---------- Social Media tab (Ahmed, 2026-12-13) ----------
-     One control centre for WhatsApp / Facebook / LinkedIn
+     One control centre for WhatsApp / Facebook
      (Instagram removed, Ahmed 2026-12-13). Every number is a
      real system number (server
      Society campaigns, WhatsApp queue, icon badges) or an
@@ -11237,8 +11228,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var totalGroups=soc&&soc.active?soc.active.totalGroups:461;
       var pendingGroups=Math.max(0,totalGroups-posted);
       /* platform counts */
-      [['Facebook',badges.facebook||0],['Whatsapp',badges.whatsapp||0],
-       ['Linkedin',0]].forEach(function(pair){
+      [['Facebook',badges.facebook||0],['Whatsapp',badges.whatsapp||0]].forEach(function(pair){
         setText('smCount'+pair[0],String(pair[1]));
         var c=$('smCount'+pair[0]);
         if(c)c.classList.toggle('live',pair[1]>0);
@@ -11246,7 +11236,6 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       setText('smStatusWhatsapp',
         waShared+(waShared===1?' ad':' ads')+' shared · '
         +waQueued+' in queue · broadcast inside WhatsApp');
-      setText('smStatusLinkedin','Not synced yet — counts stay 0');
       /* Society Ads progress, split My Ads / Team Ads (Ahmed,
          2026-12-14): his ads in his version, and the team's ads
          shown to him too — never merged into one number. */
