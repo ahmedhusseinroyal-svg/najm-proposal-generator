@@ -4722,7 +4722,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
     <section class="view" id="view-reports" aria-label="Reports" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Reports</h1><p>Orientation + Meeting &middot; Contracts &middot; Target Analysis</p></div>
       <div class="rep-wrap">
-        <div class="rep-note">All sections are linked: one filter updates Orientation, Meeting, Contracts, every analytic and the target analysis together. Meeting records load live from the Meeting sheet after sign-in and refresh every 30 seconds; Orientation records are the 17 Dec 2026 sheet snapshot until an Orientation read endpoint is deployed. Achieved EGP counts priced Sold / Contract entries only — where no price is recorded it stays 0.</div>
+        <div class="rep-note">All sections are linked: one filter updates Orientation, Meeting, Contracts, every analytic and the target analysis together. Meeting records load live from the Meeting sheet after sign-in and refresh every 5 seconds; Orientation records are the 17 Dec 2026 sheet snapshot until an Orientation read endpoint is deployed. Achieved EGP counts priced Sold / Contract entries only — where no price is recorded it stays 0.</div>
         <section class="rep-kpis" id="repKpis" aria-label="Report totals"></section>
         <section class="rep-filters" aria-label="Reports filters">
           <div class="rep-seg" id="repTypeSeg">
@@ -15073,6 +15073,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         renderSaveForm(saveEntry,false);
         setSaveStatus(saveStatus,'success','Saved successfully.');
         toast('Saved successfully.');
+        /* Meeting upload flows live into Reports + Analysis */
+        if(window.__repPoll)window.__repPoll();
+        if(window.__dsrPoll)window.__dsrPoll();
       }
       /* The same clientId and timestamp stay with an unchanged
          retry, so the server can dedupe it instead of appending
@@ -16218,7 +16221,7 @@ if (typeof window.__proposalCreate === "function"){
       repRefill(); render();
     }).catch(function(){});
   }
-  repPoll(); setInterval(repPoll,30000);
+  window.__repPoll=repPoll; repPoll(); setInterval(repPoll,5000);
   window.__reportsRender=render;
   render();
   if(location.hash==='#reports'){
