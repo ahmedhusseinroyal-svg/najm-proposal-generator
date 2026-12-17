@@ -3500,11 +3500,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
             <input class="profile-name" id="profileName" type="text" placeholder="Sign in" autocomplete="name" aria-label="Your name" readonly>
             <p class="profile-hint" id="profileHint">Sign in with your Royal account to save Orientation and Meeting entries. Tap the photo at the top to add your photo.</p>
           </div>
-          <div class="account-icons">
-            <a class="account-icon crm" id="crmBtn" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
-              <img src="assets/icon-valu-business.png" alt="" aria-hidden="true">
-            </a>
-          </div>
         </div>
         <div class="quick-row">
           <button type="button" class="quick-tile" id="toolsBtn" aria-haspopup="dialog" title="Tools">
@@ -5249,7 +5244,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   renderNotifBadges();
   if($('fbBtn'))$('fbBtn').addEventListener('click', function(){ clearNotifCount('facebook'); openAccount('facebook'); });
   if($('waBtn'))$('waBtn').addEventListener('click', function(){ clearNotifCount('whatsapp'); openAccount('whatsapp'); });
-  $('crmBtn').addEventListener('click', function(){ clearNotifCount('crm'); });
+  if($('crmBtn'))$('crmBtn').addEventListener('click', function(){ clearNotifCount('crm'); });
   $('outlookBtn').addEventListener('click', function(){ clearNotifCount('outlook'); });
   /* ---- Tools: Maps / Earth / Zoom / Meet / Wikimapia, official logos ---- */
   var toolsCloseTimer=null;
