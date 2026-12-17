@@ -10014,11 +10014,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   setInterval(refreshDayPhase,10000);
   /* attendance clock: the real current time, ticking */
   function setAttendanceClock(){
+    var sec=$('clockSecond'),min=$('clockMinute'),hr=$('clockHour'),now=$('attendanceNow');
+    if(!sec||!min||!hr||!now)return;
     var t=new Date(),s=t.getSeconds(),m=t.getMinutes(),h=t.getHours()%12;
-    $('clockSecond').setAttribute('transform','rotate('+(s*6)+' 50 50)');
-    $('clockMinute').setAttribute('transform','rotate('+((m+s/60)*6)+' 50 50)');
-    $('clockHour').setAttribute('transform','rotate('+((h+m/60)*30)+' 50 50)');
-    $('attendanceNow').textContent=t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+    sec.setAttribute('transform','rotate('+(s*6)+' 50 50)');
+    min.setAttribute('transform','rotate('+((m+s/60)*6)+' 50 50)');
+    hr.setAttribute('transform','rotate('+((h+m/60)*30)+' 50 50)');
+    now.textContent=t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   }
   setAttendanceClock();
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
