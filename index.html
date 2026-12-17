@@ -3420,6 +3420,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
         Meeting
       </button>
+      <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> My Reports</button>
       <button type="button" data-nav="social-media">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
         Social Media
@@ -4001,7 +4002,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
           <p class="form-foot" id="visitFoot">Your agent name is stamped from your signed-in profile. <button type="button" class="form-signin" data-auth-open>Sign in</button></p>
         </form>
       <section class="card" id="dsrAnalysis" style="margin-top:16px;background:#f4f6f8;border:1px solid #c9d2dc">
-        <div class="form-head"><h2 style="color:#122f4d">My Day</h2><span class="tag">Daily Sales Report</span></div>
+        <div class="form-head"><h2 style="color:#122f4d">My Day</h2><span class="tag">Daily Sales Report · Preview</span></div>
         <p class="form-sub">Your own day only: visits, reservations and sales from your saved entries.</p>
         <div id="dsrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px"></div>
         <div id="dsrChart" style="margin-top:14px"></div>
@@ -4310,7 +4311,14 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       </section>
 
     </section>
-  </main>
+  <section class="view" id="view-my-reports" aria-label="My Reports" hidden inert aria-hidden="true">
+<div class="view-head"><h1>My Reports</h1><p>My target · My Analysis · My Report — your records only, live from the Meeting sheet.</p></div>
+<p id="mrSync" style="color:#5a6b7c">Sign in to load your live report data.</p>
+<div id="mrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0"></div>
+<details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Analysis</b></summary><div id="mrAnalysis" style="margin-top:10px"></div></details>
+<details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Report</b></summary><div id="mrTable" style="overflow:auto;margin-top:10px"></div></details>
+</section>
+</main>
 </div>
 
 <nav class="bottom-nav" aria-label="Hub System Sales sections">
@@ -4341,6 +4349,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
     <span>Meeting</span>
   </button>
+  <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My Reports</span></button>
   <button type="button" data-nav="social-media">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
     <span>Social Media</span>
@@ -4721,7 +4730,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
 
   /* ---- navigation: Overview / Proposals / Inventory / Radar & Compare / Orientation / Meeting ---- */
-  var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads','social-media'];
+  var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports'];
   function syncViews(id){
     VIEW_IDS.forEach(function(v){
       var el=$('view-'+v), on=v===id;
@@ -5405,7 +5414,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     refreshing:false, checkedForUserId:''
   };
   var SESSION_LIMIT_MS=8*60*60*1000;
-  var PROTECTED_VIEWS=['proposals','inventory','market','orientation','meeting','society-ads','social-media'];
+  var PROTECTED_VIEWS=['proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports'];
 
   function hasTeamRole(){
     return !!(authProfile&&(authProfile.role==='sales'||authProfile.role==='admin'));
@@ -11444,7 +11453,47 @@ window.OfficialProposalPdf = OfficialPdf;
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'<script>
+/* My Reports (Team): own-only, live from Meeting sheet via authenticated
+   meeting-read (backend returns own rows for non-admin; client also
+   filters to the signed-in name). Target 15,000,000 EGP per agent. */
+(function(){
+ var TARGET=15000000;
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
+ function myName(){var el=document.getElementById('profileName');return el?(el.value||'').trim():'';}
+ function render(rows){
+  var name=myName(), first=name.split(/\s+/)[0]||'';
+  var own=rows.filter(function(x){var a=(x.salesAgent||'').trim();return a===name||(first&&a.split(/\s+/)[0]===first);});
+  if(!own.length&&rows.length&&name)own=[]; /* honest own-only */
+  var visits=own.length,
+   res=own.filter(function(x){return x.clientStatus==='Reserved'||x.situation==='Reservation';}).length,
+   sold=own.filter(function(x){return x.clientStatus==='Sold'||x.situation==='Contract';});
+  var achieved=sold.reduce(function(s,x){return s+(Number(String(x.price||'').replace(/[^0-9.]/g,''))||0);},0);
+  var remaining=Math.max(TARGET-achieved,0), prog=Math.min(100,Math.round(achieved/TARGET*100));
+  var k=document.getElementById('mrKpis'); if(!k)return;
+  k.innerHTML=[['My Target','EGP 15,000,000'],['Achieved','EGP '+achieved.toLocaleString('en-US')],['Remaining','EGP '+remaining.toLocaleString('en-US')],['Progress',prog+'%'],['Visits',visits],['Reservations',res],['Contracts',sold.length]]
+   .map(function(x){return '<div style="background:#fff;border:1px solid #d5dde6;border-radius:10px;padding:12px"><b style="color:#122f4d;font-size:20px">'+x[1]+'</b><br><span style="color:#5a6b7c">'+x[0]+'</span></div>';}).join('')
+   +'<div style="grid-column:1/-1;color:#33475e"><span style="color:#122f4d">●</span> Target &nbsp; <span style="color:#c49a3f">●</span> Achieved<div style="height:14px;background:#122f4d;border-radius:7px;margin-top:6px;position:relative"><div style="height:14px;background:#c49a3f;border-radius:7px;width:'+prog+'%"></div></div></div>';
+  function group(key){var m={};own.forEach(function(x){var v=x[key]||'—';m[v]=(m[v]||0)+1;});return Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(v){return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef2f6"><span>'+esc(v)+'</span><b>'+m[v]+'</b></div>';}).join('')||'<p>No records yet.</p>';}
+  document.getElementById('mrAnalysis').innerHTML='<h3>Visits by Project</h3>'+group('project')+'<h3>Client Status</h3>'+group('clientStatus')+'<h3>Visits by Source</h3>'+group('source')+'<h3>Visits by Location</h3>'+group('location');
+  document.getElementById('mrTable').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'+['Date','Company','Project','Location','Client Status','Unit Code','Contracts','Price (EGP)'].map(function(h){return '<th style="text-align:left;padding:8px;border-bottom:2px solid #122f4d;color:#122f4d">'+h+'</th>';}).join('')+'</tr></thead><tbody>'
+   +own.slice().reverse().map(function(x){var c=(x.clientStatus==='Sold'||x.situation==='Contract')?'✓':'';return '<tr>'+[x.day||x.timestamp||'',x.companyName||'',x.project||'',x.location||'',x.clientStatus||x.situation||'',x.unitCode||'',c,x.price||''].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #eef2f6">'+esc(v)+'</td>';}).join('')+'</tr>';}).join('')
+   +'</tbody></table>'+(own.length?'':'<p>No records yet — upload a Meeting entry and it will appear here automatically.</p>');
+ }
+ function poll(){
+  var t=token(),sync=document.getElementById('mrSync');
+  if(!t){if(sync)sync.textContent='Sign in to load your live report data.';return;}
+  fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:'meeting-read',clientId:'mr-'+Date.now()})})
+  .then(function(r){return r.json();}).then(function(d){
+    if(d&&d.ok&&Array.isArray(d.rows)){render(d.rows);if(sync)sync.textContent='Live from Meeting sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds · your records only';}
+    else if(sync)sync.textContent='Live read unavailable right now.';
+  }).catch(function(){if(sync)sync.textContent='Live read unavailable right now.';});
+ }
+ poll();setInterval(poll,5000);window.__mrPoll=poll;
+})();
+</script>
+</body></html>';
       saveBlob(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),fileBase()+'.xls');
       closeDownload();
       toast('Excel sheet downloaded — '+downloadRows().length+' projects.');
