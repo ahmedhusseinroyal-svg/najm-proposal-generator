@@ -4145,7 +4145,7 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
           <b>Attendance</b>
         </a>
         <a class="app-tile" href="https://crm.royaldev.com/dashboard" target="_blank" rel="noopener noreferrer" aria-label="Open CRM" title="CRM">
-          <span class="app-tile-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1e8a5f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c0-3.8 2.9-6 6.5-6 1.5 0 2.9.4 4 1.2"/><path d="m15.5 19.5 2 2 4-4.5"/></svg></span>
+          <span class="app-tile-ico"><img src="assets/icon-royal-system.png" alt="" aria-hidden="true" style="width:34px;height:34px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 10px 24px rgba(2,10,20,.4);border:3px solid rgba(255,255,255,.85);transform:scale(1.12)"></span>
           <span><b>CRM</b></span>
         </a>
       </section>
@@ -16198,6 +16198,11 @@ body.lamp-on #lampCone{opacity:1}
 #lampCordBtn.pulling #lampCord{height:118px}
 #lampCordBtn.pulling #lampKnob{top:116px}
 #lampHint{position:fixed;top:244px;right:16px;z-index:9999;background:rgba(10,28,48,.88);color:#f2e7cd;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(232,213,168,.5);box-shadow:0 10px 24px rgba(2,10,20,.35);transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
+@keyframes lampScreenRise{from{transform:translateY(38px);opacity:.5}to{transform:translateY(0);opacity:1}}
+body.lamp-rising main{animation:lampScreenRise 1.15s cubic-bezier(.22,.61,.36,1) both}
+body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
+.faith{transition:box-shadow .8s ease,background .8s ease}
+.faith.lamp-verse-glow{box-shadow:0 0 0 2px rgba(232,213,168,.95),0 0 48px 16px rgba(255,205,92,.8),0 18px 48px rgba(255,190,70,.4)!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,231,170,.95),rgba(255,248,225,.92) 62%,rgba(255,255,255,.9))!important}
 @media (max-width:560px){#lampWrap{right:20px;transform:scale(.92);transform-origin:top right}#lampHint{top:228px;right:10px}}
 </style>
 <div id="lampLockOverlay" aria-hidden="true">
@@ -16252,6 +16257,21 @@ body.lamp-on #lampCone{opacity:1}
       if(state==='checking'&&++tries<12)setTimeout(check,350);
     })();
   }
+  var verseTimer=null;
+  function verseAnimation(on){
+    var faith=document.querySelector('#view-overview .faith')||document.querySelector('.faith');
+    clearTimeout(verseTimer);
+    if(!on){document.body.classList.remove('lamp-rising');if(faith)faith.classList.remove('lamp-verse-glow');return;}
+    document.body.classList.add('lamp-rising');
+    if(faith){
+      setTimeout(function(){faith.scrollIntoView({behavior:'smooth',block:'center'});faith.classList.add('lamp-verse-glow');},250);
+    }
+    verseTimer=setTimeout(function(){
+      if(faith)faith.classList.remove('lamp-verse-glow');
+      document.body.classList.remove('lamp-rising');
+      window.scrollTo({top:0,behavior:'smooth'});
+    },5000);
+  }
   function setLamp(on){
     document.body.classList.toggle('lamp-on',on);
     btn.setAttribute('aria-pressed',on?'true':'false');
@@ -16259,7 +16279,8 @@ body.lamp-on #lampCone{opacity:1}
     hint.textContent=on?'Unlocked — pull again to lock':'Pull the cord';
     hint.style.opacity='1';
     clearTimeout(hintTimer);
-    if(on){hintTimer=setTimeout(function(){hint.style.opacity='0';},3500);openSignIn();}
+    verseAnimation(on);
+    if(on){hintTimer=setTimeout(function(){hint.style.opacity='0';},3500);setTimeout(function(){if(document.body.classList.contains('lamp-on'))openSignIn();},5200);}
   }
   function pull(){
     var now=Date.now(); if(now-lastPull<450)return; lastPull=now;
