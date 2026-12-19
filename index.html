@@ -11979,7 +11979,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 <script id="broker-orientation-js">
 (function(){
   var DATA={
-    royal:{name:'Royal',media:[
+    royal:{name:'Royal',pdf:'assets/profile_Royal.pdf.b64',media:[
       {type:'image',src:'assets/icon-royal-system.png',label:'Royal Developments'},
       {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
       {type:'image',src:'assets/monark-bg-poster.jpg',label:'Monark'},
@@ -12027,7 +12027,17 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     el('boPdfEmptyTitle').textContent=data.name+' PDF';
     el('boMediaTitle').textContent=data.name+' Media';
     var frame=el('boPdfFrame'), empty=el('boPdfEmpty');
-    if(pdfUrls[current]){frame.src=pdfUrls[current];frame.hidden=false;empty.hidden=true;}
+    var pdfSrc=pdfUrls[current]||data.pdf;
+    if(pdfSrc&&/\.b64$/.test(pdfSrc)){
+      var wanted=current; frame.hidden=true; empty.hidden=false;
+      Promise.all([1,2,3,4,5,6,7].map(function(n){return fetch(pdfSrc+'.part'+n).then(function(r){return r.text();});})).then(function(chunks){var t=chunks.join('');
+        var bin=atob(t.replace(/\s/g,'')); var bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        pdfUrls[wanted]=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+        if(current===wanted){frame.src=pdfUrls[wanted];frame.hidden=false;empty.hidden=true;}
+      }).catch(function(){});
+    }
+    else if(pdfSrc){frame.src=pdfSrc;frame.hidden=false;empty.hidden=true;}
     else{frame.removeAttribute('src');frame.hidden=true;empty.hidden=false;}
     var grid=el('boMediaGrid'); grid.innerHTML='';
     data.media.forEach(function(item,index){
@@ -12045,7 +12055,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   });
   el('boPdfInput').addEventListener('change',function(event){
     var file=event.target.files&&event.target.files[0]; if(!file)return;
-    if(pdfUrls[current])URL.revokeObjectURL(pdfUrls[current]);
+    if(pdfUrls[current]&&pdfUrls[current].indexOf('blob:')===0)URL.revokeObjectURL(pdfUrls[current]);
     pdfUrls[current]=URL.createObjectURL(file); render();
     el('boStatus').textContent=file.name+' is open in the PDF viewer.';
   });
