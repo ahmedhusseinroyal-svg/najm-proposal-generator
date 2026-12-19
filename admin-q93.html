@@ -16410,7 +16410,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     var pdfSrc=pdfUrls[current]||data.pdf;
     if(pdfSrc&&/\.b64$/.test(pdfSrc)){
       var wanted=current; frame.hidden=true; empty.hidden=false;
-      Promise.all([1,2,3,4,5,6,7].map(function(n){return fetch(pdfSrc+'.part'+n).then(function(r){return r.text();});})).then(function(chunks){var t=chunks.join('');
+      Promise.all([1,2,3,4,5,6,7].map(function(n){return fetch('assets/profile_Royal-'+n+'.txt').then(function(r){return r.text();});})).then(function(chunks){var t=chunks.join('');
         var bin=atob(t.replace(/\s/g,'')); var bytes=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
         pdfUrls[wanted]=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
