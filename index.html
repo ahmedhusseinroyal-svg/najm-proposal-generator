@@ -4770,7 +4770,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   });
 
   /* ---- navigation: Overview / Proposals / Inventory / Radar & Compare / Orientation / Meeting ---- */
-  var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports'];
+  var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports','broker-orientation'];
   function syncViews(id){
     VIEW_IDS.forEach(function(v){
       var el=$('view-'+v), on=v===id;
@@ -5454,7 +5454,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     refreshing:false, checkedForUserId:''
   };
   var SESSION_LIMIT_MS=8*60*60*1000;
-  var PROTECTED_VIEWS=['proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports'];
+  var PROTECTED_VIEWS=['proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports','broker-orientation'];
 
   function hasTeamRole(){
     return !!(authProfile&&(authProfile.role==='sales'||authProfile.role==='admin'));
@@ -11492,91 +11492,7 @@ window.OfficialProposalPdf = OfficialPdf;
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'
-<script id="broker-orientation-js">
-(function(){
-  var DATA={
-    royal:{name:'Royal',media:[
-      {type:'image',src:'assets/icon-royal-system.png',label:'Royal Developments'},
-      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
-      {type:'image',src:'assets/monark-bg-poster.jpg',label:'Monark'},
-      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'}
-    ]},
-    capital:{name:'Capital Prime',media:[
-      {type:'video',src:'assets/capital-prime-bg-light.mp4',poster:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime Video'},
-      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
-      {type:'image',src:'assets/capital-prime-logo.png',label:'Capital Prime Logo'}
-    ]},
-    monark:{name:'Monark',media:[
-      {type:'video',src:'assets/monark-bg-full.mp4',poster:'assets/monark-bg-poster.jpg',label:'Monark Video'},
-      {type:'image',src:'assets/monark-masterplan-numbered.jpg',label:'Master Plan'},
-      {type:'image',src:'assets/monark-type-a-building.jpg',label:'Building A'},
-      {type:'image',src:'assets/monark-type-b-building.jpg',label:'Building B'},
-      {type:'image',src:'assets/monark-type-c-building.jpg',label:'Building C'},
-      {type:'image',src:'assets/monark-townhouse-building.jpg',label:'Townhouse'}
-    ]},
-    najm:{name:'NAJM',media:[
-      {type:'video',src:'assets/najm-bg-full.mp4',poster:'assets/najm-bg-poster.jpg',label:'NAJM Video'},
-      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'},
-      {type:'image',src:'assets/najm-type-a-building.jpg',label:'Type A'},
-      {type:'image',src:'assets/najm-type-b-building.jpg',label:'Type B'},
-      {type:'image',src:'assets/najm-type-c-building.jpg',label:'Type C'},
-      {type:'image',src:'assets/najm-star-house-terrace.jpg',label:'Star House Terrace'}
-    ]}
-  };
-  var current='royal', pdfUrls={};
-  function el(id){return document.getElementById(id);}
-  function mediaNode(item,controls){
-    var node=document.createElement(item.type==='video'?'video':'img');
-    node.src=item.src; node.alt=item.label||'';
-    if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;if(item.poster)node.poster=item.poster;}
-    return node;
-  }
-  function selectMedia(index){
-    var item=DATA[current].media[index]; if(!item)return;
-    var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
-    Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){child.classList.toggle('active',i===index);});
-  }
-  function render(){
-    var data=DATA[current];
-    document.querySelectorAll('[data-bo-project]').forEach(function(tab){tab.classList.toggle('active',tab.getAttribute('data-bo-project')===current);});
-    el('boPdfTitle').textContent=data.name+' PDF';
-    el('boPdfEmptyTitle').textContent=data.name+' PDF';
-    el('boMediaTitle').textContent=data.name+' Media';
-    var frame=el('boPdfFrame'), empty=el('boPdfEmpty');
-    if(pdfUrls[current]){frame.src=pdfUrls[current];frame.hidden=false;empty.hidden=true;}
-    else{frame.removeAttribute('src');frame.hidden=true;empty.hidden=false;}
-    var grid=el('boMediaGrid'); grid.innerHTML='';
-    data.media.forEach(function(item,index){
-      var button=document.createElement('button');button.type='button';button.className='bo-media-item';
-      button.appendChild(mediaNode(item,false));
-      var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
-      button.addEventListener('click',function(){selectMedia(index);});
-      grid.appendChild(button);
-    });
-    selectMedia(0);
-    try{el('boNotes').value=localStorage.getItem('broker-orientation-notes-'+current)||'';}catch(e){el('boNotes').value='';}
-  }
-  document.querySelectorAll('[data-bo-project]').forEach(function(tab){
-    tab.addEventListener('click',function(){current=tab.getAttribute('data-bo-project');render();});
-  });
-  el('boPdfInput').addEventListener('change',function(event){
-    var file=event.target.files&&event.target.files[0]; if(!file)return;
-    if(pdfUrls[current])URL.revokeObjectURL(pdfUrls[current]);
-    pdfUrls[current]=URL.createObjectURL(file); render();
-    el('boStatus').textContent=file.name+' is open in the PDF viewer.';
-  });
-  el('boNotes').addEventListener('input',function(){
-    try{localStorage.setItem('broker-orientation-notes-'+current,el('boNotes').value);}catch(e){}
-  });
-  el('boFullscreen').addEventListener('click',function(){
-    var shell=el('brokerOrientationShell');
-    if(shell.requestFullscreen)shell.requestFullscreen();
-  });
-  render();
-})();
-</script>
-</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
       saveBlob(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),fileBase()+'.xls');
       closeDownload();
       toast('Excel sheet downloaded — '+downloadRows().length+' projects.');
@@ -12058,6 +11974,89 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   btn.addEventListener('pointercancel',function(){startY=null;});
   btn.addEventListener('click',function(e){if(e.detail===0)pull();});
   window.__lampSet=setLamp;
+})();
+</script>
+<script id="broker-orientation-js">
+(function(){
+  var DATA={
+    royal:{name:'Royal',media:[
+      {type:'image',src:'assets/icon-royal-system.png',label:'Royal Developments'},
+      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
+      {type:'image',src:'assets/monark-bg-poster.jpg',label:'Monark'},
+      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'}
+    ]},
+    capital:{name:'Capital Prime',media:[
+      {type:'video',src:'assets/capital-prime-bg-light.mp4',poster:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime Video'},
+      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
+      {type:'image',src:'assets/capital-prime-logo.png',label:'Capital Prime Logo'}
+    ]},
+    monark:{name:'Monark',media:[
+      {type:'video',src:'assets/monark-bg-full.mp4',poster:'assets/monark-bg-poster.jpg',label:'Monark Video'},
+      {type:'image',src:'assets/monark-masterplan-numbered.jpg',label:'Master Plan'},
+      {type:'image',src:'assets/monark-type-a-building.jpg',label:'Building A'},
+      {type:'image',src:'assets/monark-type-b-building.jpg',label:'Building B'},
+      {type:'image',src:'assets/monark-type-c-building.jpg',label:'Building C'},
+      {type:'image',src:'assets/monark-townhouse-building.jpg',label:'Townhouse'}
+    ]},
+    najm:{name:'NAJM',media:[
+      {type:'video',src:'assets/najm-bg-full.mp4',poster:'assets/najm-bg-poster.jpg',label:'NAJM Video'},
+      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'},
+      {type:'image',src:'assets/najm-type-a-building.jpg',label:'Type A'},
+      {type:'image',src:'assets/najm-type-b-building.jpg',label:'Type B'},
+      {type:'image',src:'assets/najm-type-c-building.jpg',label:'Type C'},
+      {type:'image',src:'assets/najm-star-house-terrace.jpg',label:'Star House Terrace'}
+    ]}
+  };
+  var current='royal', pdfUrls={};
+  function el(id){return document.getElementById(id);}
+  function mediaNode(item,controls){
+    var node=document.createElement(item.type==='video'?'video':'img');
+    node.src=item.src; node.alt=item.label||'';
+    if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;if(item.poster)node.poster=item.poster;}
+    return node;
+  }
+  function selectMedia(index){
+    var item=DATA[current].media[index]; if(!item)return;
+    var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
+    Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){child.classList.toggle('active',i===index);});
+  }
+  function render(){
+    var data=DATA[current];
+    document.querySelectorAll('[data-bo-project]').forEach(function(tab){tab.classList.toggle('active',tab.getAttribute('data-bo-project')===current);});
+    el('boPdfTitle').textContent=data.name+' PDF';
+    el('boPdfEmptyTitle').textContent=data.name+' PDF';
+    el('boMediaTitle').textContent=data.name+' Media';
+    var frame=el('boPdfFrame'), empty=el('boPdfEmpty');
+    if(pdfUrls[current]){frame.src=pdfUrls[current];frame.hidden=false;empty.hidden=true;}
+    else{frame.removeAttribute('src');frame.hidden=true;empty.hidden=false;}
+    var grid=el('boMediaGrid'); grid.innerHTML='';
+    data.media.forEach(function(item,index){
+      var button=document.createElement('button');button.type='button';button.className='bo-media-item';
+      button.appendChild(mediaNode(item,false));
+      var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
+      button.addEventListener('click',function(){selectMedia(index);});
+      grid.appendChild(button);
+    });
+    selectMedia(0);
+    try{el('boNotes').value=localStorage.getItem('broker-orientation-notes-'+current)||'';}catch(e){el('boNotes').value='';}
+  }
+  document.querySelectorAll('[data-bo-project]').forEach(function(tab){
+    tab.addEventListener('click',function(){current=tab.getAttribute('data-bo-project');render();});
+  });
+  el('boPdfInput').addEventListener('change',function(event){
+    var file=event.target.files&&event.target.files[0]; if(!file)return;
+    if(pdfUrls[current])URL.revokeObjectURL(pdfUrls[current]);
+    pdfUrls[current]=URL.createObjectURL(file); render();
+    el('boStatus').textContent=file.name+' is open in the PDF viewer.';
+  });
+  el('boNotes').addEventListener('input',function(){
+    try{localStorage.setItem('broker-orientation-notes-'+current,el('boNotes').value);}catch(e){}
+  });
+  el('boFullscreen').addEventListener('click',function(){
+    var shell=el('brokerOrientationShell');
+    if(shell.requestFullscreen)shell.requestFullscreen();
+  });
+  render();
 })();
 </script>
 </body>
