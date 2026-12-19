@@ -16197,13 +16197,13 @@ body.lamp-on #lampCone{opacity:1}
 #lampKnob{position:absolute;top:94px;left:50%;width:17px;height:24px;margin-left:-8.5px;border-radius:9px 9px 11px 11px;background:linear-gradient(160deg,#e8d5a8,#b9975b 60%,#8a6a35);box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 1px 2px rgba(255,255,255,.7);transition:top .28s cubic-bezier(.34,1.56,.64,1)}
 #lampCordBtn.pulling #lampCord{height:118px}
 #lampCordBtn.pulling #lampKnob{top:116px}
-#lampHint{position:fixed;top:244px;right:16px;z-index:9999;background:rgba(10,28,48,.88);color:#f2e7cd;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:999px;border:1px solid rgba(232,213,168,.5);box-shadow:0 10px 24px rgba(2,10,20,.35);transition:opacity .5s ease;pointer-events:none;white-space:nowrap}
+
 @keyframes lampScreenRise{from{transform:translateY(38px);opacity:.5}to{transform:translateY(0);opacity:1}}
 body.lamp-rising main{animation:lampScreenRise 1.15s cubic-bezier(.22,.61,.36,1) both}
 body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 .faith{transition:box-shadow .8s ease,background .8s ease}
 .faith.lamp-verse-glow{box-shadow:0 0 0 2px rgba(232,213,168,.95),0 0 48px 16px rgba(255,205,92,.8),0 18px 48px rgba(255,190,70,.4)!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,231,170,.95),rgba(255,248,225,.92) 62%,rgba(255,255,255,.9))!important}
-@media (max-width:560px){#lampWrap{right:20px;transform:scale(.92);transform-origin:top right}#lampHint{top:228px;right:10px}}
+@media (max-width:560px){#lampWrap{right:20px;transform:scale(.92);transform-origin:top right}}
 </style>
 <div id="lampLockOverlay" aria-hidden="true">
   <div id="lampLockCard">
@@ -16221,10 +16221,9 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     <span id="lampCord"></span><span id="lampKnob"></span>
   </button>
 </div>
-<div id="lampHint">Pull the cord</div>
 <script>
 (function(){
-  var btn=document.getElementById('lampCordBtn'),hint=document.getElementById('lampHint'),hintTimer=null,lastPull=0;
+  var btn=document.getElementById('lampCordBtn'),lastPull=0;
   function authKnownState(){
     var label=document.getElementById('accountBtnLabel')||document.getElementById('authBtnLabel');
     var text=label?(label.textContent||'').trim():'';
@@ -16276,11 +16275,8 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     document.body.classList.toggle('lamp-on',on);
     btn.setAttribute('aria-pressed',on?'true':'false');
     btn.setAttribute('aria-label',on?'Pull the lamp cord to lock the screen':'Pull the lamp cord to unlock');
-    hint.textContent=on?'Unlocked — pull again to lock':'Pull the cord';
-    hint.style.opacity='1';
-    clearTimeout(hintTimer);
     verseAnimation(on);
-    if(on){hintTimer=setTimeout(function(){hint.style.opacity='0';},3500);setTimeout(function(){if(document.body.classList.contains('lamp-on'))openSignIn();},5200);}
+    if(on){setTimeout(function(){if(document.body.classList.contains('lamp-on'))openSignIn();},5200);}
   }
   function pull(){
     var now=Date.now(); if(now-lastPull<450)return; lastPull=now;
