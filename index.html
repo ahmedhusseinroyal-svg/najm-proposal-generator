@@ -3362,7 +3362,28 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 </style>
 <style>/* Back white word+arrow both versions (Ahmed 2026-12-18) */ .orient-back,.back-link,#setPasswordCancelBtn{color:#fff!important;background:linear-gradient(160deg,var(--navy-2,#1b3a5c),var(--navy,#102a43))!important;border:1px solid rgba(185,151,91,.55)!important;border-radius:13px!important;padding:11px 18px!important;box-shadow:0 8px 20px rgba(16,42,67,.22)} .orient-back svg,.back-link svg{color:#fff!important;stroke:#fff!important} .orient-back:hover,.back-link:hover,#setPasswordCancelBtn:hover{filter:brightness(1.12)}</style>
 <style>/* Small adjacent cards, full word one line + Attendance same color as Outlook (Ahmed 2026-12-18) */ .quick-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.82fr)!important;gap:10px!important} .quick-tile{min-height:62px!important;padding:8px 10px!important;gap:8px!important;border-radius:16px!important} .quick-tile .q-logo{width:36px!important;height:36px!important;flex-basis:36px!important} .quick-tile b{font-size:16px!important;white-space:nowrap!important} .quick-tile small{font-size:10.5px!important} .quick-tile .q-arrow{display:none!important} .att-circle{color:#fff!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(232,213,168,.45)!important;padding:8px 6px!important;gap:4px!important;border-radius:16px!important;min-width:0!important} .att-circle .att-ring{width:42px!important;height:42px!important} .att-circle b{font-size:11px!important;white-space:nowrap!important;letter-spacing:0!important} @media(max-width:560px){.quick-row{gap:7px!important}.quick-tile{min-height:56px!important;padding:7px!important;gap:6px!important}.quick-tile .q-logo{width:30px!important;height:30px!important;flex-basis:30px!important}.quick-tile b{font-size:14.5px!important}.quick-tile small{display:none!important}.att-circle .att-ring{width:36px!important;height:36px!important}.att-circle b{font-size:10px!important}}</style>
-<style>/* Smaller cards (Ahmed 2026-12-18) */.quick-row{gap:6px!important}.quick-tile{min-height:54px!important;padding:6px!important;gap:5px!important;border-radius:14px!important}.quick-tile .q-logo{width:28px!important;height:28px!important;flex-basis:28px!important}.quick-tile b{font-size:13.5px!important;white-space:nowrap!important}.quick-tile small{display:none!important}.att-circle{padding:5px 3px!important;gap:2px!important;border-radius:14px!important}.att-circle .att-ring{width:30px!important;height:30px!important}.att-circle b{font-size:9.5px!important;white-space:nowrap!important}</style><style>/* Icon top text below + bigger text (Ahmed 2026-12-18) */.quick-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}.quick-tile{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:76px!important;padding:8px 4px!important;gap:5px!important}.quick-tile .q-logo{width:34px!important;height:34px!important;flex-basis:34px!important}.quick-tile b{font-size:15.5px!important;white-space:nowrap!important}.quick-tile .q-logo svg{width:32px;height:32px;display:block}.att-circle{min-height:76px!important;padding:8px 4px!important;gap:5px!important}.att-circle .att-ring{width:34px!important;height:34px!important}.att-circle b{font-size:11.5px!important;white-space:nowrap!important}</style></head>
+<style>/* Smaller cards (Ahmed 2026-12-18) */.quick-row{gap:6px!important}.quick-tile{min-height:54px!important;padding:6px!important;gap:5px!important;border-radius:14px!important}.quick-tile .q-logo{width:28px!important;height:28px!important;flex-basis:28px!important}.quick-tile b{font-size:13.5px!important;white-space:nowrap!important}.quick-tile small{display:none!important}.att-circle{padding:5px 3px!important;gap:2px!important;border-radius:14px!important}.att-circle .att-ring{width:30px!important;height:30px!important}.att-circle b{font-size:9.5px!important;white-space:nowrap!important}</style><style>/* Icon top text below + bigger text (Ahmed 2026-12-18) */.quick-row{grid-template-columns:repeat(4,minmax(0,1fr))!important}.quick-tile{flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-height:76px!important;padding:8px 4px!important;gap:5px!important}.quick-tile .q-logo{width:34px!important;height:34px!important;flex-basis:34px!important}.quick-tile b{font-size:15.5px!important;white-space:nowrap!important}.quick-tile .q-logo svg{width:32px;height:32px;display:block}.att-circle{min-height:76px!important;padding:8px 4px!important;gap:5px!important}.att-circle .att-ring{width:34px!important;height:34px!important}.att-circle b{font-size:11.5px!important;white-space:nowrap!important}</style>
+<style id="broker-orientation-css">
+#view-broker-orientation{--bo-navy:#102a43;--bo-navy2:#1b3a5c;--bo-gold:#b9975b;--bo-bg:#eef1f4;--bo-card:#fff;--bo-line:#d7dee6;--bo-muted:#64748b;color:var(--bo-navy)}
+.bo-shell{background:linear-gradient(180deg,#f7f8fa,#e9edf2);border:1px solid var(--bo-line);border-radius:24px;padding:18px;box-shadow:0 18px 45px rgba(16,42,67,.12)}
+.bo-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}.bo-head h1{margin:0;font-size:clamp(26px,4vw,42px);letter-spacing:-.03em}.bo-head p{margin:5px 0 0;color:var(--bo-muted)}
+.bo-full{border:0;border-radius:12px;padding:11px 16px;background:var(--bo-navy);color:#fff;font-weight:800;cursor:pointer}
+.bo-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#dde3ea;padding:6px;border-radius:16px;margin-bottom:14px}
+.bo-tab{border:0;border-radius:12px;padding:13px 8px;background:transparent;color:var(--bo-navy);font-weight:900;cursor:pointer}.bo-tab.active{background:var(--bo-navy);color:#fff;box-shadow:0 8px 20px rgba(16,42,67,.22)}
+.bo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.bo-panel{background:var(--bo-card);border:1px solid var(--bo-line);border-radius:18px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
+.bo-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--bo-line);background:#f8fafc}.bo-panel-head b{font-size:16px}.bo-panel-head span{color:var(--bo-muted);font-size:12px}
+.bo-pdf-frame{flex:1;width:100%;min-height:520px;border:0;background:#e5e9ef}
+.bo-empty{flex:1;display:grid;place-items:center;text-align:center;padding:34px;color:var(--bo-muted);background:repeating-linear-gradient(135deg,#f8fafc,#f8fafc 14px,#f1f5f9 14px,#f1f5f9 28px)}
+.bo-empty strong{display:block;color:var(--bo-navy);font-size:22px;margin-bottom:8px}.bo-file{display:inline-block;margin-top:16px;background:var(--bo-navy);color:#fff;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer}.bo-file input{display:none}
+.bo-media-main{height:330px;background:#0b1d31;display:grid;place-items:center;overflow:hidden}.bo-media-main img,.bo-media-main video{width:100%;height:100%;object-fit:cover;display:block}
+.bo-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px;overflow:auto}
+.bo-media-item{border:2px solid transparent;border-radius:13px;overflow:hidden;background:#eef2f6;cursor:pointer;padding:0;text-align:left}.bo-media-item.active{border-color:var(--bo-gold)}.bo-media-item img,.bo-media-item video{width:100%;height:92px;object-fit:cover;display:block}.bo-media-item span{display:block;padding:7px 8px;font-size:11px;font-weight:800;color:var(--bo-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-notes{margin-top:14px;background:#fff;border:1px solid var(--bo-line);border-radius:18px;padding:14px}.bo-notes label{font-weight:900;display:block;margin-bottom:8px}.bo-notes textarea{width:100%;box-sizing:border-box;min-height:92px;border:1px solid var(--bo-line);border-radius:13px;padding:12px;font:inherit;resize:vertical;background:#fbfcfd;color:var(--bo-navy)}
+.bo-status{font-size:12px;color:var(--bo-muted);margin-top:8px}
+@media(max-width:900px){.bo-grid{grid-template-columns:1fr}.bo-panel{min-height:480px}.bo-pdf-frame{min-height:420px}.bo-tabs{grid-template-columns:repeat(2,1fr)}.bo-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
 <body>
 <div class="daylight" aria-hidden="true" inert><i class="dl-morning"></i><i class="dl-afternoon"></i><i class="dl-evening"></i></div>
 
@@ -3440,6 +3461,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
       <button type="button" data-nav="social-media">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
         Social Media
+      </button>
+      <button type="button" data-nav="broker-orientation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 8h4M7 12h7"/></svg>
+        Broker Orientation
       </button>
     </nav>
   </aside>
@@ -4293,6 +4318,42 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 <details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Analysis</b></summary><div id="mrAnalysis" style="margin-top:10px"></div></details>
 <details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Report</b></summary><div id="mrTable" style="overflow:auto;margin-top:10px"></div></details>
 </section>
+
+    <section class="view" id="view-broker-orientation" aria-label="Broker Orientation" hidden inert aria-hidden="true">
+      <div class="bo-shell" id="brokerOrientationShell">
+        <div class="bo-head">
+          <div><h1>Broker Orientation</h1><p>Presentation workspace · PDF on the left · Images &amp; videos on the right</p></div>
+          <button class="bo-full" id="boFullscreen" type="button">Fullscreen</button>
+        </div>
+        <div class="bo-tabs" role="tablist" aria-label="Broker Orientation projects">
+          <button class="bo-tab active" type="button" data-bo-project="royal">Royal</button>
+          <button class="bo-tab" type="button" data-bo-project="capital">Capital Prime</button>
+          <button class="bo-tab" type="button" data-bo-project="monark">Monark</button>
+          <button class="bo-tab" type="button" data-bo-project="najm">NAJM</button>
+        </div>
+        <div class="bo-grid">
+          <article class="bo-panel" aria-label="PDF viewer">
+            <div class="bo-panel-head"><b id="boPdfTitle">Royal PDF</b><span>Presentation file</span></div>
+            <div class="bo-empty" id="boPdfEmpty">
+              <div><strong id="boPdfEmptyTitle">Royal PDF</strong><span>Choose the presentation PDF to display it here.</span><br>
+              <label class="bo-file">Choose PDF<input id="boPdfInput" type="file" accept="application/pdf,.pdf"></label></div>
+            </div>
+            <iframe class="bo-pdf-frame" id="boPdfFrame" title="Broker Orientation PDF" hidden></iframe>
+          </article>
+          <article class="bo-panel" aria-label="Images and videos">
+            <div class="bo-panel-head"><b id="boMediaTitle">Royal Media</b><span>Images &amp; videos</span></div>
+            <div class="bo-media-main" id="boMediaMain"></div>
+            <div class="bo-media-grid" id="boMediaGrid"></div>
+          </article>
+        </div>
+        <div class="bo-notes">
+          <label for="boNotes">Presentation Notes</label>
+          <textarea id="boNotes" placeholder="Write the key points you want to say during the presentation..."></textarea>
+          <div class="bo-status" id="boStatus">Notes are saved on this device for each project.</div>
+        </div>
+      </div>
+    </section>
+
 </main>
 </div>
 
@@ -4328,6 +4389,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
   <button type="button" data-nav="social-media">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
     <span>Social Media</span>
+  </button>
+  <button type="button" data-nav="broker-orientation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3M8 21h8M7 8h4M7 12h7"/></svg>
+    <span>Broker</span>
   </button>
 </nav>
 
@@ -11427,7 +11492,91 @@ window.OfficialProposalPdf = OfficialPdf;
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'
+<script id="broker-orientation-js">
+(function(){
+  var DATA={
+    royal:{name:'Royal',media:[
+      {type:'image',src:'assets/icon-royal-system.png',label:'Royal Developments'},
+      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
+      {type:'image',src:'assets/monark-bg-poster.jpg',label:'Monark'},
+      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'}
+    ]},
+    capital:{name:'Capital Prime',media:[
+      {type:'video',src:'assets/capital-prime-bg-light.mp4',poster:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime Video'},
+      {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
+      {type:'image',src:'assets/capital-prime-logo.png',label:'Capital Prime Logo'}
+    ]},
+    monark:{name:'Monark',media:[
+      {type:'video',src:'assets/monark-bg-full.mp4',poster:'assets/monark-bg-poster.jpg',label:'Monark Video'},
+      {type:'image',src:'assets/monark-masterplan-numbered.jpg',label:'Master Plan'},
+      {type:'image',src:'assets/monark-type-a-building.jpg',label:'Building A'},
+      {type:'image',src:'assets/monark-type-b-building.jpg',label:'Building B'},
+      {type:'image',src:'assets/monark-type-c-building.jpg',label:'Building C'},
+      {type:'image',src:'assets/monark-townhouse-building.jpg',label:'Townhouse'}
+    ]},
+    najm:{name:'NAJM',media:[
+      {type:'video',src:'assets/najm-bg-full.mp4',poster:'assets/najm-bg-poster.jpg',label:'NAJM Video'},
+      {type:'image',src:'assets/najm-bg-poster.jpg',label:'NAJM'},
+      {type:'image',src:'assets/najm-type-a-building.jpg',label:'Type A'},
+      {type:'image',src:'assets/najm-type-b-building.jpg',label:'Type B'},
+      {type:'image',src:'assets/najm-type-c-building.jpg',label:'Type C'},
+      {type:'image',src:'assets/najm-star-house-terrace.jpg',label:'Star House Terrace'}
+    ]}
+  };
+  var current='royal', pdfUrls={};
+  function el(id){return document.getElementById(id);}
+  function mediaNode(item,controls){
+    var node=document.createElement(item.type==='video'?'video':'img');
+    node.src=item.src; node.alt=item.label||'';
+    if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;if(item.poster)node.poster=item.poster;}
+    return node;
+  }
+  function selectMedia(index){
+    var item=DATA[current].media[index]; if(!item)return;
+    var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
+    Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){child.classList.toggle('active',i===index);});
+  }
+  function render(){
+    var data=DATA[current];
+    document.querySelectorAll('[data-bo-project]').forEach(function(tab){tab.classList.toggle('active',tab.getAttribute('data-bo-project')===current);});
+    el('boPdfTitle').textContent=data.name+' PDF';
+    el('boPdfEmptyTitle').textContent=data.name+' PDF';
+    el('boMediaTitle').textContent=data.name+' Media';
+    var frame=el('boPdfFrame'), empty=el('boPdfEmpty');
+    if(pdfUrls[current]){frame.src=pdfUrls[current];frame.hidden=false;empty.hidden=true;}
+    else{frame.removeAttribute('src');frame.hidden=true;empty.hidden=false;}
+    var grid=el('boMediaGrid'); grid.innerHTML='';
+    data.media.forEach(function(item,index){
+      var button=document.createElement('button');button.type='button';button.className='bo-media-item';
+      button.appendChild(mediaNode(item,false));
+      var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
+      button.addEventListener('click',function(){selectMedia(index);});
+      grid.appendChild(button);
+    });
+    selectMedia(0);
+    try{el('boNotes').value=localStorage.getItem('broker-orientation-notes-'+current)||'';}catch(e){el('boNotes').value='';}
+  }
+  document.querySelectorAll('[data-bo-project]').forEach(function(tab){
+    tab.addEventListener('click',function(){current=tab.getAttribute('data-bo-project');render();});
+  });
+  el('boPdfInput').addEventListener('change',function(event){
+    var file=event.target.files&&event.target.files[0]; if(!file)return;
+    if(pdfUrls[current])URL.revokeObjectURL(pdfUrls[current]);
+    pdfUrls[current]=URL.createObjectURL(file); render();
+    el('boStatus').textContent=file.name+' is open in the PDF viewer.';
+  });
+  el('boNotes').addEventListener('input',function(){
+    try{localStorage.setItem('broker-orientation-notes-'+current,el('boNotes').value);}catch(e){}
+  });
+  el('boFullscreen').addEventListener('click',function(){
+    var shell=el('brokerOrientationShell');
+    if(shell.requestFullscreen)shell.requestFullscreen();
+  });
+  render();
+})();
+</script>
+</body></html>';
       saveBlob(new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),fileBase()+'.xls');
       closeDownload();
       toast('Excel sheet downloaded — '+downloadRows().length+' projects.');
