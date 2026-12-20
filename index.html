@@ -3385,6 +3385,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 .bo-saved-bar label{font-size:12px;font-weight:900;color:var(--bo-navy)}
 .bo-saved-bar select{flex:1;min-width:140px;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:inherit;font-size:13px;font-weight:700;color:var(--bo-navy);background:#fff}
 .bo-saved-note{flex-basis:100%;font-size:11px;color:var(--bo-muted)}
+.bo-media-item{position:relative}.bo-play-badge{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:rgba(16,42,67,.82);color:#fff;display:grid!important;place-items:center;font-size:17px!important;padding:0!important;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.85)}
 .bo-media-delete{position:absolute;top:6px;right:6px;z-index:2;border:0;border-radius:9px;padding:6px 10px;background:#b42318;color:#fff;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .bo-media-delete:hover{background:#912018}
 @media(max-width:900px){.bo-media-delete{top:4px;right:4px;padding:5px 7px;font-size:11px}}
@@ -12229,24 +12230,42 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   }
 
   function el(id){return document.getElementById(id);}
-  function mediaNode(item,controls){
+  function loadPartsVideo(item){
+    if(item._blobUrl)return Promise.resolve(item._blobUrl);
+    if(item._partsPromise)return item._partsPromise;
+    item._partsPromise=Promise.all(item.parts.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('part');return r.text();});}))
+    .then(function(chunks){
+      var b64=chunks.join('').replace(/\s/g,''),bin=atob(b64),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      item._blobUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
+      return item._blobUrl;
+    }).catch(function(err){item._partsPromise=null;throw err;});
+    return item._partsPromise;
+  }
+  function mediaNode(item,controls,preview){
     if(item.type==='pdf'){var thumb=document.createElement('div');thumb.className='bo-pdf-thumb';thumb.textContent='PDF';thumb.setAttribute('aria-label',item.label||'PDF file');return thumb;}
     var node=document.createElement(item.type==='video'?'video':'img');
     node.alt=item.label||'';
-    if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;node.preload=item.parts?'none':'metadata';if(item.poster)node.poster=item.poster;}
+    if(item.type==='video'){
+      node.controls=!!controls;node.loop=true;node.playsInline=true;
+      node.muted=preview?true:!controls;
+      node.autoplay=!!preview;
+      node.preload=preview?'auto':'metadata';
+      if(item.poster)node.poster=item.poster;
+      node.setAttribute('aria-label',(item.label||'Video')+(preview?' preview — tap to show large in the 70% area':''));
+    }
+    function startPreview(){if(preview&&item.type==='video'){node.muted=true;var pr=node.play();if(pr&&pr.catch)pr.catch(function(){});}}
     if(item.parts){
-      if(item._blobUrl){node.src=item._blobUrl;}
-      else if(controls&&item._loadParts){
-        boTransientStatus('Loading '+(item.label||'video')+'...');
-        Promise.all(item.parts.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('part');return r.text();});}))
-        .then(function(chunks){
-          var b64=chunks.join('').replace(/\s/g,''),bin=atob(b64),bytes=new Uint8Array(bin.length);
-          for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-          item._blobUrl=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));
-          node.src=item._blobUrl;var pr=node.play();if(pr&&pr.catch)pr.catch(function(){});
+      if(item._blobUrl){node.src=item._blobUrl;startPreview();}
+      else{
+        if(!preview)boTransientStatus('Loading '+(item.label||'video')+'...');
+        loadPartsVideo(item).then(function(url){
+          node.src=url;
+          if(preview)startPreview();
+          else{var pr=node.play();if(pr&&pr.catch)pr.catch(function(){});}
         }).catch(function(){boStatus('Could not load '+(item.label||'video')+'. Check your connection and try again.',true);});
       }
-    }else{node.src=item.src;}
+    }else{node.src=item.src;startPreview();}
     return node;
   }
   function savedMediaItems(){
@@ -12259,7 +12278,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   function allMedia(){return savedMediaItems().concat(customMedia[current]||[]).concat(DATA[current].media.filter(function(item){return !isBuiltInMediaHidden(current,item);}));}
   function selectMedia(index){
     var item=allMedia()[index]; if(!item)return;
-    var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
+    var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true,true));
     Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){var b=child.querySelector('.bo-media-item')||child;b.classList.toggle('active',i===index);});
   }
   function hideStage(){
@@ -12293,7 +12312,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       ++renderSeq;
       el('boPagesWrap').hidden=true; el('boPdfEmpty').hidden=true; el('boStage').hidden=false;
       var body=el('boStageBody'); body.innerHTML='';
-      item._loadParts=true; var node=mediaNode(item,true); body.appendChild(node);
+      Array.prototype.forEach.call(el('boMediaGrid').querySelectorAll('video'),function(v){v.pause();}); var node=mediaNode(item,true,false); body.appendChild(node);
       if(item.type==='video'){node.muted=false;var play=node.play();if(play&&play.catch)play.catch(function(){});}
     }
     boStatus((item.label||'File')+' is showing in the large 70% area. Use Back to PDF to return.');
@@ -12447,7 +12466,8 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     allMedia().forEach(function(item,index){
       var wrap=document.createElement('div');wrap.className='bo-media-wrap';
       var button=document.createElement('button');button.type='button';button.className='bo-media-item';
-      button.appendChild(mediaNode(item,false));
+      button.appendChild(mediaNode(item,false,true));
+      if(item.type==='video'){var badge=document.createElement('span');badge.className='bo-play-badge';badge.textContent='\u25B6';badge.setAttribute('aria-hidden','true');button.appendChild(badge);}
       var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
       button.title='Show large in the 70% area';
       button.addEventListener('click',function(){openStage(item,index);});
