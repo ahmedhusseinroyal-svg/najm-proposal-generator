@@ -3941,6 +3941,7 @@ button.bo-add,button.bo-file{font:inherit}
 .bo-stage-body video{width:100%;max-height:72vh;background:#000;display:block;border-radius:8px}
 .bo-pdf-thumb{height:92px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#fee4e2);color:#b42318;font-size:27px;font-weight:1000;letter-spacing:.1em}
 .bo-media-main .bo-pdf-thumb{width:100%;height:100%;font-size:46px}
+.bo-media-hit{position:absolute;inset:0;z-index:4;display:block;background:transparent;cursor:pointer;padding:0!important;margin:0!important;pointer-events:auto!important}.bo-media-main-button .bo-play-badge{z-index:5}.bo-media-item .bo-play-badge{z-index:5}.bo-media-delete{z-index:6}.bo-media-main-button:focus-visible{outline:3px solid var(--bo-gold);outline-offset:-3px}
 @media(max-width:900px){.bo-stage{min-height:420px}.bo-stage-body img,.bo-stage-body video{max-height:62vh}.bo-stage-title{font-size:13px}}
 </style>
 </head>
@@ -16642,14 +16643,14 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     var node=document.createElement(item.type==='video'?'video':'img');
     node.alt=item.label||'';
     if(item.type==='video'){
-      node.controls=preview?false:!!controls;node.loop=true;node.playsInline=true;
+      node.controls=preview?false:!!controls;if(preview){node.removeAttribute('controls');node.setAttribute('disablepictureinpicture','');node.dataset.boPreview='1';}node.loop=true;node.playsInline=true;
       node.muted=preview?true:!controls;
       node.autoplay=!!preview;
       node.preload=preview?'auto':'metadata';
       if(item.poster)node.poster=item.poster;
       node.setAttribute('aria-label',(item.label||'Video')+(preview?' preview — tap to show large in the 70% area':''));
     }
-    function startPreview(){if(preview&&item.type==='video'){node.muted=true;var pr=node.play();if(pr&&pr.catch)pr.catch(function(){});}}
+    function startPreview(){if(preview&&item.type==='video'){node.controls=false;node.removeAttribute('controls');node.muted=true;var pr=node.play();if(pr&&pr.catch)pr.catch(function(){});}}
     if(item.parts){
       if(item._blobUrl){node.src=item._blobUrl;startPreview();}
       else{
@@ -16674,12 +16675,12 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   function selectMedia(index){
     var item=allMedia()[index]; if(!item)return;
     var main=el('boMediaMain'); main.innerHTML='';
-    var surface=document.createElement('button');surface.type='button';surface.className='bo-media-main-button';
+    var surface=document.createElement('div');surface.className='bo-media-main-button';surface.setAttribute('role','button');surface.tabIndex=0;surface.dataset.boPreviewFix='top-overlay-v2';
     surface.title='Show large in the 70% area';
     surface.setAttribute('aria-label','Show '+(item.label||'media')+' large in the 70% area');
     surface.appendChild(mediaNode(item,false,true));
     if(item.type==='video'){var badge=document.createElement('span');badge.className='bo-play-badge bo-play-badge-main';badge.textContent='\u25B6';badge.setAttribute('aria-hidden','true');surface.appendChild(badge);}
-    surface.addEventListener('click',function(){openStage(item,index);});
+    var hit=document.createElement('span');hit.className='bo-media-hit';hit.setAttribute('aria-hidden','true');surface.appendChild(hit);surface.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();openStage(item,index);},true);surface.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openStage(item,index);}});
     main.appendChild(surface);
     Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){var b=child.querySelector('.bo-media-item')||child;b.classList.toggle('active',i===index);});
   }
@@ -16870,7 +16871,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       var button=document.createElement('button');button.type='button';button.className='bo-media-item';
       button.appendChild(mediaNode(item,false,true));
       if(item.type==='video'){var badge=document.createElement('span');badge.className='bo-play-badge';badge.textContent='\u25B6';badge.setAttribute('aria-hidden','true');button.appendChild(badge);}
-      var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
+      var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);var hit=document.createElement('span');hit.className='bo-media-hit';hit.setAttribute('aria-hidden','true');button.appendChild(hit);
       button.title='Show large in the 70% area';
       button.addEventListener('click',function(){openStage(item,index);});
       wrap.appendChild(button);
