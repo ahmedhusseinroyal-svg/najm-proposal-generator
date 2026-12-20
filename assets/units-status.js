@@ -17,7 +17,14 @@ window.UNITS_STATUS = {
    "price": 9602000,
    "reservedDate": "2026-12-14",
    "status": "reserved"
+  },
+  {
+   "code": "MK-D02-A15",
+   "project": "Monark",
+   "price": 4120000,
+   "reservedDate": "2026-12-20",
+   "status": "reserved"
   }
  ],
- "updated": "2026-12-14T17:21:30.622481+02:00"
+ "updated": "2026-12-20T13:45:04.137166+02:00"
 };

@@ -213,6 +213,17 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-20-unit-reserved-MK-D02-A15",
+   "title": "Unit reserved — MK-D02-A15",
+   "body": "Unit MK-D02-A15 (Monark) was removed from the official availability sheet and is now Reserved at last price EGP 4,120,000. Proposal generation is blocked.",
+   "date": "Sunday 20 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A15"
+   }
+  },
+  {
    "id": "2026-12-20-daily-brief",
    "title": "Daily brief: Egypt property 2027 outlook survey, steel and cement prices",
    "body": "Sunday 20 December 2026 morning brief is on the Real Estate Radar tab: 2 items from 48 written sources checked — Al Arabiya Business survey of 16 developers and experts on Egypt property in 2027 (calmer price rises, demand for ready/near-delivery units), plus steel and cement prices from Al-Masry Al-Youm with a flagged, unverified conflict on Ezz steel (EGP 41,803 vs 40,850 per ton via aggregators).",
