@@ -3903,6 +3903,17 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .bo-notes{margin-top:14px;background:#fff;border:1px solid var(--bo-line);border-radius:18px;padding:14px}.bo-notes label{font-weight:900;display:block;margin-bottom:8px}.bo-notes textarea{width:100%;box-sizing:border-box;min-height:92px;border:1px solid var(--bo-line);border-radius:13px;padding:12px;font:inherit;resize:vertical;background:#fbfcfd;color:var(--bo-navy)}
 .bo-status{font-size:12px;color:var(--bo-muted);margin-top:8px}
 @media(max-width:900px){.bo-grid{grid-template-columns:1fr}.bo-panel{min-height:480px}.bo-pdf-frame{min-height:420px}.bo-tabs{grid-template-columns:repeat(2,1fr)}.bo-head{align-items:flex-start;flex-direction:column}}
+.bo-pages-wrap[hidden]{display:none!important}
+.bo-pages-wrap{flex:1;display:flex;flex-direction:column;min-height:0}
+.bo-pages-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f1f5f9;border-bottom:1px solid var(--bo-line)}
+.bo-pages-bar button{border:1px solid #cbd5e1;background:#fff;color:var(--bo-navy);border-radius:9px;min-width:36px;height:34px;padding:0 10px;font-weight:900;cursor:pointer}
+.bo-pages-bar .bo-page-info{font-size:12px;font-weight:800;color:var(--bo-muted);min-width:74px;text-align:center}
+.bo-pages-bar .bo-spacer{flex:1}
+.bo-pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity;background:#dbe2ea;padding:12px;min-height:420px;max-height:72vh}
+.bo-page{width:var(--bo-zoom,100%);margin:0 auto 12px;scroll-snap-align:start;background:#fff;box-shadow:0 6px 22px rgba(16,42,67,.22);border-radius:6px;overflow:hidden}
+.bo-page img,.bo-page canvas{width:100%;height:auto;display:block}
+.bo-page figcaption{font-size:11px;font-weight:800;color:var(--bo-muted);text-align:center;padding:5px;background:#fff}
+@media(max-width:900px){.bo-pages{min-height:300px;max-height:62vh;padding:8px}}
 </style>
 </head>
 <body>
@@ -5727,7 +5738,18 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
               <div><strong id="boPdfEmptyTitle">Royal PDF</strong><span>Choose the presentation PDF to display it here.</span><br>
               <label class="bo-file">Choose PDF<input id="boPdfInput" type="file" accept="application/pdf,.pdf"></label></div>
             </div>
-            <iframe class="bo-pdf-frame" id="boPdfFrame" title="Broker Orientation PDF" hidden></iframe>
+            <div class="bo-pages-wrap" id="boPagesWrap" hidden>
+              <div class="bo-pages-bar">
+                <button type="button" id="boPrevPage" aria-label="Previous page">‹</button>
+                <span class="bo-page-info" id="boPageInfo">Page 1 / 1</span>
+                <button type="button" id="boNextPage" aria-label="Next page">›</button>
+                <span class="bo-spacer"></span>
+                <button type="button" id="boZoomOut" aria-label="Zoom out">−</button>
+                <button type="button" id="boZoomFit" type="button">Fit</button>
+                <button type="button" id="boZoomIn" aria-label="Zoom in">+</button>
+              </div>
+              <div class="bo-pages" id="boPages" aria-label="PDF pages"></div>
+            </div>
           </article>
           <article class="bo-panel" aria-label="Images and videos">
             <div class="bo-panel-head"><b id="boMediaTitle">Royal Media</b><span>Images &amp; videos</span></div>
@@ -16359,7 +16381,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 <script id="broker-orientation-js">
 (function(){
   var DATA={
-    royal:{name:'Royal',pdf:'assets/profile_Royal.pdf.b64',media:[
+    royal:{name:'Royal',pages:['assets/royal-profile-pages/page-1.jpg.txt','assets/royal-profile-pages/page-2.jpg.txt','assets/royal-profile-pages/page-3.jpg.txt','assets/royal-profile-pages/page-4.jpg.txt','assets/royal-profile-pages/page-5.jpg.txt','assets/royal-profile-pages/page-6.jpg.txt','assets/royal-profile-pages/page-7.jpg.txt','assets/royal-profile-pages/page-8.jpg.txt'],media:[
       {type:'image',src:'assets/icon-royal-system.png',label:'Royal Developments'},
       {type:'image',src:'assets/capital-prime-bg-poster.jpg',label:'Capital Prime'},
       {type:'image',src:'assets/monark-bg-poster.jpg',label:'Monark'},
@@ -16387,7 +16409,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       {type:'image',src:'assets/najm-star-house-terrace.jpg',label:'Star House Terrace'}
     ]}
   };
-  var current='royal', pdfUrls={}, customPdfUrls={}, customPdfNames={};
+  var current='royal', customPdfFiles={}, customPdfNames={}, renderSeq=0, zoomLevels=[100,140,180,240], zoomIdx=0, pdfJsPromise=null;
   function el(id){return document.getElementById(id);}
   function mediaNode(item,controls){
     var node=document.createElement(item.type==='video'?'video':'img');
@@ -16400,25 +16422,102 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
     Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){child.classList.toggle('active',i===index);});
   }
+
+  function setZoom(){el('boPages').style.setProperty('--bo-zoom',zoomLevels[zoomIdx]+'%');}
+  function updatePageInfo(){
+    var pages=el('boPages'), items=pages.querySelectorAll('.bo-page');
+    if(!items.length){el('boPageInfo').textContent='Page 0 / 0';return;}
+    var mid=pages.scrollTop+pages.clientHeight/2, best=0, bestDist=1e18;
+    items.forEach(function(item,i){var c=item.offsetTop+item.offsetHeight/2,d=Math.abs(c-mid);if(d<bestDist){bestDist=d;best=i;}});
+    el('boPageInfo').textContent='Page '+(best+1)+' / '+items.length;
+  }
+  function goPage(delta){
+    var pages=el('boPages'), items=pages.querySelectorAll('.bo-page'); if(!items.length)return;
+    var cur=parseInt((el('boPageInfo').textContent.match(/\d+/)||[1])[0],10)-1;
+    var next=Math.max(0,Math.min(items.length-1,cur+delta));
+    pages.scrollTo({top:items[next].offsetTop-12,behavior:'smooth'});
+  }
+  function pageFigure(node,index,total){
+    var fig=document.createElement('figure');fig.className='bo-page';
+    fig.appendChild(node);
+    var cap=document.createElement('figcaption');cap.textContent=(index+1)+' / '+total;fig.appendChild(cap);
+    return fig;
+  }
+  function showPages(){el('boPagesWrap').hidden=false;el('boPdfEmpty').hidden=true;setZoom();el('boPages').scrollTop=0;updatePageInfo();}
+  function loadPdfJs(){
+    if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+    if(pdfJsPromise)return pdfJsPromise;
+    pdfJsPromise=new Promise(function(resolve,reject){
+      var sc=document.createElement('script');
+      sc.src='assets/pdfjs/pdf.min.js';
+      sc.onload=function(){
+        if(!window.pdfjsLib){reject(new Error('PDF viewer unavailable'));return;}
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc='assets/pdfjs/pdf.worker.min.js';
+        resolve(window.pdfjsLib);
+      };
+      sc.onerror=function(){pdfJsPromise=null;reject(new Error('PDF viewer unavailable'));};
+      document.head.appendChild(sc);
+    });
+    return pdfJsPromise;
+  }
+  function renderChosenPdf(file,seq){
+    var pages=el('boPages'); pages.innerHTML='';
+    el('boStatus').textContent='Opening '+file.name+'...';
+    loadPdfJs().then(function(pdfjs){return file.arrayBuffer().then(function(buf){return pdfjs.getDocument({data:buf}).promise;});})
+    .then(function(doc){
+      if(seq!==renderSeq)return;
+      showPages();
+      var chain=Promise.resolve();
+      for(var n=1;n<=doc.numPages;n++)(function(pageNo){
+        chain=chain.then(function(){
+          if(seq!==renderSeq)return;
+          return doc.getPage(pageNo).then(function(page){
+            var base=page.getViewport({scale:1});
+            var scale=Math.min(2,1400/base.width);
+            var vp=page.getViewport({scale:scale});
+            var canvas=document.createElement('canvas');canvas.width=vp.width;canvas.height=vp.height;
+            return page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise.then(function(){
+              if(seq!==renderSeq)return;
+              pages.appendChild(pageFigure(canvas,pageNo-1,doc.numPages));updatePageInfo();
+            });
+          });
+        });
+      })(n);
+      return chain.then(function(){if(seq===renderSeq)el('boStatus').textContent=file.name+' is open for this session only. It is not saved.';});
+    }).catch(function(){
+      if(seq!==renderSeq)return;
+      el('boPagesWrap').hidden=true;el('boPdfEmpty').hidden=false;
+      el('boStatus').textContent='Could not open this PDF in the page. Check your connection and choose it again.';
+    });
+  }
+  function renderPdf(data){
+    var seq=++renderSeq, pages=el('boPages');
+    pages.innerHTML='';
+    if(customPdfFiles[current]){renderChosenPdf(customPdfFiles[current],seq);return;}
+    if(data.pages&&data.pages.length){
+      el('boStatus').textContent='Loading '+data.name+' PDF pages...';
+      data.pages.forEach(function(src,i){
+        var img=document.createElement('img');img.alt=data.name+' profile page '+(i+1);
+        img.loading=i===0?'eager':'lazy';
+        pages.appendChild(pageFigure(img,i,data.pages.length));
+        fetch(src).then(function(r){if(!r.ok)throw new Error('page');return r.text();}).then(function(t){
+          if(seq!==renderSeq)return;
+          img.src='data:image/jpeg;base64,'+t.replace(/\s/g,'');
+          if(i===0)el('boStatus').textContent=data.name+' PDF is open in the page.';
+        }).catch(function(){if(seq===renderSeq)el('boStatus').textContent='Could not load '+data.name+' PDF page '+(i+1)+'. Check your connection and refresh.';});
+      });
+      showPages();return;
+    }
+    el('boPagesWrap').hidden=true;el('boPdfEmpty').hidden=false;updatePageInfo();
+  }
   function render(){
     var data=DATA[current];
     document.querySelectorAll('[data-bo-project]').forEach(function(tab){tab.classList.toggle('active',tab.getAttribute('data-bo-project')===current);});
     el('boPdfTitle').textContent=data.name+' PDF';
     el('boPdfEmptyTitle').textContent=data.name+' PDF';
     el('boMediaTitle').textContent=data.name+' Media';
-    var frame=el('boPdfFrame'), empty=el('boPdfEmpty');
-    var pdfSrc=customPdfUrls[current]||pdfUrls[current]||data.pdf; el('boPdfRemove').hidden=!customPdfUrls[current];
-    if(pdfSrc&&/\.b64$/.test(pdfSrc)){
-      var wanted=current; frame.hidden=true; empty.hidden=false;
-      Promise.all([1,2,3,4,5,6,7].map(function(n){return fetch('assets/profile_Royal-'+n+'.txt').then(function(r){return r.text();});})).then(function(chunks){var t=chunks.join('');
-        var bin=atob(t.replace(/\s/g,'')); var bytes=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-        pdfUrls[wanted]=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-        if(current===wanted){frame.src=pdfUrls[wanted];frame.hidden=false;empty.hidden=true;}
-      }).catch(function(){});
-    }
-    else if(pdfSrc){frame.src=pdfSrc;frame.hidden=false;empty.hidden=true;}
-    else{frame.removeAttribute('src');frame.hidden=true;empty.hidden=false;}
+    el('boPdfRemove').hidden=!customPdfFiles[current];
+    renderPdf(data);
     var grid=el('boMediaGrid'); grid.innerHTML='';
     data.media.forEach(function(item,index){
       var button=document.createElement('button');button.type='button';button.className='bo-media-item';
@@ -16436,14 +16535,11 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   el('boPdfInput').addEventListener('change',function(event){
     var file=event.target.files&&event.target.files[0]; event.target.value=''; if(!file)return;
     if(file.type&&file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)){el('boStatus').textContent='Please choose a PDF file.';return;}
-    if(customPdfUrls[current])URL.revokeObjectURL(customPdfUrls[current]);
-    customPdfUrls[current]=URL.createObjectURL(file); customPdfNames[current]=file.name; render();
-    el('boStatus').textContent=file.name+' is open for this session only. It is not saved.';
+    customPdfFiles[current]=file; customPdfNames[current]=file.name; render();
   });
   el('boPdfRemove').addEventListener('click',function(){
     var removed=customPdfNames[current]||'Uploaded PDF';
-    if(customPdfUrls[current])URL.revokeObjectURL(customPdfUrls[current]);
-    delete customPdfUrls[current]; delete customPdfNames[current]; el('boPdfInput').value=''; render();
+    delete customPdfFiles[current]; delete customPdfNames[current]; el('boPdfInput').value=''; render();
     el('boStatus').textContent=removed+' was removed from this session.';
   });
   el('boNotes').addEventListener('input',function(){
@@ -16453,6 +16549,12 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     var shell=el('brokerOrientationShell');
     if(shell.requestFullscreen)shell.requestFullscreen();
   });
+  el('boPages').addEventListener('scroll',function(){window.requestAnimationFrame(updatePageInfo);});
+  el('boPrevPage').addEventListener('click',function(){goPage(-1);});
+  el('boNextPage').addEventListener('click',function(){goPage(1);});
+  el('boZoomIn').addEventListener('click',function(){zoomIdx=Math.min(zoomLevels.length-1,zoomIdx+1);setZoom();});
+  el('boZoomOut').addEventListener('click',function(){zoomIdx=Math.max(0,zoomIdx-1);setZoom();});
+  el('boZoomFit').addEventListener('click',function(){zoomIdx=0;setZoom();el('boPages').scrollLeft=0;});
   render();
 })();
 </script>
