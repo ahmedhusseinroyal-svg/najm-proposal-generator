@@ -3901,6 +3901,14 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .bo-media-main{height:330px;background:#0b1d31;display:grid;place-items:center;overflow:hidden}.bo-media-main img,.bo-media-main video{width:100%;height:100%;object-fit:cover;display:block}
 .bo-media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:12px;overflow:auto}
 .bo-media-item{border:2px solid transparent;border-radius:13px;overflow:hidden;background:#eef2f6;cursor:pointer;padding:0;text-align:left}.bo-media-item.active{border-color:var(--bo-gold)}.bo-media-item img,.bo-media-item video{width:100%;height:92px;object-fit:cover;display:block}.bo-media-item span{display:block;padding:7px 8px;font-size:11px;font-weight:800;color:var(--bo-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bo-saved-bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--bo-line);background:#fff7e8;flex-wrap:wrap}
+.bo-saved-bar[hidden]{display:none!important}
+.bo-saved-bar label{font-size:12px;font-weight:900;color:var(--bo-navy)}
+.bo-saved-bar select{flex:1;min-width:140px;border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:inherit;font-size:13px;font-weight:700;color:var(--bo-navy);background:#fff}
+.bo-saved-note{flex-basis:100%;font-size:11px;color:var(--bo-muted)}
+.bo-media-delete{position:absolute;top:6px;right:6px;z-index:2;border:0;border-radius:9px;padding:6px 10px;background:#b42318;color:#fff;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bo-media-delete:hover{background:#912018}
+.bo-add.bo-disabled{opacity:.55;pointer-events:none}
 .bo-notes{margin-top:14px;background:#fff;border:1px solid var(--bo-line);border-radius:18px;padding:14px}.bo-notes label{font-weight:900;display:block;margin-bottom:8px}.bo-notes textarea{width:100%;box-sizing:border-box;min-height:92px;border:1px solid var(--bo-line);border-radius:13px;padding:12px;font:inherit;resize:vertical;background:#fbfcfd;color:var(--bo-navy)}
 .bo-status{font-size:12px;color:var(--bo-muted);margin-top:8px}
 @media(max-width:900px){.bo-grid{grid-template-columns:1fr}.bo-media-grid{grid-template-columns:repeat(3,1fr)}.bo-panel{min-height:480px}.bo-pdf-frame{min-height:420px}.bo-tabs{grid-template-columns:repeat(2,1fr)}.bo-head{align-items:flex-start;flex-direction:column}}
@@ -5735,6 +5743,12 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
         <div class="bo-grid">
           <article class="bo-panel" aria-label="PDF viewer">
             <div class="bo-panel-head"><b id="boPdfTitle">Royal PDF</b><span>Presentation file</span><label class="bo-add" for="boPdfInput">+ Add PDF</label><button class="bo-remove" id="boPdfRemove" type="button" hidden>Remove PDF</button></div>
+                        <div class="bo-saved-bar" id="boSavedBar" hidden>
+              <label for="boSavedPdf">Saved PDFs</label>
+              <select id="boSavedPdf" aria-label="Saved PDFs on the server"></select>
+              <button class="bo-remove" id="boSavedPdfDelete" type="button" hidden>Delete PDF</button>
+              <span class="bo-saved-note" id="boSavedNote"></span>
+            </div>
             <div class="bo-empty" id="boPdfEmpty">
               <div><strong id="boPdfEmptyTitle">Royal PDF</strong><span>Choose the presentation PDF to display it here.</span><br>
               <label class="bo-file">+ Add PDF<input id="boPdfInput" type="file" accept="application/pdf,.pdf"></label></div>
@@ -16411,6 +16425,131 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     ]}
   };
   var current='royal', customPdfFiles={}, customPdfNames={}, customMedia={}, renderSeq=0, zoomLevels=[100,140,180,240], zoomIdx=0, pdfJsPromise=null;
+  /* Saved files (Supabase): private bucket + metadata table, per project.
+     Own client on the SAME shared auth storage key as the Hub sign-in, so
+     the signed-in session is reused in both versions. Success is shown
+     only after storage upload + table insert + reload verification. */
+  var BO_SUPABASE_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
+  var BO_SUPABASE_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
+  var BO_BUCKET='broker-orientation', BO_TABLE='broker_orientation_files', BO_MAX_BYTES=50*1024*1024;
+  var boClient=null, boUser=null, boProfile=null, savedFiles=[], savedUrls={}, selectedSavedPdf={}, boBusy=false, boLoadError='', boStatusLockUntil=0;
+  try{
+    if(window.supabase&&window.supabase.createClient){
+      boClient=window.supabase.createClient(BO_SUPABASE_URL,BO_SUPABASE_KEY,{
+        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,storageKey:'hub-system-sales-auth'}
+      });
+    }
+  }catch(e){boClient=null;}
+  function boStatus(msg,lock){el('boStatus').textContent=msg;if(lock)boStatusLockUntil=Date.now()+8000;}
+  function boTransientStatus(msg){if(Date.now()>=boStatusLockUntil)el('boStatus').textContent=msg;}
+  function boIsAdmin(){return !!(boProfile&&boProfile.role==='admin'&&boProfile.active);}
+  function boCanDelete(row){return !!(boUser&&row&&(row.uploaded_by===boUser.id||boIsAdmin()));}
+  function savedFor(project,kind){
+    return savedFiles.filter(function(r){return r.project===project&&(!kind||r.kind===kind);});
+  }
+  function setBusy(busy){
+    boBusy=busy;
+    ['boPdfInput','boMediaInput'].forEach(function(id){var n=el(id);if(n)n.disabled=busy;});
+    document.querySelectorAll('.bo-add').forEach(function(n){n.classList.toggle('bo-disabled',busy);});
+    var del=el('boSavedPdfDelete'); if(del)del.disabled=busy;
+  }
+  function loadSaved(){
+    if(!boClient){boLoadError='Saved files are unavailable in this browser.';return Promise.resolve(false);}
+    return boClient.auth.getSession().then(function(res){
+      var session=res&&res.data?res.data.session:null;
+      boUser=session?session.user:null;
+      if(!boUser){boProfile=null;savedFiles=[];savedUrls={};boLoadError='';return false;}
+      return boClient.from('profiles').select('id,role,active').eq('id',boUser.id).maybeSingle()
+      .then(function(pr){
+        boProfile=pr&&pr.data?pr.data:null;
+        if(!boProfile||!boProfile.active){savedFiles=[];savedUrls={};boLoadError='Your Royal account is not active, so saved files cannot load.';return false;}
+        return boClient.from(BO_TABLE).select('*').order('created_at',{ascending:false})
+        .then(function(qr){
+          if(qr.error)throw qr.error;
+          savedFiles=qr.data||[]; boLoadError='';
+          if(!savedFiles.length){savedUrls={};return true;}
+          var paths=savedFiles.map(function(r){return r.storage_path;});
+          return boClient.storage.from(BO_BUCKET).createSignedUrls(paths,3600).then(function(sr){
+            savedUrls={};
+            (sr.data||[]).forEach(function(item,i){
+              if(item&&item.signedUrl)savedUrls[paths[i]]=item.signedUrl;
+            });
+            return true;
+          });
+        });
+      });
+    }).catch(function(err){
+      savedFiles=[];savedUrls={};
+      boLoadError='Saved files could not load. The server setup may not be done yet, or the connection failed.';
+      return false;
+    });
+  }
+  function safeName(name){
+    var clean=String(name||'file').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/^-+|-+$/g,'');
+    return (clean||'file').slice(-120);
+  }
+  function newId(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+  }
+  function kindOf(file){
+    if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return 'pdf';
+    if(/^video\//.test(file.type))return 'video';
+    if(/^image\//.test(file.type))return 'image';
+    return '';
+  }
+  function saveFile(file,project){
+    var kind=kindOf(file);
+    if(!kind)return Promise.reject(new Error('Unsupported file type.'));
+    if(file.size>BO_MAX_BYTES)return Promise.reject(new Error(file.name+' is larger than 50 MB.'));
+    if(!boClient||!boUser||!boProfile||!boProfile.active)
+      return Promise.reject(new Error('Sign in with your active Royal account to save files on the server.'));
+    var path=project+'/'+kind+'/'+boUser.id+'/'+newId()+'-'+safeName(file.name);
+    return boClient.storage.from(BO_BUCKET).upload(path,file,{
+      contentType:file.type||(kind==='pdf'?'application/pdf':'application/octet-stream'),upsert:false
+    }).then(function(up){
+      if(up.error)throw up.error;
+      var row={project:project,kind:kind,file_name:file.name.slice(0,300),storage_path:path,
+        mime_type:file.type||(kind==='pdf'?'application/pdf':'application/octet-stream'),
+        size_bytes:file.size,uploaded_by:boUser.id};
+      return boClient.from(BO_TABLE).insert(row).select().single().then(function(ins){
+        if(ins.error){
+          return boClient.storage.from(BO_BUCKET).remove([path]).then(function(){throw ins.error;});
+        }
+        return loadSaved().then(function(){
+          var found=savedFiles.some(function(r){return r.id===ins.data.id;});
+          if(!found)throw new Error('Save could not be verified on the server.');
+          return ins.data;
+        });
+      });
+    });
+  }
+  function deleteSaved(row){
+    if(!boCanDelete(row)){boStatus('Only the person who added this file, or an admin, can delete it.');return Promise.resolve(false);}
+    if(!window.confirm('Delete "'+row.file_name+'" from the server? It will disappear from both versions for everyone.'))
+      return Promise.resolve(false);
+    setBusy(true); boStatus('Deleting '+row.file_name+' from the server...');
+    return boClient.from(BO_TABLE).delete().eq('id',row.id).select().then(function(dr){
+      if(dr.error)throw dr.error;
+      if(!dr.data||!dr.data.length)throw new Error('Delete was not allowed for this file.');
+      return boClient.storage.from(BO_BUCKET).remove([row.storage_path]).then(function(sr){
+        if(selectedSavedPdf[row.project]===row.id)delete selectedSavedPdf[row.project];
+        return loadSaved().then(function(){
+          setBusy(false); render();
+          boStatus(sr.error
+            ? row.file_name+' record was deleted, but storage cleanup failed. Tell your manager.'
+            : row.file_name+' was deleted from the server.',true);
+          return true;
+        });
+      });
+    }).catch(function(err){
+      setBusy(false);
+      boStatus('Could not delete '+row.file_name+'. '+(err&&err.message?err.message:'Check your connection and try again.'));
+      return false;
+    });
+  }
+
   function el(id){return document.getElementById(id);}
   function mediaNode(item,controls){
     var node=document.createElement(item.type==='video'?'video':'img');
@@ -16418,7 +16557,11 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;if(item.poster)node.poster=item.poster;}
     return node;
   }
-  function allMedia(){return (customMedia[current]||[]).concat(DATA[current].media);}
+  function savedMediaItems(){
+    return savedFor(current).filter(function(r){return r.kind==='image'||r.kind==='video';})
+      .map(function(r){return {type:r.kind,src:savedUrls[r.storage_path]||'',label:r.file_name,savedRow:r};});
+  }
+  function allMedia(){return savedMediaItems().concat(customMedia[current]||[]).concat(DATA[current].media);}
   function selectMedia(index){
     var item=allMedia()[index]; if(!item)return;
     var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
@@ -16462,9 +16605,9 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     });
     return pdfJsPromise;
   }
-  function renderChosenPdf(file,seq){
+  function renderChosenPdf(file,seq,label,saved){
     var pages=el('boPages'); pages.innerHTML='';
-    el('boStatus').textContent='Opening '+file.name+'...';
+    boTransientStatus('Opening '+(label||file.name)+'...');
     loadPdfJs().then(function(pdfjs){return file.arrayBuffer().then(function(buf){return pdfjs.getDocument({data:buf}).promise;});})
     .then(function(doc){
       if(seq!==renderSeq)return;
@@ -16485,7 +16628,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
           });
         });
       })(n);
-      return chain.then(function(){if(seq===renderSeq)el('boStatus').textContent=file.name+' is open for this session only. It is not saved.';});
+      return chain.then(function(){if(seq===renderSeq&&!boBusy)boTransientStatus((label||file.name)+(saved?' is saved on the server and open in the page.':' is open for this session only. It is not saved yet.'));});
     }).catch(function(){
       if(seq!==renderSeq)return;
       el('boPagesWrap').hidden=true;el('boPdfEmpty').hidden=false;
@@ -16495,7 +16638,21 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   function renderPdf(data){
     var seq=++renderSeq, pages=el('boPages');
     pages.innerHTML='';
-    if(customPdfFiles[current]){renderChosenPdf(customPdfFiles[current],seq);return;}
+    if(customPdfFiles[current]){renderChosenPdf(customPdfFiles[current],seq,customPdfNames[current],false);return;}
+    var savedPdfs=savedFor(current,'pdf');
+    var chosen=null;
+    savedPdfs.forEach(function(r){if(r.id===selectedSavedPdf[current])chosen=r;});
+    if(!chosen&&savedPdfs.length)chosen=savedPdfs[0];
+    if(chosen){
+      selectedSavedPdf[current]=chosen.id;
+      var url=savedUrls[chosen.storage_path];
+      if(!url){el('boPagesWrap').hidden=true;el('boPdfEmpty').hidden=false;boStatus('Saved PDF link could not be created. Refresh and try again.');return;}
+      boTransientStatus('Loading saved PDF '+chosen.file_name+'...');
+      fetch(url).then(function(r){if(!r.ok)throw new Error('download');return r.blob();})
+      .then(function(blob){if(seq===renderSeq)renderChosenPdf(blob,seq,chosen.file_name,true);})
+      .catch(function(){if(seq===renderSeq)boStatus('Could not load saved PDF '+chosen.file_name+'. Check your connection and refresh.');});
+      return;
+    }
     if(data.pages&&data.pages.length){
       el('boStatus').textContent='Loading '+data.name+' PDF pages...';
       data.pages.forEach(function(src,i){
@@ -16512,6 +16669,30 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     }
     el('boPagesWrap').hidden=true;el('boPdfEmpty').hidden=false;updatePageInfo();
   }
+  function renderSavedPdfBar(){
+    var bar=el('boSavedBar'), select=el('boSavedPdf'), del=el('boSavedPdfDelete');
+    if(!bar||!select||!del)return;
+    var pdfs=savedFor(current,'pdf');
+    select.innerHTML='';
+    var base=document.createElement('option');base.value='';
+    base.textContent=DATA[current].pages?'Built-in '+DATA[current].name+' PDF':'No saved PDF selected';
+    select.appendChild(base);
+    pdfs.forEach(function(r){
+      var opt=document.createElement('option');opt.value=r.id;opt.textContent=r.file_name;
+      select.appendChild(opt);
+    });
+    var chosen=null;
+    pdfs.forEach(function(r){if(r.id===selectedSavedPdf[current])chosen=r;});
+    if(!chosen&&pdfs.length&&!customPdfFiles[current])chosen=pdfs[0];
+    select.value=chosen?chosen.id:'';
+    del.hidden=!(chosen&&boCanDelete(chosen));
+    del.disabled=boBusy;
+    bar.hidden=!pdfs.length&&!boLoadError;
+    var note=el('boSavedNote');
+    if(note)note.textContent=boLoadError||(boUser
+      ? pdfs.length+' saved PDF'+(pdfs.length===1?'':'s')+' on the server for '+DATA[current].name+'.'
+      : 'Sign in to see and save files on the server.');
+  }
   function render(){
     var data=DATA[current];
     document.querySelectorAll('[data-bo-project]').forEach(function(tab){tab.classList.toggle('active',tab.getAttribute('data-bo-project')===current);});
@@ -16519,8 +16700,10 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     el('boPdfEmptyTitle').textContent=data.name+' PDF';
     el('boMediaTitle').textContent=data.name+' Media';
     el('boPdfRemove').hidden=!customPdfFiles[current];
+    renderSavedPdfBar();
     renderPdf(data);
     var grid=el('boMediaGrid'); grid.innerHTML='';
+    var savedCount=savedMediaItems().length;
     var customCount=(customMedia[current]||[]).length;
     allMedia().forEach(function(item,index){
       var wrap=document.createElement('div');wrap.className='bo-media-wrap';
@@ -16529,9 +16712,15 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
       button.addEventListener('click',function(){selectMedia(index);});
       wrap.appendChild(button);
-      if(index<customCount){
-        var rm=document.createElement('button');rm.type='button';rm.className='bo-media-remove';rm.textContent='\u00d7';rm.title='Remove added media';rm.setAttribute('aria-label','Remove '+item.label);
-        (function(idx,name){rm.addEventListener('click',function(ev){ev.stopPropagation();var removed=customMedia[current].splice(idx,1)[0];if(removed&&removed.src)URL.revokeObjectURL(removed.src);render();el('boStatus').textContent=name+' was removed from this session.';});})(index,item.label);
+      if(item.savedRow&&boCanDelete(item.savedRow)){
+        var del=document.createElement('button');del.type='button';del.className='bo-media-delete';del.textContent='Delete';
+        del.title='Delete from server';del.setAttribute('aria-label','Delete '+item.label+' from server');
+        (function(row){del.addEventListener('click',function(ev){ev.stopPropagation();deleteSaved(row);});})(item.savedRow);
+        wrap.appendChild(del);
+      }else if(index>=savedCount&&index<savedCount+customCount){
+        var rm=document.createElement('button');rm.type='button';rm.className='bo-media-delete';rm.textContent='Delete';
+        rm.title='Delete added media';rm.setAttribute('aria-label','Delete '+item.label);
+        (function(idx,name){rm.addEventListener('click',function(ev){ev.stopPropagation();var removed=customMedia[current].splice(idx,1)[0];if(removed&&removed.src)URL.revokeObjectURL(removed.src);render();el('boStatus').textContent=name+' was deleted from this session.';});})(index-savedCount,item.label);
         wrap.appendChild(rm);
       }
       grid.appendChild(wrap);
@@ -16543,9 +16732,30 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     tab.addEventListener('click',function(){current=tab.getAttribute('data-bo-project');render();});
   });
   el('boPdfInput').addEventListener('change',function(event){
-    var file=event.target.files&&event.target.files[0]; event.target.value=''; if(!file)return;
+    var file=event.target.files&&event.target.files[0]; event.target.value=''; if(!file||boBusy)return;
     if(file.type&&file.type!=='application/pdf'&&!/\.pdf$/i.test(file.name)){el('boStatus').textContent='Please choose a PDF file.';return;}
-    customPdfFiles[current]=file; customPdfNames[current]=file.name; render();
+    var project=current;
+    customPdfFiles[project]=file; customPdfNames[project]=file.name; render();
+    setBusy(true); boStatus('Saving '+file.name+' on the server...');
+    saveFile(file,project).then(function(row){
+      delete customPdfFiles[project]; delete customPdfNames[project];
+      selectedSavedPdf[project]=row.id; setBusy(false); render();
+      boStatus(file.name+' was saved on the server for '+DATA[project].name+'. It will appear in both versions.',true);
+    }).catch(function(err){
+      setBusy(false);
+      boStatus(file.name+' was NOT saved. '+(err&&err.message?err.message:'Check your connection.')+' It is open for this session only.');
+    });
+  });
+  el('boSavedPdf').addEventListener('change',function(event){
+    var id=event.target.value;
+    if(id)selectedSavedPdf[current]=id; else delete selectedSavedPdf[current];
+    delete customPdfFiles[current]; delete customPdfNames[current];
+    render();
+  });
+  el('boSavedPdfDelete').addEventListener('click',function(){
+    var row=null;
+    savedFor(current,'pdf').forEach(function(r){if(r.id===selectedSavedPdf[current])row=r;});
+    if(row)deleteSaved(row);
   });
   el('boPdfRemove').addEventListener('click',function(){
     var removed=customPdfNames[current]||'Uploaded PDF';
@@ -16553,18 +16763,34 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     el('boStatus').textContent=removed+' was removed from this session.';
   });
   el('boMediaInput').addEventListener('change',function(event){
-    var files=Array.prototype.slice.call(event.target.files||[]); event.target.value=''; if(!files.length)return;
-    if(!customMedia[current])customMedia[current]=[];
-    var added=0;
-    files.forEach(function(file){
-      var isVideo=/^video\//.test(file.type), isImage=/^image\//.test(file.type);
-      if(!isVideo&&!isImage)return;
-      customMedia[current].unshift({type:isVideo?'video':'image',src:URL.createObjectURL(file),label:file.name,custom:true});
-      added++;
+    var files=Array.prototype.slice.call(event.target.files||[]); event.target.value=''; if(!files.length||boBusy)return;
+    var project=current;
+    if(!customMedia[project])customMedia[project]=[];
+    var valid=files.filter(function(f){return /^video\//.test(f.type)||/^image\//.test(f.type);});
+    if(!valid.length){el('boStatus').textContent='Please choose image or video files.';return;}
+    var previews=valid.map(function(file){
+      var item={type:/^video\//.test(file.type)?'video':'image',src:URL.createObjectURL(file),label:file.name,custom:true,file:file};
+      customMedia[project].unshift(item); return item;
     });
-    if(!added){el('boStatus').textContent='Please choose image or video files.';return;}
     render();
-    el('boStatus').textContent=added+' media file'+(added>1?'s':'')+' added for this session only. Not saved.';
+    setBusy(true); boStatus('Saving '+valid.length+' media file'+(valid.length>1?'s':'')+' on the server...');
+    var saved=0, failed=[];
+    var chain=Promise.resolve();
+    valid.forEach(function(file,i){
+      chain=chain.then(function(){
+        return saveFile(file,project).then(function(){
+          saved++;
+          var idx=customMedia[project].indexOf(previews[i]);
+          if(idx>=0){URL.revokeObjectURL(previews[i].src);customMedia[project].splice(idx,1);}
+        }).catch(function(err){failed.push(file.name+': '+(err&&err.message?err.message:'save failed'));});
+      });
+    });
+    chain.then(function(){
+      setBusy(false); render();
+      if(saved&&!failed.length)boStatus(saved+' media file'+(saved>1?'s were':' was')+' saved on the server for '+DATA[project].name+'. They will appear in both versions.',true);
+      else if(saved)boStatus(saved+' saved on the server. NOT saved: '+failed.join(' · ')+' (still shown for this session only).');
+      else boStatus('Media was NOT saved. '+failed.join(' · ')+' Shown for this session only.');
+    });
   });
   el('boNotes').addEventListener('input',function(){
     try{localStorage.setItem('broker-orientation-notes-'+current,el('boNotes').value);}catch(e){}
@@ -16580,6 +16806,10 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   el('boZoomOut').addEventListener('click',function(){zoomIdx=Math.max(0,zoomIdx-1);setZoom();});
   el('boZoomFit').addEventListener('click',function(){zoomIdx=0;setZoom();el('boPages').scrollLeft=0;});
   render();
+  loadSaved().then(function(){render();});
+  if(boClient&&boClient.auth.onAuthStateChange){
+    boClient.auth.onAuthStateChange(function(){loadSaved().then(function(){render();});});
+  }
 })();
 </script>
 </body>
