@@ -9085,11 +9085,33 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     {id:'inventory-removed-MK-D02-A15-4120000',kind:'removed',
      code:'MK-D02-A15',project:'Monark',price:4120000,area:63}
   ];
+  /* DATA-DRIVEN CHAIN (Ahmed fixed rule, 2026-12-20): the sync engine
+     writes every sheet change into assets/units-status.js
+     (reserved + events + counts). This page derives notifications,
+     Unit Status rows, counts and the proposal block from that file,
+     so a newly reserved/returned unit appears automatically in both
+     versions with NO hardcoded page patch. The seed log above is only
+     a fallback if the data file fails to load. */
+  var US_CHAIN=(window.UNITS_STATUS&&typeof window.UNITS_STATUS==='object')
+    ?window.UNITS_STATUS:{};
+  var US_RESERVED={};
+  (US_CHAIN.reserved||[]).forEach(function(e){
+    if(e&&e.code&&e.status==='reserved')US_RESERVED[e.code]=e;});
+  (US_CHAIN.events||[]).forEach(function(ev){
+    if(!ev||!ev.code||!ev.kind)return;
+    var id='inventory-'+ev.kind+'-'+ev.code+'-'+(ev.price||0);
+    var dup=SHEET_CHANGE_LOG.some(function(x){
+      return x.id===id||(x.code===ev.code&&x.kind===ev.kind);});
+    if(!dup)SHEET_CHANGE_LOG.push({id:id,kind:ev.kind,code:ev.code,
+      project:ev.project,price:ev.price,oldPrice:ev.oldPrice,
+      area:ev.area,date:ev.date});
+  });
   var INV_SNAPSHOT_KEY='hub-system-sales:inventory-snapshot:v1';
   function invCurrentMap(){
     var map={};
     ALL_UNITS.forEach(function(hit){
       if(hit.unit.status!=='available')return;
+      if(US_RESERVED[hit.unit.code])return; /* reserved in data file */
       map[hit.unit.code]={project:hit.project,price:hit.unit.price,
         area:hit.unit.area};
     });
@@ -9129,12 +9151,20 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         +(proposalReadyFor(ev.project,ev.code)
           ?' · Proposal ready with the new price':'')+tail;
     }
+    if(ev.kind==='returned'){
+      return 'Unit '+ev.code+' back available — '+ev.project
+        +' · returned to the official sheet, proposal generation open'+tail;
+    }
     return 'Unit '+ev.code+' removed from the official sheet — '
       +ev.project+' · Reserved, proposal generation blocked'+tail;
   }
   (function applySheetChangeChain(){
     var current=invCurrentMap();
     var counts=invCounts(current);
+    if(US_CHAIN.counts&&US_CHAIN.counts.total!=null){
+      counts={najm:US_CHAIN.counts.najm,monark:US_CHAIN.counts.monark,
+        total:US_CHAIN.counts.total};
+    }
     /* (2) every dashboard number follows the unit data */
     PROJECTS.najm.available=String(counts.najm);
     PROJECTS.monark.available=String(counts.monark);
@@ -9191,7 +9221,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     /* seeded change that predates this fix — only while true */
     SHEET_CHANGE_LOG.forEach(function(ev){
       var now=current[ev.code];
-      var supported=ev.kind==='removed'?!now
+      var supported=ev.kind==='removed'?(!now||!!US_RESERVED[ev.code])
         :!!(now&&now.price===ev.price&&now.project===ev.project);
       if(supported&&!known[ev.id]){
         var seeded={id:ev.id,kind:ev.kind,code:ev.code,
@@ -9218,7 +9248,19 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }catch(e){/* storage unavailable: seeded events still show */}
     /* removed units block proposal generation while Reserved */
     var reservedEvents=events
-      .filter(function(ev){return ev.kind==='removed';})
+      .filter(function(ev){return ev.kind==='removed';});
+    Object.keys(US_RESERVED).forEach(function(code){
+      var e=US_RESERVED[code];
+      var age=e.reservedDate
+        ?(Date.now()-new Date(e.reservedDate).getTime())/86400000:0;
+      if(age>=20)return; /* silently leaves the tab after 20 days */
+      if(!reservedEvents.some(function(ev){return ev.code===code;})){
+        reservedEvents.push({id:'inventory-removed-'+code+'-'+(e.price||0),
+          kind:'removed',code:code,project:e.project,price:e.price,
+          area:e.area||null,firstSeen:e.reservedDate||null});
+      }
+    });
+    reservedEvents=reservedEvents
       .slice().sort(function(a,b){
         return a.code<b.code?-1:(a.code>b.code?1:0);});
     if(window.__setReservedUnitCodes){

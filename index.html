@@ -5034,7 +5034,23 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
      the one reserved source: the Reserved KPI, both Unit Status
      cards, the reserved tag and the proposal block all read it.
      Same in both versions. */
-  var RESERVED_UNITS=[
+  /* DATA-DRIVEN CHAIN (Ahmed fixed rule, 2026-12-20): reserved list,
+     notification events and counts come from assets/units-status.js,
+     written by the sheet-sync engine on every change — a newly
+     reserved/returned unit updates Notifications + Unit Status +
+     counts + proposal block here automatically, no hardcoded patch.
+     Seed below is only a fallback if the data file fails to load. */
+  var US_CHAIN=(window.UNITS_STATUS&&typeof window.UNITS_STATUS==='object')
+    ?window.UNITS_STATUS:null;
+  var RESERVED_UNITS=(US_CHAIN&&Array.isArray(US_CHAIN.reserved))
+    ?US_CHAIN.reserved.filter(function(e){
+        if(!e||!e.code||e.status!=='reserved')return false;
+        var age=e.reservedDate
+          ?(Date.now()-new Date(e.reservedDate).getTime())/86400000:0;
+        return age<20; /* silently leaves the tab after 20 days */
+      }).map(function(e){return {code:e.code,project:e.project,
+        area:e.area||null,price:e.price};})
+    :[
     {code:'MK-D02-A15', project:'Monark', area:63, price:4120000},
     {code:'MK-D03-B62', project:'Monark', area:175, price:9891000},
     {code:'MK-D04-B62', project:'Monark', area:175, price:9602000}
@@ -5046,23 +5062,31 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return u.code.replace(/[^A-Z0-9]/g,'')===want;
     });
   }
-  var INVENTORY_CHANGE_EVENTS=[
+  var INVENTORY_CHANGE_EVENTS=(US_CHAIN&&Array.isArray(US_CHAIN.events)
+      &&US_CHAIN.events.length)
+    ?US_CHAIN.events.map(function(ev){
+        var base=ev.kind==='removed'
+          ?ev.project+' unit '+ev.code+' reserved — removed from the Official Sheet'
+            +(ev.area?' ('+ev.area+' m\u00b2, EGP '
+              +Number(ev.price||0).toLocaleString('en-US')+')':'')+'.'
+          :ev.kind==='returned'
+          ?ev.project+' unit '+ev.code+' back available — returned to the Official Sheet.'
+          :ev.kind==='price'
+          ?'Price changed: '+ev.code+' ('+ev.project+') EGP '
+            +Number(ev.oldPrice||0).toLocaleString('en-US')+' \u2192 EGP '
+            +Number(ev.price||0).toLocaleString('en-US')+'.'
+          :'New '+ev.project+' unit '+ev.code+' added from the Official Sheet'
+            +(ev.area?' — '+ev.area+' m\u00b2':'')
+            +', EGP '+Number(ev.price||0).toLocaleString('en-US')+'.';
+        return {id:ev.id||('sheet-'+ev.kind+'-'+ev.code),inventory:true,
+          code:ev.code,tag:'Inventory — Official Sheet',
+          baseText:base,text:base};
+      })
+    :[
     {id:'sheet-2026-12-20-mk-d02-a15-reserved', inventory:true, code:'MK-D02-A15',
      tag:'Inventory — Official Sheet',
      baseText:'Monark unit MK-D02-A15 reserved — removed from the Official Sheet (63 m\u00b2, EGP 4,120,000).',
-     text:'Monark unit MK-D02-A15 reserved — removed from the Official Sheet (63 m\u00b2, EGP 4,120,000).'},
-    {id:'sheet-2026-12-14-mk-d04-b62-reserved', inventory:true, code:'MK-D04-B62',
-     tag:'Inventory — Official Sheet',
-     baseText:'Monark unit MK-D04-B62 reserved — removed from the Official Sheet (175 m\u00b2, EGP 9,602,000).',
-     text:'Monark unit MK-D04-B62 reserved — removed from the Official Sheet (175 m\u00b2, EGP 9,602,000).'},
-    {id:'sheet-2026-12-14-mk-d03-b62-reserved', inventory:true, code:'MK-D03-B62',
-     tag:'Inventory — Official Sheet',
-     baseText:'Monark unit MK-D03-B62 reserved — removed from the Official Sheet (175 m\u00b2, EGP 9,891,000).',
-     text:'Monark unit MK-D03-B62 reserved — removed from the Official Sheet (175 m\u00b2, EGP 9,891,000).'},
-    {id:'sheet-2026-12-14-nj-c08-b42-added', inventory:true, code:'NJ-C08-B42',
-     tag:'Inventory — Official Sheet',
-     baseText:'New NAJM unit NJ-C08-B42 added from the Official Sheet — 3BR, 145 m\u00b2, Floor 4, EGP 8,623,000.',
-     text:'New NAJM unit NJ-C08-B42 added from the Official Sheet — 3BR, 145 m\u00b2, Floor 4, EGP 8,623,000.'}
+     text:'Monark unit MK-D02-A15 reserved — removed from the Official Sheet (63 m\u00b2, EGP 4,120,000).'}
   ];
   var centralEvents=INVENTORY_CHANGE_EVENTS.concat([
     {id:'radar-daily-brief', tag:'Real Estate Radar', text:'Daily brief is ready in Real Estate Radar'},
@@ -5089,6 +5113,10 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       return n;
     }
     var najm=count('najm'), monark=count('monark');
+    if(US_CHAIN&&US_CHAIN.counts&&US_CHAIN.counts.total!=null){
+      return {najm:US_CHAIN.counts.najm,monark:US_CHAIN.counts.monark,
+        total:US_CHAIN.counts.total};
+    }
     return {najm:najm, monark:monark, total:najm+monark};
   }
   function inventoryHasUnit(code){
