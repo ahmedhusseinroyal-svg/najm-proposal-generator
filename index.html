@@ -3370,18 +3370,19 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 .bo-full{border:0;border-radius:12px;padding:11px 16px;background:var(--bo-navy);color:#fff;font-weight:800;cursor:pointer}
 .bo-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#dde3ea;padding:6px;border-radius:16px;margin-bottom:14px}
 .bo-tab{border:0;border-radius:12px;padding:13px 8px;background:transparent;color:var(--bo-navy);font-weight:900;cursor:pointer}.bo-tab.active{background:var(--bo-navy);color:#fff;box-shadow:0 8px 20px rgba(16,42,67,.22)}
-.bo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.bo-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:14px;align-items:stretch}
 .bo-panel{background:var(--bo-card);border:1px solid var(--bo-line);border-radius:18px;overflow:hidden;min-height:620px;display:flex;flex-direction:column}
 .bo-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--bo-line);background:#f8fafc}.bo-panel-head b{font-size:16px}.bo-panel-head span{color:var(--bo-muted);font-size:12px}
 .bo-empty[hidden],.bo-pdf-frame[hidden],.bo-remove[hidden]{display:none!important}.bo-pdf-frame{flex:1;width:100%;min-height:520px;border:0;background:#e5e9ef}
 .bo-empty{flex:1;display:grid;place-items:center;text-align:center;padding:34px;color:var(--bo-muted);background:repeating-linear-gradient(135deg,#f8fafc,#f8fafc 14px,#f1f5f9 14px,#f1f5f9 28px)}
 .bo-empty strong{display:block;color:var(--bo-navy);font-size:22px;margin-bottom:8px}.bo-file{display:inline-block;margin-top:16px;background:var(--bo-navy);color:#fff;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer}.bo-file input{display:none}.bo-remove{border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#b42318;padding:7px 10px;font-weight:800;cursor:pointer}
+.bo-add{display:inline-block;border:0;border-radius:10px;background:var(--bo-navy);color:#fff;padding:9px 14px;font-weight:900;cursor:pointer;white-space:nowrap}.bo-add input{display:none}.bo-media-wrap{position:relative}.bo-media-wrap .bo-media-item{width:100%}.bo-media-remove{position:absolute;top:5px;right:5px;z-index:2;border:0;border-radius:50%;width:26px;height:26px;background:rgba(180,35,24,.92);color:#fff;font-weight:900;cursor:pointer;line-height:1}
 .bo-media-main{height:330px;background:#0b1d31;display:grid;place-items:center;overflow:hidden}.bo-media-main img,.bo-media-main video{width:100%;height:100%;object-fit:cover;display:block}
-.bo-media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:12px;overflow:auto}
+.bo-media-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:12px;overflow:auto}
 .bo-media-item{border:2px solid transparent;border-radius:13px;overflow:hidden;background:#eef2f6;cursor:pointer;padding:0;text-align:left}.bo-media-item.active{border-color:var(--bo-gold)}.bo-media-item img,.bo-media-item video{width:100%;height:92px;object-fit:cover;display:block}.bo-media-item span{display:block;padding:7px 8px;font-size:11px;font-weight:800;color:var(--bo-navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bo-notes{margin-top:14px;background:#fff;border:1px solid var(--bo-line);border-radius:18px;padding:14px}.bo-notes label{font-weight:900;display:block;margin-bottom:8px}.bo-notes textarea{width:100%;box-sizing:border-box;min-height:92px;border:1px solid var(--bo-line);border-radius:13px;padding:12px;font:inherit;resize:vertical;background:#fbfcfd;color:var(--bo-navy)}
 .bo-status{font-size:12px;color:var(--bo-muted);margin-top:8px}
-@media(max-width:900px){.bo-grid{grid-template-columns:1fr}.bo-panel{min-height:480px}.bo-pdf-frame{min-height:420px}.bo-tabs{grid-template-columns:repeat(2,1fr)}.bo-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:900px){.bo-grid{grid-template-columns:1fr}.bo-media-grid{grid-template-columns:repeat(3,1fr)}.bo-panel{min-height:480px}.bo-pdf-frame{min-height:420px}.bo-tabs{grid-template-columns:repeat(2,1fr)}.bo-head{align-items:flex-start;flex-direction:column}}
 .bo-pages-wrap[hidden]{display:none!important}
 .bo-pages-wrap{flex:1;display:flex;flex-direction:column;min-height:0}
 .bo-pages-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f1f5f9;border-bottom:1px solid var(--bo-line)}
@@ -4344,10 +4345,10 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
         </div>
         <div class="bo-grid">
           <article class="bo-panel" aria-label="PDF viewer">
-            <div class="bo-panel-head"><b id="boPdfTitle">Royal PDF</b><span>Presentation file</span><label class="bo-remove" for="boPdfInput" style="color:var(--bo-navy)">Choose PDF</label><button class="bo-remove" id="boPdfRemove" type="button" hidden>Remove PDF</button></div>
+            <div class="bo-panel-head"><b id="boPdfTitle">Royal PDF</b><span>Presentation file</span><label class="bo-add" for="boPdfInput">+ Add PDF</label><button class="bo-remove" id="boPdfRemove" type="button" hidden>Remove PDF</button></div>
             <div class="bo-empty" id="boPdfEmpty">
               <div><strong id="boPdfEmptyTitle">Royal PDF</strong><span>Choose the presentation PDF to display it here.</span><br>
-              <label class="bo-file">Choose PDF<input id="boPdfInput" type="file" accept="application/pdf,.pdf"></label></div>
+              <label class="bo-file">+ Add PDF<input id="boPdfInput" type="file" accept="application/pdf,.pdf"></label></div>
             </div>
             <div class="bo-pages-wrap" id="boPagesWrap" hidden>
               <div class="bo-pages-bar">
@@ -4363,7 +4364,7 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
             </div>
           </article>
           <article class="bo-panel" aria-label="Images and videos">
-            <div class="bo-panel-head"><b id="boMediaTitle">Royal Media</b><span>Images &amp; videos</span></div>
+            <div class="bo-panel-head"><b id="boMediaTitle">Royal Media</b><span>Images &amp; videos</span><label class="bo-add">+ Add Media<input id="boMediaInput" type="file" accept="image/*,video/*" multiple></label></div>
             <div class="bo-media-main" id="boMediaMain"></div>
             <div class="bo-media-grid" id="boMediaGrid"></div>
           </article>
@@ -12029,7 +12030,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       {type:'image',src:'assets/najm-star-house-terrace.jpg',label:'Star House Terrace'}
     ]}
   };
-  var current='royal', customPdfFiles={}, customPdfNames={}, renderSeq=0, zoomLevels=[100,140,180,240], zoomIdx=0, pdfJsPromise=null;
+  var current='royal', customPdfFiles={}, customPdfNames={}, customMedia={}, renderSeq=0, zoomLevels=[100,140,180,240], zoomIdx=0, pdfJsPromise=null;
   function el(id){return document.getElementById(id);}
   function mediaNode(item,controls){
     var node=document.createElement(item.type==='video'?'video':'img');
@@ -12037,10 +12038,11 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     if(item.type==='video'){node.controls=!!controls;node.muted=!controls;node.loop=true;node.playsInline=true;if(item.poster)node.poster=item.poster;}
     return node;
   }
+  function allMedia(){return (customMedia[current]||[]).concat(DATA[current].media);}
   function selectMedia(index){
-    var item=DATA[current].media[index]; if(!item)return;
+    var item=allMedia()[index]; if(!item)return;
     var main=el('boMediaMain'); main.innerHTML=''; main.appendChild(mediaNode(item,true));
-    Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){child.classList.toggle('active',i===index);});
+    Array.prototype.forEach.call(el('boMediaGrid').children,function(child,i){var b=child.querySelector('.bo-media-item')||child;b.classList.toggle('active',i===index);});
   }
 
   function setZoom(){el('boPages').style.setProperty('--bo-zoom',zoomLevels[zoomIdx]+'%');}
@@ -12139,12 +12141,20 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     el('boPdfRemove').hidden=!customPdfFiles[current];
     renderPdf(data);
     var grid=el('boMediaGrid'); grid.innerHTML='';
-    data.media.forEach(function(item,index){
+    var customCount=(customMedia[current]||[]).length;
+    allMedia().forEach(function(item,index){
+      var wrap=document.createElement('div');wrap.className='bo-media-wrap';
       var button=document.createElement('button');button.type='button';button.className='bo-media-item';
       button.appendChild(mediaNode(item,false));
       var label=document.createElement('span');label.textContent=item.label;button.appendChild(label);
       button.addEventListener('click',function(){selectMedia(index);});
-      grid.appendChild(button);
+      wrap.appendChild(button);
+      if(index<customCount){
+        var rm=document.createElement('button');rm.type='button';rm.className='bo-media-remove';rm.textContent='\u00d7';rm.title='Remove added media';rm.setAttribute('aria-label','Remove '+item.label);
+        (function(idx,name){rm.addEventListener('click',function(ev){ev.stopPropagation();var removed=customMedia[current].splice(idx,1)[0];if(removed&&removed.src)URL.revokeObjectURL(removed.src);render();el('boStatus').textContent=name+' was removed from this session.';});})(index,item.label);
+        wrap.appendChild(rm);
+      }
+      grid.appendChild(wrap);
     });
     selectMedia(0);
     try{el('boNotes').value=localStorage.getItem('broker-orientation-notes-'+current)||'';}catch(e){el('boNotes').value='';}
@@ -12161,6 +12171,20 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     var removed=customPdfNames[current]||'Uploaded PDF';
     delete customPdfFiles[current]; delete customPdfNames[current]; el('boPdfInput').value=''; render();
     el('boStatus').textContent=removed+' was removed from this session.';
+  });
+  el('boMediaInput').addEventListener('change',function(event){
+    var files=Array.prototype.slice.call(event.target.files||[]); event.target.value=''; if(!files.length)return;
+    if(!customMedia[current])customMedia[current]=[];
+    var added=0;
+    files.forEach(function(file){
+      var isVideo=/^video\//.test(file.type), isImage=/^image\//.test(file.type);
+      if(!isVideo&&!isImage)return;
+      customMedia[current].unshift({type:isVideo?'video':'image',src:URL.createObjectURL(file),label:file.name,custom:true});
+      added++;
+    });
+    if(!added){el('boStatus').textContent='Please choose image or video files.';return;}
+    render();
+    el('boStatus').textContent=added+' media file'+(added>1?'s':'')+' added for this session only. Not saved.';
   });
   el('boNotes').addEventListener('input',function(){
     try{localStorage.setItem('broker-orientation-notes-'+current,el('boNotes').value);}catch(e){}
