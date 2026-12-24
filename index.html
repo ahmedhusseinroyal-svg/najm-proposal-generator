@@ -13069,7 +13069,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 })();
 </script>
 
-<!-- Orientation redesign (Ahmed 2026-12-25) TRIAL -->
+<!-- Orientation redesign Team correction (Ahmed 2026-12-25): add only, no Edit/Download -->
 <style>
 .ord-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .ord-actions button,.ord-sheet-btn{min-height:52px;border-radius:14px;border:0;background:#102a43;color:#fff;font:inherit;font-weight:800;cursor:pointer}
@@ -13090,37 +13090,18 @@ function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-aut
 var wrap=document.getElementById('orientTableWrap');
 var note=document.getElementById('orientEditNote'); if(note)note.style.display='none';
 if(wrap)wrap.style.display='none';
-var card=document.createElement('section');card.className='card visits-card';
-card.innerHTML='<div class="ord-actions"><button type="button" id="ordDownload">⬇ Download</button><button type="button" class="ord-edit" id="ordEdit">✎ Edit</button></div><button type="button" class="ord-sheet-btn" id="ordSheet">Sheet Orientation</button><div id="ordSheetView" hidden></div>';
-var analysis=document.getElementById('orientAnalysisCard');
-if(analysis)analysis.parentNode.insertBefore(card,analysis); else view.appendChild(card);
 var orientRows=[],meetingRows=[];
-function sheetHtml(){
- if(wrap)return '<p class="visits-sub">Full Orientation sheet — scroll sideways on phone.</p>'+wrap.innerHTML;
- if(!orientRows.length)return '<p class="visits-sub">Sign in to load your Orientation sheet.</p>';
- return '<div style="overflow:auto"><table class="ord-table"><tr><th>#</th><th>Date</th><th>Agent</th><th>Company</th><th>Location</th><th>Time In</th><th>Time Out</th></tr>'+
- orientRows.map(function(r,i){return '<tr><td>'+(r.recordNumber||i+1)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.agent)+'</td><td>'+esc(r.companyName)+'</td><td>'+esc(r.location)+'</td><td>'+esc(r.timeIn)+'</td><td>'+esc(r.timeOut)+'</td></tr>'}).join('')+'</table></div>';
-}
-document.getElementById('ordSheet').onclick=function(){var el=document.getElementById('ordSheetView');el.hidden=!el.hidden;el.innerHTML=sheetHtml();if(wrap)wrap.style.display=el.hidden?'none':'block';};
-document.getElementById('ordEdit').onclick=function(){
- if(wrap){wrap.style.display=wrap.style.display==='none'?'block':'none';if(wrap.style.display==='block')wrap.scrollIntoView({behavior:'smooth'});}
- else{var f=document.getElementById('orientForm');if(f)f.scrollIntoView({behavior:'smooth'});}
-};
-document.getElementById('ordDownload').onclick=function(){
- var b=document.getElementById('downloadOrientBtn'); if(b){b.click();return;}
- var csv='Date,Agent,Company,Location\n'+orientRows.map(function(r){return [r.date,r.agent,r.companyName,r.location].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');
- var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='orientation.csv';a.click();
-};
-/* Analysis panels */
+/* Analysis panels — Team: add only + own target dashboard, no Edit/Download/Sheet */
 var panel=document.createElement('div');panel.className='ord-panel';
 panel.innerHTML='<h3>Monthly Target — 40 Orientation / Sales</h3><div id="ordTarget"></div><h3 style="margin-top:18px">Duplicate Companies & Locations This Month</h3><div id="ordDup"></div><h3 style="margin-top:18px">Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div>';
 if(analysis)analysis.appendChild(panel);
-var TEAM=['Omar','Farouk','Donia','Yehia','Nada','Ahmed Hussein'];
+var TEAM=[];
 function render(){
  var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
  var month=orientRows.filter(function(r){return String(r.date||'').slice(0,7)===ym});
  var agents={};TEAM.forEach(function(a){agents[norm(a)]={name:a,n:0}});
  month.forEach(function(r){var k=norm(r.agent).replace('hussien','hussein');if(!agents[k])agents[k]={name:r.agent,n:0};agents[k].n++});
+ if(!Object.keys(agents).length)agents.my={name:'My Orientation Target',n:0};
  document.getElementById('ordTarget').innerHTML=Object.values(agents).sort(function(a,b){return b.n-a.n}).map(function(a){
   var pct=Math.min(100,Math.round(a.n/40*100));
   return '<div class="ord-row"><span>'+esc(a.name)+'</span><b>'+a.n+' / 40 · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');
