@@ -4000,6 +4000,23 @@ button.bo-add,button.bo-file{font:inherit}
         <button type="button" class="btn ghost" id="orientAgain">Add another orientation</button>
       </div>
 
+<section class="card visits-card" aria-label="Orientation analysis" id="orientAnalysisCard">
+<div class="visits-head"><h2>Orientation Analysis</h2><span class="tag" id="oaScope">My orientations only</span></div>
+<p class="visits-sub">Real records only — empty sheet rows are not counted. <span id="oaSync">Loading live Orientation data…</span></p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
+<div class="oa-stat"><b id="oaTotal">0</b><span>Total orientations</span></div>
+<div class="oa-stat"><b id="oaAgents">0</b><span>Agents</span></div>
+<div class="oa-stat"><b id="oaCompanies">0</b><span>Companies</span></div>
+<div class="oa-stat"><b id="oaLocations">0</b><span>Locations</span></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px">
+<div><h3>By Agent</h3><div id="oaByAgent"></div></div>
+<div><h3>By Company</h3><div id="oaByCompany"></div></div>
+<div><h3>By Location</h3><div id="oaByLocation"></div></div>
+<div><h3>By Day</h3><div id="oaByDay"></div></div>
+<div><h3>By Month</h3><div id="oaByMonth"></div></div>
+<div><h3>Recent</h3><div id="oaRecent"></div></div></div>
+<style>.oa-stat{background:#f1f5f9;border-radius:14px;padding:14px}.oa-stat b{font-size:28px;display:block;color:#102a43}.oa-stat span{color:#64748b;font-size:13px}.oa-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0}</style>
+</section>
       <section class="card">
         <div class="form-head">
           <h2>Add Orientation</h2>
@@ -12602,6 +12619,113 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   if(boClient&&boClient.auth.onAuthStateChange){
     boClient.auth.onAuthStateChange(function(){loadSaved().then(function(){render();});});
   }
+})();
+</script>
+
+<script>
+/* Orientation Analysis — live read.
+   Data comes from the Orientation sheet through the authenticated
+   sheet-append Edge Function (action "orientation-read"). The server
+   returns every record to Admin and only the signed-in agent's own
+   records to Team Members, so own-only is enforced server-side.
+   Refreshes on open and every 60 seconds. */
+(function(){
+  "use strict";
+  function $(id){return document.getElementById(id);}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function token(){
+    try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');
+      return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}
+    catch(e){return '';}
+  }
+  function normDate(v){
+    var s=String(v||'').trim();
+    var m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m)return m[1]+'-'+m[2]+'-'+m[3];
+    m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+    if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);
+    var d=new Date(s);
+    if(!isNaN(d))return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    return s;
+  }
+  function cleanRows(rows){
+    return (Array.isArray(rows)?rows:[]).map(function(r){
+      return {day:String(r.day||'').trim(),date:normDate(r.date),
+        agent:String(r.agent||'').trim(),company:String(r.companyName||r.company||'').trim(),
+        location:String(r.location||'').trim()};
+    }).filter(function(r){return r.company&&r.company!=='—';});
+  }
+  function count(list,key){
+    var m={};
+    list.forEach(function(r){var k=r[key]||'—';m[k]=(m[k]||0)+1;});
+    return Object.keys(m).map(function(k){return [k,m[k]];})
+      .sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);});
+  }
+  function renderRows(id,entries){
+    var el=$(id); if(!el)return;
+    el.innerHTML=entries.length
+      ? entries.map(function(e){return '<div class="oa-row"><span>'+esc(e[0])+'</span><b>'+e[1]+'</b></div>';}).join('')
+      : '<div class="oa-row"><span>No records</span><b>0</b></div>';
+  }
+  function render(list){
+    if(!$('oaTotal'))return;
+    $('oaTotal').textContent=list.length;
+    $('oaAgents').textContent=count(list,'agent').length;
+    $('oaCompanies').textContent=count(list,'company').length;
+    $('oaLocations').textContent=count(list,'location').length;
+    renderRows('oaByAgent',count(list,'agent'));
+    renderRows('oaByCompany',count(list,'company'));
+    renderRows('oaByLocation',count(list,'location'));
+    renderRows('oaByDay',count(list,'day'));
+    renderRows('oaByMonth',count(list.map(function(r){
+      return {month:/^\d{4}-\d{2}/.test(r.date)?r.date.slice(0,7):(r.date||'—')};
+    }),'month'));
+    var recent=list.slice().sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,5);
+    var rec=$('oaRecent');
+    if(rec)rec.innerHTML=recent.length
+      ? recent.map(function(r){return '<div class="oa-row"><span>'+esc(r.date)+' · '+esc(r.company)+'</span><b>'+esc(r.agent)+'</b></div>';}).join('')
+      : '<div class="oa-row"><span>No records</span><b>0</b></div>';
+  }
+  function setSync(msg){var el=$('oaSync');if(el)el.textContent=msg;}
+  function snapshotRows(){
+    /* Manager fallback only, until the live endpoint answers. */
+    var out=[];
+    document.querySelectorAll('#orientBody tr').forEach(function(tr){
+      var c=[].map.call(tr.querySelectorAll('td'),function(td){return td.textContent.trim();});
+      if(c[4]&&c[4]!=='—')out.push({day:c[1],date:c[2],agent:c[3],companyName:c[4],location:c[6]});
+    });
+    return cleanRows(out);
+  }
+  var isTeam=!location.pathname.includes('admin');
+  function poll(){
+    if(!$('oaTotal'))return;
+    var t=token();
+    if(!t){
+      render(isTeam?[]:snapshotRows());
+      setSync(isTeam?'Sign in to load your orientations.':'Sign in to load live Orientation data.');
+      return;
+    }
+    fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},
+      body:JSON.stringify({action:'orientation-read',clientId:'oa-'+Date.now()})
+    }).then(function(res){return res.json();}).then(function(d){
+      if(d&&d.ok&&Array.isArray(d.rows)){
+        render(cleanRows(d.rows));
+        var scope=$('oaScope');
+        if(scope)scope.textContent=(d.scope==='all')?'All agents':'My orientations only';
+        setSync('Live from Orientation sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every minute');
+      }else{
+        render(isTeam?[]:snapshotRows());
+        setSync('Live Orientation read is not available yet.');
+      }
+    }).catch(function(){
+      render(isTeam?[]:snapshotRows());
+      setSync('Live Orientation read unavailable right now.');
+    });
+  }
+  poll();
+  setInterval(poll,60000);
+  window.__orientationAnalysisPoll=poll;
 })();
 </script>
 </body>
