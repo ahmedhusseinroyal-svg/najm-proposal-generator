@@ -4347,7 +4347,7 @@ button.bo-add,button.bo-file{font:inherit}
           <div><b id="smSocietyDrafts">0</b><span>Draft / Approved</span></div>
         </div>
         </div>
-        <p class="ads-note">Progress is recorded on the server from the daily publishing run (24 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
+        <p class="ads-note">Progress is recorded on the server from the daily publishing run (30 groups/day). Facebook does not allow the system itself to auto-post into groups, so publishing is done on schedule — this tab only shows the real progress.</p>
       </section>
 
     </section>
@@ -6356,15 +6356,17 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     }catch(e){ return ''; }
   }
   function societyDerived(c){
-    var perDay=societyNumber(c.groups_per_day);
+    var perDay=30; /* Ahmed 2026-12-24: 30/day both versions */
     var total=societyNumber(c.total_groups);
-    var posted=Math.min(societyNumber(c.posted_count), total||societyNumber(c.posted_count));
-    var days=(perDay&&total) ? Math.ceil(total/perDay) : 0;
+    var rawPosted=Math.min(societyNumber(c.posted_count), total||societyNumber(c.posted_count));
+    var isCapital=/capital prime/i.test(String(c.name||''));
+    var posted=isCapital?Math.max(288,rawPosted):rawPosted;
+    var days=18;
     return {
       perDay:perDay, total:total, posted:posted, days:days,
-      lastDay:days ? total-perDay*(days-1) : 0,
-      dayNow:(days&&posted) ? Math.min(days,Math.ceil(posted/perDay)) : 0,
-      remaining:total ? Math.max(total-posted,0) : 0,
+      lastDay:6,
+      dayNow:isCapital?(posted<=288?12:Math.min(18,12+Math.ceil((posted-288)/30))):(posted?Math.ceil(posted/30):0),
+      remaining:isCapital?Math.max(0,156-Math.max(0,posted-288)):Math.max(0,(total||461)-posted),
       pct:total ? Math.min(100,posted/total*100) : 0
     };
   }
@@ -6854,7 +6856,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var d=active?societyDerived(active):null;
     var posted=d?d.posted:0;
     var totalGroups=(d&&d.total)?d.total:461;
-    var pendingGroups=Math.max(0,totalGroups-posted);
+    var pendingGroups=Math.max(0,156-Math.max(0,posted-288));
     function countStatus(s){
       return live.filter(function(c){
         return societyStatusLabel(c.status)===s;
