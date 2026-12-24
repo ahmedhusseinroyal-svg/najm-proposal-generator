@@ -4144,13 +4144,39 @@ button.bo-add,button.bo-file{font:inherit}
         </button>
       </div>
       <section class="card society-panel" id="societyCampaignsPanel" aria-label="Society Ads — Campaigns">
-        <div class="card-head"><h2>Campaigns</h2><span class="spacer"></span><span class="tag" id="societyCampaignsTag">Read-only</span><button type="button" class="society-refresh" id="societyRefresh" hidden>Refresh</button></div>
+        <div class="card-head"><h2>Campaigns</h2><span class="spacer"></span><span class="tag" id="societyCampaignsTag">Your ads only</span><button type="button" class="society-refresh" id="societyRefresh" hidden>Refresh</button></div>
         <div class="society-state" id="societyCampaignState" role="status" aria-live="polite">
           <h3>Checking sign-in…</h3>
           <p>Campaigns saved on the server will appear here.</p>
         </div>
+        <div style="margin:12px 0">
+          <button class="btn" id="teamNewCampaignBtn" type="button">+ New Campaign</button>
+        </div>
+        <section class="card campaign-form-card" id="teamCampaignFormCard" aria-label="New campaign form" hidden>
+          <div class="card-head"><h2>New Campaign</h2><span class="tag">Draft</span></div>
+          <div class="ads-fields">
+            <div class="field"><label for="teamCampaignName">Campaign Name</label>
+              <input id="teamCampaignName" type="text" placeholder="e.g. Monark — Mostakbal City launch" autocomplete="off" maxlength="120">
+            </div>
+            <div class="field"><label for="teamCampaignWhatsapp">WhatsApp Link (optional)</label>
+              <input id="teamCampaignWhatsapp" type="url" placeholder="https://wa.me/201…" autocomplete="off">
+            </div>
+            <div class="field"><label for="teamCampaignText">Ad Text</label>
+              <textarea id="teamCampaignText" placeholder="Write the company ad exactly as it should appear in every Society group…" maxlength="2000"></textarea>
+              <div class="char-count"><span id="teamCampaignTextCount">0</span> / 2000</div>
+            </div>
+            <div data-campaign-media="teamCampaign"></div>
+          </div>
+          <div class="ads-actions" style="margin-top:16px">
+            <button class="btn ghost" id="teamCampaignCancelBtn" type="button">Cancel</button>
+            <button class="btn ghost" id="teamCampaignSaveDraftBtn" type="button">Save Draft</button>
+            <button class="btn" id="teamCampaignApproveBtn" type="button">Save &amp; Approve</button>
+          </div>
+          <p class="ads-note">Your campaign saves on the server under your name and appears here and in your manager's Team Ads. Saving needs sign-in and is confirmed by the server before it counts as saved.</p>
+          <p class="ads-note" id="teamCampaignFormStatus" role="status" aria-live="polite"></p>
+        </section>
         <ul class="campaign-list" id="societyCampaignList"></ul>
-        <p class="campaign-note">This Team view is <strong>read-only</strong> and does not post anything to Facebook. You only see your own campaigns here — the manager's ads and other sales agents' ads never appear in the Team version.</p>
+        <p class="campaign-note">You only see your own campaigns here — the manager's ads and other sales agents' ads never appear in the Team version. This page does not post anything to Facebook; publishing runs on the approved daily schedule.</p>
       </section>
       <section class="card society-panel" id="societySchedulePanel" aria-label="Society Ads — Schedule" hidden inert aria-hidden="true">
         <div class="card-head"><h2>Publishing Schedule</h2><span class="tag">Facebook · Society Groups</span></div>
@@ -6410,15 +6436,11 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     var d=societyDerived(c);
     var li=societyEl('li','campaign');
     var top=societyEl('div','campaign-top');
-    var imageUrl=societySafeUrl(c.image_url,false);
-    if(imageUrl){
-      var img=document.createElement('img');
-      img.className='campaign-thumb';
-      img.src=imageUrl;
-      img.alt='';
-      img.loading='lazy';
-      img.addEventListener('error',function(){ img.remove(); });
-      top.appendChild(img);
+    var hasMedia=!!String(c.image_url||'').trim();
+    if(hasMedia){
+      var mediaBox=societyEl('div','campaign-media-box');
+      top.appendChild(mediaBox);
+      if(window.__campaignMedia)window.__campaignMedia.renderInto(mediaBox,c.image_url,'campaign-thumb');
     }
     var heading=societyEl('div','');
     heading.appendChild(societyEl('h3','',c.name||'Untitled campaign'));
@@ -6476,7 +6498,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     template.appendChild(societyEl('strong','','Saved on server'));
     var parts=[];
     parts.push(adText?'Ad text saved':'No ad text yet');
-    parts.push(imageUrl?'image saved':'no image yet');
+    parts.push(hasMedia?'media saved on server':'no media yet');
     parts.push(societySafeUrl(c.whatsapp_link,true)?'WhatsApp link saved':'no WhatsApp link yet');
     template.appendChild(societyEl('small','',parts.join(' · ')+'.'));
     meta.appendChild(template);
@@ -12728,5 +12750,324 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   window.__orientationAnalysisPoll=poll;
 })();
 </script>
+<!-- Campaign media upload (Ahmed, 2026-12-25): Upload Media button
+     replaces the Ad Image URL link field in both versions. Files upload
+     from the phone to the private Supabase Storage bucket
+     "campaign-media"; society_campaigns.image_url stores the durable
+     reference "storage:campaign-media/<owner-id>/<file>" and previews
+     resolve it to a short-lived signed URL. Legacy http(s) image URLs
+     already saved still display. Success is shown only after the
+     storage upload AND a signed-URL check confirm the file is saved. -->
+<style id="campaign-media-css">
+.campaign-media-upload{display:grid;gap:10px}
+.campaign-media-upload .cmu-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 18px;border:1.5px dashed #8fa6ba;border-radius:14px;background:#f4f7fa;color:#122f4d;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.campaign-media-upload .cmu-btn:hover{background:#eaf0f6}
+.campaign-media-upload .cmu-btn:disabled{opacity:.55;cursor:wait}
+.campaign-media-upload .cmu-btn svg{width:21px;height:21px;flex:none}
+.campaign-media-upload .cmu-hint{color:#64748b;font-size:.86rem;margin:0}
+.campaign-media-upload .cmu-preview{position:relative;border:1px solid #d7dee6;border-radius:14px;overflow:hidden;background:#0f2438}
+.campaign-media-upload .cmu-preview img,.campaign-media-upload .cmu-preview video{display:block;width:100%;max-height:340px;object-fit:contain;background:#0f2438}
+.campaign-media-upload .cmu-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.campaign-media-upload .cmu-name{font-weight:650;color:#122f4d;word-break:break-all}
+.campaign-media-upload .cmu-status{color:#64748b;font-size:.88rem}
+.campaign-media-upload .cmu-status.ok{color:#177245;font-weight:700}
+.campaign-media-upload .cmu-status.err{color:#b42318;font-weight:650}
+.campaign-media-upload .cmu-remove{margin-inline-start:auto}
+.campaign-thumb-video{display:block;width:100%;max-height:320px;object-fit:contain;background:#0f2438;border-radius:12px}
+</style>
+<script id="campaign-media-js">
+(function(){
+  'use strict';
+  var CM_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
+  var CM_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
+  var CM_BUCKET='campaign-media';
+  var CM_MAX=50*1024*1024;
+  var CM_TYPES=['image/jpeg','image/png','image/webp','image/gif','image/heic','image/heif',
+    'video/mp4','video/quicktime','video/webm','video/x-m4v'];
+  var client=null;
+  try{
+    if(window.supabase&&window.supabase.createClient){
+      client=window.supabase.createClient(CM_URL,CM_KEY,{
+        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,
+          storageKey:'hub-system-sales-auth'}});
+    }
+  }catch(e){client=null;}
+
+  function parseRef(ref){
+    ref=String(ref||'').trim();
+    if(!ref)return null;
+    var prefix='storage:'+CM_BUCKET+'/';
+    if(ref.indexOf(prefix)===0){
+      var path=ref.slice(prefix.length);
+      return {storage:true,path:path,ref:ref,kind:kindOfName(path),
+        name:path.split('/').pop().replace(/^[0-9a-f-]{36}-/i,'')};
+    }
+    if(/^https?:\/\//i.test(ref))
+      return {storage:false,url:ref,ref:ref,kind:kindOfName(ref),
+        name:decodeURIComponent(ref.split('/').pop().split('?')[0]||'Media')};
+    return null;
+  }
+  function kindOfName(name){
+    return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(String(name||''))?'video':'image';
+  }
+  function safeName(name){
+    var clean=String(name||'media').replace(/[^A-Za-z0-9._-]+/g,'-')
+      .replace(/^-+|-+$/g,'');
+    return (clean||'media').slice(-120);
+  }
+  function newId(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+  }
+  async function signedUrl(path){
+    var res=await client.storage.from(CM_BUCKET).createSignedUrl(path,3600);
+    if(res.error)throw res.error;
+    if(!res.data||!res.data.signedUrl)throw new Error('Saved file could not be verified.');
+    return res.data.signedUrl;
+  }
+  async function resolve(ref){
+    var p=parseRef(ref);
+    if(!p)return null;
+    if(!p.storage)return {url:p.url,kind:p.kind,name:p.name,ref:p.ref};
+    if(!client)throw new Error('Media is unavailable in this browser.');
+    return {url:await signedUrl(p.path),kind:p.kind,name:p.name,ref:p.ref,path:p.path};
+  }
+  async function upload(file){
+    if(!file)throw new Error('Choose an image or video first.');
+    if(CM_TYPES.indexOf(file.type)===-1)
+      throw new Error('Choose an image (JPG, PNG, WebP, GIF, HEIC) or a video (MP4, MOV, WebM).');
+    if(file.size>CM_MAX)throw new Error(file.name+' is larger than 50 MB.');
+    if(!client)throw new Error('Upload is unavailable in this browser. Refresh and try again.');
+    var sres=await client.auth.getSession();
+    var user=sres&&sres.data&&sres.data.session?sres.data.session.user:null;
+    if(!user)throw new Error('Sign in first, then upload the media.');
+    var pres=await client.from('profiles').select('id,active').eq('id',user.id).maybeSingle();
+    if(!pres.data||!pres.data.active)
+      throw new Error('Your Royal account must be active before media can save on the server.');
+    var path=user.id+'/'+newId()+'-'+safeName(file.name);
+    var up=await client.storage.from(CM_BUCKET).upload(path,file,{
+      contentType:file.type,upsert:false});
+    if(up.error)throw up.error;
+    /* verify the saved object is readable before claiming success */
+    var url=await signedUrl(path);
+    return {ref:'storage:'+CM_BUCKET+'/'+path,path:path,url:url,
+      kind:/^video\//.test(file.type)?'video':'image',name:file.name};
+  }
+  async function removeRef(ref){
+    var p=parseRef(ref);
+    if(!p||!p.storage||!client)return;
+    try{await client.storage.from(CM_BUCKET).remove([p.path]);}catch(e){}
+  }
+  function mediaNode(url,kind,cls){
+    var n=document.createElement(kind==='video'?'video':'img');
+    if(cls)n.className=cls;
+    n.src=url;
+    if(kind==='video'){n.controls=true;n.playsInline=true;n.preload='metadata';}
+    else{n.alt='';n.loading='lazy';}
+    return n;
+  }
+  /* render a saved campaign's media into a container (card preview) */
+  function renderInto(container,ref,cls){
+    var p=parseRef(ref);
+    if(!container||!p)return;
+    resolve(ref).then(function(r){
+      if(!r||!container.isConnected&&container.parentNode===null)return;
+      container.innerHTML='';
+      container.appendChild(mediaNode(r.url,r.kind,cls||'campaign-thumb'));
+    }).catch(function(){
+      container.innerHTML='';
+      var note=document.createElement('p');
+      note.className='ads-note';
+      note.textContent='Media is saved on the server, but its preview could not load. Refresh to try again.';
+      container.appendChild(note);
+    });
+  }
+
+  var widgets={};
+  function buildWidget(root){
+    var id=root.getAttribute('data-campaign-media');
+    root.classList.add('campaign-media-upload');
+    root.innerHTML='';
+    var label=document.createElement('span');
+    label.textContent='Ad Media (optional)';
+    label.style.cssText='font-weight:700;color:#40566b;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase';
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='cmu-btn';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload Media</span>';
+    btn.setAttribute('aria-label','Upload Media — image or video from this device');
+    var input=document.createElement('input');
+    input.type='file';input.accept='image/*,video/*';input.hidden=true;
+    input.setAttribute('aria-label','Choose ad image or video');
+    var hint=document.createElement('p');
+    hint.className='cmu-hint';
+    hint.textContent='Image or video from your phone — saved on the server with the campaign. Max 50 MB.';
+    var preview=document.createElement('div');
+    preview.className='cmu-preview';preview.hidden=true;
+    var bar=document.createElement('div');
+    bar.className='cmu-bar';bar.hidden=true;
+    var nameEl=document.createElement('span');nameEl.className='cmu-name';
+    var status=document.createElement('span');
+    status.className='cmu-status';status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    var removeBtn=document.createElement('button');
+    removeBtn.type='button';removeBtn.className='btn ghost cmu-remove';
+    removeBtn.textContent='Remove';
+    bar.appendChild(nameEl);bar.appendChild(status);bar.appendChild(removeBtn);
+    root.appendChild(label);root.appendChild(btn);root.appendChild(input);
+    root.appendChild(hint);root.appendChild(preview);root.appendChild(bar);
+
+    var state={ref:'',uploading:false,uploadedRef:'',objectUrl:'',onChange:null};
+    function setStatus(text,kind){
+      status.textContent=text||'';
+      status.className='cmu-status'+(kind?' '+kind:'');
+    }
+    function showPreview(url,kind){
+      preview.innerHTML='';
+      if(!url){preview.hidden=true;return;}
+      preview.appendChild(mediaNode(url,kind,''));
+      preview.hidden=false;
+    }
+    function sync(){
+      bar.hidden=!state.ref&&!state.uploading;
+      btn.disabled=state.uploading;
+      btn.querySelector('span').textContent=state.uploading?'Uploading…'
+        :(state.ref?'Change Media':'Upload Media');
+      if(state.onChange)state.onChange(state.ref,state.uploading);
+    }
+    btn.addEventListener('click',function(){input.click();});
+    input.addEventListener('change',async function(){
+      var file=input.files&&input.files[0];
+      input.value='';
+      if(!file)return;
+      var previousUploaded=state.uploadedRef;
+      if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);
+      state.objectUrl=URL.createObjectURL(file);
+      state.uploading=true;
+      nameEl.textContent=file.name;
+      setStatus('Uploading to server…');
+      showPreview(state.objectUrl,/^video\//.test(file.type)?'video':'image');
+      sync();
+      try{
+        var saved=await upload(file);
+        state.ref=saved.ref;state.uploadedRef=saved.ref;
+        nameEl.textContent=saved.name;
+        setStatus('Saved on server ✓','ok');
+        showPreview(saved.url,saved.kind);
+        if(previousUploaded&&previousUploaded!==saved.ref)removeRef(previousUploaded);
+      }catch(e){
+        state.ref='';state.uploadedRef='';
+        setStatus('Upload failed — media not saved. '+(e&&e.message?e.message:'Try again.'),'err');
+        showPreview('','image');
+      }finally{
+        state.uploading=false;sync();
+      }
+    });
+    removeBtn.addEventListener('click',function(){
+      if(state.uploading)return;
+      var uploaded=state.uploadedRef;
+      state.ref='';state.uploadedRef='';
+      nameEl.textContent='';setStatus('');
+      showPreview('','image');
+      if(state.objectUrl){URL.revokeObjectURL(state.objectUrl);state.objectUrl='';}
+      if(uploaded)removeRef(uploaded);
+      sync();
+    });
+    var api={
+      getRef:function(){return state.ref;},
+      isUploading:function(){return state.uploading;},
+      onChange:function(fn){state.onChange=fn;},
+      setRef:function(ref){
+        state.ref=String(ref||'');state.uploadedRef='';
+        var p=parseRef(state.ref);
+        nameEl.textContent=p?p.name:'';
+        setStatus(p?'Media saved on server ✓':'',p?'ok':'');
+        showPreview('','image');
+        if(p)resolve(state.ref).then(function(r){
+          if(r&&state.ref===ref)showPreview(r.url,r.kind);
+        }).catch(function(){
+          if(state.ref===ref)setStatus('Media saved — preview could not load. Refresh to try again.','err');
+        });
+        sync();
+      },
+      clear:function(){api.setRef('');}
+    };
+    widgets[id]=api;
+    sync();
+    return api;
+  }
+  document.querySelectorAll('[data-campaign-media]').forEach(buildWidget);
+  window.__campaignMedia={
+    widgets:widgets,parseRef:parseRef,resolve:resolve,upload:upload,
+    renderInto:renderInto,kindOfName:kindOfName,
+    widget:function(id){return widgets[id]||null;}
+  };
+})();
+</script>
+
+<script id="team-campaign-create-js">
+/* Team New Campaign (Ahmed, 2026-12-25): same campaign form + Upload
+   Media as the manager version, own campaigns only. Insert is
+   owner_id = signed-in sales agent; success only after the server
+   returns the saved row. */
+(function(){
+  function el(id){return document.getElementById(id);}
+  var card=el('teamCampaignFormCard');
+  if(!card)return;
+  function media(){return window.__campaignMedia?window.__campaignMedia.widget('teamCampaign'):null;}
+  function status(msg){var s=el('teamCampaignFormStatus');if(s)s.textContent=msg||'';}
+  el('teamNewCampaignBtn').addEventListener('click',function(){
+    card.hidden=false;
+    card.scrollIntoView({behavior:'smooth',block:'start'});
+    setTimeout(function(){el('teamCampaignName').focus();},60);
+  });
+  el('teamCampaignCancelBtn').addEventListener('click',function(){card.hidden=true;status('');});
+  el('teamCampaignText').addEventListener('input',function(){
+    el('teamCampaignTextCount').textContent=this.value.length;
+  });
+  async function save(approve,btn){
+    var name=el('teamCampaignName').value.trim();
+    var text=el('teamCampaignText').value.trim();
+    var wa=el('teamCampaignWhatsapp').value.trim();
+    if(!name){status('Write the campaign name first.');el('teamCampaignName').focus();return;}
+    if(!text){status('Write the ad text first.');el('teamCampaignText').focus();return;}
+    if(wa&&!/^https?:\/\//i.test(wa)){status('Write a valid WhatsApp link, or leave it empty.');return;}
+    if(media()&&media().isUploading()){status('Wait for the media upload to finish saving on the server.');return;}
+    var userId=(typeof authSession!=='undefined'&&authSession&&authSession.user)?authSession.user.id:null;
+    if(!userId||typeof supabaseClient==='undefined'||!supabaseClient){
+      status('Sign in first — nothing was saved yet. Your entries stay in the form.');return;
+    }
+    if(!authProfile||authProfile.role!=='sales'||!authProfile.active){
+      status('Campaigns here are for signed-in sales accounts. Nothing was saved.');return;
+    }
+    var label=btn.textContent;
+    btn.disabled=true;btn.textContent='Saving…';status('Saving to server…');
+    try{
+      var res=await supabaseClient.from('society_campaigns').insert({
+        owner_id:userId,name:name,ad_text:text,
+        image_url:media()&&media().getRef()?media().getRef():null,
+        whatsapp_link:wa||null,
+        status:approve?'approved':'draft',
+        groups_per_day:30,total_groups:461,posted_count:0
+      }).select().single();
+      if(res.error)throw res.error;
+      if(!res.data)throw new Error('The server did not return the saved campaign.');
+      status((approve?'Approved':'Draft saved')+' — saved on the server ✓');
+      el('teamCampaignName').value='';el('teamCampaignText').value='';
+      el('teamCampaignWhatsapp').value='';el('teamCampaignTextCount').textContent='0';
+      if(media())media().clear();
+      card.hidden=true;
+      if(typeof syncSocietyCampaigns==='function')syncSocietyCampaigns(true);
+    }catch(e){
+      status('Saving failed — nothing was saved on the server. '+(e&&e.message?e.message:'Try again.'));
+    }finally{
+      btn.disabled=false;btn.textContent=label;
+    }
+  }
+  el('teamCampaignSaveDraftBtn').addEventListener('click',function(){save(false,this);});
+  el('teamCampaignApproveBtn').addEventListener('click',function(){save(true,this);});
+})();
+</script>
+
 </body>
 </html>

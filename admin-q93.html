@@ -4940,11 +4940,8 @@ button.bo-add,button.bo-file{font:inherit}
           </div>
         </div>
         <div class="ads-fields">
-          <div class="field"><label for="campaignImageUrl">Ad Image URL (optional)</label>
-            <input id="campaignImageUrl" type="url" placeholder="https://… link to the ad image saved with the campaign" autocomplete="off">
-          </div>
+          <div data-campaign-media="campaign"></div>
         </div>
-        <img class="campaign-image-preview" id="campaignImagePreview" alt="" hidden>
         <div class="approve-steps" aria-label="Campaign schedule" style="margin-bottom:10px">
           <span class="step done"><i>&#10003;</i>Schedule — fixed rule</span>
         </div>
@@ -4983,7 +4980,7 @@ button.bo-add,button.bo-file{font:inherit}
           <div class="ads-main">
             <span class="ads-tag"><i aria-hidden="true"></i>Daily Publishing · Fixed Rule</span>
             <h2>Company Ads for Facebook Society Groups</h2>
-            <p>Write the company ad here, add the image link if the ad has one, and approve it for your Society groups every day. Approved ads save on the server in Campaigns.</p>
+            <p>Write the company ad here, upload the image or video if the ad has one, and approve it for your Society groups every day. Approved ads save on the server in Campaigns.</p>
             <div class="ads-rules">
               <span><b>Facebook</b> · 30 groups / day</span>
               <span><b>10:00–19:00 EET</b></span>
@@ -5011,16 +5008,14 @@ button.bo-add,button.bo-file{font:inherit}
             </div>
           </div>
           <div class="ads-fields">
-            <div class="field"><label for="adImageUrl">Ad Image URL (optional)</label>
-              <input id="adImageUrl" type="url" placeholder="https://… link to the ad image" autocomplete="off">
-            </div>
+            <div data-campaign-media="ad"></div>
             <div class="field"><label for="adWhatsappLink">WhatsApp Link (optional)</label>
               <input id="adWhatsappLink" type="url" placeholder="https://wa.me/201…" autocomplete="off">
             </div>
           </div>
           <div class="approve-steps" aria-label="Approval steps">
             <span class="step" id="stepWrite"><i>1</i>Write the Ad</span><span class="arrow" aria-hidden="true">&rarr;</span>
-            <span class="step" id="stepMedia"><i>2</i>Image URL (Optional)</span><span class="arrow" aria-hidden="true">&rarr;</span>
+            <span class="step" id="stepMedia"><i>2</i>Upload Media (Optional)</span><span class="arrow" aria-hidden="true">&rarr;</span>
             <span class="step" id="stepApprove"><i>3</i>Your Approval</span><span class="arrow" aria-hidden="true">&rarr;</span>
             <span class="step" id="stepQueue"><i>4</i>Publishing Queue</span>
           </div>
@@ -10304,8 +10299,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       daily.innerHTML=bars;
     }
     var title=$('adTitle'), adText=$('adText'),
-        imageUrl=$('adImageUrl'), whatsappLink=$('adWhatsappLink'),
+        whatsappLink=$('adWhatsappLink'),
         approved=false, approving=false;
+    function adMedia(){return window.__campaignMedia?window.__campaignMedia.widget('ad'):null;}
     function markStep(id,done){
       var el=$(id); if(!el)return;
       el.classList.toggle('done',!!done);
@@ -10316,7 +10312,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     });
     function refreshSteps(){
       markStep('stepWrite',title.value.trim().length>0&&adText.value.trim().length>0);
-      markStep('stepMedia',!!(imageUrl&&imageUrl.value.trim()));
+      markStep('stepMedia',!!(adMedia()&&adMedia().getRef()));
       markStep('stepApprove',approved);
       markStep('stepQueue',approved);
     }
@@ -10324,13 +10320,16 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     if(adText)adText.addEventListener('input',function(){
       $('adTextCount').textContent=adText.value.length; approved=false; refreshSteps();
     });
-    if(imageUrl)imageUrl.addEventListener('input',function(){approved=false;refreshSteps();});
+    document.addEventListener('DOMContentLoaded',function(){
+      var w=adMedia(); if(w)w.onChange(function(){approved=false;refreshSteps();});
+    });
     if(whatsappLink)whatsappLink.addEventListener('input',function(){approved=false;refreshSteps();});
     var approveBtn=$('approveAdBtn');
     if(approveBtn)approveBtn.addEventListener('click',async function(){
       if(approving)return;
       if(!title.value.trim()){toast('Write the ad title first.');title.focus();return;}
       if(!adText.value.trim()){toast('Write the ad text first.');adText.focus();return;}
+      if(adMedia()&&adMedia().isUploading()){toast('Wait for the media upload to finish saving on the server.');return;}
       /* the approved ad is saved on the server as a reusable
          campaign; the queue only moves after the server confirms */
       if(!window.__societyCampaignApproved)return;
@@ -10340,7 +10339,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       try{
         var saved=await window.__societyCampaignApproved({
           name:title.value.trim(),text:adText.value.trim(),
-          imageUrl:imageUrl?imageUrl.value.trim():'',
+          imageUrl:adMedia()?adMedia().getRef():'',
           whatsappLink:whatsappLink?whatsappLink.value.trim():''
         },approveBtn);
         if(!saved){approved=false;refreshSteps();return;}
@@ -10803,18 +10802,17 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         isMine(c)?'My Ad':'Team Ad · '+ownerLabel(c)));
       if(local)head.appendChild(el('span','status-pill paused','On this device only'));
       card.appendChild(head);
-      if(c.imageUrl&&validHttpUrl(c.imageUrl)){
-        var img=document.createElement('img');
-        img.className='campaign-thumb';img.src=c.imageUrl;img.alt='';
-        img.loading='lazy';
-        card.appendChild(img);
+      if(c.imageUrl){
+        var mediaBox=el('div','campaign-media-box');
+        card.appendChild(mediaBox);
+        if(window.__campaignMedia)window.__campaignMedia.renderInto(mediaBox,c.imageUrl,'campaign-thumb');
       }
       card.appendChild(el('p','campaign-text',c.text));
       var meta=el('div','campaign-meta');
       function chip(text){meta.appendChild(el('span','',text));}
       chip(PER_DAY+' groups / day');
       chip('10:00–19:00 EET');
-      chip(c.imageUrl?'Image saved':(c.mediaName?('Media on device: '+c.mediaName):'No image · text only'));
+      chip(c.imageUrl?'Media saved on server':(c.mediaName?('Media on device: '+c.mediaName):'No media · text only'));
       if(c.whatsappLink&&validHttpUrl(c.whatsappLink)){
         var a=el('a','','WhatsApp link');
         a.href=c.whatsappLink;a.target='_blank';a.rel='noopener noreferrer';
@@ -11052,15 +11050,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
 
     /* ----- form (new / edit) ----- */
     var formCard=$('campaignFormCard'), nameEl=$('campaignName'),
-        textEl=$('campaignText'), waEl=$('campaignWhatsapp'),
-        imgEl=$('campaignImageUrl');
-    function refreshImagePreview(){
-      var prev=$('campaignImagePreview');
-      if(!prev)return;
-      var v=imgEl.value.trim();
-      if(v&&validHttpUrl(v)){prev.src=v;prev.hidden=false;}
-      else{prev.removeAttribute('src');prev.hidden=true;}
-    }
+        textEl=$('campaignText'), waEl=$('campaignWhatsapp');
+    function campaignMedia(){return window.__campaignMedia?window.__campaignMedia.widget('campaign'):null;}
     function openForm(c){
       if(c&&!isMine(c)){toast('Team ads are for follow-up here — only their owner manages them.');return;}
       if(authReady()&&!authAdmin()){
@@ -11071,14 +11062,13 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       nameEl.value=c?c.name:'';
       textEl.value=c?c.text:'';
       waEl.value=c?(c.whatsappLink||''):'';
-      imgEl.value=c?(c.imageUrl||''):'';
+      if(campaignMedia())campaignMedia().setRef(c?(c.imageUrl||''):'');
       $('campaignTextCount').textContent=textEl.value.length;
       $('campaignFormTitle').textContent=c?'Edit Campaign':'New Campaign';
       $('campaignFormTag').textContent=c?c.status:'Draft';
       $('campaignSaveDraftBtn').textContent=
         (!c||c.status==='Draft')?'Save Draft':'Save Changes';
       $('campaignApproveBtn').hidden=!!(c&&c.status!=='Draft');
-      refreshImagePreview();
       formCard.hidden=false;
       formCard.scrollIntoView({behavior:'smooth',block:'start'});
       setTimeout(function(){nameEl.focus();},60);
@@ -11087,7 +11077,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     function formData(){
       return {
         name:nameEl.value.trim(),text:textEl.value.trim(),
-        whatsappLink:waEl.value.trim(),imageUrl:imgEl.value.trim()
+        whatsappLink:waEl.value.trim(),imageUrl:campaignMedia()?campaignMedia().getRef():''
       };
     }
     function validForm(){
@@ -11096,8 +11086,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(!validHttpUrl(waEl.value.trim())){
         toast('Write a valid WhatsApp link, or leave it empty.');waEl.focus();return false;
       }
-      if(!validHttpUrl(imgEl.value.trim())){
-        toast('Write a valid image URL, or leave it empty.');imgEl.focus();return false;
+      if(campaignMedia()&&campaignMedia().isUploading()){
+        toast('Wait for the media upload to finish saving on the server.');return false;
       }
       return true;
     }
@@ -11147,7 +11137,6 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     textEl.addEventListener('input',function(){
       $('campaignTextCount').textContent=textEl.value.length;
     });
-    imgEl.addEventListener('input',refreshImagePreview);
     $('campaignSearch').addEventListener('input',function(){
       query=this.value.trim().toLowerCase(); renderList();
     });
@@ -11193,9 +11182,10 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var t=$('adTitle'),x=$('adText');
       if(!t.value.trim()){toast('Write the ad title first.');t.focus();return;}
       if(!x.value.trim()){toast('Write the ad text first.');x.focus();return;}
-      var img=$('adImageUrl'),wa=$('adWhatsappLink');
-      if(img&&!validHttpUrl(img.value.trim())){
-        toast('Write a valid image URL, or leave it empty.');img.focus();return;
+      var wa=$('adWhatsappLink');
+      var adW=window.__campaignMedia?window.__campaignMedia.widget('ad'):null;
+      if(adW&&adW.isUploading()){
+        toast('Wait for the media upload to finish saving on the server.');return;
       }
       if(wa&&!validHttpUrl(wa.value.trim())){
         toast('Write a valid WhatsApp link, or leave it empty.');wa.focus();return;
@@ -11205,7 +11195,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       try{
         var saved=await upsertFromAd({
           name:t.value.trim(),text:x.value.trim(),
-          imageUrl:img?img.value.trim():'',
+          imageUrl:adW?adW.getRef():'',
           whatsappLink:wa?wa.value.trim():''
         },'Draft',saveDraftBtn);
         if(!saved)return;
@@ -17123,5 +17113,260 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   window.__orientationAnalysisPoll=poll;
 })();
 </script>
+<!-- Campaign media upload (Ahmed, 2026-12-25): Upload Media button
+     replaces the Ad Image URL link field in both versions. Files upload
+     from the phone to the private Supabase Storage bucket
+     "campaign-media"; society_campaigns.image_url stores the durable
+     reference "storage:campaign-media/<owner-id>/<file>" and previews
+     resolve it to a short-lived signed URL. Legacy http(s) image URLs
+     already saved still display. Success is shown only after the
+     storage upload AND a signed-URL check confirm the file is saved. -->
+<style id="campaign-media-css">
+.campaign-media-upload{display:grid;gap:10px}
+.campaign-media-upload .cmu-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:12px 18px;border:1.5px dashed #8fa6ba;border-radius:14px;background:#f4f7fa;color:#122f4d;font:inherit;font-weight:700;cursor:pointer;width:100%}
+.campaign-media-upload .cmu-btn:hover{background:#eaf0f6}
+.campaign-media-upload .cmu-btn:disabled{opacity:.55;cursor:wait}
+.campaign-media-upload .cmu-btn svg{width:21px;height:21px;flex:none}
+.campaign-media-upload .cmu-hint{color:#64748b;font-size:.86rem;margin:0}
+.campaign-media-upload .cmu-preview{position:relative;border:1px solid #d7dee6;border-radius:14px;overflow:hidden;background:#0f2438}
+.campaign-media-upload .cmu-preview img,.campaign-media-upload .cmu-preview video{display:block;width:100%;max-height:340px;object-fit:contain;background:#0f2438}
+.campaign-media-upload .cmu-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.campaign-media-upload .cmu-name{font-weight:650;color:#122f4d;word-break:break-all}
+.campaign-media-upload .cmu-status{color:#64748b;font-size:.88rem}
+.campaign-media-upload .cmu-status.ok{color:#177245;font-weight:700}
+.campaign-media-upload .cmu-status.err{color:#b42318;font-weight:650}
+.campaign-media-upload .cmu-remove{margin-inline-start:auto}
+.campaign-thumb-video{display:block;width:100%;max-height:320px;object-fit:contain;background:#0f2438;border-radius:12px}
+</style>
+<script id="campaign-media-js">
+(function(){
+  'use strict';
+  var CM_URL='https://fiqgnoqmddmloecmakzx.supabase.co';
+  var CM_KEY='sb_publishable_6PYp2lx7wzY9mAd6s6fgDg_hnxJkdnc';
+  var CM_BUCKET='campaign-media';
+  var CM_MAX=50*1024*1024;
+  var CM_TYPES=['image/jpeg','image/png','image/webp','image/gif','image/heic','image/heif',
+    'video/mp4','video/quicktime','video/webm','video/x-m4v'];
+  var client=null;
+  try{
+    if(window.supabase&&window.supabase.createClient){
+      client=window.supabase.createClient(CM_URL,CM_KEY,{
+        auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,
+          storageKey:'hub-system-sales-auth'}});
+    }
+  }catch(e){client=null;}
+
+  function parseRef(ref){
+    ref=String(ref||'').trim();
+    if(!ref)return null;
+    var prefix='storage:'+CM_BUCKET+'/';
+    if(ref.indexOf(prefix)===0){
+      var path=ref.slice(prefix.length);
+      return {storage:true,path:path,ref:ref,kind:kindOfName(path),
+        name:path.split('/').pop().replace(/^[0-9a-f-]{36}-/i,'')};
+    }
+    if(/^https?:\/\//i.test(ref))
+      return {storage:false,url:ref,ref:ref,kind:kindOfName(ref),
+        name:decodeURIComponent(ref.split('/').pop().split('?')[0]||'Media')};
+    return null;
+  }
+  function kindOfName(name){
+    return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(String(name||''))?'video':'image';
+  }
+  function safeName(name){
+    var clean=String(name||'media').replace(/[^A-Za-z0-9._-]+/g,'-')
+      .replace(/^-+|-+$/g,'');
+    return (clean||'media').slice(-120);
+  }
+  function newId(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){
+      var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8);return v.toString(16);});
+  }
+  async function signedUrl(path){
+    var res=await client.storage.from(CM_BUCKET).createSignedUrl(path,3600);
+    if(res.error)throw res.error;
+    if(!res.data||!res.data.signedUrl)throw new Error('Saved file could not be verified.');
+    return res.data.signedUrl;
+  }
+  async function resolve(ref){
+    var p=parseRef(ref);
+    if(!p)return null;
+    if(!p.storage)return {url:p.url,kind:p.kind,name:p.name,ref:p.ref};
+    if(!client)throw new Error('Media is unavailable in this browser.');
+    return {url:await signedUrl(p.path),kind:p.kind,name:p.name,ref:p.ref,path:p.path};
+  }
+  async function upload(file){
+    if(!file)throw new Error('Choose an image or video first.');
+    if(CM_TYPES.indexOf(file.type)===-1)
+      throw new Error('Choose an image (JPG, PNG, WebP, GIF, HEIC) or a video (MP4, MOV, WebM).');
+    if(file.size>CM_MAX)throw new Error(file.name+' is larger than 50 MB.');
+    if(!client)throw new Error('Upload is unavailable in this browser. Refresh and try again.');
+    var sres=await client.auth.getSession();
+    var user=sres&&sres.data&&sres.data.session?sres.data.session.user:null;
+    if(!user)throw new Error('Sign in first, then upload the media.');
+    var pres=await client.from('profiles').select('id,active').eq('id',user.id).maybeSingle();
+    if(!pres.data||!pres.data.active)
+      throw new Error('Your Royal account must be active before media can save on the server.');
+    var path=user.id+'/'+newId()+'-'+safeName(file.name);
+    var up=await client.storage.from(CM_BUCKET).upload(path,file,{
+      contentType:file.type,upsert:false});
+    if(up.error)throw up.error;
+    /* verify the saved object is readable before claiming success */
+    var url=await signedUrl(path);
+    return {ref:'storage:'+CM_BUCKET+'/'+path,path:path,url:url,
+      kind:/^video\//.test(file.type)?'video':'image',name:file.name};
+  }
+  async function removeRef(ref){
+    var p=parseRef(ref);
+    if(!p||!p.storage||!client)return;
+    try{await client.storage.from(CM_BUCKET).remove([p.path]);}catch(e){}
+  }
+  function mediaNode(url,kind,cls){
+    var n=document.createElement(kind==='video'?'video':'img');
+    if(cls)n.className=cls;
+    n.src=url;
+    if(kind==='video'){n.controls=true;n.playsInline=true;n.preload='metadata';}
+    else{n.alt='';n.loading='lazy';}
+    return n;
+  }
+  /* render a saved campaign's media into a container (card preview) */
+  function renderInto(container,ref,cls){
+    var p=parseRef(ref);
+    if(!container||!p)return;
+    resolve(ref).then(function(r){
+      if(!r||!container.isConnected&&container.parentNode===null)return;
+      container.innerHTML='';
+      container.appendChild(mediaNode(r.url,r.kind,cls||'campaign-thumb'));
+    }).catch(function(){
+      container.innerHTML='';
+      var note=document.createElement('p');
+      note.className='ads-note';
+      note.textContent='Media is saved on the server, but its preview could not load. Refresh to try again.';
+      container.appendChild(note);
+    });
+  }
+
+  var widgets={};
+  function buildWidget(root){
+    var id=root.getAttribute('data-campaign-media');
+    root.classList.add('campaign-media-upload');
+    root.innerHTML='';
+    var label=document.createElement('span');
+    label.textContent='Ad Media (optional)';
+    label.style.cssText='font-weight:700;color:#40566b;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase';
+    var btn=document.createElement('button');
+    btn.type='button';btn.className='cmu-btn';
+    btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload Media</span>';
+    btn.setAttribute('aria-label','Upload Media — image or video from this device');
+    var input=document.createElement('input');
+    input.type='file';input.accept='image/*,video/*';input.hidden=true;
+    input.setAttribute('aria-label','Choose ad image or video');
+    var hint=document.createElement('p');
+    hint.className='cmu-hint';
+    hint.textContent='Image or video from your phone — saved on the server with the campaign. Max 50 MB.';
+    var preview=document.createElement('div');
+    preview.className='cmu-preview';preview.hidden=true;
+    var bar=document.createElement('div');
+    bar.className='cmu-bar';bar.hidden=true;
+    var nameEl=document.createElement('span');nameEl.className='cmu-name';
+    var status=document.createElement('span');
+    status.className='cmu-status';status.setAttribute('role','status');
+    status.setAttribute('aria-live','polite');
+    var removeBtn=document.createElement('button');
+    removeBtn.type='button';removeBtn.className='btn ghost cmu-remove';
+    removeBtn.textContent='Remove';
+    bar.appendChild(nameEl);bar.appendChild(status);bar.appendChild(removeBtn);
+    root.appendChild(label);root.appendChild(btn);root.appendChild(input);
+    root.appendChild(hint);root.appendChild(preview);root.appendChild(bar);
+
+    var state={ref:'',uploading:false,uploadedRef:'',objectUrl:'',onChange:null};
+    function setStatus(text,kind){
+      status.textContent=text||'';
+      status.className='cmu-status'+(kind?' '+kind:'');
+    }
+    function showPreview(url,kind){
+      preview.innerHTML='';
+      if(!url){preview.hidden=true;return;}
+      preview.appendChild(mediaNode(url,kind,''));
+      preview.hidden=false;
+    }
+    function sync(){
+      bar.hidden=!state.ref&&!state.uploading;
+      btn.disabled=state.uploading;
+      btn.querySelector('span').textContent=state.uploading?'Uploading…'
+        :(state.ref?'Change Media':'Upload Media');
+      if(state.onChange)state.onChange(state.ref,state.uploading);
+    }
+    btn.addEventListener('click',function(){input.click();});
+    input.addEventListener('change',async function(){
+      var file=input.files&&input.files[0];
+      input.value='';
+      if(!file)return;
+      var previousUploaded=state.uploadedRef;
+      if(state.objectUrl)URL.revokeObjectURL(state.objectUrl);
+      state.objectUrl=URL.createObjectURL(file);
+      state.uploading=true;
+      nameEl.textContent=file.name;
+      setStatus('Uploading to server…');
+      showPreview(state.objectUrl,/^video\//.test(file.type)?'video':'image');
+      sync();
+      try{
+        var saved=await upload(file);
+        state.ref=saved.ref;state.uploadedRef=saved.ref;
+        nameEl.textContent=saved.name;
+        setStatus('Saved on server ✓','ok');
+        showPreview(saved.url,saved.kind);
+        if(previousUploaded&&previousUploaded!==saved.ref)removeRef(previousUploaded);
+      }catch(e){
+        state.ref='';state.uploadedRef='';
+        setStatus('Upload failed — media not saved. '+(e&&e.message?e.message:'Try again.'),'err');
+        showPreview('','image');
+      }finally{
+        state.uploading=false;sync();
+      }
+    });
+    removeBtn.addEventListener('click',function(){
+      if(state.uploading)return;
+      var uploaded=state.uploadedRef;
+      state.ref='';state.uploadedRef='';
+      nameEl.textContent='';setStatus('');
+      showPreview('','image');
+      if(state.objectUrl){URL.revokeObjectURL(state.objectUrl);state.objectUrl='';}
+      if(uploaded)removeRef(uploaded);
+      sync();
+    });
+    var api={
+      getRef:function(){return state.ref;},
+      isUploading:function(){return state.uploading;},
+      onChange:function(fn){state.onChange=fn;},
+      setRef:function(ref){
+        state.ref=String(ref||'');state.uploadedRef='';
+        var p=parseRef(state.ref);
+        nameEl.textContent=p?p.name:'';
+        setStatus(p?'Media saved on server ✓':'',p?'ok':'');
+        showPreview('','image');
+        if(p)resolve(state.ref).then(function(r){
+          if(r&&state.ref===ref)showPreview(r.url,r.kind);
+        }).catch(function(){
+          if(state.ref===ref)setStatus('Media saved — preview could not load. Refresh to try again.','err');
+        });
+        sync();
+      },
+      clear:function(){api.setRef('');}
+    };
+    widgets[id]=api;
+    sync();
+    return api;
+  }
+  document.querySelectorAll('[data-campaign-media]').forEach(buildWidget);
+  window.__campaignMedia={
+    widgets:widgets,parseRef:parseRef,resolve:resolve,upload:upload,
+    renderInto:renderInto,kindOfName:kindOfName,
+    widget:function(id){return widgets[id]||null;}
+  };
+})();
+</script>
+
 </body>
 </html>
