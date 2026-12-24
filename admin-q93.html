@@ -17368,5 +17368,83 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 })();
 </script>
 
+<!-- Orientation redesign (Ahmed 2026-12-25) TRIAL -->
+<style>
+.ord-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ord-actions button,.ord-sheet-btn{min-height:52px;border-radius:14px;border:0;background:#102a43;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.ord-actions .ord-edit{background:#fff;color:#102a43;border:1.5px solid #102a43}
+.ord-sheet-btn{width:100%;background:#b9975b;color:#102a43;margin-bottom:12px}
+.ord-panel{margin-top:16px}.ord-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0}
+.ord-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.ord-bar i{display:block;height:100%;background:#b9975b}
+.ord-table{width:100%;border-collapse:collapse;font-size:13px}.ord-table td,.ord-table th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}
+</style>
+<script>
+(function(){
+"use strict";
+var view=document.getElementById('view-orientation'); if(!view)return;
+var isTeam=!location.pathname.includes('admin');
+function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||''}catch(e){return''}}
+var wrap=document.getElementById('orientTableWrap');
+var note=document.getElementById('orientEditNote'); if(note)note.style.display='none';
+if(wrap)wrap.style.display='none';
+var card=document.createElement('section');card.className='card visits-card';
+card.innerHTML='<div class="ord-actions"><button type="button" id="ordDownload">⬇ Download</button><button type="button" class="ord-edit" id="ordEdit">✎ Edit</button></div><button type="button" class="ord-sheet-btn" id="ordSheet">Sheet Orientation</button><div id="ordSheetView" hidden></div>';
+var analysis=document.getElementById('orientAnalysisCard');
+if(analysis)analysis.parentNode.insertBefore(card,analysis); else view.appendChild(card);
+var orientRows=[],meetingRows=[];
+function sheetHtml(){
+ if(wrap)return '<p class="visits-sub">Full Orientation sheet — scroll sideways on phone.</p>'+wrap.innerHTML;
+ if(!orientRows.length)return '<p class="visits-sub">Sign in to load your Orientation sheet.</p>';
+ return '<div style="overflow:auto"><table class="ord-table"><tr><th>#</th><th>Date</th><th>Agent</th><th>Company</th><th>Location</th><th>Time In</th><th>Time Out</th></tr>'+
+ orientRows.map(function(r,i){return '<tr><td>'+(r.recordNumber||i+1)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.agent)+'</td><td>'+esc(r.companyName)+'</td><td>'+esc(r.location)+'</td><td>'+esc(r.timeIn)+'</td><td>'+esc(r.timeOut)+'</td></tr>'}).join('')+'</table></div>';
+}
+document.getElementById('ordSheet').onclick=function(){var el=document.getElementById('ordSheetView');el.hidden=!el.hidden;el.innerHTML=sheetHtml();if(wrap)wrap.style.display=el.hidden?'none':'block';};
+document.getElementById('ordEdit').onclick=function(){
+ if(wrap){wrap.style.display=wrap.style.display==='none'?'block':'none';if(wrap.style.display==='block')wrap.scrollIntoView({behavior:'smooth'});}
+ else{var f=document.getElementById('orientForm');if(f)f.scrollIntoView({behavior:'smooth'});}
+};
+document.getElementById('ordDownload').onclick=function(){
+ var b=document.getElementById('downloadOrientBtn'); if(b){b.click();return;}
+ var csv='Date,Agent,Company,Location\n'+orientRows.map(function(r){return [r.date,r.agent,r.companyName,r.location].map(function(v){return '"'+String(v||'').replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='orientation.csv';a.click();
+};
+/* Analysis panels */
+var panel=document.createElement('div');panel.className='ord-panel';
+panel.innerHTML='<h3>Monthly Target — 40 Orientation / Sales</h3><div id="ordTarget"></div><h3 style="margin-top:18px">Duplicate Companies & Locations This Month</h3><div id="ordDup"></div><h3 style="margin-top:18px">Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div>';
+if(analysis)analysis.appendChild(panel);
+var TEAM=['Omar','Farouk','Donia','Yehia','Nada','Ahmed Hussein'];
+function render(){
+ var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
+ var month=orientRows.filter(function(r){return String(r.date||'').slice(0,7)===ym});
+ var agents={};TEAM.forEach(function(a){agents[norm(a)]={name:a,n:0}});
+ month.forEach(function(r){var k=norm(r.agent).replace('hussien','hussein');if(!agents[k])agents[k]={name:r.agent,n:0};agents[k].n++});
+ document.getElementById('ordTarget').innerHTML=Object.values(agents).sort(function(a,b){return b.n-a.n}).map(function(a){
+  var pct=Math.min(100,Math.round(a.n/40*100));
+  return '<div class="ord-row"><span>'+esc(a.name)+'</span><b>'+a.n+' / 40 · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');
+ function dups(key,label){
+  var m={};month.forEach(function(r){var k=norm(r[key]);if(!k)return;if(!m[k])m[k]={name:r[key],n:0,agents:{}};m[k].n++;m[k].agents[r.agent]=1});
+  return Object.values(m).filter(function(x){return x.n>1}).sort(function(a,b){return b.n-a.n}).map(function(x){
+   return '<div class="ord-row"><span>'+label+': '+esc(x.name)+' — '+esc(Object.keys(x.agents).join(', '))+'</span><b>×'+x.n+'</b></div>'}).join('');
+ }
+ var dup=dups('companyName','Company')+dups('location','Location');
+ document.getElementById('ordDup').innerHTML=dup||'<div class="ord-row"><span>No duplicates this month</span><b>0</b></div>';
+ var brokers={};
+ orientRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].orient++});
+ meetingRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
+ var list=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient}).slice(0,15);
+ document.getElementById('ordBroker').innerHTML=list.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
+  list.map(function(b){return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+'</b></td></tr>'}).join('')+'</table></div>'
+  :'<div class="ord-row"><span>Sign in to load broker ranking</span><b>—</b></div>';
+}
+function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
+ return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
+ .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
+function poll(){Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();});}
+render();poll();setInterval(poll,60000);
+})();
+</script>
+
 </body>
 </html>
