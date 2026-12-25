@@ -1,6 +1,89 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script id="hub-fetch-guard">
+/* Reliability guard (2026-12-25): the sheet backend rate-limits
+   20 req/min and serializes reads+writes behind one lock, while the
+   page has many 5s pollers. Coalesce duplicate reads, cache briefly,
+   time out hung reads, and keep last-good rows on transient
+   rate-limit/empty responses so numbers never flash zero. Team
+   version: filter read rows to the signed-in sales agent's OWN
+   records here, so every Team panel is own-only even for Admin. */
+(function(){
+ if(window.__hubFetchGuard)return;window.__hubFetchGuard=1;
+ var orig=window.fetch.bind(window);
+ var cache={},inflight={},lastGood={};
+ var TTL=4000;
+ var isTeam=!location.pathname.includes('admin');
+ function normName(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ').replace('hussien','hussein');}
+ function ownName(){
+   var ids=['visitAgent','orientAgent','authProfileName','accountBtnLabel'];
+   for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
+     if(el){var v=(el.value||el.textContent||'').trim();
+       if(v&&!/sign in/i.test(v))return normName(v);}}
+   return '';
+ }
+ function filterOwn(action,text){
+   if(!isTeam)return text;
+   try{
+     var d=JSON.parse(text);
+     if(!d||d.ok!==true||!Array.isArray(d.rows))return text;
+     var me=ownName();
+     if(!me)return JSON.stringify({ok:true,rows:[],scope:'own'});
+     var key=(action==='meeting-read')?'salesAgent':'agent';
+     d.rows=d.rows.filter(function(r){return normName(r[key])===me;});
+     d.scope='own';
+     return JSON.stringify(d);
+   }catch(e){return text;}
+ }
+ function resp(text){return new Response(text,{status:200,headers:{'Content-Type':'application/json'}});}
+ window.fetch=function(url,opts){
+   try{
+     var u=String((url&&url.url)||url||'');
+     if(u.indexOf('/functions/v1/sheet-append')>=0&&opts&&opts.method==='POST'&&typeof opts.body==='string'){
+       var body=null;try{body=JSON.parse(opts.body);}catch(e){}
+       if(body&&(body.action==='meeting-read'||body.action==='orientation-read')){
+         var auth=(opts.headers&&(opts.headers.Authorization||opts.headers.authorization))||'';
+         var key=body.action+'|'+String(auth).slice(-16);
+         var now=Date.now();
+         if(cache[key]&&now-cache[key].at<TTL)return Promise.resolve(resp(cache[key].text));
+         if(inflight[key])return inflight[key].then(resp);
+         var ctrl=window.AbortController?new AbortController():null;
+         var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
+         var o2={};for(var k in opts)o2[k]=opts[k];
+         if(ctrl)o2.signal=ctrl.signal;
+         inflight[key]=orig(url,o2).then(function(r){return r.text();}).then(function(text){
+           if(timer)clearTimeout(timer);
+           text=filterOwn(body.action,text);
+           var ok=false,count=0;
+           try{var d=JSON.parse(text);ok=!!(d&&d.ok===true&&Array.isArray(d.rows));count=ok?d.rows.length:0;}catch(e){}
+           if(ok&&(count>0||!lastGood[key]||lastGood[key].count===0)){
+             cache[key]={at:Date.now(),text:text};
+             lastGood[key]={text:text,count:count};
+             return text;
+           }
+           /* rate-limited / transient empty: keep last good numbers */
+           if(lastGood[key])return lastGood[key].text;
+           return text;
+         }).catch(function(err){
+           if(timer)clearTimeout(timer);
+           if(lastGood[key])return lastGood[key].text;
+           throw err;
+         }).then(function(t){delete inflight[key];return t;},
+                 function(e){delete inflight[key];throw e;});
+         return inflight[key].then(resp);
+       }
+       if(body&&(body.type==='meeting'||body.type==='orientation')){
+         /* a save is coming: drop read cache so the next poll is fresh */
+         cache={};
+       }
+     }
+   }catch(e){}
+   return orig(url,opts);
+ };
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
@@ -7790,7 +7873,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   }
   function postRecord(payload, token){
     var controller=(typeof AbortController!=='undefined')?new AbortController():null;
-    var timer=controller?setTimeout(function(){controller.abort();},20000):null;
+    var timer=controller?setTimeout(function(){controller.abort();},45000):null;
     return fetch(SHEET_APPEND_URL,{
       method:'POST',
       headers:{
@@ -7805,7 +7888,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       if(timer)clearTimeout(timer);
       return res.json().catch(function(){return null;}).then(function(data){
         if(!res.ok||!data||data.ok!==true){
-          var err=new Error('save failed'); err.status=res.status; throw err;
+          var err=new Error('save failed'); err.status=res.status;
+          err.serverError=(data&&typeof data.error==='string')?data.error:'';
+          throw err;
         }
         return data;
       });
@@ -7826,8 +7911,19 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       fields:sendFields,
       createdAt:attempt.createdAt
     };
-    return freshAccessToken().then(function(token){
+    /* Auto-retry transient backend busy/rate-limit/timeout with the
+       SAME clientId (server dedupes): no false 'Save failed' while
+       the record is landing, and never a duplicate. */
+    function attemptSave(left){
+      return freshAccessToken().then(function(token){
       return postRecord(payload,token).catch(function(err){
+        var transient=err&&(err.serverError==='rate limited'
+          ||err.name==='AbortError'||err instanceof TypeError
+          ||(err.status>=500&&err.status<600));
+        if(transient&&left>0){
+          return new Promise(function(r){setTimeout(r,left===3?3000:left===2?6000:12000);})
+            .then(function(){return attemptSave(left-1);});
+        }
         /* one silent refresh + retry on an expired token, same
            clientId, so it still cannot duplicate the record */
         if(!err||err.status!==401||!supabaseClient)throw err;
@@ -7842,7 +7938,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
           return postRecord(payload,authSession.access_token);
         });
       });
-    });
+      });
+    }
+    return attemptSave(3);
   }
 
   /* receipts: shown only once the backend confirms the save */
@@ -13509,7 +13607,9 @@ load();setInterval(load,5000);
 @media(max-width:760px){
  .perf-shell{padding:12px!important;border-radius:18px}.perf-pane{padding:12px}
  .perf-head-right{display:none}.perf-badge{padding:13px 16px}
- .perf-tabs{gap:8px}.perf-tab{min-height:76px;padding:13px 4px}.perf-tab b{font-size:clamp(13px,4vw,20px)}.perf-tab small{font-size:clamp(8px,2.5vw,12px)}
+ .perf-tabs{gap:8px}
+/* Team own-only: no Sales filter (own records only) */
+#mdAgent,#ordFAgent{display:none!important}.perf-tab{min-height:76px;padding:13px 4px}.perf-tab b{font-size:clamp(13px,4vw,20px)}.perf-tab small{font-size:clamp(8px,2.5vw,12px)}
  #analysisDash .an-periods{grid-template-columns:repeat(3,1fr)}
  #analysisDash .an-teamgrid{grid-template-columns:1fr}#analysisDash .an-defs{grid-template-columns:1fr 1fr}
  #analysisDash .an-kpis{grid-template-columns:repeat(3,minmax(82px,1fr))}
@@ -13808,5 +13908,34 @@ function openSheetView(){var el=document.getElementById('ordSheetView');var wrap
  b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();openSheetView();},true);});
 })();
 </script>
+
+<style id="performance-reliability-css">
+/* Alignment/contrast fixes (Ahmed: text inside boxes, stable) */
+.perf-badge{display:flex!important;align-items:center;justify-content:center;text-align:center;padding:16px 26px!important;min-height:64px;box-sizing:border-box}
+.perf-tab{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box}
+.perf-tab b,.perf-tab small{display:block;text-align:center;width:100%}
+body.perf-active .account-btn,body.perf-active #accountBtn,body.perf-active .auth-btn,body.perf-active #authBtn{background:#0a2a3d!important;color:#eaf6ff!important;border:1.5px solid #2b6f8e!important}
+body.perf-active .account-btn .account-label,body.perf-active #accountBtnLabel,body.perf-active #authBtnLabel{color:#eaf6ff!important}
+.perf-tabs{gap:8px}
+#meetingDash .md-donut i{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;padding:6px;box-sizing:border-box}
+#meetingDash .md-donut i small{display:block;font-size:10px;font-weight:700;color:#bfe3f5}
+.perf-pane .receipt{background:#07332a!important;border-color:#2dd4bf!important;color:#eafff8!important}
+.perf-pane .receipt h3{color:#eafff8!important}
+.perf-pane .receipt-top p{color:#bbf7e8!important}
+.perf-pane .receipt-list b{color:#7dd8c8!important}
+.perf-pane .receipt-list span{color:#ffffff!important}
+.perf-pane .pending-visits li,.perf-pane .pending-visits h4{color:#eafff8!important}
+/* sidebar badges must not cover labels */
+.side-nav button,.sidebar button{position:relative}
+.side-nav .icon-badge,.sidebar .icon-badge{top:2px!important;right:2px!important;transform:none!important;animation:none!important}
+@media (max-width:560px){
+ .perf-badge{font-size:22px!important;padding:13px 18px!important;min-height:54px}
+ .perf-tab{padding:12px 4px!important;min-width:0}
+ .perf-tab b{font-size:clamp(11.5px,3.35vw,19px)!important;letter-spacing:0!important;white-space:nowrap!important}
+ .perf-tab small{font-size:10.5px!important;white-space:normal!important}
+ #meetingDash .md-donut{width:112px;height:112px}
+ #meetingDash .md-donut i{width:76px;height:76px;font-size:14px}
+}
+</style>
 </body>
 </html>
