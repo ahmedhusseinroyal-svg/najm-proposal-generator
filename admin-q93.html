@@ -4519,8 +4519,8 @@ button.bo-add,button.bo-file{font:inherit}
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="view" id="view-team" aria-label="Team &amp; Analysis" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Team &amp; Analysis</h1><p>Orientation · Meeting</p></div>
+    <section class="view" id="view-team" aria-label="Team" hidden inert aria-hidden="true">
+      <div class="view-head"><h1>Team</h1><p>Team members</p></div>
 <!-- Analysis Dashboard Manager only (Ahmed 2026-12-25) -->
 
 <style id="analysis-dash-css">
@@ -4553,10 +4553,10 @@ button.bo-add,button.bo-file{font:inherit}
 #analysisDash .an-bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:190px;border-bottom:2px solid #4a7396;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,rgba(169,191,212,.18) 46px,rgba(169,191,212,.18) 47px)}
 #analysisDash .an-barwrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
 #analysisDash .an-barwrap b{font-size:13px;margin-bottom:3px}
-#analysisDash .an-bar{width:24px;border-radius:7px 7px 0 0;min-height:3px}
+#analysisDash .an-bar{width:17px;border-radius:7px 7px 0 0;min-height:3px}
 #analysisDash .an-colname{font-weight:800;color:#fff;margin-top:8px;font-size:14px}
 #analysisDash .an-circles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-top:16px}
-#analysisDash .an-sales{text-align:center}
+#analysisDash .an-sales{text-align:center;border:1px solid #2b4a6b;border-radius:16px;padding:14px 10px;background:#0d2138}#analysisDash .an-act{margin-top:10px;background:#f2c14e;color:#122f4d;font-weight:800;border-radius:10px;padding:7px}#analysisDash .an-pace{margin-top:8px;font-weight:700;font-size:13px;border-radius:10px;padding:7px}#analysisDash .an-top{margin-top:8px;font-size:13px;color:#cfe0ef}#analysisDash .an-mytarget{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:#122f4d;border:1px solid #f2c14e;border-radius:16px;padding:14px 16px;margin:0 0 12px}#analysisDash .an-mytarget b{color:#f2c14e;font-size:20px}
 #analysisDash .an-donut{width:132px;height:132px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
 #analysisDash .an-donut i{width:98px;height:98px;border-radius:50%;background:#0d2138;display:grid;place-items:center;font-style:normal;text-align:center}
 #analysisDash .an-donut b{display:block;font-size:27px;color:#fff;line-height:1}
@@ -4578,8 +4578,8 @@ button.bo-add,button.bo-file{font:inherit}
 
 <section id="analysisDash" aria-label="Analysis dashboard">
  <div class="an-head">
-  <div><h2 id="anTitle">ANALYSIS · MONTHLY ACTIVATION</h2>
-  <p class="an-sub">Manager only · Funnel + Columns + Circles per Sales · Live targets</p>
+  <div><h2 id="anTitle">ANALYSIS</h2>
+  <p class="an-sub">My eye on the team · Manager only · Live</p>
   <p class="an-live" id="anSync">Loading live Analysis data…</p></div>
   <div class="an-kpis" id="anKpis"></div>
  </div>
@@ -4591,12 +4591,12 @@ button.bo-add,button.bo-file{font:inherit}
   <button type="button" class="an-period" data-period="year">Year<small id="anYearLbl">Current year</small></button>
   <button type="button" class="an-period" data-period="all">All Time<small>Full history</small></button>
  </div>
- <div id="anBody"><p class="an-sub">Sign in to load live Analysis data.</p></div>
+ <div class="an-custom" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px"><span class="an-sub">Custom range</span><input type="date" id="anFrom" aria-label="From date" style="padding:8px;border-radius:10px;border:1px solid #4a7396"><input type="date" id="anTo" aria-label="To date" style="padding:8px;border-radius:10px;border:1px solid #4a7396"><button type="button" id="anCustomBtn" class="an-period" style="padding:8px 16px">Apply</button><span class="an-sub" id="anCompare"></span></div><div id="anBody"><p class="an-sub">Sign in to load live Analysis data.</p></div>
 </section>
 
 
       <!-- Orientation + Meeting: one row, each opens expanded as its own page -->
-      <div class="orient-launcher-row">
+      <div class="orient-launcher-row" style="display:none" aria-hidden="true">
       <button class="orient-launcher" type="button" data-goto="orientation" aria-label="Open Orientation">
         <span class="orient-launcher-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg>
@@ -6252,7 +6252,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var SECTIONS = [
     {id:'overview',label:'Overview'},{id:'proposals',label:'Proposals'},
     {id:'inventory',label:'Inventory'},{id:'market',label:'Radar &amp; Compare'},
-    {id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team &amp; Analysis'},{id:'reports',label:'Reports'},{id:'npv',label:'NPV'},{id:'broker-orientation',label:'Broker Orientation',short:'Broker'},{id:'hunting',label:'Talent Hunt'},{id:'settings',label:'Settings'}
+    {id:'social-media',label:'Social Media',short:'Social'},{id:'team',label:'Team'},{id:'reports',label:'Performance'},{id:'npv',label:'NPV'},{id:'broker-orientation',label:'Broker Orientation',short:'Broker'},{id:'hunting',label:'Talent Hunt'},{id:'settings',label:'Settings'}
   ];
   function $(id){return document.getElementById(id);}
   var toastEl=$('toast'), toastTimer=null;
@@ -6314,7 +6314,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
     /* Society Ads / WhatsApp Groups live inside Social Media now
        (Ahmed, 2026-12-13): no navy-menu entries of their own, so
        Social Media stays highlighted while they are open */
-    var navId=(id==='orientation'||id==='meeting')?'team':(id.indexOf('society-')===0||id.indexOf('whatsapp-')===0)?'social-media':id;
+    var navId=(id==='orientation'||id==='meeting')?'reports':(id.indexOf('society-')===0||id.indexOf('whatsapp-')===0)?'social-media':id;
     document.querySelectorAll('[data-nav]').forEach(function(b){
       var on=b.getAttribute('data-nav')===navId;
       b.classList.toggle('active',on);
@@ -17654,6 +17654,7 @@ function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
  .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
 var polling=false;function poll(){if(polling)return;polling=true;Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();}).finally(function(){polling=false;});}
+var cb=document.getElementById('anCustomBtn');if(cb)cb.addEventListener('click',function(){period='custom';document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});render();});
 render();poll();setInterval(poll,5000);
 })();
 </script>
@@ -17699,6 +17700,10 @@ function fmtP(n,d){return pct(n,d).toFixed(1)+'%';}
 function isContract(r){return norm(r.situation)==='contract'||norm(r.clientStatus)==='sold';}
 function isReserv(r){return norm(r.situation)==='reservation'||norm(r.clientStatus)==='reserved';}
 function isClosed(r){return isContract(r)||isReserv(r);}
+function isCancel(r){return norm(r.dealStatus)==='cancellation'||norm(r.situation)==='cancellation';}
+function priceOf(r){return parseInt(String(r.price||'').replace(/[^0-9]/g,''),10)||0;}
+function topOf(list,fn){var c=countBy(list,fn);return c.length?c[0][0]+' '+c[0][1]:'\u2014';}
+function pacePct(){var now=new Date();if(period==='month'){var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();return Math.round(now.getDate()/dim*100);}if(period==='quarter'){var q=Math.floor(now.getMonth()/3);var st=new Date(now.getFullYear(),q*3,1);var en=new Date(now.getFullYear(),q*3+3,1);return Math.round((now-st)/(en-st)*100);}if(period==='year'){var st2=new Date(now.getFullYear(),0,1);var en2=new Date(now.getFullYear()+1,0,1);return Math.round((now-st2)/(en2-st2)*100);}if(period==='week')return Math.round(((now.getDay()+6)%7+1)/7*100);return 100;}
 function parseDate(v){var x=String(v||'').trim(),m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
  m=x.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m){var y=+m[3];if(y<100)y+=2000;var a=+m[1],b=+m[2];return a>12?new Date(y,b-1,a):new Date(y,a-1,b);}
  var d=new Date(x);return isNaN(d)?null:d;}
@@ -17840,7 +17845,7 @@ var root=document.getElementById('analysisDash');if(!root)return;
 var body=document.getElementById('anBody'),sync=document.getElementById('anSync'),kpisEl=document.getElementById('anKpis');
 var meeting=[],orient=[],period='month',polling=false;
 var TEAM=['Omar','Farouk','Donia','Yehia','Nada','Ahmed Hussein'];
-var C={visits:'#2dd4bf',deals:'#fb923c',orient:'#f472b6',gold:'#f2c14e',blue:'#60a5fa',purple:'#a78bfa'};
+var C={visits:'#2dd4bf',deals:'#fb923c',orient:'#f472b6',gold:'#f2c14e',blue:'#60a5fa',purple:'#a78bfa',red:'#f87171'};
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
 function norm(s){return String(s||'').trim().toLowerCase().replace(/hussien/g,'hussein');}
 function pct(n,d){return d?n/d*100:0;}
@@ -17857,6 +17862,7 @@ function isClosed(r){return isContract(r)||isReserv(r);}
 function project(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim()||'Not specified';}
 function title(v){v=String(v||'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'Not specified';}
 function range(){
+ if(period==='custom'){var f=document.getElementById('anFrom'),t=document.getElementById('anTo');var fs=f&&f.value?parseDate(f.value):null,ts=t&&t.value?parseDate(t.value):null;if(fs&&ts&&ts>=fs){var e2=new Date(ts);e2.setDate(e2.getDate()+1);return {start:fs,end:e2,factor:Math.max(0.1,(e2-fs)/86400000/30.44),label:'CUSTOM RANGE',note:f.value+' to '+t.value};}}
  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  var end=new Date(today);end.setDate(end.getDate()+1);
  if(period==='week'){var s=new Date(today);s.setDate(s.getDate()-6);return {start:s,end:end,factor:7/30,label:'WEEKLY ACTIVATION',note:'Last 7 days'};}
@@ -17896,39 +17902,65 @@ function render(){
    var deals=mv.filter(isClosed).length;
    var act=(capPct(mv.length,tV)+capPct(deals,tD)+capPct(ov.length,tO))/3;
    return {name:name,visits:mv.length,deals:deals,orient:ov.length,act:act,
-     contracts:mv.filter(isContract).length,reserv:mv.filter(isReserv).length};
+     contracts:mv.filter(isContract).length,reserv:mv.filter(isReserv).length,cancel:mv.filter(isCancel).length,
+     achieved:mv.filter(isContract).reduce(function(x,r){return x+priceOf(r);},0),
+     topP:topOf(mv,function(r){return project(r.project);}),topS:topOf(mv,function(r){return title(r.source);})};
  }).sort(function(a,b){return b.act-a.act||b.deals-a.deals||b.visits-a.visits;});
  var totalV=m.length,totalD=m.filter(isClosed).length,totalO=o.length;
- var contracts=m.filter(isContract).length,reserv=m.filter(isReserv).length;
+ var contracts=m.filter(isContract).length,reserv=m.filter(isReserv).length,cancel=m.filter(isCancel).length;
+ var achievedTotal=m.filter(isContract).reduce(function(x,r){return x+priceOf(r);},0);
  var blank=m.filter(function(r){return !String(r.situation||'').trim();}).length;
  var nSales=names.length;
- document.getElementById('anTitle').textContent='ANALYSIS · '+rg.label;
+ document.getElementById('anTitle').textContent='ANALYSIS';
  kpisEl.innerHTML=
-  '<div class="an-kpi" style="border-color:'+C.visits+'"><div><b>'+totalV+'</b><span>Visits</span><small style="color:'+C.visits+'">min '+(tV*nSales)+'</small></div></div>'
+  '<div class="an-kpi" style="border-color:'+C.visits+'"><div><b>'+totalV+'</b><span>Visits</span><small style="color:'+C.visits+'">/ '+(tV*nSales)+'</small></div></div>'
  +'<div class="an-kpi" style="border-color:'+C.deals+'"><div><b>'+totalD+' / '+(tD*nSales)+'</b><span>Deals</span><small style="color:'+C.deals+'">'+pct(totalD,tD*nSales).toFixed(1)+'%</small></div></div>'
  +'<div class="an-kpi" style="border-color:'+C.orient+'"><div><b>'+totalO+' / '+(tO*nSales)+'</b><span>Orientation</span><small style="color:'+C.orient+'">'+pct(totalO,tO*nSales).toFixed(1)+'%</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.purple+'"><div><b>'+reserv+' / '+(tD*nSales)+'</b><span>Reservations</span><small style="color:'+C.purple+'">'+pct(reserv,tD*nSales).toFixed(1)+'%</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.red+'"><div><b>'+cancel+'</b><span>Cancellations</span><small style="color:'+C.red+'">'+pct(cancel,totalV).toFixed(1)+'% of visits</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.gold+'"><div><b>'+(achievedTotal/1000000).toFixed(1)+'m</b><span>Target EGP</span><small style="color:'+C.gold+'">/ '+(15*rg.factor*nSales).toFixed(0)+'m</small></div></div>'
  +'<div class="an-kpi" style="border-color:'+C.blue+'"><div><b>'+pct(totalD,totalV).toFixed(1)+'%</b><span>Conversion</span><small style="color:'+C.blue+'">'+totalD+' closed</small></div></div>';
- var funnel=[['Orientation',totalO,C.orient],['Visits',totalV,C.visits],['Closed Deals',totalD,C.deals],['Contracts',contracts,C.blue],['Reservations',reserv,C.purple]];
+ var funnel=[['Orientation',totalO,C.orient],['Visits',totalV,C.visits],['Closed Deals',totalD,C.deals],['Contracts',contracts,C.blue],['Reservations',reserv,C.purple],['Cancellations',cancel,C.red]];
  var fmax=Math.max.apply(null,funnel.map(function(f){return f[1];}).concat([1]));
- var h='<p class="an-sub">'+esc(rg.note)+' · '+nSales+' Sales · Targets per Sales: Visits min '+tV+' · Deals min '+tD+' · Orientation '+tO+'</p>';
+ var pace=pacePct();
+ var h='<div class="an-mytarget"><span><b>MY TARGET \u2014 AHMED (TEAM)</b><br><span class="an-sub">15m EGP \u00d7 '+nSales+' Sales = '+(15*rg.factor*nSales).toFixed(0)+'m EGP</span></span>'
+ +'<span>Achieved<br><b>'+(achievedTotal/1000000).toFixed(2)+'m EGP</b></span>'
+ +'<span>Remaining<br><b>'+Math.max(0,15*rg.factor*nSales-achievedTotal/1000000).toFixed(2)+'m EGP</b></span>'
+ +'<span>Today pace<br><b>'+pace+'%</b></span></div>';
+ h+='<p class="an-sub">'+esc(rg.label)+' \u00b7 '+esc(rg.note)+' \u00b7 '+nSales+' Sales \u00b7 Targets per Sales: Visits '+tV+' \u00b7 Deals '+tD+' \u00b7 Orientation '+tO+' \u00b7 Target 15m EGP</p>';
+ var cmp=document.getElementById('anCompare');
+ if(cmp&&rg.start){var len=rg.end-rg.start;var ps=new Date(rg.start.getTime()-len);
+  var pm=meeting.filter(function(r){var d=parseDate(r.day);return d&&d>=ps&&d<rg.start;});
+  var po=orient.filter(function(r){var d=parseDate(r.date);return d&&d>=ps&&d<rg.start;});
+  function diff(a,b){var d=a-b;return (d>0?'+':'')+d;}
+  cmp.textContent='Compare vs previous period: Visits '+diff(totalV,pm.length)+' \u00b7 Deals '+diff(totalD,pm.filter(isClosed).length)+' \u00b7 Orientation '+diff(totalO,po.length);}
+ else if(cmp)cmp.textContent='';
  h+='<div class="an-grid">';
  h+='<div class="an-card"><h3>ACTIVATION FUNNEL</h3><div class="an-funnel">'
    +funnel.map(function(f){var w=Math.max(46,Math.round(Math.sqrt(f[1]/fmax)*100));
      return '<div class="an-fun" style="width:'+w+'%;background:'+f[2]+'">'+f[0]+' · '+f[1]+'</div>';}).join('')
    +'</div>'+(blank?'<p class="an-alert">'+blank+' visits still have no Situation</p>':'')+'</div>';
  h+='<div class="an-card"><h3>TARGET COLUMNS PER SALES</h3><p class="an-sub">Bar = achieved % of period target (capped 100%)</p>'
-   +'<div class="an-legend"><span><i style="background:'+C.visits+'"></i>Visits</span><span><i style="background:'+C.deals+'"></i>Deals</span><span><i style="background:'+C.orient+'"></i>Orientation</span></div>'
+   +'<div class="an-legend"><span><i style="background:'+C.visits+'"></i>Visits</span><span><i style="background:'+C.deals+'"></i>Deals</span><span><i style="background:'+C.orient+'"></i>Orientation</span><span><i style="background:'+C.purple+'"></i>Reservations</span><span><i style="background:'+C.red+'"></i>Cancellations</span></div>'
    +'<div class="an-cols">'+sales.map(function(a){
      function bar(n,t,color){return '<div class="an-barwrap"><b style="color:'+color+'">'+n+'</b><div class="an-bar" style="height:'+Math.max(2,capPct(n,t)*1.55)+'px;background:'+color+'"></div></div>';}
-     return '<div class="an-col"><div class="an-bars">'+bar(a.visits,tV,C.visits)+bar(a.deals,tD,C.deals)+bar(a.orient,tO,C.orient)+'</div><div class="an-colname">'+esc(a.name)+'</div></div>';
+     return '<div class="an-col"><div class="an-bars">'+bar(a.visits,tV,C.visits)+bar(a.deals,tD,C.deals)+bar(a.orient,tO,C.orient)+bar(a.reserv,tD,C.purple)+bar(a.cancel,Math.max(1,a.visits),C.red)+'</div><div class="an-colname">'+esc(a.name)+'</div></div>';
    }).join('')+'</div></div>';
  h+='</div>';
- h+='<div class="an-card full" style="margin-top:12px"><h3>SALES ACTIVATION CIRCLES</h3><p class="an-sub">Activation = average of Visits / Deals / Orientation target completion</p>'
+ h+='<div class="an-card full" style="margin-top:12px"><h3>SALES TARGET CIRCLES</h3><p class="an-sub">Target 15m EGP per Sales \u00b7 Activation = average of Visits / Deals / Orientation completion</p>'
    +'<div class="an-circles">'+sales.map(function(a){
-     return '<div class="an-sales">'+donut(a.act,C.gold,Math.round(a.act)+'%','ACTIVATION')
-       +'<div class="an-salesname">'+esc(a.name)+'</div><div class="an-minis">'
-       +mini(a.visits,tV,C.visits,'Visits')+mini(a.deals,tD,C.deals,'Deals')+mini(a.orient,tO,C.orient,'Orient.')
-       +'</div></div>';}).join('')+'</div></div>';
+     var tp=capPct(a.achieved,15000000*rg.factor);
+     var behind=Math.round(pace-a.act);
+     return '<div class="an-sales"><div class="an-salesname">'+esc(a.name)+'</div>'
+       +donut(tp,C.gold,Math.round(tp)+'%','TARGET')
+       +'<div class="an-top">'+(a.achieved/1000000).toFixed(2)+'m / '+(15*rg.factor).toFixed(0)+'m EGP</div>'
+       +'<div class="an-minis" style="margin-top:10px;flex-wrap:wrap">'
+       +mini(a.visits,tV,C.visits,'Visits')+mini(a.deals,tD,C.deals,'Deals')+mini(a.orient,tO,C.orient,'Orient.')+mini(a.reserv,tD,C.purple,'Reserv.')
+       +'</div><div class="an-act">ACTIVATION '+Math.round(a.act)+'%</div>'
+       +(behind>0?'<div class="an-pace" style="background:'+(behind>=40?'#7f1d1d':'#713f12')+';color:#fff">Behind pace by '+behind+' points (pace '+pace+'%)</div>'
+                  :'<div class="an-pace" style="background:#14532d;color:#fff">On pace ('+pace+'%)</div>')
+       +'<div class="an-top">Top Project: <b>'+esc(a.topP)+'</b><br>Top Source: <b>'+esc(a.topS)+'</b></div>'
+       +'</div>';}).join('')+'</div></div>';
  h+='<div class="an-comp">'
    +barsCard('COMPOUNDS — VISITS',countBy(m,function(r){return project(r.project);}),totalV,C.visits)
    +barsCard('SOURCES — VISITS',countBy(m,function(r){return title(r.source);}),totalV,C.gold)
@@ -17967,6 +17999,60 @@ document.querySelectorAll('#anPeriods .an-period').forEach(function(b){
   document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});
   b.classList.add('active');period=b.getAttribute('data-period');render();});});
 render();poll();setInterval(poll,5000);
+})();
+</script>
+
+
+<style id="performance-css">
+.perf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}
+.perf-tab{padding:14px 8px;border-radius:16px;border:1px solid #c9d2dc;background:#fff;color:#122f4d;font-weight:800;font-size:16px;cursor:pointer}
+.perf-tab.active{background:#122f4d;color:#fff;border-color:#122f4d;box-shadow:inset 0 -4px 0 #f2c14e}
+.perf-pane{display:none}.perf-pane.active{display:block}
+.perf-pane>.view{display:block}
+.perf-old{margin-top:16px;background:#fff;border:1px solid #d5dde6;border-radius:16px;padding:14px}
+.perf-old>summary{font-weight:800;color:#122f4d;cursor:pointer}
+@media(max-width:640px){.perf-tab{font-size:14px;padding:12px 4px}}
+</style>
+
+<script id="performance-js">
+(function(){
+var host=document.getElementById('view-reports');if(!host)return;
+var head=host.querySelector('.view-head');
+if(head){var h1=head.querySelector('h1');if(h1)h1.textContent='Performance';
+ var p=head.querySelector('p');if(p)p.textContent='Dashboard \u00b7 Meeting \u00b7 Orientation';}
+host.setAttribute('aria-label','Performance');
+var tabs=document.createElement('div');tabs.className='perf-tabs';tabs.setAttribute('role','tablist');
+tabs.innerHTML=['dashboard','meeting','orientation'].map(function(k){
+ return '<button type="button" class="perf-tab'+(k==='dashboard'?' active':'')+'" data-perf="'+k+'">'+k.charAt(0).toUpperCase()+k.slice(1)+'</button>';}).join('');
+var panes={};
+['dashboard','meeting','orientation'].forEach(function(k){
+ var d=document.createElement('div');d.className='perf-pane'+(k==='dashboard'?' active':'');d.id='perf-'+k;panes[k]=d;});
+/* existing Reports / My Reports content stays, under Dashboard details */
+var old=document.createElement('details');old.className='perf-old';
+old.innerHTML='<summary>Report details</summary>';
+Array.prototype.slice.call(host.children).forEach(function(ch){if(ch!==head)old.appendChild(ch);});
+var dash=document.getElementById('analysisDash');if(dash)panes.dashboard.appendChild(dash);panes.dashboard.appendChild(old);
+['meeting','orientation'].forEach(function(k){
+ var v=document.getElementById('view-'+k);if(!v)return;
+ v.classList.remove('view','active');v.removeAttribute('hidden');v.removeAttribute('inert');v.removeAttribute('aria-hidden');
+ v.querySelectorAll('.orient-back').forEach(function(b){b.style.display='none';});
+ panes[k].appendChild(v);});
+if(head&&head.nextSibling)host.insertBefore(tabs,head.nextSibling);else host.appendChild(tabs);
+['dashboard','meeting','orientation'].forEach(function(k){host.appendChild(panes[k]);});
+function select(k){
+ tabs.querySelectorAll('.perf-tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-perf')===k);});
+ Object.keys(panes).forEach(function(x){panes[x].classList.toggle('active',x===k);});
+ if(k==='orientation'){if(window.__stampToday)window.__stampToday('orientDate','orientDay');}
+ if(k==='meeting'){if(window.__stampToday)window.__stampToday('visitDay');}
+}
+tabs.addEventListener('click',function(e){var b=e.target.closest('[data-perf]');if(b)select(b.getAttribute('data-perf'));});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-goto="orientation"],[data-goto="meeting"],[data-nav="orientation"],[data-nav="meeting"]');
+ if(!b)return;e.preventDefault();e.stopPropagation();
+ var nav=document.querySelector('[data-nav="reports"]');if(nav)nav.click();
+ select(b.getAttribute('data-goto')||b.getAttribute('data-nav'));
+},true);
+window.__perfSelect=select;
 })();
 </script>
 

@@ -3489,15 +3489,15 @@ button.bo-add,button.bo-file{font:inherit}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 12 18.5 5.5"/><path d="M7.5 4.5a10 10 0 1 0 12 12"/><path d="M8.8 7.2a6.5 6.5 0 1 0 8 8"/></svg>
         Radar &amp; Compare
       </button>
-      <button type="button" data-nav="orientation">
+      <button type="button" style="display:none" data-nav="orientation">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
         Orientation
       </button>
-      <button type="button" data-nav="meeting">
+      <button type="button" style="display:none" data-nav="meeting">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
         Meeting
       </button>
-      <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> My Reports</button>
+      <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> Performance</button>
       <button type="button" data-nav="social-media">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
         Social Media
@@ -4527,15 +4527,15 @@ button.bo-add,button.bo-file{font:inherit}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M12 12 18.5 5.5"/><path d="M7.5 4.5a10 10 0 1 0 12 12"/><path d="M8.8 7.2a6.5 6.5 0 1 0 8 8"/></svg>
     <span>Radar &amp; Compare</span>
   </button>
-  <button type="button" data-nav="orientation">
+  <button type="button" style="display:none" data-nav="orientation">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg>
     <span>Orientation</span>
   </button>
-  <button type="button" data-nav="meeting">
+  <button type="button" style="display:none" data-nav="meeting">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
     <span>Meeting</span>
   </button>
-  <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My Reports</span></button>
+  <button type="button" data-nav="my-reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Performance</span></button>
   <button type="button" data-nav="social-media">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.7 6.8-3.4M8.6 13.3l6.8 3.4"/></svg>
     <span>Social Media</span>
@@ -13378,5 +13378,59 @@ function load(){if(busy)return;var t=token();if(!t)return;busy=true;
 load();setInterval(load,5000);
 })();
 </script>
+
+<style id="performance-css">
+.perf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}
+.perf-tab{padding:14px 8px;border-radius:16px;border:1px solid #c9d2dc;background:#fff;color:#122f4d;font-weight:800;font-size:16px;cursor:pointer}
+.perf-tab.active{background:#122f4d;color:#fff;border-color:#122f4d;box-shadow:inset 0 -4px 0 #f2c14e}
+.perf-pane{display:none}.perf-pane.active{display:block}
+.perf-pane>.view{display:block}
+.perf-old{margin-top:16px;background:#fff;border:1px solid #d5dde6;border-radius:16px;padding:14px}
+.perf-old>summary{font-weight:800;color:#122f4d;cursor:pointer}
+@media(max-width:640px){.perf-tab{font-size:14px;padding:12px 4px}}
+</style>
+
+<script id="performance-js">
+(function(){
+var host=document.getElementById('view-my-reports');if(!host)return;
+var head=host.querySelector('.view-head');
+if(head){var h1=head.querySelector('h1');if(h1)h1.textContent='Performance';
+ var p=head.querySelector('p');if(p)p.textContent='Dashboard \u00b7 Meeting \u00b7 Orientation';}
+host.setAttribute('aria-label','Performance');
+var tabs=document.createElement('div');tabs.className='perf-tabs';tabs.setAttribute('role','tablist');
+tabs.innerHTML=['dashboard','meeting','orientation'].map(function(k){
+ return '<button type="button" class="perf-tab'+(k==='dashboard'?' active':'')+'" data-perf="'+k+'">'+k.charAt(0).toUpperCase()+k.slice(1)+'</button>';}).join('');
+var panes={};
+['dashboard','meeting','orientation'].forEach(function(k){
+ var d=document.createElement('div');d.className='perf-pane'+(k==='dashboard'?' active':'');d.id='perf-'+k;panes[k]=d;});
+/* existing Reports / My Reports content stays, under Dashboard details */
+var old=document.createElement('details');old.className='perf-old';
+old.innerHTML='<summary>Report details</summary>';
+Array.prototype.slice.call(host.children).forEach(function(ch){if(ch!==head)old.appendChild(ch);});
+panes.dashboard.appendChild(old);old.open=true;old.querySelector('summary').textContent='My Dashboard';
+['meeting','orientation'].forEach(function(k){
+ var v=document.getElementById('view-'+k);if(!v)return;
+ v.classList.remove('view','active');v.removeAttribute('hidden');v.removeAttribute('inert');v.removeAttribute('aria-hidden');
+ v.querySelectorAll('.orient-back').forEach(function(b){b.style.display='none';});
+ panes[k].appendChild(v);});
+if(head&&head.nextSibling)host.insertBefore(tabs,head.nextSibling);else host.appendChild(tabs);
+['dashboard','meeting','orientation'].forEach(function(k){host.appendChild(panes[k]);});
+function select(k){
+ tabs.querySelectorAll('.perf-tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-perf')===k);});
+ Object.keys(panes).forEach(function(x){panes[x].classList.toggle('active',x===k);});
+ if(k==='orientation'){if(window.__stampToday)window.__stampToday('orientDate','orientDay');}
+ if(k==='meeting'){if(window.__stampToday)window.__stampToday('visitDay');}
+}
+tabs.addEventListener('click',function(e){var b=e.target.closest('[data-perf]');if(b)select(b.getAttribute('data-perf'));});
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-goto="orientation"],[data-goto="meeting"],[data-nav="orientation"],[data-nav="meeting"]');
+ if(!b)return;e.preventDefault();e.stopPropagation();
+ var nav=document.querySelector('[data-nav="my-reports"]');if(nav)nav.click();
+ select(b.getAttribute('data-goto')||b.getAttribute('data-nav'));
+},true);
+window.__perfSelect=select;
+})();
+</script>
+
 </body>
 </html>
