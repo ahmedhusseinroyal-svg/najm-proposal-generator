@@ -13722,11 +13722,12 @@ load();setInterval(load,5000);
  #analysisDash .an-kpis{grid-template-columns:repeat(3,minmax(82px,1fr))}
  #analysisDash .an-mygrid{grid-template-columns:118px 1fr}
  #analysisDash .an-circles{grid-template-columns:1fr}
- #meetingDash .md-actions{grid-template-columns:1fr}#meetingDash .md-filters{grid-template-columns:1fr}
+ #meetingDash .md-actions{grid-template-columns:1fr!important}#meetingDash .md-filters{grid-template-columns:1fr!important;gap:10px;padding:12px}
+ #meetingDash .md-filters select,#ordFilters select{width:100%!important;min-height:54px;padding:14px 42px 14px 16px!important;font-size:16px;text-overflow:clip}
  #meetingDash .md-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#meetingDash .md-kpi:last-child{grid-column:1/-1}
  #meetingDash .md-grid{grid-template-columns:1fr}#meetingDash .md-card{grid-column:1/-1!important}
  .perf-orient-actions{grid-template-columns:1fr 1fr}.perf-orient-actions.team-only{grid-template-columns:1fr}
- #ordFilters{grid-template-columns:1fr}
+ #ordFilters{grid-template-columns:1fr!important;gap:10px;padding:12px}
  #orientAnalysisCard .oa-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .ord-dash{grid-template-columns:1fr;grid-template-areas:"target" "loc" "day" "broker"}.ord-card{grid-column:1/-1!important}
  #analysisDash .an-salesmain{grid-template-columns:112px 1fr}#analysisDash .an-donut{width:112px;height:112px}#analysisDash .an-donut i{width:90px;height:90px}#analysisDash .an-minis{grid-template-columns:repeat(2,58px)}#analysisDash .an-mini{width:58px;height:58px}#analysisDash .an-mini i{width:45px;height:45px}
