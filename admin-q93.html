@@ -18895,5 +18895,48 @@ body.perf-active .account-btn .account-label,body.perf-active #accountBtnLabel,b
  #meetingDash .md-donut i{width:76px;height:76px;font-size:14px}
 }
 </style>
+
+<!-- Lamp Overview-only (Ahmed 2026-12-25): big lamp only on Overview
+     while unlocked; other tabs / locked = tiny edge cord only. -->
+<style id="lamp-overview-css">
+#lampWrap{transition:right .45s ease,width .45s ease,transform .45s ease}
+#lampShade,#lampBulb,#lampWire,#lampCone{transition:opacity .4s ease,filter .5s ease}
+#lampCordBtn{transition:top .45s ease,right .45s ease,width .45s ease,height .45s ease}
+#lampCord{transition:height .28s cubic-bezier(.34,1.56,.64,1)}
+#lampKnob{transition:top .28s cubic-bezier(.34,1.56,.64,1),width .3s ease,height .3s ease,margin .3s ease}
+/* mini cord state (default: locked or non-Overview) */
+body:not(.lamp-overview-on) #lampWrap{right:0;width:30px;height:120px;transform:none;filter:none}
+body:not(.lamp-overview-on) #lampShade,body:not(.lamp-overview-on) #lampBulb,
+body:not(.lamp-overview-on) #lampWire,body:not(.lamp-overview-on) #lampCone{opacity:0!important;visibility:hidden!important;pointer-events:none}
+body:not(.lamp-overview-on) #lampCordBtn{top:0;right:0;width:30px;height:112px}
+body:not(.lamp-overview-on) #lampCord{width:2px;height:74px;margin-left:-1px}
+body:not(.lamp-overview-on) #lampKnob{top:72px;width:12px;height:18px;margin-left:-6px;border-radius:7px}
+body:not(.lamp-overview-on) #lampCordBtn.pulling #lampCord{height:92px}
+body:not(.lamp-overview-on) #lampCordBtn.pulling #lampKnob{top:90px}
+@media (max-width:560px){
+  body.lamp-overview-on #lampWrap{right:20px;transform:scale(.92);transform-origin:top right}
+  body:not(.lamp-overview-on) #lampWrap{right:0;transform:none}
+}
+</style>
+<script id="lamp-overview-js">
+(function(){
+  function overviewActive(){
+    var v=document.getElementById('view-overview');
+    if(!v)return false;
+    if(v.hidden||v.getAttribute('aria-hidden')==='true')return false;
+    if(v.classList.contains('active'))return true;
+    var cs=getComputedStyle(v);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&v.offsetParent!==null;
+  }
+  function sync(){
+    var on=document.body.classList.contains('lamp-on')&&overviewActive();
+    document.body.classList.toggle('lamp-overview-on',on);
+  }
+  sync();
+  setInterval(sync,300);
+  document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,350);},true);
+  try{new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class','hidden','aria-hidden'],subtree:true});}catch(e){}
+})();
+</script>
 </body>
 </html>
