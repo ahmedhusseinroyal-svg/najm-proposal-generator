@@ -4578,7 +4578,7 @@ button.bo-add,button.bo-file{font:inherit}
 
 <section id="analysisDash" aria-label="Analysis dashboard">
  <div class="an-head">
-  <div><h2 id="anTitle">ANALYSIS</h2>
+  <div><h2 id="anTitle">DASHBOARD — opens first</h2>
   <p class="an-sub">My eye on the team · Manager only · Live</p>
   <p class="an-live" id="anSync">Loading live Analysis data…</p></div>
   <div class="an-kpis" id="anKpis"></div>
@@ -4911,8 +4911,8 @@ button.bo-add,button.bo-file{font:inherit}
 
 
     <!-- ============ REPORTS (preview, Ahmed 2026-12-17) ============ -->
-    <section class="view" id="view-reports" aria-label="Reports" hidden inert aria-hidden="true">
-      <div class="view-head"><h1>Reports</h1><p>Orientation + Meeting &middot; Contracts &middot; Target Analysis</p></div>
+    <section class="view" id="view-reports" aria-label="Performance" hidden inert aria-hidden="true">
+      <div class="view-head"><h1>Performance</h1><p>Dashboard · Meeting · Orientation</p></div>
       <div class="rep-wrap">
         <div class="rep-note">All sections are linked: one filter updates Orientation, Meeting, Contracts, every analytic and the target analysis together. Meeting records load live from the Meeting sheet after sign-in and refresh every 5 seconds; Orientation records are the 17 Dec 2026 sheet snapshot until an Orientation read endpoint is deployed. Achieved EGP counts priced Sold / Contract entries only — where no price is recorded it stays 0.</div>
         <section class="rep-kpis" id="repKpis" aria-label="Report totals"></section>
@@ -17654,7 +17654,6 @@ function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
  .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
 var polling=false;function poll(){if(polling)return;polling=true;Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();}).finally(function(){polling=false;});}
-var cb=document.getElementById('anCustomBtn');if(cb)cb.addEventListener('click',function(){period='custom';document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});render();});
 render();poll();setInterval(poll,5000);
 })();
 </script>
@@ -17713,7 +17712,8 @@ function title(v){v=String(v||'').trim();return v?v.charAt(0).toUpperCase()+v.sl
 function project(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return title(v);}
 function countBy(list,fn){var o={};list.forEach(function(r){var k=fn(r);if(!k||k==='—')k='Not specified';o[k]=(o[k]||0)+1;});return Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1];});}
 function bars(titleText,pairs,total,color){
- var h='<div class="md-card"><h3>'+esc(titleText)+'</h3>';
+ var slug=titleText.toLowerCase().replace(/[^a-z]+/g,'-');
+ var h='<div class="md-card '+(slug.indexOf('trend')>=0?'md-trend-card':'md-by-card')+'"><h3>'+esc(titleText)+'</h3>';
  if(!pairs.length)h+='<p>No data yet.</p>';
  pairs.forEach(function(p){h+='<div class="md-row"><b>'+esc(p[0])+'</b><span>'+p[1]+' · '+fmtP(p[1],total)+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(p[1],total)+'%;background:'+color+'"></div></div>';});
  return h+'</div>';
@@ -17727,30 +17727,31 @@ function filtered(){
  return rows.filter(function(r){return (!m||monthKey(r)===m)&&(!a||String(r.salesAgent||'').trim()===a)&&(!p||project(r.project)===p);});}
 function render(){
  var list=filtered(),total=list.length,closed=list.filter(isClosed).length,
- contracts=list.filter(isContract).length,reserv=list.filter(isReserv).length,
+ contracts=list.filter(isContract).length,reserv=list.filter(isReserv).length,cancel=list.filter(isCancel).length,
  blank=list.filter(function(r){return !String(r.situation||'').trim();}).length;
- var kpis=MANAGER?[['Visits',total],['Closed',closed],['Conversion',fmtP(closed,total)],['No Situation',blank]]
-   :[['My Visits',total],['My Closed',closed],['Conversion',fmtP(closed,total)],['Monthly Target','15m']];
- var h='<div class="md-kpis">'+kpis.map(function(k){return '<div class="md-kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>';}).join('')+'</div>';
+ var kpis=MANAGER?[['Visits',total,'k-visits'],['Closed',closed,'k-closed'],['Conversion',fmtP(closed,total),'k-conversion'],['Cancellations',cancel,'k-cancellations'],['No Situation',blank,'k-blank']]
+   :[['My Visits',total,'k-visits'],['My Closed',closed,'k-closed'],['Conversion',fmtP(closed,total),'k-conversion'],['Cancellations',cancel,'k-cancellations'],['No Situation',blank,'k-blank']];
+ var h='<div class="md-kpis">'+kpis.map(function(k){return '<div class="md-kpi '+k[2]+'"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>';}).join('')+'</div>';
+ h+='<div class="md-dealstrip"><b>DEAL STATUS</b><strong>Done Deal</strong>·<strong>Cancellation</strong><span>chosen in Add Visit · saved to Meeting sheet</span><div>Cancellations appear here, in the Funnel, Target Columns and Dashboard — realtime.</div></div>';
  if(!MANAGER){
    var now=new Date(),mk=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
    var achieved=list.filter(function(r){return monthKey(r)===mk&&isContract(r);}).reduce(function(s,r){return s+(parseInt(String(r.price||'').replace(/[^0-9]/g,''),10)||0);},0);
-   h+='<div class="md-card full" style="margin-bottom:10px"><h3>My Monthly Target</h3><div class="md-target"><div class="md-donut" style="--p:'+pct(closed,total)+'"><i>'+fmtP(closed,total)+'<br><small>'+closed+' / '+total+' closed</small></i></div><div><span>Target</span><h3>15,000,000 EGP</h3><p>'+(achieved?achieved.toLocaleString('en-US')+' EGP':'—')+' / 15m EGP this month · '+fmtP(achieved,15000000)+'</p><div class="md-track" style="min-width:220px"><div class="md-fill" style="width:'+Math.min(100,pct(achieved,15000000))+'%;background:#d9a441"></div></div></div></div></div>';
+   h+='<div class="md-card full" style="margin-bottom:10px"><h3>My Monthly Target</h3><div class="md-target"><div class="md-donut" style="--p:'+Math.min(100,pct(achieved,15000000))+'"><i>'+fmtP(achieved,15000000)+'<br><small>of 15m EGP</small></i></div><div><span>Target</span><h3>15,000,000 EGP</h3><p>'+(achieved?achieved.toLocaleString('en-US')+' EGP':'—')+' / 15m EGP this month · '+fmtP(achieved,15000000)+'</p><div class="md-track" style="min-width:220px"><div class="md-fill" style="width:'+Math.min(100,pct(achieved,15000000))+'%;background:#d9a441"></div></div></div></div></div>';
  }
  h+='<div class="md-grid">';
- h+='<div class="md-card"><h3>'+(MANAGER?'Visit Funnel':'My Funnel')+'</h3>'
-   +[['Visits',total,'#146c7e'],['Closed',closed,'#0e7a5f'],['Contracts',contracts,'#d9a441'],['Reservations',reserv,'#7a5aa6']].map(function(x){
+ h+='<div class="md-card md-funnel-card"><h3>'+(MANAGER?'Visit Funnel':'My Funnel')+'</h3>'
+   +[['Visits',total,'#2dd4bf'],['Closed Deals',closed,'#fb923c'],['Contracts',contracts,'#60a5fa'],['Reservations',reserv,'#a78bfa'],['Cancellations',cancel,'#f87171']].map(function(x){
      return '<div class="md-row"><b>'+x[0]+'</b><span>'+x[1]+(x[0]==='Visits'?'':' · '+fmtP(x[1],total))+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(x[1],total)+'%;background:'+x[2]+'"></div></div>';}).join('')
    +(blank?'<p class="md-alert">Alert: '+blank+' visits have no Situation — update Situation after every visit.</p>':'')+'</div>';
  if(!MANAGER){
    var tp=topOf(list,function(r){return project(r.project);}),ts=topOf(list,function(r){return title(r.source);});
-   h+='<div class="md-card"><h3>My Top Results</h3>'
+   h+='<div class="md-card md-top-card"><h3>My Top Results</h3>'
      +[['Top Project · '+tp[0],tp[1]],['Top Source · '+ts[0],ts[1]]].map(function(x){
        return '<div class="md-row"><b>'+esc(x[0])+'</b><span>'+x[1]+' · '+fmtP(x[1],total)+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(x[1],total)+'%"></div></div>';}).join('')+'</div>';
  }
- h+=bars('By Project',countBy(list,function(r){return project(r.project);}),total,'#146c7e');
- h+=bars('By Source',countBy(list,function(r){return title(r.source);}),total,'#d9a441');
- h+=bars('By Location',countBy(list,function(r){return title(r.location);}),total,'#0e7a5f');
+ h+=bars('By Project',countBy(list,function(r){return project(r.project);}),total,'#2dd4bf');
+ h+=bars('By Source',countBy(list,function(r){return title(r.source);}),total,'#fb923c');
+ h+=bars('By Location',countBy(list,function(r){return title(r.location);}),total,'#60a5fa');
  if(MANAGER){
    var months=countBy(list,function(r){return monthKey(r);}).sort(function(a,b){return a[0].localeCompare(b[0]);})
      .map(function(p){return [monthLabel(p[0]),p[1]];});
@@ -17762,17 +17763,17 @@ function render(){
    var agents={};list.forEach(function(r){var a=String(r.salesAgent||'').trim()||'Unknown';(agents[a]=agents[a]||[]).push(r);});
    var ranked=Object.keys(agents).map(function(a){var l=agents[a];return {name:a,visits:l.length,closed:l.filter(isClosed).length,topP:topOf(l,function(r){return project(r.project);}),topS:topOf(l,function(r){return title(r.source);})};})
      .sort(function(a,b){return b.closed-a.closed||b.visits-a.visits;});
-   h+='<div class="md-card full"><h3>Sales Agents — ranked by Closed</h3>'+ranked.map(function(a){
+   h+='<div class="md-card md-agents-card"><h3>Sales Agents — ranked by Closed</h3>'+ranked.map(function(a){
      return '<div class="md-agent"><b>'+esc(a.name)+'</b><span>'+a.visits+' visits · '+a.closed+' closed · '+fmtP(a.closed,a.visits)+'</span><span>Top Project: '+esc(a.topP[0])+' '+a.topP[1]+'</span><span>Top Source: '+esc(a.topS[0])+' '+a.topS[1]+'</span></div>';}).join('')+'</div>';
    var brokers={};list.forEach(function(r){var c=String(r.companyName||'').trim();if(!c)return;var k=norm(c);if(!brokers[k])brokers[k]={name:c,visits:0,contracts:0};brokers[k].visits++;if(isContract(r))brokers[k].contracts++;});
    var bl=Object.keys(brokers).map(function(k){return brokers[k];}).sort(function(a,b){return b.visits-a.visits;});
    var shown=showBrokers?bl:bl.slice(0,10);
-   h+='<div class="md-card full"><h3>Broker Companies — Visits &amp; Contracts</h3>'+shown.map(function(b){
+   h+='<div class="md-card md-broker-card"><h3>Broker Companies — Visits &amp; Contracts</h3>'+shown.map(function(b){
      return '<div class="md-agent"><b>'+esc(b.name)+'</b><span>'+b.visits+' visits · '+b.contracts+' contracts · '+fmtP(b.contracts,b.visits)+'</span></div>';}).join('')
      +(bl.length>10?'<button class="btn ghost md-show" type="button" id="mdBrokerToggle">'+(showBrokers?'Show top 10':'Show all ('+bl.length+')')+'</button>':'')+'</div>';
    var follow=list.filter(function(r){return norm(r.situation)==='follow up'||norm(r.clientStatus)==='interested';}).length;
    var zero=ranked.filter(function(a){return a.visits>=10&&a.closed===0;}).map(function(a){return a.name;});
-   h+='<div class="md-card full"><h3>Follow-up Alerts</h3><p>'+follow+' visits need follow-up / interested.</p>'
+   h+='<div class="md-card md-alerts-card"><h3>Follow-up Alerts</h3><p>'+follow+' visits need follow-up / interested.</p>'
      +(zero.length?'<p class="md-alert">High visits, zero closed: '+esc(zero.join(', '))+'</p>':'')+'</div>';
  }
  h+='</div>';
@@ -17859,6 +17860,10 @@ function canon(name){var n=norm(name);if(!n)return '';
 function isContract(r){return norm(r.situation)==='contract'||norm(r.clientStatus)==='sold';}
 function isReserv(r){return !isContract(r)&&(norm(r.situation)==='reservation'||norm(r.clientStatus)==='reserved');}
 function isClosed(r){return isContract(r)||isReserv(r);}
+function isCancel(r){return norm(r.dealStatus)==='cancellation'||norm(r.situation)==='cancellation';}
+function priceOf(r){return parseInt(String(r.price||'').replace(/[^0-9]/g,''),10)||0;}
+function topOf(list,fn){var c=countBy(list,fn);return c.length?c[0][0]+' '+c[0][1]:'\u2014';}
+function pacePct(){var now=new Date();if(period==='month'){var dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();return Math.round(now.getDate()/dim*100);}if(period==='quarter'){var q=Math.floor(now.getMonth()/3);var st=new Date(now.getFullYear(),q*3,1);var en=new Date(now.getFullYear(),q*3+3,1);return Math.round((now-st)/(en-st)*100);}if(period==='year'){var st2=new Date(now.getFullYear(),0,1);var en2=new Date(now.getFullYear()+1,0,1);return Math.round((now-st2)/(en2-st2)*100);}if(period==='week')return Math.round(((now.getDay()+6)%7+1)/7*100);return 100;}
 function project(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim()||'Not specified';}
 function title(v){v=String(v||'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'Not specified';}
 function range(){
@@ -17894,8 +17899,9 @@ function render(){
  var tV=Math.ceil(10*rg.factor),tD=Math.ceil(3*rg.factor),tO=Math.ceil(40*rg.factor);
  var m=meeting.filter(function(r){return inRange(parseDate(r.day),rg);});
  var o=orient.filter(function(r){return inRange(parseDate(r.date),rg);});
- var names=TEAM.slice();
- m.concat(o).forEach(function(r){var n=canon(r.salesAgent||r.agent);if(n&&names.indexOf(n)<0)names.push(n);});
+ var names=[];
+ meeting.concat(orient).forEach(function(r){var n=canon(r.salesAgent||r.agent);if(n&&!/^test\b/i.test(n)&&names.indexOf(n)<0)names.push(n);});
+ if(!names.length)names=TEAM.slice();
  var sales=names.map(function(name){
    var mv=m.filter(function(r){return canon(r.salesAgent)===name;});
    var ov=o.filter(function(r){return canon(r.agent)===name;});
@@ -17911,22 +17917,38 @@ function render(){
  var achievedTotal=m.filter(isContract).reduce(function(x,r){return x+priceOf(r);},0);
  var blank=m.filter(function(r){return !String(r.situation||'').trim();}).length;
  var nSales=names.length;
- document.getElementById('anTitle').textContent='ANALYSIS';
- kpisEl.innerHTML=
-  '<div class="an-kpi" style="border-color:'+C.visits+'"><div><b>'+totalV+'</b><span>Visits</span><small style="color:'+C.visits+'">/ '+(tV*nSales)+'</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.deals+'"><div><b>'+totalD+' / '+(tD*nSales)+'</b><span>Deals</span><small style="color:'+C.deals+'">'+pct(totalD,tD*nSales).toFixed(1)+'%</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.orient+'"><div><b>'+totalO+' / '+(tO*nSales)+'</b><span>Orientation</span><small style="color:'+C.orient+'">'+pct(totalO,tO*nSales).toFixed(1)+'%</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.purple+'"><div><b>'+reserv+' / '+(tD*nSales)+'</b><span>Reservations</span><small style="color:'+C.purple+'">'+pct(reserv,tD*nSales).toFixed(1)+'%</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.red+'"><div><b>'+cancel+'</b><span>Cancellations</span><small style="color:'+C.red+'">'+pct(cancel,totalV).toFixed(1)+'% of visits</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.gold+'"><div><b>'+(achievedTotal/1000000).toFixed(1)+'m</b><span>Target EGP</span><small style="color:'+C.gold+'">/ '+(15*rg.factor*nSales).toFixed(0)+'m</small></div></div>'
- +'<div class="an-kpi" style="border-color:'+C.blue+'"><div><b>'+pct(totalD,totalV).toFixed(1)+'%</b><span>Conversion</span><small style="color:'+C.blue+'">'+totalD+' closed</small></div></div>';
- var funnel=[['Orientation',totalO,C.orient],['Visits',totalV,C.visits],['Closed Deals',totalD,C.deals],['Contracts',contracts,C.blue],['Reservations',reserv,C.purple],['Cancellations',cancel,C.red]];
- var fmax=Math.max.apply(null,funnel.map(function(f){return f[1];}).concat([1]));
+ document.getElementById('anTitle').textContent='DASHBOARD \u2014 opens first';
+ kpisEl.innerHTML='';kpisEl.style.display='none';
+ function teamCircle(value,label,sub,color,p){
+   return '<div class="an-kpi" style="background:conic-gradient('+color+' '+Math.min(100,Math.max(0,p))+'%,#17394d 0)"><div><b>'+value+'</b><span style="color:'+color+'">'+label+'</span><small style="color:'+color+'">'+sub+'</small></div></div>';
+ }
+ var teamTargetM=15*rg.factor*nSales, achievedM=achievedTotal/1000000;
+ var myPct=teamTargetM?pct(achievedM,teamTargetM):0;
  var pace=pacePct();
- var h='<div class="an-mytarget"><span><b>MY TARGET \u2014 AHMED (TEAM)</b><br><span class="an-sub">15m EGP \u00d7 '+nSales+' Sales = '+(15*rg.factor*nSales).toFixed(0)+'m EGP</span></span>'
- +'<span>Achieved<br><b>'+(achievedTotal/1000000).toFixed(2)+'m EGP</b></span>'
- +'<span>Remaining<br><b>'+Math.max(0,15*rg.factor*nSales-achievedTotal/1000000).toFixed(2)+'m EGP</b></span>'
- +'<span>Today pace<br><b>'+pace+'%</b></span></div>';
+ var funnel=[['Orientation',totalO,C.orient],['Visits',totalV,C.visits],['Closed Deals',totalD,C.deals],['Contracts',contracts,C.blue],['Reservations',reserv,C.purple],['Cancellations',cancel,C.red]];
+ var h='<div class="an-topgrid">'
+  +'<div class="an-mytarget"><h3>MY TARGET \u2014 AHMED (TEAM)</h3><p class="an-sub">15m EGP \u00d7 '+nSales+' sales = '+teamTargetM.toFixed(0)+'m EGP</p>'
+  +'<div class="an-mygrid">'+donut(myPct,C.gold,Math.round(myPct)+'%','OF '+teamTargetM.toFixed(0)+'m EGP')
+  +'<div>'
+  +'<div class="an-barline"><div><span>Team target</span><b>'+teamTargetM.toFixed(0)+'m EGP</b></div><div class="an-track"><div class="an-fill" style="width:100%;background:'+C.gold+'"></div></div></div>'
+  +'<div class="an-barline"><div><span>Achieved (contracts)</span><b>'+achievedM.toFixed(2)+'m EGP</b></div><div class="an-track"><div class="an-fill" style="width:'+Math.min(100,myPct)+'%;background:'+C.visits+'"></div></div></div>'
+  +'<div class="an-barline"><div><span>Remaining</span><b>'+Math.max(0,teamTargetM-achievedM).toFixed(2)+'m EGP</b></div><div class="an-track"><div class="an-fill" style="width:'+Math.max(0,100-myPct)+'%;background:#64748b"></div></div></div>'
+  +'</div></div><p class="an-sub" style="color:#fb923c">Pace '+pace+'% of period \u00b7 achieved % live from contracts</p></div>'
+  +'<div class="an-teamtargets"><h3>TEAM TARGETS</h3><div class="an-teamgrid"><div class="an-defs">'
+  +'<span><i style="background:#fff"></i>'+nSales+' Sales</span>'
+  +'<span><i style="background:'+C.visits+'"></i>Visits \u00b7 '+tV+' each</span>'
+  +'<span><i style="background:'+C.deals+'"></i>Deals \u00b7 '+tD+' each</span>'
+  +'<span><i style="background:'+C.purple+'"></i>Reservations \u00b7 '+reserv+' total</span>'
+  +'<span><i style="background:'+C.orient+'"></i>Orientation \u00b7 '+tO+' each</span>'
+  +'<span><i style="background:'+C.gold+'"></i>Target \u00b7 '+(15*rg.factor).toFixed(0)+'m EGP each</span></div>'
+  +'<div class="an-kpis">'
+  +teamCircle(totalV,'Visits','/ '+(tV*nSales),C.visits,pct(totalV,tV*nSales))
+  +teamCircle(totalD+'/'+(tD*nSales),'Deals',pct(totalD,tD*nSales).toFixed(1)+'%',C.deals,pct(totalD,tD*nSales))
+  +teamCircle(reserv,'Reservations','/ '+(tD*nSales),C.purple,pct(reserv,tD*nSales))
+  +teamCircle(totalO+'/'+(tO*nSales),'Orientation',pct(totalO,tO*nSales).toFixed(1)+'%',C.orient,pct(totalO,tO*nSales))
+  +teamCircle(pct(totalD,totalV).toFixed(1)+'%','Conversion',totalD+' closed',C.blue,pct(totalD,totalV))
+  +teamCircle(achievedM.toFixed(1)+'m','Target EGP','/ '+teamTargetM.toFixed(0)+'m',C.gold,myPct)
+  +'</div></div></div></div>';
  h+='<p class="an-sub">'+esc(rg.label)+' \u00b7 '+esc(rg.note)+' \u00b7 '+nSales+' Sales \u00b7 Targets per Sales: Visits '+tV+' \u00b7 Deals '+tD+' \u00b7 Orientation '+tO+' \u00b7 Target 15m EGP</p>';
  var cmp=document.getElementById('anCompare');
  if(cmp&&rg.start){var len=rg.end-rg.start;var ps=new Date(rg.start.getTime()-len);
@@ -17937,30 +17959,30 @@ function render(){
  else if(cmp)cmp.textContent='';
  h+='<div class="an-grid">';
  h+='<div class="an-card"><h3>ACTIVATION FUNNEL</h3><div class="an-funnel">'
-   +funnel.map(function(f){var w=Math.max(46,Math.round(Math.sqrt(f[1]/fmax)*100));
-     return '<div class="an-fun" style="width:'+w+'%;background:'+f[2]+'">'+f[0]+' · '+f[1]+'</div>';}).join('')
+   +funnel.map(function(f,i){var widths=[72,100,88,76,64,52];
+     return '<div class="an-fun" style="width:'+widths[i]+'%;background:'+f[2]+'">'+f[0]+' \u00b7 '+f[1]+'</div>';}).join('')
    +'</div>'+(blank?'<p class="an-alert">'+blank+' visits still have no Situation</p>':'')+'</div>';
  h+='<div class="an-card"><h3>TARGET COLUMNS PER SALES</h3><p class="an-sub">Bar = achieved % of period target (capped 100%)</p>'
-   +'<div class="an-legend"><span><i style="background:'+C.visits+'"></i>Visits</span><span><i style="background:'+C.deals+'"></i>Deals</span><span><i style="background:'+C.orient+'"></i>Orientation</span><span><i style="background:'+C.purple+'"></i>Reservations</span><span><i style="background:'+C.red+'"></i>Cancellations</span></div>'
+   +'<div class="an-legend"><span><i style="background:'+C.visits+'"></i>Visits</span><span><i style="background:'+C.deals+'"></i>Deals</span><span><i style="background:'+C.purple+'"></i>Reservations</span><span><i style="background:'+C.orient+'"></i>Orientation</span><span><i style="background:'+C.red+'"></i>Cancellations</span></div>'
    +'<div class="an-cols">'+sales.map(function(a){
      function bar(n,t,color){return '<div class="an-barwrap"><b style="color:'+color+'">'+n+'</b><div class="an-bar" style="height:'+Math.max(2,capPct(n,t)*1.55)+'px;background:'+color+'"></div></div>';}
-     return '<div class="an-col"><div class="an-bars">'+bar(a.visits,tV,C.visits)+bar(a.deals,tD,C.deals)+bar(a.orient,tO,C.orient)+bar(a.reserv,tD,C.purple)+bar(a.cancel,Math.max(1,a.visits),C.red)+'</div><div class="an-colname">'+esc(a.name)+'</div></div>';
+     return '<div class="an-col"><div class="an-bars">'+bar(a.visits,tV,C.visits)+bar(a.deals,tD,C.deals)+bar(a.reserv,tD,C.purple)+bar(a.orient,tO,C.orient)+bar(a.cancel,Math.max(1,a.visits),C.red)+'</div><div class="an-colname">'+esc(a.name)+'</div></div>';
    }).join('')+'</div></div>';
  h+='</div>';
  h+='<div class="an-card full" style="margin-top:12px"><h3>SALES TARGET CIRCLES</h3><p class="an-sub">Target 15m EGP per Sales \u00b7 Activation = average of Visits / Deals / Orientation completion</p>'
    +'<div class="an-circles">'+sales.map(function(a){
      var tp=capPct(a.achieved,15000000*rg.factor);
      var behind=Math.round(pace-a.act);
-     return '<div class="an-sales"><div class="an-salesname">'+esc(a.name)+'</div>'
-       +donut(tp,C.gold,Math.round(tp)+'%','TARGET')
-       +'<div class="an-top">'+(a.achieved/1000000).toFixed(2)+'m / '+(15*rg.factor).toFixed(0)+'m EGP</div>'
-       +'<div class="an-minis" style="margin-top:10px;flex-wrap:wrap">'
+     return '<div class="an-saleswrap"><div class="an-salesname">'+esc(a.name)+'</div><div class="an-sales">'
+       +'<div class="an-salesmain"><div>'+donut(tp,C.gold,Math.round(tp)+'%','TARGET')
+       +'<div class="an-top">'+(a.achieved/1000000).toFixed(2)+'m / '+(15*rg.factor).toFixed(0)+'m EGP</div></div>'
+       +'<div class="an-minis">'
        +mini(a.visits,tV,C.visits,'Visits')+mini(a.deals,tD,C.deals,'Deals')+mini(a.orient,tO,C.orient,'Orient.')+mini(a.reserv,tD,C.purple,'Reserv.')
-       +'</div><div class="an-act">ACTIVATION '+Math.round(a.act)+'%</div>'
+       +'</div></div><div class="an-act">ACTIVATION '+Math.round(a.act)+'%</div>'
        +(behind>0?'<div class="an-pace" style="background:'+(behind>=40?'#7f1d1d':'#713f12')+';color:#fff">Behind pace by '+behind+' points (pace '+pace+'%)</div>'
                   :'<div class="an-pace" style="background:#14532d;color:#fff">On pace ('+pace+'%)</div>')
        +'<div class="an-top">Top Project: <b>'+esc(a.topP)+'</b><br>Top Source: <b>'+esc(a.topS)+'</b></div>'
-       +'</div>';}).join('')+'</div></div>';
+       +'</div></div>';}).join('')+'</div></div>';
  h+='<div class="an-comp">'
    +barsCard('COMPOUNDS — VISITS',countBy(m,function(r){return project(r.project);}),totalV,C.visits)
    +barsCard('SOURCES — VISITS',countBy(m,function(r){return title(r.source);}),totalV,C.gold)
@@ -17998,63 +18020,284 @@ document.querySelectorAll('#anPeriods .an-period').forEach(function(b){
  b.addEventListener('click',function(){
   document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});
   b.classList.add('active');period=b.getAttribute('data-period');render();});});
+var cb=document.getElementById('anCustomBtn');if(cb)cb.addEventListener('click',function(){period='custom';document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});render();});
 render();poll();setInterval(poll,5000);
 })();
 </script>
 
 
+
 <style id="performance-css">
-.perf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}
-.perf-tab{padding:14px 8px;border-radius:16px;border:1px solid #c9d2dc;background:#fff;color:#122f4d;font-weight:800;font-size:16px;cursor:pointer}
-.perf-tab.active{background:#122f4d;color:#fff;border-color:#122f4d;box-shadow:inset 0 -4px 0 #f2c14e}
-.perf-pane{display:none}.perf-pane.active{display:block}
-.perf-pane>.view{display:block}
-.perf-old{margin-top:16px;background:#fff;border:1px solid #d5dde6;border-radius:16px;padding:14px}
-.perf-old>summary{font-weight:800;color:#122f4d;cursor:pointer}
-@media(max-width:640px){.perf-tab{font-size:14px;padding:12px 4px}}
+/* Performance exact visual rebuild (Ahmed approved previews, 2026-12-25) */
+.perf-shell{background:#061923!important;border:1.5px solid #2b6f8e;border-radius:24px;padding:18px!important;color:#eaf6ff;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.perf-shell *{box-sizing:border-box}
+.perf-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 16px}
+.perf-badge{background:#ffc400;color:#071923;font-weight:900;letter-spacing:.4px;font-size:clamp(22px,3vw,34px);line-height:1;padding:16px 22px;border-radius:16px}
+.perf-head-sub{color:#a9c6d8;font-size:16px}
+.perf-head-right{margin-inline-start:auto;text-align:right;color:#b9d4e4;line-height:1.35}
+.perf-head-right b{font-size:18px;letter-spacing:.3px}.perf-head-right span{display:block;color:#8fb0c4;font-size:14px}
+.perf-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.perf-tab{position:relative;min-height:92px;padding:16px 10px 14px;border-radius:16px;border:2px solid;background:#082636;cursor:pointer;font:inherit;text-align:center;transition:transform .15s ease,background .15s ease}
+.perf-tab b{display:block;font-size:clamp(15px,3vw,32px);line-height:1.05;font-weight:900;letter-spacing:.4px;white-space:nowrap}
+.perf-tab small{display:block;margin-top:7px;font-size:clamp(10px,1.5vw,16px);color:#a9c6d8;white-space:nowrap}
+.perf-tab[data-perf="dashboard"]{border-color:#ffc400;color:#ffc400}
+.perf-tab[data-perf="meeting"]{border-color:#2dd4bf;color:#2dd4bf}
+.perf-tab[data-perf="orientation"]{border-color:#f472b6;color:#f472b6}
+.perf-tab.active{color:#071923}
+.perf-tab.active small{color:#243746}
+.perf-tab[data-perf="dashboard"].active{background:#ffc400}
+.perf-tab[data-perf="meeting"].active{background:#2dd4bf}
+.perf-tab[data-perf="orientation"].active{background:#f472b6}
+.perf-tab.active::after{content:"";position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);border-left:16px solid transparent;border-right:16px solid transparent;border-top:16px solid currentColor}
+.perf-tab[data-perf="dashboard"].active::after{border-top-color:#ffc400}
+.perf-tab[data-perf="meeting"].active::after{border-top-color:#2dd4bf}
+.perf-tab[data-perf="orientation"].active::after{border-top-color:#f472b6}
+.perf-pane{display:none;border:1.5px solid #ffc400;border-radius:20px;padding:18px;background:#071e2c}
+.perf-pane.active{display:block}
+#perf-meeting{border-color:#2dd4bf}#perf-orientation{border-color:#f472b6}
+.perf-pane>.view{display:block;background:transparent!important;color:#eaf6ff}
+.perf-pane .view-head{color:#eaf6ff}.perf-pane .view-head h1{color:#fff}.perf-pane .view-head p{color:#a9c6d8}
+.perf-pane-title{font-size:clamp(24px,3.4vw,38px);font-weight:900;letter-spacing:.3px;margin:0 0 16px;text-transform:uppercase}
+#perf-dashboard .perf-pane-title{color:#ffc400}#perf-meeting .perf-pane-title{color:#2dd4bf}#perf-orientation .perf-pane-title{color:#f472b6}
+.perf-old{margin-top:16px;background:#082636;border:1px solid #24566e;border-radius:16px;padding:14px;color:#eaf6ff}
+.perf-old>summary{font-weight:900;color:#ffc400;cursor:pointer;font-size:17px}
+/* generic dark cards/forms inside Performance */
+.perf-pane .card,.perf-pane .visits-card,.perf-pane .rep-card,.perf-pane details,.perf-pane .oa-stat,.perf-pane .ord-card,.perf-pane .md-card{background:#0a2a3d!important;border:1px solid #24566e!important;color:#eaf6ff!important;border-radius:16px;box-shadow:none!important}
+.perf-pane h2,.perf-pane h3,.perf-pane h4{color:#ffc400}
+#perf-meeting h2,#perf-meeting h3{color:#2dd4bf}#perf-orientation h2,#perf-orientation h3{color:#f472b6}
+.perf-pane p,.perf-pane .visits-sub,.perf-pane .form-sub,.perf-pane .rep-sub,.perf-pane .panel-sub{color:#a9c6d8!important}
+.perf-pane label{color:#cfe6f5!important;font-weight:700}
+.perf-pane input,.perf-pane select,.perf-pane textarea{background:#061923!important;border:1px solid #2b6f8e!important;color:#fff!important;border-radius:11px!important;padding:11px!important;min-height:44px}
+.perf-pane input::placeholder,.perf-pane textarea::placeholder{color:#7fa3ba}
+.perf-pane .tag{background:#12394f!important;color:#bfe9ff!important;border:1px solid #2b6f8e}
+.perf-pane .btn{background:#2dd4bf!important;color:#071923!important;border:0!important;font-weight:900;border-radius:13px}
+#perf-orientation .btn{background:#f472b6!important}
+.perf-pane .btn.ghost{background:#082636!important;color:#eaf6ff!important;border:1px solid #2b6f8e!important}
+.perf-pane .auth-strip{background:#0d2f45!important;border:1px solid #24566e!important;color:#eaf6ff}
+.perf-pane .save-status,.perf-pane .form-status{color:#bfe9ff!important}
+.perf-pane table{color:#eaf6ff}.perf-pane th{color:#2dd4bf!important;border-color:#24566e!important}.perf-pane td{border-color:#1d465e!important;color:#eaf6ff}
+#perf-orientation th{color:#f472b6!important}
+.perf-pane .rep-note{background:#3a2b08!important;border:1px solid #ffc400!important;color:#ffe9a8!important;border-radius:14px;padding:12px}
+.perf-pane .rep-seg button,.perf-pane .rep-filter-grid select,.perf-pane .rep-filter-grid input{background:#061923!important;color:#eaf6ff!important;border:1px solid #2b6f8e!important}
+.perf-pane .rep-seg button.active{background:#ffc400!important;color:#071923!important}
+.perf-pane .rep-dot.target{background:#ffc400}.perf-pane .rep-dot.achieved{background:#2dd4bf}
+/* Dashboard */
+#analysisDash{background:transparent!important;border:0!important;border-radius:0;padding:0!important;margin:0;color:#eaf6ff}
+#analysisDash .an-head{align-items:flex-start}
+#analysisDash h2{color:#ffc400;font-size:clamp(24px,3.4vw,38px);font-weight:900;text-transform:uppercase}
+#analysisDash h3{color:#ffc400;font-size:19px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+#analysisDash .an-sub{color:#a9c6d8}#analysisDash .an-live{color:#2dd4bf}
+#analysisDash .an-periods{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 10px}
+#analysisDash .an-period{background:#082636;border:1px solid #2b6f8e;color:#eaf6ff;border-radius:12px;padding:9px 4px;font-weight:800}
+#analysisDash .an-period.active{background:#ffc400;border-color:#ffc400;color:#071923}
+#analysisDash .an-custom{background:#082636;border:1px solid #24566e;border-radius:14px;padding:10px}
+#analysisDash .an-topgrid{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(520px,1.7fr);gap:14px;margin:14px 0}
+#analysisDash .an-mytarget,#analysisDash .an-teamtargets{background:#0a2a3d;border:1.5px solid #ffc400;border-radius:16px;padding:16px;margin:0}
+#analysisDash .an-teamtargets{border-color:#2dd4bf}
+#analysisDash .an-mygrid{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:12px}
+#analysisDash .an-barline{margin:12px 0}#analysisDash .an-barline div{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+#analysisDash .an-barline .an-track{height:10px;background:#17394d}
+#analysisDash .an-defs{display:grid;gap:5px;color:#dceef9;font-size:14px;min-width:170px}
+#analysisDash .an-defs i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+#analysisDash .an-teamgrid{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:center;margin-top:10px}
+#analysisDash .an-kpis{display:grid;grid-template-columns:repeat(6,minmax(86px,1fr));gap:10px}
+#analysisDash .an-kpi{width:auto;height:auto;aspect-ratio:1;border:0;border-radius:50%;display:grid;place-items:center;text-align:center;padding:7px}
+#analysisDash .an-kpi>div{width:100%;height:100%;border-radius:50%;background:#0a2a3d;display:grid;place-content:center;padding:6px}
+#analysisDash .an-kpi b{font-size:clamp(15px,1.7vw,21px);font-weight:650;color:#fff;line-height:1.1}
+#analysisDash .an-kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+#analysisDash .an-kpi small{font-size:11px;font-weight:700}
+#analysisDash .an-grid{grid-template-columns:minmax(300px,.85fr) minmax(520px,1.7fr);gap:14px;margin-top:14px}
+#analysisDash .an-card{background:#0a2a3d;border:1px solid #24566e;border-radius:16px;padding:16px}
+#analysisDash .an-funnel{gap:7px}#analysisDash .an-fun{clip-path:polygon(5% 0,95% 0,88% 100%,12% 100%);padding:12px 18px;font-weight:900;color:#071923;white-space:nowrap}
+#analysisDash .an-legend{gap:18px}#analysisDash .an-bars{height:205px;border-bottom:2px solid #2b6f8e}
+#analysisDash .an-bar{width:19px;border-radius:7px 7px 0 0}
+#analysisDash .an-circles{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px 14px}
+#analysisDash .an-saleswrap{min-width:0}#analysisDash .an-salesname{text-align:center;font-size:19px;font-weight:900;color:#fff;margin:0 0 7px}
+#analysisDash .an-sales{background:#082636;border:1px solid #2b6f8e;border-radius:16px;padding:14px 12px;text-align:center}
+#analysisDash .an-salesmain{display:grid;grid-template-columns:124px 1fr;gap:10px;align-items:center}
+#analysisDash .an-donut{width:124px;height:124px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
+#analysisDash .an-donut i{width:100px;height:100px;border-radius:50%;background:#082636;display:grid;place-items:center;font-style:normal;text-align:center}
+#analysisDash .an-donut b{font-size:28px;font-weight:650;color:#fff}#analysisDash .an-donut span{font-size:10px;color:#ffc400;letter-spacing:1px;font-weight:900}
+#analysisDash .an-minis{display:grid;grid-template-columns:repeat(2,64px);justify-content:center;gap:8px}
+#analysisDash .an-mini{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+#analysisDash .an-mini i{width:50px;height:50px;border-radius:50%;background:#082636;display:grid;place-items:center;font-style:normal;text-align:center}
+#analysisDash .an-mini b{font-size:12px;font-weight:650;color:#fff}#analysisDash .an-mini span{font-size:8px;color:#a9c6d8;text-transform:uppercase}
+#analysisDash .an-act{margin-top:12px;background:#0d354d;border:1px solid #2b6f8e;color:#ffc400;font-weight:900;border-radius:10px;padding:8px;letter-spacing:.5px}
+#analysisDash .an-pace{margin-top:8px;font-weight:800;border-radius:10px;padding:8px}
+#analysisDash .an-top{margin-top:8px;color:#cfe6f5;font-size:13px}
+#analysisDash .an-comp{gap:14px}#analysisDash .an-track{background:#17394d}
+/* Meeting */
+#meetingDash{margin:0}#meetingDash .md-head h2{color:#2dd4bf;font-size:clamp(24px,3.4vw,38px);font-weight:900;text-transform:uppercase}
+#meetingDash .md-live{color:#2dd4bf}
+#meetingDash .md-actions{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;margin:14px 0}
+#meetingDash .md-actions .btn,#meetingDash .md-sheet{min-height:58px;display:flex;align-items:center;justify-content:center;font-size:18px}
+#meetingDash #mdRecord{background:#2dd4bf!important;color:#071923!important}
+#meetingDash .md-sheet{background:#ffc400!important;color:#071923!important;grid-column:auto}
+#meetingDash .md-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:10px;border:1px solid #2dd4bf;border-radius:14px;background:#082636}
+#meetingDash .md-filters select{background:#061923!important;color:#fff!important;border:1px solid #24566e!important;width:100%}
+#meetingDash .md-kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:14px 0}
+#meetingDash .md-kpi{background:#0a2a3d;border:1.5px solid #2dd4bf;border-radius:15px;padding:16px 8px;text-align:center}
+#meetingDash .md-kpi b{display:block;font-size:clamp(26px,3vw,40px);font-weight:800;color:#fff;line-height:1.1}
+#meetingDash .md-kpi span{display:block;margin-top:6px;font-weight:900;text-transform:uppercase;letter-spacing:.4px}
+#meetingDash .md-kpi.k-closed{border-color:#fb923c}#meetingDash .md-kpi.k-closed span{color:#fb923c}
+#meetingDash .md-kpi.k-conversion{border-color:#60a5fa}#meetingDash .md-kpi.k-conversion span{color:#60a5fa}
+#meetingDash .md-kpi.k-cancellations{border-color:#f87171}#meetingDash .md-kpi.k-cancellations span{color:#f87171}
+#meetingDash .md-kpi.k-blank{border-color:#ffc400}#meetingDash .md-kpi.k-blank span{color:#ffc400}
+#meetingDash .md-kpi.k-visits span{color:#2dd4bf}
+#meetingDash .md-dealstrip{background:#3b1717;border:1px solid #f87171;border-radius:15px;padding:14px 16px;margin:0 0 14px;color:#ffe4e4}
+#meetingDash .md-dealstrip b{color:#f87171;letter-spacing:.5px}#meetingDash .md-dealstrip strong{color:#fff;margin:0 14px}
+#meetingDash .md-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+#meetingDash .md-card{background:#0a2a3d!important;border:1px solid #24566e!important;border-radius:16px;padding:16px}
+#meetingDash .md-card h3{color:#ffc400!important;font-size:19px;font-weight:900;text-transform:uppercase}
+#meetingDash .md-funnel-card{grid-column:span 3;order:1}#meetingDash .md-agents-card{grid-column:span 3;order:2}
+#meetingDash .md-by-card{grid-column:span 2;order:3}#meetingDash .md-broker-card{grid-column:span 3;order:6}
+#meetingDash .md-alerts-card{grid-column:span 3;order:7;background:#3a2b08!important;border-color:#fb923c!important}
+#meetingDash .md-trend-card{grid-column:1/-1;order:8}#meetingDash .md-top-card{grid-column:span 3;order:2}
+#meetingDash .md-row span,#meetingDash .md-agent span{color:#a9c6d8}
+#meetingDash .md-track{background:#17394d}#meetingDash .md-agent{border-color:#1d465e}
+#meetingDash .md-alert{color:#ffb4a2}#meetingDash .md-donut{background:conic-gradient(#ffc400 calc(var(--p)*1%),#17394d 0)}
+#meetingDash .md-donut i{background:#0a2a3d;color:#fff}
+#perf-meeting>.view-head{display:none}
+/* Orientation */
+#perf-orientation .view-head h1{color:#f472b6;font-size:clamp(24px,3.4vw,38px);font-weight:900;text-transform:uppercase}
+.perf-orient-actions{display:grid;grid-template-columns:1.25fr .8fr .8fr 1.25fr;gap:12px;margin:14px 0}
+.perf-orient-actions button{min-height:58px;border-radius:14px;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+#perfAddOrientation{background:#f472b6;color:#071923;border:0}
+.perf-orient-actions #ordDownload,.perf-orient-actions #ordEdit{background:#082636!important;color:#fff!important;border:1.5px solid #f472b6!important}
+.perf-orient-actions #ordSheet{background:#ffc400!important;color:#071923!important;border:0!important;margin:0!important}
+.perf-orient-actions.team-only{grid-template-columns:1fr}
+#ordFilters{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;padding:10px;border:1px solid #24566e;border-radius:14px;background:#082636}
+#ordFilters select{background:#061923!important;color:#fff!important;border:1px solid #2b6f8e!important;width:100%}
+#ordFilterNote{color:#a9c6d8!important}
+#orientAnalysisCard{background:transparent!important;border:0!important;padding:0!important}
+#orientAnalysisCard>.visits-head,#orientAnalysisCard>.visits-sub{display:none}
+#orientAnalysisCard .oa-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0!important}
+#orientAnalysisCard .oa-stat{background:#0a2a3d!important;border:1.5px solid #f472b6;border-radius:15px;padding:16px 8px;text-align:center}
+#orientAnalysisCard .oa-stat:nth-child(2){border-color:#ffc400}#orientAnalysisCard .oa-stat:nth-child(3){border-color:#2dd4bf}#orientAnalysisCard .oa-stat:nth-child(4){border-color:#60a5fa}
+#orientAnalysisCard .oa-stat b{font-size:clamp(26px,3vw,40px);font-weight:800;color:#fff}
+#orientAnalysisCard .oa-stat span{display:block;margin-top:6px;color:#f472b6;font-weight:900;text-transform:uppercase}
+#orientAnalysisCard .oa-stat:nth-child(2) span{color:#ffc400}#orientAnalysisCard .oa-stat:nth-child(3) span{color:#2dd4bf}#orientAnalysisCard .oa-stat:nth-child(4) span{color:#60a5fa}
+.ord-dash{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"target loc" "target day" "broker broker";gap:14px;margin-top:14px}
+.ord-card{background:#0a2a3d!important;border:1px solid #24566e!important;border-radius:16px;padding:16px;color:#eaf6ff}
+.ord-card h3{color:#ffc400!important;font-size:19px;font-weight:900;text-transform:uppercase}
+.ord-target{grid-area:target}.ord-loc{grid-area:loc}.ord-day{grid-area:day}.ord-broker{grid-area:broker}
+.ord-row{border-color:#1d465e!important;color:#eaf6ff}.ord-bar{background:#17394d!important}.ord-bar i{background:#f472b6!important}
+.ord-table th{color:#2dd4bf!important}.ord-table td,.ord-table th{border-color:#1d465e!important}
+#ordShowAll,#ordShowAllDays{background:#082636!important;color:#f472b6!important;border:1.5px solid #f472b6!important}
+/* Team dashboard details */
+#mrKpis>div{background:#0a2a3d!important;border:1px solid #24566e!important;color:#eaf6ff!important}
+#mrKpis b{color:#ffc400!important}#mrKpis span{color:#a9c6d8!important}
+@media(max-width:1100px){
+ #analysisDash .an-topgrid,#analysisDash .an-grid{grid-template-columns:1fr}
+ #analysisDash .an-teamgrid{grid-template-columns:170px 1fr}
+ #meetingDash .md-funnel-card,#meetingDash .md-agents-card,#meetingDash .md-top-card{grid-column:1/-1}
+ #meetingDash .md-by-card{grid-column:span 2}
+}
+@media(max-width:760px){
+ .perf-shell{padding:12px!important;border-radius:18px}.perf-pane{padding:12px}
+ .perf-head-right{display:none}.perf-badge{padding:13px 16px}
+ .perf-tabs{gap:8px}.perf-tab{min-height:76px;padding:13px 4px}.perf-tab b{font-size:clamp(13px,4vw,20px)}.perf-tab small{font-size:clamp(8px,2.5vw,12px)}
+ #analysisDash .an-periods{grid-template-columns:repeat(3,1fr)}
+ #analysisDash .an-teamgrid{grid-template-columns:1fr}#analysisDash .an-defs{grid-template-columns:1fr 1fr}
+ #analysisDash .an-kpis{grid-template-columns:repeat(3,minmax(82px,1fr))}
+ #analysisDash .an-mygrid{grid-template-columns:118px 1fr}
+ #analysisDash .an-circles{grid-template-columns:1fr}
+ #meetingDash .md-actions{grid-template-columns:1fr}#meetingDash .md-filters{grid-template-columns:1fr}
+ #meetingDash .md-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#meetingDash .md-kpi:last-child{grid-column:1/-1}
+ #meetingDash .md-grid{grid-template-columns:1fr}#meetingDash .md-card{grid-column:1/-1!important}
+ .perf-orient-actions{grid-template-columns:1fr 1fr}.perf-orient-actions.team-only{grid-template-columns:1fr}
+ #ordFilters{grid-template-columns:1fr}
+ #orientAnalysisCard .oa-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ord-dash{grid-template-columns:1fr;grid-template-areas:"target" "loc" "day" "broker"}.ord-card{grid-column:1/-1!important}
+ #analysisDash .an-salesmain{grid-template-columns:112px 1fr}#analysisDash .an-donut{width:112px;height:112px}#analysisDash .an-donut i{width:90px;height:90px}#analysisDash .an-minis{grid-template-columns:repeat(2,58px)}#analysisDash .an-mini{width:58px;height:58px}#analysisDash .an-mini i{width:45px;height:45px}
+}
 </style>
+
 
 <script id="performance-js">
 (function(){
-var host=document.getElementById('view-reports');if(!host)return;
+var MANAGER=true;
+var host=document.getElementById(MANAGER?'view-reports':'view-my-reports');if(!host)return;
+host.classList.add('perf-shell');host.setAttribute('aria-label','Performance');
 var head=host.querySelector('.view-head');
-if(head){var h1=head.querySelector('h1');if(h1)h1.textContent='Performance';
- var p=head.querySelector('p');if(p)p.textContent='Dashboard \u00b7 Meeting \u00b7 Orientation';}
-host.setAttribute('aria-label','Performance');
+if(head){head.className='perf-head';head.innerHTML='<div class="perf-badge">PERFORMANCE</div><div class="perf-head-sub">'+(MANAGER?'Manager only':'My numbers only')+' · Live · Realtime 5s</div><div class="perf-head-right"><b>'+(MANAGER?'TEAM → separate tab':'OWN TARGET')+'</b><span>'+(MANAGER?'members &amp; accounts only':'your records only')+'</span></div>';}
 var tabs=document.createElement('div');tabs.className='perf-tabs';tabs.setAttribute('role','tablist');
-tabs.innerHTML=['dashboard','meeting','orientation'].map(function(k){
- return '<button type="button" class="perf-tab'+(k==='dashboard'?' active':'')+'" data-perf="'+k+'">'+k.charAt(0).toUpperCase()+k.slice(1)+'</button>';}).join('');
-var panes={};
-['dashboard','meeting','orientation'].forEach(function(k){
- var d=document.createElement('div');d.className='perf-pane'+(k==='dashboard'?' active':'');d.id='perf-'+k;panes[k]=d;});
-/* existing Reports / My Reports content stays, under Dashboard details */
+var defs=[['dashboard','DASHBOARD',MANAGER?'My eye on the team':'My target · My numbers'],['meeting','MEETING','Visits · Deals · Cancellations'],['orientation','ORIENTATION','Brokers · Companies · Target 40']];
+tabs.innerHTML=defs.map(function(d){return '<button type="button" class="perf-tab'+(d[0]==='dashboard'?' active':'')+'" data-perf="'+d[0]+'" role="tab"><b>'+d[1]+'</b><small>'+d[2]+'</small></button>';}).join('');
+var panes={};defs.forEach(function(d){var p=document.createElement('div');p.className='perf-pane'+(d[0]==='dashboard'?' active':'');p.id='perf-'+d[0];panes[d[0]]=p;});
 var old=document.createElement('details');old.className='perf-old';
-old.innerHTML='<summary>Report details</summary>';
+old.innerHTML='<summary>'+(MANAGER?'Dashboard details':'My Dashboard details')+'</summary>';
 Array.prototype.slice.call(host.children).forEach(function(ch){if(ch!==head)old.appendChild(ch);});
-var dash=document.getElementById('analysisDash');if(dash)panes.dashboard.appendChild(dash);panes.dashboard.appendChild(old);
+if(MANAGER){var dash=document.getElementById('analysisDash');if(dash)panes.dashboard.appendChild(dash);}
+else{var dh=document.createElement('h2');dh.className='perf-pane-title';dh.textContent='DASHBOARD — MY TARGET';panes.dashboard.appendChild(dh);old.open=true;}
+panes.dashboard.appendChild(old);
 ['meeting','orientation'].forEach(function(k){
  var v=document.getElementById('view-'+k);if(!v)return;
  v.classList.remove('view','active');v.removeAttribute('hidden');v.removeAttribute('inert');v.removeAttribute('aria-hidden');
  v.querySelectorAll('.orient-back').forEach(function(b){b.style.display='none';});
  panes[k].appendChild(v);});
 if(head&&head.nextSibling)host.insertBefore(tabs,head.nextSibling);else host.appendChild(tabs);
-['dashboard','meeting','orientation'].forEach(function(k){host.appendChild(panes[k]);});
+defs.forEach(function(d){host.appendChild(panes[d[0]]);});
 function select(k){
  tabs.querySelectorAll('.perf-tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-perf')===k);});
  Object.keys(panes).forEach(function(x){panes[x].classList.toggle('active',x===k);});
- if(k==='orientation'){if(window.__stampToday)window.__stampToday('orientDate','orientDay');}
- if(k==='meeting'){if(window.__stampToday)window.__stampToday('visitDay');}
+ host.setAttribute('data-perf-active',k);
+ if(k==='orientation'&&window.__stampToday)window.__stampToday('orientDate','orientDay');
+ if(k==='meeting'&&window.__stampToday)window.__stampToday('visitDay');
 }
 tabs.addEventListener('click',function(e){var b=e.target.closest('[data-perf]');if(b)select(b.getAttribute('data-perf'));});
 document.addEventListener('click',function(e){
  var b=e.target.closest('[data-goto="orientation"],[data-goto="meeting"],[data-nav="orientation"],[data-nav="meeting"]');
  if(!b)return;e.preventDefault();e.stopPropagation();
- var nav=document.querySelector('[data-nav="reports"]');if(nav)nav.click();
+ var nav=document.querySelector('[data-nav="'+(MANAGER?'reports':'my-reports')+'"]');if(nav)nav.click();
  select(b.getAttribute('data-goto')||b.getAttribute('data-nav'));
 },true);
 window.__perfSelect=select;
+/* Meeting exact shell */
+var md=document.getElementById('meetingDash');
+if(md){
+ var mh=md.querySelector('.md-head h2');if(mh)mh.textContent='MEETING — inside Performance';
+ var tag=md.querySelector('.md-head .tag');if(tag)tag.style.display='none';
+ var actions=md.querySelector('.md-actions'),filters=md.querySelector('.md-filters'),rec=document.getElementById('mdRecord'),sheet=md.querySelector('.md-sheet');
+ if(rec)rec.textContent='+ Record Visit';
+ if(actions&&filters){if(sheet)actions.insertBefore(filters,sheet);else actions.appendChild(filters);}
+ if(actions&&!MANAGER)actions.style.gridTemplateColumns='1fr 1.6fr';
+}
+/* Orientation exact shell + permissions */
+var ov=document.getElementById('view-orientation');
+if(ov){
+ var oh=ov.querySelector('.view-head');
+ if(oh){oh.innerHTML='<div><h1>ORIENTATION — inside Performance</h1><p>'+(MANAGER?'Brokers · Companies · Target 40':'Add Orientation · My target 40')+'</p></div>';}
+ var analysis=document.getElementById('orientAnalysisCard');
+ var row=document.createElement('div');row.className='perf-orient-actions'+(MANAGER?'':' team-only');
+ var add=document.createElement('button');add.type='button';add.id='perfAddOrientation';add.textContent='+ Add Orientation';
+ add.addEventListener('click',function(){var f=document.getElementById('orientForm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});});
+ row.appendChild(add);
+ if(MANAGER){
+   ['ordDownload','ordEdit','ordSheet'].forEach(function(id){var b=document.getElementById(id);if(b)row.appendChild(b);});
+ }
+ if(analysis)ov.insertBefore(row,analysis);else ov.appendChild(row);
+ if(MANAGER){var sv=document.getElementById('ordSheetView');if(sv&&analysis){ov.insertBefore(sv,analysis);var oldCard=sv;var dl=document.getElementById('downloadOrientBtn');if(dl&&dl.parentElement)dl.parentElement.style.display='none';}}
+ var moveFilters=function(){var f=document.getElementById('ordFilters');if(f&&analysis&&f.parentNode!==ov)ov.insertBefore(f,analysis);};
+ moveFilters();setInterval(moveFilters,1000);
+ var labels={oaTotal:'Orientations',oaAgents:MANAGER?'Team Target':'My Target',oaCompanies:'Companies',oaLocations:'Locations'};
+ Object.keys(labels).forEach(function(id){var e=document.getElementById(id);if(e&&e.parentElement){var s=e.parentElement.querySelector('span');if(s)s.textContent=labels[id];}});
+ setInterval(function(){
+   var total=document.getElementById('oaTotal'),target=document.getElementById('oaAgents');
+   if(!total||!target)return;
+   var rows=document.querySelectorAll('#ordTarget .ord-row').length;
+   var denom=MANAGER?40*Math.max(1,rows||6):40;
+   var val=(parseInt(total.textContent,10)||0)+' / '+denom;
+   if(target.textContent!==val)target.textContent=val;
+ },700);
+}
+/* Old details: honest current wording, no stale snapshot claim */
+var note=host.querySelector('.rep-note');
+if(note)note.textContent='All sections are linked: one filter updates Orientation, Meeting, Contracts, every analytic and the target analysis together. Meeting and Orientation records load live from their sheets after sign-in and refresh every 5 seconds. Achieved EGP counts priced Sold / Contract entries only — where no price is recorded it stays 0.';
+select('dashboard');
 })();
 </script>
+
 
 </body>
 </html>
