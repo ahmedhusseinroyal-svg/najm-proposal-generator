@@ -13092,6 +13092,7 @@ var note=document.getElementById('orientEditNote'); if(note)note.style.display='
 if(wrap)wrap.style.display='none';
 var orientRows=[],meetingRows=[];
 /* Analysis panels — Team: add only + own target dashboard, no Edit/Download/Sheet */
+var analysis=document.getElementById('orientAnalysisCard');
 var panel=document.createElement('div');panel.className='ord-panel';
 panel.innerHTML='<div class="ord-dash"><div class="ord-card"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
 if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&og.parentNode.parentNode)og.parentNode.parentNode.style.display='none';analysis.appendChild(panel);}
@@ -13104,7 +13105,7 @@ function render(){
  month.forEach(function(r){var k=norm(r.agent).replace('hussien','hussein');if(!agents[k])agents[k]={name:r.agent,n:0};agents[k].n++});
  if(!Object.keys(agents).length)agents.my={name:'My Orientation Target',n:0};
  document.getElementById('ordTarget').innerHTML=Object.values(agents).sort(function(a,b){return b.n-a.n}).map(function(a){
-  var pct=Math.min(100,Math.round(a.n/40*100));
+  var pct=Math.min(100,Math.round(a.n/40*1000)/10);
   return '<div class="ord-row"><span>'+esc(a.name)+'</span><b>'+a.n+' / 40 · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');
  function pctBars(map,total){var list=Object.values(map).sort(function(a,b){return b.n-a.n});if(!list.length)return '<div class="ord-row"><span>No data yet</span><b>0%</b></div>';return list.map(function(x){var pct=total?Math.round(x.n/total*1000)/10:0;return '<div class="ord-row"><span>'+esc(x.name)+'</span><b>'+x.n+' · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');}
  var days={},locs={};var DAYN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
@@ -13112,7 +13113,7 @@ function render(){
  document.getElementById('ordDay').innerHTML=pctBars(days,orientRows.length);
  document.getElementById('ordLoc').innerHTML=pctBars(locs,orientRows.length);
  var brokers={};
- orientRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].orient++});
+ orientRows.forEach(function(r){var cn=r.companyName||r.company;var k=norm(cn);if(!k)return;if(!brokers[k])brokers[k]={name:cn,orient:0,visits:0,contracts:0};brokers[k].orient++});
  meetingRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
  var all=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient});
  var list=showAllBrokers?all:all.slice(0,10);
@@ -13125,7 +13126,7 @@ function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
  .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
 var polling=false;function poll(){if(polling)return;polling=true;Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();}).finally(function(){polling=false;});}
-render();poll();setInterval(poll,5000);
+window.__ordPoll=poll;render();poll();setInterval(poll,5000);
 })();
 </script>
 
