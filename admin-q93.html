@@ -4567,7 +4567,7 @@ button.bo-add,button.bo-file{font:inherit}
           Back to Team
         </button>
         <div>
-          <h1>Orientation</h1>
+          <h1>Orientation Sheet</h1>
           <p>Broker sheet <strong>12-2026</strong> · table, add, edit, delete &amp; download</p>
         </div>
       </div>
@@ -17393,6 +17393,16 @@ var card=document.createElement('section');card.className='card visits-card';
 card.innerHTML='<div class="ord-actions"><button type="button" id="ordDownload">⬇ Download</button><button type="button" class="ord-edit" id="ordEdit">✎ Edit</button></div><button type="button" class="ord-sheet-btn" id="ordSheet">Sheet Orientation</button><div id="ordSheetView" hidden></div>';
 var analysis=document.getElementById('orientAnalysisCard');
 if(analysis)analysis.parentNode.insertBefore(card,analysis); else view.appendChild(card);
+/* Ahmed 2026-12-25: duplicate Download removed — top Orientation card hidden,
+   only Download beside Edit remains. Real table node moved into Sheet view so
+   Edit/Delete listeners keep working; original Download button kept hidden in
+   DOM so ordDownload still opens the PDF/Excel choice. */
+var sheetView=document.getElementById('ordSheetView');
+var topBtn=document.getElementById('downloadOrientBtn');
+if(topBtn){topBtn.style.display='none';card.appendChild(topBtn);}
+if(wrap&&sheetView){wrap.style.display='block';sheetView.appendChild(wrap);}
+var topCard=document.querySelector('#view-orientation section[aria-label="Orientation"]');
+if(topCard)topCard.style.display='none';
 var orientRows=[],meetingRows=[];
 function sheetHtml(){
  if(wrap)return '<p class="visits-sub">Full Orientation sheet — scroll sideways on phone.</p>'+wrap.innerHTML;
@@ -17400,9 +17410,10 @@ function sheetHtml(){
  return '<div style="overflow:auto"><table class="ord-table"><tr><th>#</th><th>Date</th><th>Agent</th><th>Company</th><th>Location</th><th>Time In</th><th>Time Out</th></tr>'+
  orientRows.map(function(r,i){return '<tr><td>'+(r.recordNumber||i+1)+'</td><td>'+esc(r.date)+'</td><td>'+esc(r.agent)+'</td><td>'+esc(r.companyName)+'</td><td>'+esc(r.location)+'</td><td>'+esc(r.timeIn)+'</td><td>'+esc(r.timeOut)+'</td></tr>'}).join('')+'</table></div>';
 }
-document.getElementById('ordSheet').onclick=function(){var el=document.getElementById('ordSheetView');el.hidden=!el.hidden;el.innerHTML=sheetHtml();if(wrap)wrap.style.display=el.hidden?'none':'block';};
+document.getElementById('ordSheet').onclick=function(){var el=document.getElementById('ordSheetView');el.hidden=!el.hidden;if(!el.hidden)el.scrollIntoView({behavior:'smooth'});};
 document.getElementById('ordEdit').onclick=function(){
- if(wrap){wrap.style.display=wrap.style.display==='none'?'block':'none';if(wrap.style.display==='block')wrap.scrollIntoView({behavior:'smooth'});}
+ var el=document.getElementById('ordSheetView');
+ if(el&&wrap){el.hidden=!el.hidden;if(!el.hidden)el.scrollIntoView({behavior:'smooth'});}
  else{var f=document.getElementById('orientForm');if(f)f.scrollIntoView({behavior:'smooth'});}
 };
 document.getElementById('ordDownload').onclick=function(){
