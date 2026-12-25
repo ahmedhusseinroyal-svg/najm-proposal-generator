@@ -4521,6 +4521,79 @@ button.bo-add,button.bo-file{font:inherit}
     <!-- ============ TEAM ============ -->
     <section class="view" id="view-team" aria-label="Team &amp; Analysis" hidden inert aria-hidden="true">
       <div class="view-head"><h1>Team &amp; Analysis</h1><p>Orientation · Meeting</p></div>
+<!-- Analysis Dashboard Manager only (Ahmed 2026-12-25) -->
+
+<style id="analysis-dash-css">
+#analysisDash{background:linear-gradient(160deg,#0a1a2e,#0d2440);border:1px solid #2b4a6b;border-radius:20px;padding:18px;margin:0 0 16px;color:#eaf2fa}
+#analysisDash h2{margin:0;color:#fff;letter-spacing:.4px}
+#analysisDash h3{margin:0 0 4px;color:#f2c14e;letter-spacing:.6px;font-size:15px}
+#analysisDash .an-sub{color:#a9bfd4;font-size:13px;margin:2px 0 0}
+#analysisDash .an-live{color:#35d0ba;font-weight:700;font-size:13px}
+#analysisDash .an-periods{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:14px 0}
+#analysisDash .an-period{background:#102a43;border:1px solid #4a7396;color:#eaf2fa;border-radius:14px;padding:11px 4px;cursor:pointer;font-weight:800;font-size:15px;text-align:center}
+#analysisDash .an-period small{display:block;font-weight:400;color:#a9bfd4;font-size:11px;margin-top:2px}
+#analysisDash .an-period.active{background:#f2c14e;border-color:#f2c14e;color:#122f4d}
+#analysisDash .an-period.active small{color:#5c4a12}
+#analysisDash .an-head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+#analysisDash .an-kpis{display:flex;gap:12px;flex-wrap:wrap}
+#analysisDash .an-kpi{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;text-align:center;background:#122f4d;border:4px solid #35d0ba}
+#analysisDash .an-kpi b{display:block;font-size:19px;color:#fff;line-height:1.1}
+#analysisDash .an-kpi span{display:block;font-size:11px;color:#a9bfd4}
+#analysisDash .an-kpi small{display:block;font-size:11px}
+#analysisDash .an-grid{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:14px}
+#analysisDash .an-card{background:#102a43;border:1px solid #2b4a6b;border-radius:16px;padding:16px}
+#analysisDash .an-card.full{grid-column:1/-1}
+#analysisDash .an-funnel{display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:14px}
+#analysisDash .an-fun{clip-path:polygon(4% 0,96% 0,88% 100%,12% 100%);text-align:center;font-weight:800;color:#122f4d;padding:11px 18px;min-width:46%}
+#analysisDash .an-alert{color:#ff9d8a;font-weight:700;font-size:13px;margin:12px 0 0}
+#analysisDash .an-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#cfe0ef;margin:8px 0 4px}
+#analysisDash .an-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:6px;vertical-align:-2px}
+#analysisDash .an-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(96px,1fr);overflow-x:auto;gap:6px;padding-top:8px}
+#analysisDash .an-col{text-align:center}
+#analysisDash .an-bars{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:190px;border-bottom:2px solid #4a7396;background:repeating-linear-gradient(to top,transparent 0,transparent 46px,rgba(169,191,212,.18) 46px,rgba(169,191,212,.18) 47px)}
+#analysisDash .an-barwrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+#analysisDash .an-barwrap b{font-size:13px;margin-bottom:3px}
+#analysisDash .an-bar{width:24px;border-radius:7px 7px 0 0;min-height:3px}
+#analysisDash .an-colname{font-weight:800;color:#fff;margin-top:8px;font-size:14px}
+#analysisDash .an-circles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin-top:16px}
+#analysisDash .an-sales{text-align:center}
+#analysisDash .an-donut{width:132px;height:132px;border-radius:50%;margin:0 auto;display:grid;place-items:center}
+#analysisDash .an-donut i{width:98px;height:98px;border-radius:50%;background:#0d2138;display:grid;place-items:center;font-style:normal;text-align:center}
+#analysisDash .an-donut b{display:block;font-size:27px;color:#fff;line-height:1}
+#analysisDash .an-donut span{font-size:10px;color:#a9bfd4;letter-spacing:1px}
+#analysisDash .an-salesname{font-weight:800;color:#fff;margin:10px 0 8px}
+#analysisDash .an-minis{display:flex;justify-content:center;gap:6px}
+#analysisDash .an-mini{width:64px;height:64px;border-radius:50%;display:grid;place-items:center}
+#analysisDash .an-mini i{width:48px;height:48px;border-radius:50%;background:#0d2138;display:grid;place-items:center;font-style:normal;text-align:center}
+#analysisDash .an-mini b{display:block;font-size:12px;color:#fff;line-height:1}
+#analysisDash .an-mini span{font-size:8.5px;color:#a9bfd4}
+#analysisDash .an-comp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+#analysisDash .an-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:9px;color:#eaf2fa}
+#analysisDash .an-row span{color:#a9bfd4}
+#analysisDash .an-track{height:9px;background:#1d3d5c;border-radius:99px;overflow:hidden;margin:4px 0 2px}
+#analysisDash .an-fill{height:100%;border-radius:99px;min-width:2px}
+@media(max-width:900px){#analysisDash .an-grid{grid-template-columns:1fr}#analysisDash .an-periods{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){#analysisDash{padding:13px}#analysisDash .an-comp{grid-template-columns:1fr 1fr}#analysisDash .an-circles{grid-template-columns:1fr 1fr}#analysisDash .an-kpi{width:82px;height:82px}#analysisDash .an-kpi b{font-size:15px}#analysisDash .an-donut{width:112px;height:112px}#analysisDash .an-donut i{width:82px;height:82px}}
+</style>
+
+<section id="analysisDash" aria-label="Analysis dashboard">
+ <div class="an-head">
+  <div><h2 id="anTitle">ANALYSIS · MONTHLY ACTIVATION</h2>
+  <p class="an-sub">Manager only · Funnel + Columns + Circles per Sales · Live targets</p>
+  <p class="an-live" id="anSync">Loading live Analysis data…</p></div>
+  <div class="an-kpis" id="anKpis"></div>
+ </div>
+ <div class="an-periods" id="anPeriods" role="group" aria-label="Period">
+  <button type="button" class="an-period" data-period="week">Week<small>Last 7 days</small></button>
+  <button type="button" class="an-period active" data-period="month">Month<small id="anMonthLbl">Current month</small></button>
+  <button type="button" class="an-period" data-period="quarter">Quarter<small id="anQuarterLbl">Current quarter</small></button>
+  <button type="button" class="an-period" data-period="six">6 Months<small>Last 6 months</small></button>
+  <button type="button" class="an-period" data-period="year">Year<small id="anYearLbl">Current year</small></button>
+  <button type="button" class="an-period" data-period="all">All Time<small>Full history</small></button>
+ </div>
+ <div id="anBody"><p class="an-sub">Sign in to load live Analysis data.</p></div>
+</section>
+
 
       <!-- Orientation + Meeting: one row, each opens expanded as its own page -->
       <div class="orient-launcher-row">
@@ -17757,5 +17830,142 @@ function load(){if(busy)return;var t=token();if(!t)return;busy=true;
 load();setInterval(load,5000);
 })();
 </script>
+
+<script id="analysis-dash-js">
+(function(){
+var root=document.getElementById('analysisDash');if(!root)return;
+var body=document.getElementById('anBody'),sync=document.getElementById('anSync'),kpisEl=document.getElementById('anKpis');
+var meeting=[],orient=[],period='month',polling=false;
+var TEAM=['Omar','Farouk','Donia','Yehia','Nada','Ahmed Hussein'];
+var C={visits:'#2dd4bf',deals:'#fb923c',orient:'#f472b6',gold:'#f2c14e',blue:'#60a5fa',purple:'#a78bfa'};
+function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').trim().toLowerCase().replace(/hussien/g,'hussein');}
+function pct(n,d){return d?n/d*100:0;}
+function capPct(n,d){return Math.min(100,pct(n,d));}
+function parseDate(v){var x=String(v||'').trim(),m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ m=x.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m){var y=+m[3];if(y<100)y+=2000;var a=+m[1],b=+m[2];return a>12?new Date(y,b-1,a):new Date(y,a-1,b);}
+ var d=new Date(x);return isNaN(d)?null:d;}
+function canon(name){var n=norm(name);if(!n)return '';
+ for(var i=0;i<TEAM.length;i++){var t=norm(TEAM[i]);if(n===t||n.indexOf(t+' ')===0)return TEAM[i];}
+ return String(name||'').trim();}
+function isContract(r){return norm(r.situation)==='contract'||norm(r.clientStatus)==='sold';}
+function isReserv(r){return !isContract(r)&&(norm(r.situation)==='reservation'||norm(r.clientStatus)==='reserved');}
+function isClosed(r){return isContract(r)||isReserv(r);}
+function project(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim()||'Not specified';}
+function title(v){v=String(v||'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'Not specified';}
+function range(){
+ var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ var end=new Date(today);end.setDate(end.getDate()+1);
+ if(period==='week'){var s=new Date(today);s.setDate(s.getDate()-6);return {start:s,end:end,factor:7/30,label:'WEEKLY ACTIVATION',note:'Last 7 days'};}
+ if(period==='month')return {start:new Date(now.getFullYear(),now.getMonth(),1),end:end,factor:1,label:'MONTHLY ACTIVATION',note:now.toLocaleString('en-GB',{month:'long',year:'numeric'})};
+ if(period==='quarter'){var q=Math.floor(now.getMonth()/3);return {start:new Date(now.getFullYear(),q*3,1),end:end,factor:3,label:'QUARTERLY ACTIVATION',note:'Q'+(q+1)+' '+now.getFullYear()};}
+ if(period==='six')return {start:new Date(now.getFullYear(),now.getMonth()-5,1),end:end,factor:6,label:'6 MONTHS ACTIVATION',note:'Last 6 months'};
+ if(period==='year')return {start:new Date(now.getFullYear(),0,1),end:end,factor:12,label:'YEARLY ACTIVATION',note:String(now.getFullYear())};
+ var dates=[];meeting.forEach(function(r){var d=parseDate(r.day);if(d)dates.push(d);});
+ orient.forEach(function(r){var d=parseDate(r.date);if(d)dates.push(d);});
+ var months=1;
+ if(dates.length){var min=new Date(Math.min.apply(null,dates));
+  months=Math.max(1,(now.getFullYear()-min.getFullYear())*12+(now.getMonth()-min.getMonth())+1);}
+ return {start:null,end:end,factor:months,label:'ALL TIME ACTIVATION',note:'Full history · '+months+' month'+(months>1?'s':'')+' of targets'};
+}
+function inRange(d,rg){return d&&(!rg.start||d>=rg.start)&&d<rg.end;}
+function donut(p,color,big,small,size){
+ return '<div class="an-donut" style="background:conic-gradient('+color+' '+Math.min(100,p)+'%,#33475e 0)"><i><span><b>'+esc(big)+'</b><span>'+esc(small)+'</span></span></i></div>';}
+function mini(n,t,color,label){
+ return '<div class="an-mini" style="background:conic-gradient('+color+' '+capPct(n,t)+'%,#33475e 0)"><i><span><b>'+n+'/'+t+'</b><span>'+label+'</span></span></i></div>';}
+function barsCard(titleText,pairs,total,color){
+ var h='<div class="an-card"><h3>'+esc(titleText)+'</h3>';
+ if(!pairs.length)h+='<p class="an-sub">No data in this period.</p>';
+ pairs.forEach(function(p){h+='<div class="an-row"><b>'+esc(p[0])+'</b><span>'+p[1]+' · '+pct(p[1],total).toFixed(1)+'%</span></div><div class="an-track"><div class="an-fill" style="width:'+pct(p[1],total)+'%;background:'+color+'"></div></div>';});
+ return h+'</div>';}
+function countBy(list,fn){var o={};list.forEach(function(r){var k=fn(r);o[k]=(o[k]||0)+1;});
+ return Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1];});}
+function render(){
+ var rg=range();
+ var tV=Math.ceil(10*rg.factor),tD=Math.ceil(3*rg.factor),tO=Math.ceil(40*rg.factor);
+ var m=meeting.filter(function(r){return inRange(parseDate(r.day),rg);});
+ var o=orient.filter(function(r){return inRange(parseDate(r.date),rg);});
+ var names=TEAM.slice();
+ m.concat(o).forEach(function(r){var n=canon(r.salesAgent||r.agent);if(n&&names.indexOf(n)<0)names.push(n);});
+ var sales=names.map(function(name){
+   var mv=m.filter(function(r){return canon(r.salesAgent)===name;});
+   var ov=o.filter(function(r){return canon(r.agent)===name;});
+   var deals=mv.filter(isClosed).length;
+   var act=(capPct(mv.length,tV)+capPct(deals,tD)+capPct(ov.length,tO))/3;
+   return {name:name,visits:mv.length,deals:deals,orient:ov.length,act:act,
+     contracts:mv.filter(isContract).length,reserv:mv.filter(isReserv).length};
+ }).sort(function(a,b){return b.act-a.act||b.deals-a.deals||b.visits-a.visits;});
+ var totalV=m.length,totalD=m.filter(isClosed).length,totalO=o.length;
+ var contracts=m.filter(isContract).length,reserv=m.filter(isReserv).length;
+ var blank=m.filter(function(r){return !String(r.situation||'').trim();}).length;
+ var nSales=names.length;
+ document.getElementById('anTitle').textContent='ANALYSIS · '+rg.label;
+ kpisEl.innerHTML=
+  '<div class="an-kpi" style="border-color:'+C.visits+'"><div><b>'+totalV+'</b><span>Visits</span><small style="color:'+C.visits+'">min '+(tV*nSales)+'</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.deals+'"><div><b>'+totalD+' / '+(tD*nSales)+'</b><span>Deals</span><small style="color:'+C.deals+'">'+pct(totalD,tD*nSales).toFixed(1)+'%</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.orient+'"><div><b>'+totalO+' / '+(tO*nSales)+'</b><span>Orientation</span><small style="color:'+C.orient+'">'+pct(totalO,tO*nSales).toFixed(1)+'%</small></div></div>'
+ +'<div class="an-kpi" style="border-color:'+C.blue+'"><div><b>'+pct(totalD,totalV).toFixed(1)+'%</b><span>Conversion</span><small style="color:'+C.blue+'">'+totalD+' closed</small></div></div>';
+ var funnel=[['Orientation',totalO,C.orient],['Visits',totalV,C.visits],['Closed Deals',totalD,C.deals],['Contracts',contracts,C.blue],['Reservations',reserv,C.purple]];
+ var fmax=Math.max.apply(null,funnel.map(function(f){return f[1];}).concat([1]));
+ var h='<p class="an-sub">'+esc(rg.note)+' · '+nSales+' Sales · Targets per Sales: Visits min '+tV+' · Deals min '+tD+' · Orientation '+tO+'</p>';
+ h+='<div class="an-grid">';
+ h+='<div class="an-card"><h3>ACTIVATION FUNNEL</h3><div class="an-funnel">'
+   +funnel.map(function(f){var w=Math.max(46,Math.round(Math.sqrt(f[1]/fmax)*100));
+     return '<div class="an-fun" style="width:'+w+'%;background:'+f[2]+'">'+f[0]+' · '+f[1]+'</div>';}).join('')
+   +'</div>'+(blank?'<p class="an-alert">'+blank+' visits still have no Situation</p>':'')+'</div>';
+ h+='<div class="an-card"><h3>TARGET COLUMNS PER SALES</h3><p class="an-sub">Bar = achieved % of period target (capped 100%)</p>'
+   +'<div class="an-legend"><span><i style="background:'+C.visits+'"></i>Visits</span><span><i style="background:'+C.deals+'"></i>Deals</span><span><i style="background:'+C.orient+'"></i>Orientation</span></div>'
+   +'<div class="an-cols">'+sales.map(function(a){
+     function bar(n,t,color){return '<div class="an-barwrap"><b style="color:'+color+'">'+n+'</b><div class="an-bar" style="height:'+Math.max(2,capPct(n,t)*1.55)+'px;background:'+color+'"></div></div>';}
+     return '<div class="an-col"><div class="an-bars">'+bar(a.visits,tV,C.visits)+bar(a.deals,tD,C.deals)+bar(a.orient,tO,C.orient)+'</div><div class="an-colname">'+esc(a.name)+'</div></div>';
+   }).join('')+'</div></div>';
+ h+='</div>';
+ h+='<div class="an-card full" style="margin-top:12px"><h3>SALES ACTIVATION CIRCLES</h3><p class="an-sub">Activation = average of Visits / Deals / Orientation target completion</p>'
+   +'<div class="an-circles">'+sales.map(function(a){
+     return '<div class="an-sales">'+donut(a.act,C.gold,Math.round(a.act)+'%','ACTIVATION')
+       +'<div class="an-salesname">'+esc(a.name)+'</div><div class="an-minis">'
+       +mini(a.visits,tV,C.visits,'Visits')+mini(a.deals,tD,C.deals,'Deals')+mini(a.orient,tO,C.orient,'Orient.')
+       +'</div></div>';}).join('')+'</div></div>';
+ h+='<div class="an-comp">'
+   +barsCard('COMPOUNDS — VISITS',countBy(m,function(r){return project(r.project);}),totalV,C.visits)
+   +barsCard('SOURCES — VISITS',countBy(m,function(r){return title(r.source);}),totalV,C.gold)
+   +'</div>';
+ var zeroO=sales.filter(function(a){return a.orient===0;}).map(function(a){return a.name;});
+ var follow=m.filter(function(r){return norm(r.situation)==='follow up'||norm(r.clientStatus)==='interested';}).length;
+ h+='<div class="an-card full" style="margin-top:12px"><h3>MANAGER ALERTS</h3>'
+   +'<p class="an-sub">'+follow+' visits need follow-up / interested in this period.</p>'
+   +(zeroO.length?'<p class="an-alert">Orientation still zero: '+esc(zeroO.join(', '))+'</p>':'')
+   +(blank?'<p class="an-alert">'+blank+' visits have no Situation — closed count may be higher.</p>':'')
+   +'</div>';
+ body.innerHTML=h;
+}
+function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
+function act(a,t){return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',
+ headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},
+ body:JSON.stringify({action:a,clientId:'an-'+Date.now()})})
+ .then(function(r){return r.json();}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:null;}).catch(function(){return null;});}
+function poll(){if(polling)return;var t=token();if(!t){sync.textContent='Sign in to load live Analysis data.';return;}
+ polling=true;
+ Promise.all([act('meeting-read',t),act('orientation-read',t)]).then(function(x){
+  if(x[0]&&x[1]){meeting=x[0];orient=x[1];render();
+   var om=document.getElementById('orientLauncherMeta');
+   if(om)om.textContent=orient.length+' orientations · tap to open & add';
+   var mm=document.getElementById('meetingLauncherMeta');
+   if(mm)mm.textContent=meeting.length+' visits · '+meeting.filter(isClosed).length+' closed · tap to open & record';
+   sync.textContent='Live from Meeting + Orientation sheets · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds';
+  }else sync.textContent='Live Analysis read unavailable.';
+ }).finally(function(){polling=false;});}
+var now=new Date();
+var ml=document.getElementById('anMonthLbl');if(ml)ml.textContent=now.toLocaleString('en-GB',{month:'short',year:'numeric'});
+var ql=document.getElementById('anQuarterLbl');if(ql)ql.textContent='Q'+(Math.floor(now.getMonth()/3)+1)+' '+now.getFullYear();
+var yl=document.getElementById('anYearLbl');if(yl)yl.textContent=String(now.getFullYear());
+document.querySelectorAll('#anPeriods .an-period').forEach(function(b){
+ b.addEventListener('click',function(){
+  document.querySelectorAll('#anPeriods .an-period').forEach(function(x){x.classList.remove('active');});
+  b.classList.add('active');period=b.getAttribute('data-period');render();});});
+render();poll();setInterval(poll,5000);
+})();
+</script>
+
 </body>
 </html>
