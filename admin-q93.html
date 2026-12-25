@@ -5358,7 +5358,7 @@ button.bo-add,button.bo-file{font:inherit}
         <div class="queue-stats">
           <div><strong>24</strong><span>Groups per day · 19 days</span></div>
           <div><strong>22.5 min</strong><span>Between posts</span></div>
-          <div><strong id="queueRemaining">156</strong><span>Groups remaining</span></div>
+          <div><strong id="queueRemaining">—</strong><span>Groups remaining</span></div>
         </div>
         <div class="queue-ad">
           <span class="q-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-7v16L3 13v-2z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
@@ -5721,7 +5721,7 @@ button.bo-add,button.bo-file{font:inherit}
         <div class="sm-owner-block team" aria-label="Team Ads">
           <h3 class="sm-owner-title">Team Ads <span class="tag">Visible to you</span></h3>
           <p class="sm-society-name" id="smTeamName">No team ads yet — they will appear here under each member&rsquo;s name</p>
-          <div class="campaign-progress-row"><span id="smTeamDay">No team ads yet</span><b id="smTeamCount">0 / 461 groups</b></div>
+          <div class="campaign-progress-row"><span id="smTeamDay">No team ads yet</span><b id="smTeamCount">—</b></div>
           <div class="cycle-bar" role="progressbar" aria-label="Team Ads publishing progress" aria-valuemin="0" aria-valuemax="461" aria-valuenow="0" id="smTeamBar"><i id="smTeamFill" style="width:0%"></i></div>
           <div class="sm-notif-grid sm-society-stats">
             <div><b id="smTeamPublished">0</b><span>Groups reached</span></div>
@@ -10734,15 +10734,31 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         :Math.min(DAYS,BASE_DAY+Math.ceil((posted-BASE_POSTED)/PER_DAY));
     }
     function effectivePosted(c){return c?(c.publishedGroups||0):0;}
+    /* last-known live progress: first paint / loading shows this,
+       never Day 0 / 0 / 156 (Ahmed 2026-12-25) */
+    var progressCache=null;
+    try{progressCache=JSON.parse(window.localStorage.getItem('hub-society-progress-v1')||'null');}catch(e){}
+    if(!progressCache||!(progressCache.posted>0))progressCache=null;
+    function saveProgressCache(posted,total,status,name){
+      if(!(posted>0))return;
+      progressCache={posted:posted,total:total||TOTAL,status:status||'Running',
+        name:name||'',remaining:remainingFor(posted),day:dayFor(posted)};
+      try{window.localStorage.setItem('hub-society-progress-v1',JSON.stringify(progressCache));}catch(e){}
+    }
+    function headlineSort(a,b){
+      var d=effectivePosted(b)-effectivePosted(a); if(d)return d;
+      var rank=function(c){return c.status==='Running'?0:c.status==='Approved'?1:2;};
+      d=rank(a)-rank(b); if(d)return d;
+      return String(b.updatedAt).localeCompare(String(a.updatedAt));
+    }
     function activeCampaign(){
       var live=campaigns.filter(function(c){
         return c.status==='Approved'||c.status==='Running'||c.status==='Paused';});
-      var mine=live.filter(isMine).sort(function(a,b){
-        return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0];
-      if(mine)return mine;
-      /* main running campaign even if its owner row differs */
-      return live.sort(function(a,b){
-        return effectivePosted(b)-effectivePosted(a);})[0]||null;
+      /* headline = highest posted_count: a new Approved ad at 0
+         never hijacks the running Capital Prime progress */
+      var mine=live.filter(isMine).sort(headlineSort)[0];
+      if(mine&&effectivePosted(mine)>0)return mine;
+      return live.sort(headlineSort)[0]||mine||null;
     }
     var STATUSES=['Draft','Approved','Running','Paused','Completed','Archived'];
     var campaigns=[], localOnly=[], filter='All', query='', editingId=null;
@@ -10944,7 +10960,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var live=list.filter(function(c){return c.status!=='Archived';});
       var active=live.filter(function(c){
         return c.status==='Running'||c.status==='Approved'||c.status==='Paused';
-      }).sort(function(a,b){return String(b.updatedAt).localeCompare(String(a.updatedAt));})[0]||null;
+      }).sort(headlineSort)[0]||null;
       function n(status){return live.filter(function(c){return c.status===status;}).length;}
       return {total:live.length,
         running:n('Running'),approved:n('Approved'),draft:n('Draft'),
@@ -10955,6 +10971,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     window.__societySummary=function(){
       var mine=summarize(campaigns.filter(isMine));
+      if((!mine.active||!mine.active.posted)&&progressCache){
+        mine.active={name:progressCache.name||'Society Ads',status:progressCache.status,
+          owner:'My Ad',posted:progressCache.posted,totalGroups:progressCache.total,
+          dayLabel:'Day '+progressCache.day+' · '+progressCache.status};
+      }
       var team=summarize(campaigns.filter(function(c){return !isMine(c);}));
       /* top-level fields stay = My Ads, so the manager's own
          numbers never silently become a team member's */
@@ -11012,7 +11033,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(busy)throw new Error('Another save is still running — wait for it to finish.');
       busy=true;busyLabel=label;render();
       try{return await fn();}
-      finally{busy=false;busyLabel='';render();}
+      finally{busy=false;busyLabel='';render();
+        setTimeout(function(){loadCampaigns(true);},350);}
     }
 
     function clearSearch(){
@@ -11045,9 +11067,17 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var meta=$('societyCampaignsMeta'); if(!meta)return;
       var myMeta=$('societyMyAdsMeta'), teamMeta=$('societyTeamAdsMeta');
       if(loadState!=='ready'){
-        meta.textContent='My Ads · Team Ads · loading live progress…'+
-          (localOnly.length?' · '+localOnly.length+' on this device only':'');
-        if(myMeta)myMeta.textContent='Your ads · loading live progress…';
+        if(progressCache){
+          meta.textContent='My Ads · Team Ads · Day '+progressCache.day+' · '
+            +progressCache.posted+' / '+progressCache.total+' groups reached';
+          if(myMeta)myMeta.textContent='Your ads · Day '+progressCache.day+' · '
+            +progressCache.status+' · '+progressCache.posted+' / '+progressCache.total
+            +' groups · '+progressCache.remaining+' remaining';
+        }else{
+          meta.textContent='My Ads · Team Ads · loading live progress…'+
+            (localOnly.length?' · '+localOnly.length+' on this device only':'');
+          if(myMeta)myMeta.textContent='Your ads · loading live progress…';
+        }
         if(teamMeta)teamMeta.textContent='Your team\u2019s ads, shown to you for follow-up · sign in to load them';
         return;
       }
@@ -11071,8 +11101,14 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var active=activeCampaign();
       var posted=active?effectivePosted(active):0;
       var total=active?(active.totalGroups||TOTAL):TOTAL;
-      var day=dayFor(posted);
       var status=active?active.status:'Running';
+      if(loadState==='ready'&&posted>0)saveProgressCache(posted,total,status,active.name);
+      else if((!posted||loadState!=='ready')&&progressCache){
+        posted=progressCache.posted;total=progressCache.total;
+        status=progressCache.status;
+        if(!active)active={name:progressCache.name};
+      }
+      var day=dayFor(posted);
       var prog=posted+' of '+total+' groups reached · '+remainingFor(posted)+' remaining';
       var t=$('queueAdTitle'),s=$('queueAdSub'),st=$('queueAdStatus'),qm=$('societyQueueMeta');
       if(t&&active)t.textContent=active.name;
@@ -11174,7 +11210,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var posted=effectivePosted(c);
       if(c.status==='Completed')return 'Completed · '+posted+'/'+c.totalGroups+' recorded';
       if(c.status==='Archived')return 'Archived';
-      if(!posted)return 'Day 0 · Not started';
+      if(!posted)return 'Not started';
       var day=isMine(c)?dayFor(posted):Math.min(DAYS,Math.ceil(posted/PER_DAY));
       return 'Day '+day+' · '+c.status;
     }
@@ -11794,7 +11830,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           b.setAttribute('aria-valuenow',String(p));}
         if(f)f.style.width=Math.min(100,t?p/t*100:0)+'%';
         setText(ids.published,String(p));
-        setText(ids.pending,String(isMineBlock?Math.max(0,156-Math.max(0,p-288)):Math.max(0,t-p)));
+        setText(ids.pending,act?String(isMineBlock?Math.max(0,156-Math.max(0,p-288)):Math.max(0,t-p)):'—');
         setText(ids.running,String(Math.max(sum?sum.running:0,isMineBlock?1:0)));
         setText(ids.drafts,String(sum?sum.draft+sum.approved:0));
       }
