@@ -4439,7 +4439,7 @@ button.bo-add,button.bo-file{font:inherit}
 
     </section>
   <section class="view" id="view-my-reports" aria-label="Performance" hidden inert aria-hidden="true">
-<div class="view-head"><h1>Performance</h1><p>Dashboard · Meeting · Orientation</p></div>
+<div class="view-head"><h1>Performance</h1><p>Meeting · Orientation</p></div>
 </section>
 
     <section class="view" id="view-broker-orientation" aria-label="Broker Orientation" hidden inert aria-hidden="true">
@@ -13775,5 +13775,38 @@ if(MANAGER){
 })();
 </script>
 
+
+<style id="performance-rebuild2-css">
+body.perf-active .daylight{display:none!important}
+body.perf-active .topbar .preview-pill,body.perf-active .notif-btn{background:#082636!important;color:#eaf6ff!important;border-color:#2b6f8e!important}
+body.perf-active .bottom-nav{background:#061923!important;border-color:#2b6f8e!important}
+body.perf-active .bottom-nav button{color:#a9c6d8!important}
+body.perf-active .bottom-nav button.active{background:#ffc400!important;color:#071923!important}
+#perf-meeting #view-meeting>.view-head,#perf-orientation #view-orientation>.view-head{display:none!important}
+.perf-pane .auth-strip-body strong{color:#fff!important}
+.perf-pane .auth-strip-body small{color:#a9c6d8!important}
+.perf-pane .pending-visits{background:#07332a!important;border-color:#2dd4bf!important}
+.perf-pane .pending-visits h4,.perf-pane .pending-visits li{color:#bbf7e8!important}
+.perf-pane .data-gap{background:#3a2b08!important;color:#ffe9a8!important;border-color:#ffc400!important}
+.perf-pane .visits-sub b{color:#fff!important}
+.perf-pane .rep-panel,.perf-pane .rep-table-wrap,.perf-pane .rep-kpi{background:#0a2a3d!important;color:#eaf6ff!important}
+.perf-pane .rep-table td{background:transparent!important;color:#eaf6ff!important}
+#orientTableWrap td::before{color:#f472b6!important}
+#orientTableWrap td.orient-empty{color:#7fa3ba!important}
+.page-r svg{overflow:visible}
+.tab-r{-webkit-mask-size:88% 88%!important;mask-size:88% 88%!important}
+@media(max-width:1280px){#analysisDash .an-topgrid{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+
+<script id="performance-rebuild2-js">
+(function(){
+function openSheetView(){var el=document.getElementById('ordSheetView');var wrap=document.getElementById('orientTableWrap');
+ if(!el)return; if(wrap){wrap.style.display='block';if(wrap.parentNode!==el)el.appendChild(wrap);}
+ el.hidden=false;['ordSheet','ordEdit'].forEach(function(id){var b=document.getElementById(id);if(b)b.setAttribute('aria-expanded','true');});
+ el.scrollIntoView({behavior:'smooth',block:'start'});}
+['ordSheet','ordEdit'].forEach(function(id){var b=document.getElementById(id);if(!b)return;
+ b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();openSheetView();},true);});
+})();
+</script>
 </body>
 </html>
