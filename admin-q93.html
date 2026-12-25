@@ -4652,6 +4652,47 @@ button.bo-add,button.bo-file{font:inherit}
 
     <!-- ============ MEETING (opened from Team) ============ -->
     <section class="view" id="view-meeting" aria-label="Meeting" hidden inert aria-hidden="true">
+<!-- Meeting Dashboard realtime (Ahmed 2026-12-25) -->
+
+<style id="meeting-dash-css">
+#meetingDash{margin:0 0 16px}
+#meetingDash .md-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+#meetingDash .md-head h2{margin:0;color:#122f4d}
+#meetingDash .md-live{color:#0e7a5f;font-weight:700;font-size:13px}
+#meetingDash .md-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+#meetingDash .md-actions .btn{justify-content:center;text-align:center}
+#meetingDash .md-sheet{grid-column:1/-1;background:#d9a441;color:#122f4d;font-weight:800}
+#meetingDash .md-filters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+#meetingDash .md-filters select{padding:10px;border:1px solid #c9d2dc;border-radius:10px;background:#fff;width:100%}
+#meetingDash .md-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+#meetingDash .md-kpi{background:#fff;border:1px solid #d5dde6;border-radius:14px;padding:14px;text-align:center}
+#meetingDash .md-kpi b{display:block;font-size:26px;color:#122f4d}
+#meetingDash .md-kpi span{color:#5a6b7c;font-size:13px}
+#meetingDash .md-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#meetingDash .md-card{background:#fff;border:1px solid #d5dde6;border-radius:14px;padding:14px}
+#meetingDash .md-card.full{grid-column:1/-1}
+#meetingDash .md-card h3{margin:0 0 10px;color:#122f4d}
+#meetingDash .md-row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:8px}
+#meetingDash .md-row span{color:#5a6b7c}
+#meetingDash .md-track{height:9px;background:#e3e9f0;border-radius:99px;overflow:hidden;margin:4px 0 2px}
+#meetingDash .md-fill{height:100%;background:#146c7e;border-radius:99px;min-width:2px}
+#meetingDash .md-alert{color:#b42318;font-weight:700;margin-top:10px}
+#meetingDash .md-agent{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:14px;flex-wrap:wrap}
+#meetingDash .md-agent span{color:#5a6b7c}
+#meetingDash .md-show{margin-top:10px}
+#meetingDash .md-target{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#meetingDash .md-donut{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#d9a441 calc(var(--p)*1%),#e3e9f0 0)}
+#meetingDash .md-donut i{width:86px;height:86px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;color:#122f4d;text-align:center}
+@media(max-width:640px){#meetingDash .md-kpis{grid-template-columns:1fr 1fr}#meetingDash .md-grid{grid-template-columns:1fr 1fr}#meetingDash .md-card.full{grid-column:1/-1}#meetingDash .md-filters{grid-template-columns:1fr}}
+</style>
+
+<section id="meetingDash" aria-label="Meeting dashboard">
+ <div class="md-head"><h2>Meeting Dashboard</h2><span class="tag">Manager · Whole Team · Live every 5 seconds</span><span class="spacer"></span><span class="md-live" id="mdSync">Loading live Meeting data…</span></div>
+ <div class="md-actions"><button class="btn" type="button" id="mdRecord">Record Visit</button><a class="btn md-sheet" href="https://docs.google.com/spreadsheets/d/1ONA89q_DASiqP_b39joMWLv-bbpmXIYDit_TWYF_5LQ/edit?gid=1987938683#gid=1987938683" target="_blank" rel="noopener noreferrer">Sheet Meeting</a></div>
+ <div class="md-filters"><select id="mdMonth" aria-label="Month filter"><option value="">All Months</option></select><select id="mdAgent" aria-label="Agent filter"><option value="">All Agents</option></select><select id="mdProject" aria-label="Project filter"><option value="">All Projects</option></select></div>
+ <div id="mdBody"><p>Sign in to load live Meeting data.</p></div>
+</section>
+
       <div class="view-head orient-head">
         <button class="btn ghost orient-back" type="button" data-goto="team">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>
@@ -4664,7 +4705,7 @@ button.bo-add,button.bo-file{font:inherit}
       </div>
 
       <!-- Visits Analysis + record actual visit only (no scheduling); reference is the visits sheet (separate from CRM). Per-sales names are in this manager version only (Ahmed, 2026-12-13). -->
-      <section class="card visits-card" aria-label="Visits analysis">
+      <section class="card visits-card" aria-label="Visits analysis" hidden style="display:none">
         <div class="visits-head">
           <h2>Visits Analysis</h2>
           <span class="tag">Team Visits</span>
@@ -4775,7 +4816,7 @@ button.bo-add,button.bo-file{font:inherit}
           <p class="save-status info" id="visitSaveStatus" role="status" aria-live="polite">Sign in with an active profile to save this record.</p>
           <button class="btn" id="visitSubmitBtn" type="submit" style="grid-column:1/-1;padding:15px" disabled aria-disabled="true">Record Visit</button>
         </form>
-      <section class="card" id="dsrAnalysis" style="margin-top:16px;background:#f4f6f8;border:1px solid #c9d2dc">
+      <section class="card" id="dsrAnalysis" hidden style="display:none" style="margin-top:16px;background:#f4f6f8;border:1px solid #c9d2dc">
         <div class="form-head"><h2 style="color:#122f4d">Team Analysis</h2><span class="tag">Daily Sales Report</span></div>
         <p class="form-sub">Full team: visits, reservations, sales and conversion from saved entries.</p>
         <div id="dsrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px"></div>
@@ -17527,5 +17568,120 @@ render();poll();setInterval(poll,5000);
 })();
 </script>
 
+
+<script id="meeting-dash-js">
+(function(){
+var MANAGER=true;
+var body=document.getElementById('mdBody'),sync=document.getElementById('mdSync');
+if(!body)return;
+var rows=[],showBrokers=false,polling=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function norm(s){return String(s||'').trim().toLowerCase();}
+function pct(n,d){return d?(n/d*100):0;}
+function fmtP(n,d){return pct(n,d).toFixed(1)+'%';}
+function isContract(r){return norm(r.situation)==='contract'||norm(r.clientStatus)==='sold';}
+function isReserv(r){return norm(r.situation)==='reservation'||norm(r.clientStatus)==='reserved';}
+function isClosed(r){return isContract(r)||isReserv(r);}
+function parseDate(v){var x=String(v||'').trim(),m=x.match(/^(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);
+ m=x.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);if(m){var y=+m[3];if(y<100)y+=2000;var a=+m[1],b=+m[2];return a>12?new Date(y,b-1,a):new Date(y,a-1,b);}
+ var d=new Date(x);return isNaN(d)?null:d;}
+function monthKey(r){var d=parseDate(r.day);return d?d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2):'';}
+function monthLabel(k){if(!k)return 'No date';var p=k.split('-');return new Date(+p[0],+p[1]-1,1).toLocaleString('en-GB',{month:'long',year:'numeric'});}
+function title(v){v=String(v||'').trim();return v?v.charAt(0).toUpperCase()+v.slice(1):'—';}
+function project(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return title(v);}
+function countBy(list,fn){var o={};list.forEach(function(r){var k=fn(r);if(!k||k==='—')k='Not specified';o[k]=(o[k]||0)+1;});return Object.keys(o).map(function(k){return [k,o[k]];}).sort(function(a,b){return b[1]-a[1];});}
+function bars(titleText,pairs,total,color){
+ var h='<div class="md-card"><h3>'+esc(titleText)+'</h3>';
+ if(!pairs.length)h+='<p>No data yet.</p>';
+ pairs.forEach(function(p){h+='<div class="md-row"><b>'+esc(p[0])+'</b><span>'+p[1]+' · '+fmtP(p[1],total)+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(p[1],total)+'%;background:'+color+'"></div></div>';});
+ return h+'</div>';
+}
+function topOf(list,fn){var p=countBy(list,fn);return p.length?p[0]:['—',0];}
+function fillSelect(id,values,labelFn){var el=document.getElementById(id);if(!el)return;var keep=el.value;
+ el.innerHTML='<option value="">'+esc(el.getAttribute('aria-label').replace(' filter',''))+' — All</option>'+values.map(function(v){return '<option value="'+esc(v)+'">'+esc(labelFn?labelFn(v):v)+'</option>';}).join('');
+ el.value=values.indexOf(keep)>=0?keep:'';}
+function filtered(){if(!MANAGER)return rows;
+ var m=document.getElementById('mdMonth').value,a=document.getElementById('mdAgent').value,p=document.getElementById('mdProject').value;
+ return rows.filter(function(r){return (!m||monthKey(r)===m)&&(!a||String(r.salesAgent||'').trim()===a)&&(!p||project(r.project)===p);});}
+function render(){
+ var list=filtered(),total=list.length,closed=list.filter(isClosed).length,
+ contracts=list.filter(isContract).length,reserv=list.filter(isReserv).length,
+ blank=list.filter(function(r){return !String(r.situation||'').trim();}).length;
+ var kpis=MANAGER?[['Visits',total],['Closed',closed],['Conversion',fmtP(closed,total)],['No Situation',blank]]
+   :[['My Visits',total],['My Closed',closed],['Conversion',fmtP(closed,total)],['Monthly Target','15m']];
+ var h='<div class="md-kpis">'+kpis.map(function(k){return '<div class="md-kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>';}).join('')+'</div>';
+ if(!MANAGER){
+   var now=new Date(),mk=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
+   var achieved=list.filter(function(r){return monthKey(r)===mk&&isContract(r);}).reduce(function(s,r){return s+(parseInt(String(r.price||'').replace(/[^0-9]/g,''),10)||0);},0);
+   h+='<div class="md-card full" style="margin-bottom:10px"><h3>My Monthly Target</h3><div class="md-target"><div class="md-donut" style="--p:'+pct(closed,total)+'"><i>'+fmtP(closed,total)+'<br><small>'+closed+' / '+total+' closed</small></i></div><div><span>Target</span><h3>15,000,000 EGP</h3><p>'+(achieved?achieved.toLocaleString('en-US')+' EGP':'—')+' / 15m EGP this month · '+fmtP(achieved,15000000)+'</p><div class="md-track" style="min-width:220px"><div class="md-fill" style="width:'+Math.min(100,pct(achieved,15000000))+'%;background:#d9a441"></div></div></div></div></div>';
+ }
+ h+='<div class="md-grid">';
+ h+='<div class="md-card"><h3>'+(MANAGER?'Visit Funnel':'My Funnel')+'</h3>'
+   +[['Visits',total,'#146c7e'],['Closed',closed,'#0e7a5f'],['Contracts',contracts,'#d9a441'],['Reservations',reserv,'#7a5aa6']].map(function(x){
+     return '<div class="md-row"><b>'+x[0]+'</b><span>'+x[1]+(x[0]==='Visits'?'':' · '+fmtP(x[1],total))+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(x[1],total)+'%;background:'+x[2]+'"></div></div>';}).join('')
+   +(blank?'<p class="md-alert">Alert: '+blank+' visits have no Situation — update Situation after every visit.</p>':'')+'</div>';
+ if(!MANAGER){
+   var tp=topOf(list,function(r){return project(r.project);}),ts=topOf(list,function(r){return title(r.source);});
+   h+='<div class="md-card"><h3>My Top Results</h3>'
+     +[['Top Project · '+tp[0],tp[1]],['Top Source · '+ts[0],ts[1]]].map(function(x){
+       return '<div class="md-row"><b>'+esc(x[0])+'</b><span>'+x[1]+' · '+fmtP(x[1],total)+'</span></div><div class="md-track"><div class="md-fill" style="width:'+pct(x[1],total)+'%"></div></div>';}).join('')+'</div>';
+ }
+ h+=bars('By Project',countBy(list,function(r){return project(r.project);}),total,'#146c7e');
+ h+=bars('By Source',countBy(list,function(r){return title(r.source);}),total,'#d9a441');
+ h+=bars('By Location',countBy(list,function(r){return title(r.location);}),total,'#0e7a5f');
+ if(MANAGER){
+   var months=countBy(list,function(r){return monthKey(r);}).sort(function(a,b){return a[0].localeCompare(b[0]);})
+     .map(function(p){return [monthLabel(p[0]),p[1]];});
+   h+=bars('Monthly Trend',months,total,'#7a5aa6');
+ }else{
+   h+=bars('By Day',countBy(list,function(r){var d=parseDate(r.day);return d?d.toLocaleString('en-GB',{weekday:'long'}):'';}),total,'#7a5aa6');
+ }
+ if(MANAGER){
+   var agents={};list.forEach(function(r){var a=String(r.salesAgent||'').trim()||'Unknown';(agents[a]=agents[a]||[]).push(r);});
+   var ranked=Object.keys(agents).map(function(a){var l=agents[a];return {name:a,visits:l.length,closed:l.filter(isClosed).length,topP:topOf(l,function(r){return project(r.project);}),topS:topOf(l,function(r){return title(r.source);})};})
+     .sort(function(a,b){return b.closed-a.closed||b.visits-a.visits;});
+   h+='<div class="md-card full"><h3>Sales Agents — ranked by Closed</h3>'+ranked.map(function(a){
+     return '<div class="md-agent"><b>'+esc(a.name)+'</b><span>'+a.visits+' visits · '+a.closed+' closed · '+fmtP(a.closed,a.visits)+'</span><span>Top Project: '+esc(a.topP[0])+' '+a.topP[1]+'</span><span>Top Source: '+esc(a.topS[0])+' '+a.topS[1]+'</span></div>';}).join('')+'</div>';
+   var brokers={};list.forEach(function(r){var c=String(r.companyName||'').trim();if(!c)return;var k=norm(c);if(!brokers[k])brokers[k]={name:c,visits:0,contracts:0};brokers[k].visits++;if(isContract(r))brokers[k].contracts++;});
+   var bl=Object.keys(brokers).map(function(k){return brokers[k];}).sort(function(a,b){return b.visits-a.visits;});
+   var shown=showBrokers?bl:bl.slice(0,10);
+   h+='<div class="md-card full"><h3>Broker Companies — Visits &amp; Contracts</h3>'+shown.map(function(b){
+     return '<div class="md-agent"><b>'+esc(b.name)+'</b><span>'+b.visits+' visits · '+b.contracts+' contracts · '+fmtP(b.contracts,b.visits)+'</span></div>';}).join('')
+     +(bl.length>10?'<button class="btn ghost md-show" type="button" id="mdBrokerToggle">'+(showBrokers?'Show top 10':'Show all ('+bl.length+')')+'</button>':'')+'</div>';
+   var follow=list.filter(function(r){return norm(r.situation)==='follow up'||norm(r.clientStatus)==='interested';}).length;
+   var zero=ranked.filter(function(a){return a.visits>=10&&a.closed===0;}).map(function(a){return a.name;});
+   h+='<div class="md-card full"><h3>Follow-up Alerts</h3><p>'+follow+' visits need follow-up / interested.</p>'
+     +(zero.length?'<p class="md-alert">High visits, zero closed: '+esc(zero.join(', '))+'</p>':'')+'</div>';
+ }
+ h+='</div>';
+ body.innerHTML=h;
+ var bt=document.getElementById('mdBrokerToggle');
+ if(bt)bt.addEventListener('click',function(){showBrokers=!showBrokers;render();});
+}
+function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
+function poll(){if(polling)return;var t=token();if(!t){sync.textContent='Sign in to load live Meeting data.';return;}
+ polling=true;
+ fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',
+  headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},
+  body:JSON.stringify({action:'meeting-read',clientId:'md-'+Date.now()})})
+ .then(function(r){return r.json();}).then(function(d){
+   if(d&&d.ok&&Array.isArray(d.rows)){rows=d.rows;
+     if(MANAGER){
+       fillSelect('mdMonth',Array.from(new Set(rows.map(monthKey).filter(Boolean))).sort(),monthLabel);
+       fillSelect('mdAgent',Array.from(new Set(rows.map(function(r){return String(r.salesAgent||'').trim();}).filter(Boolean))).sort());
+       fillSelect('mdProject',Array.from(new Set(rows.map(function(r){return project(r.project);}))).sort());
+     }
+     render();
+     sync.textContent='Live from Meeting sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds';
+   }else sync.textContent='Live Meeting read unavailable.';
+ }).catch(function(){sync.textContent='Live Meeting read unavailable.';})
+ .finally(function(){polling=false;});
+}
+['mdMonth','mdAgent','mdProject'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',render);});
+var rec=document.getElementById('mdRecord');
+if(rec)rec.addEventListener('click',function(){var f=document.getElementById('visitForm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});});
+poll();setInterval(poll,5000);
+})();
+</script>
 </body>
 </html>
