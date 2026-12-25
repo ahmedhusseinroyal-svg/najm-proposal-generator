@@ -4118,6 +4118,9 @@ button.bo-add,button.bo-file{font:inherit}
           <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
           <div class="field half"><label for="visitProject">Project</label>
             <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
+          <div class="field half"><label for="visitDealStatus">Deal Status</label>
+            <select id="visitDealStatus"><option value="">Select deal status</option><option>Done Deal</option><option>Cancellation</option></select></div>
+          
           <div class="field half"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
           <div class="field half"><label for="visitClientStatus">Client Status</label>
@@ -8048,6 +8051,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         location:val('visitLocation'),
         clientName:val('visitClient'),
         project:val('visitProject'),
+        dealStatus:val('visitDealStatus'),
         situation:val('visitSituation'),
         notes:val('visitNotes'),
         comments:('[Status: '+val('visitClientStatus')+' | Unit: '+val('visitUnitCode')+' | Price: '+val('visitPrice')+'] '+val('visitComments')).trim(),
@@ -8066,6 +8070,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
         ['Location & visit',fields.location],
         ['Client Name',fields.clientName],
         ['Project',fields.project],
+        ['Deal Status',fields.dealStatus||'Not recorded yet'],
         ['Situation',fields.situation||'Not recorded yet'],
         ['Notes',fields.notes],
         ['Comments',fields.comments]
@@ -12272,7 +12277,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
       contentType:file.type||(kind==='pdf'?'application/pdf':'application/octet-stream'),upsert:false
     }).then(function(up){
       if(up.error)throw up.error;
-      var row={project:project,kind:kind,file_name:file.name.slice(0,300),storage_path:path,
+      var row={project:project, dealStatus:$('visitDealStatus').value,kind:kind,file_name:file.name.slice(0,300),storage_path:path,
         mime_type:file.type||(kind==='pdf'?'application/pdf':'application/octet-stream'),
         size_bytes:file.size,uploaded_by:boUser.id};
       return boClient.from(BO_TABLE).insert(row).select().single().then(function(ins){

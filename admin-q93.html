@@ -4878,6 +4878,9 @@ button.bo-add,button.bo-file{font:inherit}
           <div class="field"><label for="visitClient">Client Name</label><input id="visitClient" type="text" placeholder="Client name" autocomplete="off" required aria-required="true"></div>
           <div class="field"><label for="visitProject">Project</label>
             <select id="visitProject" required aria-required="true"><option value="">Select project</option><option>Monark</option><option>NAJM</option><option>Capital Prime</option><option>New Cairo</option></select></div>
+          <div class="field half"><label for="visitDealStatus">Deal Status</label>
+            <select id="visitDealStatus"><option value="">Select deal status</option><option>Done Deal</option><option>Cancellation</option></select></div>
+          
           <div class="field"><label for="visitSituation">Situation</label>
             <select id="visitSituation"><option value="">Not recorded yet</option><option>Lead</option><option>Follow Up</option><option>Reservation</option><option>Contract</option></select></div>
           <div class="field half"><label for="visitClientStatus">Client Status</label>
@@ -15291,7 +15294,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var fields={
         day:day, salesAgent:agent, companyName:$('visitCompany').value.trim(),
         source:source, location:loc, timeIn:$('visitTimeIn').value,
-        clientName:client, notes:$('visitNotes').value.trim(), project:project,
+        clientName:client, notes:$('visitNotes').value.trim(), project:project, dealStatus:$('visitDealStatus').value,
         situation:situation, comments:$('visitComments').value.trim(),
         clientStatus:$('visitClientStatus').value, unitCode:$('visitUnitCode').value.trim().toUpperCase(),
         price:$('visitPrice').value.replace(/[^0-9]/g,'')
