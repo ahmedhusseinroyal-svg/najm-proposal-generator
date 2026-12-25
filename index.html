@@ -4080,7 +4080,7 @@ button.bo-add,button.bo-file{font:inherit}
  <div class="md-head"><h2>Meeting Dashboard</h2><span class="tag">Team · My Numbers Only · Live every 5 seconds</span><span class="spacer"></span><span class="md-live" id="mdSync">Loading live Meeting data…</span></div>
  <div class="md-actions"><button class="btn" type="button" id="mdRecord">Record Visit</button></div>
  
- <div id="mdBody"><p>Sign in to load live Meeting data.</p></div>
+ <div class="md-filters"><select id="mdMonth" aria-label="Month filter"><option value="">All Months</option></select><select id="mdAgent" aria-label="Agent filter"><option value="">All Agents</option></select><select id="mdProject" aria-label="Project filter"><option value="">All Projects</option></select></div><div id="mdBody"><p>Sign in to load live Meeting data.</p></div>
 </section>
 
       <span class="tab-r" aria-hidden="true"></span>
@@ -13153,8 +13153,22 @@ if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&o
 var showAllBrokers=false;var showAllDays=false;
 var TEAM=[];
 function render(){
- var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
- var month=orientRows.filter(function(r){return String(r.date||'').slice(0,7)===ym});
+ window.__ordRender=render;
+ var __f=window.__ordFilters||{};
+ function __proj(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim();}
+ var __companies={};
+ if(__f.project)meetingRows.forEach(function(r){if(__proj(r.project)===__f.project)__companies[norm(r.companyName)]=1;});
+ var orientRowsF=orientRows.filter(function(r){
+  return (!__f.month||String(r.date||'').slice(0,7)===__f.month)
+   &&(!__f.agent||String(r.agent||'').trim()===__f.agent)
+   &&(!__f.project||__companies[norm(r.companyName||r.company)]);});
+ var meetingRowsF=meetingRows.filter(function(r){
+  return (!__f.month||String(r.day||'').slice(0,7)===__f.month)
+   &&(!__f.agent||String(r.salesAgent||'').trim()===__f.agent)
+   &&(!__f.project||__proj(r.project)===__f.project);});
+
+ var now=new Date(),ym=(window.__ordFilters&&window.__ordFilters.month)||(now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2));
+ var month=orientRowsF.filter(function(r){return String(r.date||'').slice(0,7)===ym});
  var agents={};TEAM.forEach(function(a){agents[norm(a)]={name:a,n:0}});
  month.forEach(function(r){var k=norm(r.agent).replace('hussien','hussein');if(!agents[k])agents[k]={name:r.agent,n:0};agents[k].n++});
  if(!Object.keys(agents).length)agents.my={name:'My Orientation Target',n:0};
@@ -13163,12 +13177,12 @@ function render(){
   return '<div class="ord-row"><span>'+esc(a.name)+'</span><b>'+a.n+' / 40 · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');
  function pctBars(map,total){var list=Object.values(map).sort(function(a,b){return b.n-a.n});if(!list.length)return '<div class="ord-row"><span>No data yet</span><b>0%</b></div>';return list.map(function(x){var pct=total?Math.round(x.n/total*1000)/10:0;return '<div class="ord-row"><span>'+esc(x.name)+'</span><b>'+x.n+' · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');}
  var days={},locs={};var DAYN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
- orientRows.forEach(function(r){var d=norm(r.day).slice(0,3);if(!DAYN[d]&&r.date){var dt=new Date(r.date);if(!isNaN(dt))d=['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];}var dn=DAYN[d]||'Not specified';if(!days[dn])days[dn]={name:dn,n:0};days[dn].n++;var lk=norm(r.location);if(lk){if(!locs[lk])locs[lk]={name:r.location,n:0};locs[lk].n++;}});
- var dayList=Object.values(days).sort(function(a,b){return b.n-a.n});var dayMap={};(showAllDays?dayList:dayList.slice(0,3)).forEach(function(x){dayMap[x.name]=x});document.getElementById('ordDay').innerHTML=pctBars(dayMap,orientRows.length)+(dayList.length>3?'<button id="ordShowAllDays" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid #b9975b;background:#102a43;color:#fff;font-weight:700;cursor:pointer">'+(showAllDays?'Show top 3':'Show all ('+dayList.length+')')+'</button>':'');var sd=document.getElementById('ordShowAllDays');if(sd)sd.onclick=function(){showAllDays=!showAllDays;render();};
- document.getElementById('ordLoc').innerHTML=pctBars(locs,orientRows.length);
+ orientRowsF.forEach(function(r){var d=norm(r.day).slice(0,3);if(!DAYN[d]&&r.date){var dt=new Date(r.date);if(!isNaN(dt))d=['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];}var dn=DAYN[d]||'Not specified';if(!days[dn])days[dn]={name:dn,n:0};days[dn].n++;var lk=norm(r.location);if(lk){if(!locs[lk])locs[lk]={name:r.location,n:0};locs[lk].n++;}});
+ var dayList=Object.values(days).sort(function(a,b){return b.n-a.n});var dayMap={};(showAllDays?dayList:dayList.slice(0,3)).forEach(function(x){dayMap[x.name]=x});document.getElementById('ordDay').innerHTML=pctBars(dayMap,orientRowsF.length)+(dayList.length>3?'<button id="ordShowAllDays" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid #b9975b;background:#102a43;color:#fff;font-weight:700;cursor:pointer">'+(showAllDays?'Show top 3':'Show all ('+dayList.length+')')+'</button>':'');var sd=document.getElementById('ordShowAllDays');if(sd)sd.onclick=function(){showAllDays=!showAllDays;render();};
+ document.getElementById('ordLoc').innerHTML=pctBars(locs,orientRowsF.length);
  var brokers={};
- orientRows.forEach(function(r){var cn=r.companyName||r.company;var k=norm(cn);if(!k)return;if(!brokers[k])brokers[k]={name:cn,orient:0,visits:0,contracts:0};brokers[k].orient++});
- meetingRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
+ orientRowsF.forEach(function(r){var cn=r.companyName||r.company;var k=norm(cn);if(!k)return;if(!brokers[k])brokers[k]={name:cn,orient:0,visits:0,contracts:0};brokers[k].orient++});
+ meetingRowsF.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
  var all=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient});
  var list=showAllBrokers?all:all.slice(0,10);
  document.getElementById('ordBroker').innerHTML=all.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
@@ -13216,7 +13230,7 @@ function topOf(list,fn){var p=countBy(list,fn);return p.length?p[0]:['—',0];}
 function fillSelect(id,values,labelFn){var el=document.getElementById(id);if(!el)return;var keep=el.value;
  el.innerHTML='<option value="">'+esc(el.getAttribute('aria-label').replace(' filter',''))+' — All</option>'+values.map(function(v){return '<option value="'+esc(v)+'">'+esc(labelFn?labelFn(v):v)+'</option>';}).join('');
  el.value=values.indexOf(keep)>=0?keep:'';}
-function filtered(){if(!MANAGER)return rows;
+function filtered(){
  var m=document.getElementById('mdMonth').value,a=document.getElementById('mdAgent').value,p=document.getElementById('mdProject').value;
  return rows.filter(function(r){return (!m||monthKey(r)===m)&&(!a||String(r.salesAgent||'').trim()===a)&&(!p||project(r.project)===p);});}
 function render(){
@@ -13282,7 +13296,7 @@ function poll(){if(polling)return;var t=token();if(!t){sync.textContent='Sign in
   body:JSON.stringify({action:'meeting-read',clientId:'md-'+Date.now()})})
  .then(function(r){return r.json();}).then(function(d){
    if(d&&d.ok&&Array.isArray(d.rows)){rows=d.rows;
-     if(MANAGER){
+     if(true){
        fillSelect('mdMonth',Array.from(new Set(rows.map(monthKey).filter(Boolean))).sort(),monthLabel);
        fillSelect('mdAgent',Array.from(new Set(rows.map(function(r){return String(r.salesAgent||'').trim();}).filter(Boolean))).sort());
        fillSelect('mdProject',Array.from(new Set(rows.map(function(r){return project(r.project);}))).sort());
@@ -13297,6 +13311,38 @@ function poll(){if(polling)return;var t=token();if(!t){sync.textContent='Sign in
 var rec=document.getElementById('mdRecord');
 if(rec)rec.addEventListener('click',function(){var f=document.getElementById('visitForm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'});});
 poll();setInterval(poll,5000);
+})();
+</script>
+
+<script id="ord-filters-js">
+(function(){
+var view=document.getElementById('view-orientation');if(!view)return;
+var bar=document.createElement('div');
+bar.id='ordFilters';
+bar.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0';
+bar.innerHTML='<select id="ordFMonth" aria-label="Orientation month filter"><option value="">Month — All</option></select>'
++'<select id="ordFProject" aria-label="Orientation project filter"><option value="">Project — All</option></select>'
++'<select id="ordFAgent" aria-label="Orientation sales filter"><option value="">Sales — All</option></select>';
+function place(){var p=view.querySelector('.ord-panel');if(p&&p.parentNode&&!document.getElementById('ordFilters'))p.parentNode.insertBefore(bar,p);}
+place();setInterval(place,1000);
+function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
+function proj(v){var x=String(v||'').toLowerCase();if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim();}
+function fill(id,vals,label){var el=document.getElementById(id);if(!el)return;var keep=el.value;
+ el.innerHTML='<option value="">'+label+' — All</option>'+vals.map(function(v){return '<option value="'+v.replace(/"/g,'&quot;')+'">'+v+'</option>';}).join('');
+ el.value=vals.indexOf(keep)>=0?keep:'';}
+function apply(){window.__ordFilters={month:document.getElementById('ordFMonth').value,
+ project:document.getElementById('ordFProject').value,agent:document.getElementById('ordFAgent').value};
+ if(window.__ordRender)window.__ordRender();}
+['ordFMonth','ordFProject','ordFAgent'].forEach(function(id){bar.querySelector('#'+id).addEventListener('change',apply);});
+var busy=false;
+function load(){if(busy)return;var t=token();if(!t)return;busy=true;
+ function act(a){return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:a,clientId:'ordf-'+Date.now()})}).then(function(r){return r.json();}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[];}).catch(function(){return[];});}
+ Promise.all([act('orientation-read'),act('meeting-read')]).then(function(x){
+  fill('ordFMonth',Array.from(new Set(x[0].map(function(r){return String(r.date||'').slice(0,7);}).filter(Boolean))).sort(),'Month');
+  fill('ordFAgent',Array.from(new Set(x[0].map(function(r){return String(r.agent||'').trim();}).filter(Boolean))).sort(),'Sales');
+  fill('ordFProject',Array.from(new Set(x[1].map(function(r){return proj(r.project);}).filter(Boolean))).sort(),'Project');
+ }).finally(function(){busy=false;});}
+load();setInterval(load,5000);
 })();
 </script>
 </body>
