@@ -4003,7 +4003,7 @@ button.bo-add,button.bo-file{font:inherit}
 <section class="card visits-card" aria-label="Orientation analysis" id="orientAnalysisCard">
 <div class="visits-head"><h2>Orientation Analysis</h2><span class="tag" id="oaScope">My orientations only</span></div>
 <p class="visits-sub">Real records only — empty sheet rows are not counted. <span id="oaSync">Loading live Orientation data…</span></p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
+<div class="oa-kpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0">
 <div class="oa-stat"><b id="oaTotal">0</b><span>Total orientations</span></div>
 <div class="oa-stat"><b id="oaAgents">0</b><span>Agents</span></div>
 <div class="oa-stat"><b id="oaCompanies">0</b><span>Companies</span></div>
@@ -13078,6 +13078,19 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 .ord-panel{margin-top:16px}.ord-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0}
 .ord-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.ord-bar i{display:block;height:100%;background:#b9975b}
 .ord-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}.ord-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}.ord-card h3{margin:0 0 10px;color:#102a43}.ord-pct{font-size:34px;font-weight:900;color:#102a43}.ord-table{width:100%;border-collapse:collapse;font-size:13px}.ord-table td,.ord-table th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}
+/* Ahmed 2026-12-25: phone Orientation 2 cards side by side */
+@media (max-width:640px){
+ #orientAnalysisCard .oa-kpis{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #orientAnalysisCard .oa-stat{padding:10px}
+ #orientAnalysisCard .oa-stat b{font-size:22px}
+ .ord-dash{grid-template-columns:1fr 1fr;gap:10px}
+ .ord-card{padding:12px;min-width:0}
+ .ord-card h3{font-size:14px;line-height:1.35}
+ .ord-target,.ord-broker{grid-column:1/-1}
+ .ord-row{flex-wrap:wrap;font-size:13px}
+ .ord-table{font-size:11px}
+ .ord-table td,.ord-table th{padding:5px 4px}
+}
 </style>
 <script>
 (function(){
@@ -13094,7 +13107,7 @@ var orientRows=[],meetingRows=[];
 /* Analysis panels — Team: add only + own target dashboard, no Edit/Download/Sheet */
 var analysis=document.getElementById('orientAnalysisCard');
 var panel=document.createElement('div');panel.className='ord-panel';
-panel.innerHTML='<div class="ord-dash"><div class="ord-card"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
+panel.innerHTML='<div class="ord-dash"><div class="ord-card ord-target"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card ord-day"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card ord-loc"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card ord-broker"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
 if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&og.parentNode.parentNode)og.parentNode.parentNode.style.display='none';analysis.appendChild(panel);}
 var showAllBrokers=false;
 var TEAM=[];
