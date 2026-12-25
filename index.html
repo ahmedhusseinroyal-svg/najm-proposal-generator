@@ -13077,7 +13077,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
 .ord-sheet-btn{width:100%;background:#b9975b;color:#102a43;margin-bottom:12px}
 .ord-panel{margin-top:16px}.ord-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0}
 .ord-bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}.ord-bar i{display:block;height:100%;background:#b9975b}
-.ord-table{width:100%;border-collapse:collapse;font-size:13px}.ord-table td,.ord-table th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}
+.ord-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}.ord-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:16px}.ord-card h3{margin:0 0 10px;color:#102a43}.ord-pct{font-size:34px;font-weight:900;color:#102a43}.ord-table{width:100%;border-collapse:collapse;font-size:13px}.ord-table td,.ord-table th{padding:7px;border-bottom:1px solid #e2e8f0;text-align:left}
 </style>
 <script>
 (function(){
@@ -13093,8 +13093,8 @@ if(wrap)wrap.style.display='none';
 var orientRows=[],meetingRows=[];
 /* Analysis panels — Team: add only + own target dashboard, no Edit/Download/Sheet */
 var panel=document.createElement('div');panel.className='ord-panel';
-panel.innerHTML='<h3>Monthly Target — 40 Orientation / Sales</h3><div id="ordTarget"></div><h3 style="margin-top:18px">Duplicate Companies & Locations This Month</h3><div id="ordDup"></div><h3 style="margin-top:18px">Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div>';
-if(analysis)analysis.appendChild(panel);
+panel.innerHTML='<div class="ord-dash"><div class="ord-card"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
+if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&og.parentNode.parentNode)og.parentNode.parentNode.style.display='none';analysis.appendChild(panel);}
 var TEAM=[];
 function render(){
  var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
@@ -13105,19 +13105,17 @@ function render(){
  document.getElementById('ordTarget').innerHTML=Object.values(agents).sort(function(a,b){return b.n-a.n}).map(function(a){
   var pct=Math.min(100,Math.round(a.n/40*100));
   return '<div class="ord-row"><span>'+esc(a.name)+'</span><b>'+a.n+' / 40 · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');
- function dups(key,label){
-  var m={};month.forEach(function(r){var k=norm(r[key]);if(!k)return;if(!m[k])m[k]={name:r[key],n:0,agents:{}};m[k].n++;m[k].agents[r.agent]=1});
-  return Object.values(m).filter(function(x){return x.n>1}).sort(function(a,b){return b.n-a.n}).map(function(x){
-   return '<div class="ord-row"><span>'+label+': '+esc(x.name)+' — '+esc(Object.keys(x.agents).join(', '))+'</span><b>×'+x.n+'</b></div>'}).join('');
- }
- var dup=dups('companyName','Company')+dups('location','Location');
- document.getElementById('ordDup').innerHTML=dup||'<div class="ord-row"><span>No duplicates this month</span><b>0</b></div>';
+ function pctBars(map,total){var list=Object.values(map).sort(function(a,b){return b.n-a.n});if(!list.length)return '<div class="ord-row"><span>No data yet</span><b>0%</b></div>';return list.map(function(x){var pct=total?Math.round(x.n/total*1000)/10:0;return '<div class="ord-row"><span>'+esc(x.name)+'</span><b>'+x.n+' · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');}
+ var days={},locs={};var DAYN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
+ orientRows.forEach(function(r){var d=norm(r.day).slice(0,3);if(!DAYN[d]&&r.date){var dt=new Date(r.date);if(!isNaN(dt))d=['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];}var dn=DAYN[d]||'Not specified';if(!days[dn])days[dn]={name:dn,n:0};days[dn].n++;var lk=norm(r.location);if(lk){if(!locs[lk])locs[lk]={name:r.location,n:0};locs[lk].n++;}});
+ document.getElementById('ordDay').innerHTML=pctBars(days,orientRows.length);
+ document.getElementById('ordLoc').innerHTML=pctBars(locs,orientRows.length);
  var brokers={};
  orientRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].orient++});
  meetingRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
  var list=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient}).slice(0,15);
  document.getElementById('ordBroker').innerHTML=list.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
-  list.map(function(b){return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+'</b></td></tr>'}).join('')+'</table></div>'
+  list.map(function(b){var vp=b.visits?Math.round(b.contracts/b.visits*1000)/10:0;return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+' · '+vp+'%</b></td></tr>'}).join('')+'</table></div>'
   :'<div class="ord-row"><span>Sign in to load broker ranking</span><b>—</b></div>';
 }
 function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
