@@ -12731,10 +12731,14 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
   }
   function render(list){
     if(!$('oaTotal'))return;
-    $('oaTotal').textContent=list.length;
-    $('oaAgents').textContent=count(list,'agent').length;
-    $('oaCompanies').textContent=count(list,'company').length;
-    $('oaLocations').textContent=count(list,'location').length;
+    /* When Orientation filters are active, KPI comes from the filtered set
+       published by the dashboard render — same numbers as the panels. */
+    var __of=window.__ordFilters||{};
+    var __ok=(__of.month||__of.agent||__of.project)&&window.__ordKpi;
+    $('oaTotal').textContent=__ok?window.__ordKpi.total:list.length;
+    $('oaAgents').textContent=__ok?window.__ordKpi.agents:count(list,'agent').length;
+    $('oaCompanies').textContent=__ok?window.__ordKpi.companies:count(list,'company').length;
+    $('oaLocations').textContent=__ok?window.__ordKpi.locations:count(list,'location').length;
     renderRows('oaByAgent',count(list,'agent'));
     renderRows('oaByCompany',count(list,'company'));
     renderRows('oaByLocation',count(list,'location'));
@@ -13156,12 +13160,35 @@ function render(){
  window.__ordRender=render;
  var __f=window.__ordFilters||{};
  function __proj(v){var x=norm(v);if(x.indexOf('mon')>=0)return 'Monark';if(x.indexOf('naj')>=0)return 'NAJM';if(x.indexOf('capit')>=0)return 'Capital Prime';if(x.indexOf('new cairo')>=0)return 'New Cairo';return String(v||'').trim();}
+ /* Project link: Orientation has no project field, so a record belongs to a
+    project when its broker company brought Meeting visits for that project.
+    Company names differ in spelling/suffixes between the two sheets, so match
+    on a cleaned key (punctuation + generic words stripped) with containment. */
+ function __ckey(v){return norm(v).replace(/[^a-z0-9\u0600-\u06ff ]+/g,' ').split(/\s+/).filter(function(w){return w&&['real','estate','development','developments','properties','property','company','co','group','investment','investments','marketing','egypt','the','el','al'].indexOf(w)<0;}).join(' ');}
  var __companies={};
- if(__f.project)meetingRows.forEach(function(r){if(__proj(r.project)===__f.project)__companies[norm(r.companyName)]=1;});
+ if(__f.project)meetingRows.forEach(function(r){if(__proj(r.project)===__f.project){var k=__ckey(r.companyName);if(k)__companies[k]=1;}});
+ function __linked(name){var k=__ckey(name);if(!k)return false;if(__companies[k])return true;
+  return Object.keys(__companies).some(function(c){return c.length>2&&k.length>2&&(c.indexOf(k)>=0||k.indexOf(c)>=0);});}
  var orientRowsF=orientRows.filter(function(r){
   return (!__f.month||String(r.date||'').slice(0,7)===__f.month)
    &&(!__f.agent||String(r.agent||'').trim()===__f.agent)
-   &&(!__f.project||__companies[norm(r.companyName||r.company)]);});
+   &&(!__f.project||__linked(r.companyName||r.company));});
+ /* KPI strip follows the SAME filtered set as the panels (it used to stay
+    unfiltered, so panels zeroed while the top numbers did not move). */
+ (function(){function uniq(fn){var m={};orientRowsF.forEach(function(r){var k=norm(fn(r));if(k)m[k]=1;});return Object.keys(m).length;}
+  window.__ordKpi={total:orientRowsF.length,
+   agents:uniq(function(r){return r.agent;}),
+   companies:uniq(function(r){return r.companyName||r.company;}),
+   locations:uniq(function(r){return r.location;})};
+  function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+  set('oaTotal',window.__ordKpi.total);set('oaAgents',window.__ordKpi.agents);
+  set('oaCompanies',window.__ordKpi.companies);set('oaLocations',window.__ordKpi.locations);
+  var note=document.getElementById('ordFilterNote');
+  if(note){var active=__f.month||__f.agent||__f.project;
+   note.textContent=active?('Showing '+orientRowsF.length+' of '+orientRows.length+' orientations'
+     +(__f.project?(' linked to '+__f.project+' by broker company (Meeting)'):'')+'.'):'';
+   note.style.display=active?'block':'none';}
+ })();
  var meetingRowsF=meetingRows.filter(function(r){
   return (!__f.month||String(r.day||'').slice(0,7)===__f.month)
    &&(!__f.agent||String(r.salesAgent||'').trim()===__f.agent)
@@ -13183,7 +13210,7 @@ function render(){
  var brokers={};
  orientRowsF.forEach(function(r){var cn=r.companyName||r.company;var k=norm(cn);if(!k)return;if(!brokers[k])brokers[k]={name:cn,orient:0,visits:0,contracts:0};brokers[k].orient++});
  meetingRowsF.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
- var all=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient});
+ var all=Object.values(brokers).sort(function(a,b){return __f.project?(b.orient-a.orient||b.contracts-a.contracts||b.visits-a.visits):(b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient)});
  var list=showAllBrokers?all:all.slice(0,10);
  document.getElementById('ordBroker').innerHTML=all.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
   list.map(function(b){var vp=b.visits?Math.round(b.contracts/b.visits*1000)/10:0;return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+' · '+vp+'%</b></td></tr>'}).join('')+'</table></div>'+(all.length>10?'<button id="ordShowAll" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid #b9975b;background:#102a43;color:#fff;font-weight:700;cursor:pointer">'+(showAllBrokers?'Show top 10':'Show all ('+all.length+')')+'</button>':'')
@@ -13322,7 +13349,8 @@ bar.id='ordFilters';
 bar.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0';
 bar.innerHTML='<select id="ordFMonth" aria-label="Orientation month filter"><option value="">Month — All</option></select>'
 +'<select id="ordFProject" aria-label="Orientation project filter"><option value="">Project — All</option></select>'
-+'<select id="ordFAgent" aria-label="Orientation sales filter"><option value="">Sales — All</option></select>';
++'<select id="ordFAgent" aria-label="Orientation sales filter"><option value="">Sales — All</option></select>'
++'<p id="ordFilterNote" style="grid-column:1/-1;margin:0;color:#64748b;font-size:.85rem;display:none"></p>';
 function place(){var p=view.querySelector('.ord-panel');if(p&&p.parentNode&&!document.getElementById('ordFilters'))p.parentNode.insertBefore(bar,p);}
 place();setInterval(place,1000);
 function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
