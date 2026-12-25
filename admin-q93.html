@@ -12262,32 +12262,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       var html='<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8">'
         +'<style>table{border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:12px}'
         +'th{background:#102a43;color:#fff;padding:8px;text-align:left}td{padding:7px 8px;border-bottom:1px solid #dbe4ea}</style></head><body>'
-        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'<script>
-(function(){
-  function n(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
-  function coeff(r,down,balloon,years){var q=Math.round(years*4),rest=Math.max(0,1-down-balloon);if(q<1)return NaN;var ann=r===0?q:(1-Math.pow(1+r,-q))/r;return down+balloon/Math.pow(1+r,4)+(rest/q)*ann;}
-  function fmt(v){return 'EGP '+Math.round(v).toLocaleString('en-US');}
-  function calc(){
-    var price=n('npvPrice'),cd=n('npvCompanyDiscount')/100,cash=n('npvCashDiscount')/100,keep=n('npvCompanyKeep')/100;
-    var od=n('npvOrigDown')/100,ob=n('npvOrigBalloon')/100,oy=n('npvOrigYears');
-    var xd=n('npvClientDown')/100,xb=n('npvClientBalloon')/100,xy=n('npvClientYears');
-    var out=['npvFair','npvClient','npvClientPrice','npvVerdict'].map(function(id){return document.getElementById(id);});
-    if(!out[0])return;
-    var base=price*(1-cd),cashPrice=base*(1-cash),target=cashPrice/base;
-    if(!(price>0&&base>0&&oy>0&&xy>0&&od+ob<=1&&xd+xb<=1&&target>0&&target<1)){out[3].textContent='Check the numbers.';return;}
-    var lo=0,hi=1;
-    for(var i=0;i<100;i++){var mid=(lo+hi)/2;if(coeff(mid,od,ob,oy)>target)lo=mid;else hi=mid;}
-    var r=(lo+hi)/2,clientCoeff=coeff(r,xd,xb,xy),fairPrice=cashPrice/clientCoeff;
-    var fair=Math.max(0,(1-fairPrice/base)*100),client=fair*(1-keep),clientPrice=base*(1-client/100);
-    out[0].textContent=fair.toFixed(2)+'%';out[1].textContent=client.toFixed(2)+'%';out[2].textContent=fmt(clientPrice);
-    document.getElementById('npvBasePrice').textContent='From '+fmt(base)+' after company discount';
-    out[3].textContent='Client extra discount: '+client.toFixed(2)+'% · Client price: '+fmt(clientPrice);
-  }
-  ['npvPrice','npvCompanyDiscount','npvCashDiscount','npvCompanyKeep','npvOrigDown','npvOrigBalloon','npvOrigYears','npvClientDown','npvClientBalloon','npvClientYears'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc);});
-  calc();
-})();
-</script>
-</body></html>';
+        +'<h2>Real Estate Comparison — '+esc(scopeName())+'</h2>'+tableHtml()+'</body></html>';
       var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'});
       var a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
@@ -17522,6 +17497,32 @@ function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
 var polling=false;function poll(){if(polling)return;polling=true;Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();}).finally(function(){polling=false;});}
 render();poll();setInterval(poll,5000);
+})();
+</script>
+
+<script id="npv-js">
+(function(){
+  function n(id){var e=document.getElementById(id);return e?parseFloat(e.value):NaN;}
+  function coeff(r,down,balloon,years){var q=Math.round(years*4),rest=Math.max(0,1-down-balloon);if(q<1)return NaN;var ann=r===0?q:(1-Math.pow(1+r,-q))/r;return down+balloon/Math.pow(1+r,4)+(rest/q)*ann;}
+  function fmt(v){return 'EGP '+Math.round(v).toLocaleString('en-US');}
+  function calc(){
+    var price=n('npvPrice'),cd=n('npvCompanyDiscount')/100,cash=n('npvCashDiscount')/100,keep=n('npvCompanyKeep')/100;
+    var od=n('npvOrigDown')/100,ob=n('npvOrigBalloon')/100,oy=n('npvOrigYears');
+    var xd=n('npvClientDown')/100,xb=n('npvClientBalloon')/100,xy=n('npvClientYears');
+    var out=['npvFair','npvClient','npvClientPrice','npvVerdict'].map(function(id){return document.getElementById(id);});
+    if(!out[0])return;
+    var base=price*(1-cd),cashPrice=base*(1-cash),target=cashPrice/base;
+    if(!(price>0&&base>0&&oy>0&&xy>0&&od+ob<=1&&xd+xb<=1&&target>0&&target<1)){out[3].textContent='Check the numbers.';return;}
+    var lo=0,hi=1;
+    for(var i=0;i<100;i++){var mid=(lo+hi)/2;if(coeff(mid,od,ob,oy)>target)lo=mid;else hi=mid;}
+    var r=(lo+hi)/2,clientCoeff=coeff(r,xd,xb,xy),fairPrice=cashPrice/clientCoeff;
+    var fair=Math.max(0,(1-fairPrice/base)*100),client=fair*(1-keep),clientPrice=base*(1-client/100);
+    out[0].textContent=fair.toFixed(2)+'%';out[1].textContent=client.toFixed(2)+'%';out[2].textContent=fmt(clientPrice);
+    document.getElementById('npvBasePrice').textContent='From '+fmt(base)+' after company discount';
+    out[3].textContent='Client extra discount: '+client.toFixed(2)+'% · Client price: '+fmt(clientPrice);
+  }
+  ['npvPrice','npvCompanyDiscount','npvCashDiscount','npvCompanyKeep','npvOrigDown','npvOrigBalloon','npvOrigYears','npvClientDown','npvClientBalloon','npvClientYears'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('input',calc);});
+  calc();
 })();
 </script>
 
