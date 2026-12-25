@@ -17414,6 +17414,7 @@ document.getElementById('ordDownload').onclick=function(){
 var panel=document.createElement('div');panel.className='ord-panel';
 panel.innerHTML='<div class="ord-dash"><div class="ord-card"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
 if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&og.parentNode.parentNode)og.parentNode.parentNode.style.display='none';analysis.appendChild(panel);}
+var showAllBrokers=false;
 var TEAM=['Omar','Farouk','Donia','Yehia','Nada','Ahmed Hussein'];
 function render(){
  var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
@@ -17431,10 +17432,12 @@ function render(){
  var brokers={};
  orientRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].orient++});
  meetingRows.forEach(function(r){var k=norm(r.companyName);if(!k)return;if(!brokers[k])brokers[k]={name:r.companyName,orient:0,visits:0,contracts:0};brokers[k].visits++;if(norm(r.situation)==='contract'||norm(r.clientStatus)==='sold')brokers[k].contracts++});
- var list=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient}).slice(0,15);
- document.getElementById('ordBroker').innerHTML=list.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
-  list.map(function(b){var vp=b.visits?Math.round(b.contracts/b.visits*1000)/10:0;return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+' · '+vp+'%</b></td></tr>'}).join('')+'</table></div>'
+ var all=Object.values(brokers).sort(function(a,b){return b.contracts-a.contracts||b.visits-a.visits||b.orient-a.orient});
+ var list=showAllBrokers?all:all.slice(0,10);
+ document.getElementById('ordBroker').innerHTML=all.length?'<div style="overflow:auto"><table class="ord-table"><tr><th>Company</th><th>Orientation</th><th>Visits</th><th>Contracts</th></tr>'+
+  list.map(function(b){var vp=b.visits?Math.round(b.contracts/b.visits*1000)/10:0;return '<tr><td>'+esc(b.name)+'</td><td>'+b.orient+'</td><td>'+b.visits+'</td><td><b>'+b.contracts+' · '+vp+'%</b></td></tr>'}).join('')+'</table></div>'+(all.length>10?'<button id="ordShowAll" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid #b9975b;background:#102a43;color:#fff;font-weight:700;cursor:pointer">'+(showAllBrokers?'Show top 10':'Show all ('+all.length+')')+'</button>':'')
   :'<div class="ord-row"><span>Sign in to load broker ranking</span><b>—</b></div>';
+ var sb=document.getElementById('ordShowAll');if(sb)sb.onclick=function(){showAllBrokers=!showAllBrokers;render();};
 }
 function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
