@@ -2,80 +2,187 @@
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
-/* Reliability guard (2026-12-25): the sheet backend rate-limits
-   20 req/min and serializes reads+writes behind one lock, while the
-   page has many 5s pollers. Coalesce duplicate reads, cache briefly,
-   time out hung reads, and keep last-good rows on transient
-   rate-limit/empty responses so numbers never flash zero. Team
-   version: filter read rows to the signed-in sales agent's OWN
-   records here, so every Team panel is own-only even for Admin. */
+/* Reliability guard v2 (2026-12-25): backend allows 20 req/min
+   and serializes reads+writes behind one lock. Share ONE read
+   cache across every open Manager/Team tab (same origin) so all
+   tabs together stay under the limit; pause reads while a
+   save/delete lands; never let a failed/empty/partial read
+   replace good numbers. Team rows filtered to the signed-in
+   sales agent's OWN records at serve time. */
 (function(){
- if(window.__hubFetchGuard)return;window.__hubFetchGuard=1;
+ if(window.__hubFetchGuard)return;window.__hubFetchGuard=2;
  var orig=window.fetch.bind(window);
- var cache={},inflight={},lastGood={};
- var TTL=4000;
+ var TTL=7000, CLAIM_MS=12000;
  var isTeam=!location.pathname.includes('admin');
+ var tabId=Math.random().toString(36).slice(2);
+ var memCache={}, memGood={}, strikes={}, postWrite={};
+ function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function sharedCache(){return lsGet('hubReadCacheV2')||{};}
+ function writeBusy(){
+   var b=lsGet('hubWriteBusy');
+   return !!(b&&b.until>Date.now());
+ }
+ function setWriteBusy(ms){
+   lsSet('hubWriteBusy',{until:Date.now()+ms,tab:tabId});
+ }
  function normName(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ').replace('hussien','hussein');}
+ var lastOwnName='';
  function ownName(){
    var ids=['visitAgent','orientAgent','authProfileName','accountBtnLabel'];
    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
      if(el){var v=(el.value||el.textContent||'').trim();
-       if(v&&!/sign in/i.test(v))return normName(v);}}
-   return '';
+       if(v&&!/sign in/i.test(v)){lastOwnName=normName(v);return lastOwnName;}}}
+   return lastOwnName;
  }
- function filterOwn(action,text){
-   if(!isTeam)return text;
-   try{
-     var d=JSON.parse(text);
-     if(!d||d.ok!==true||!Array.isArray(d.rows))return text;
-     var me=ownName();
-     if(!me)return JSON.stringify({ok:true,rows:[],scope:'own'});
-     var key=(action==='meeting-read')?'salesAgent':'agent';
-     d.rows=d.rows.filter(function(r){return normName(r[key])===me;});
-     d.scope='own';
-     return JSON.stringify(d);
-   }catch(e){return text;}
+ function parseRows(text){
+   try{var d=JSON.parse(text);
+     if(d&&d.ok===true&&Array.isArray(d.rows))return d.rows;
+   }catch(e){}
+   return null;
+ }
+ function serve(action,rawText){
+   if(!isTeam)return rawText;
+   var rows=parseRows(rawText);
+   if(!rows)return rawText;
+   var me=ownName();
+   var key=(action==='meeting-read')?'salesAgent':'agent';
+   var out={ok:true,scope:'own',
+     rows:me?rows.filter(function(r){return normName(r[key])===me;}):[]};
+   return JSON.stringify(out);
  }
  function resp(text){return new Response(text,{status:200,headers:{'Content-Type':'application/json'}});}
+ function lastGoodText(action){
+   if(memGood[action])return memGood[action].text;
+   var sc=sharedCache()[action];
+   if(sc&&sc.text){memGood[action]={text:sc.text,count:sc.count||0};return sc.text;}
+   return null;
+ }
+ function accept(action,text){
+   /* Returns text to serve/store, or last-good when this read is
+      failed/empty/transiently smaller. */
+   var rows=parseRows(text);
+   var good=memGood[action]||null;
+   if(!rows){
+     return good?good.text:text;
+   }
+   var count=rows.length;
+   if(good&&count===0&&good.count>0)return good.text;
+   if(good&&count<good.count&&!postWrite[action]){
+     var s=strikes[action];
+     if(s&&s.count===count&&Date.now()-s.at<30000){
+       delete strikes[action];
+     }else{
+       strikes[action]={count:count,at:Date.now()};
+       return good.text;
+     }
+   }
+   delete strikes[action];
+   postWrite[action]=false;
+   memGood[action]={text:text,count:count};
+   memCache[action]={at:Date.now(),text:text,count:count};
+   var sc=sharedCache();
+   sc[action]={at:Date.now(),text:text,count:count};
+   lsSet('hubReadCacheV2',sc);
+   return text;
+ }
+ function claim(action){
+   var c=lsGet('hubReadClaim')||{};
+   var cur=c[action];
+   if(cur&&cur.tab!==tabId&&Date.now()-cur.at<CLAIM_MS)return false;
+   c[action]={tab:tabId,at:Date.now()};
+   lsSet('hubReadClaim',c);
+   return true;
+ }
+ function releaseClaim(action){
+   var c=lsGet('hubReadClaim')||{};
+   if(c[action]&&c[action].tab===tabId){delete c[action];lsSet('hubReadClaim',c);}
+ }
+ function waitShared(action,ms){
+   return new Promise(function(resolve){
+     var started=Date.now();
+     (function tick(){
+       var sc=sharedCache()[action];
+       if(sc&&sc.at>started-1000&&sc.text)return resolve(sc.text);
+       if(Date.now()-started>ms)return resolve(null);
+       setTimeout(tick,250);
+     })();
+   });
+ }
+ var inflight={};
+ function backendRead(url,opts,action){
+   if(inflight[action])return inflight[action];
+   var ctrl=window.AbortController?new AbortController():null;
+   var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+   var o2={};for(var k in opts)o2[k]=opts[k];
+   if(ctrl)o2.signal=ctrl.signal;
+   inflight[action]=orig(url,o2).then(function(r){return r.text();})
+     .then(function(text){if(timer)clearTimeout(timer);return accept(action,text);})
+     .catch(function(err){
+       if(timer)clearTimeout(timer);
+       var good=lastGoodText(action);
+       if(good)return good;
+       throw err;
+     })
+     .then(function(t){delete inflight[action];releaseClaim(action);return t;},
+           function(e){delete inflight[action];releaseClaim(action);throw e;});
+   return inflight[action];
+ }
  window.fetch=function(url,opts){
    try{
      var u=String((url&&url.url)||url||'');
-     if(u.indexOf('/functions/v1/sheet-append')>=0&&opts&&opts.method==='POST'&&typeof opts.body==='string'){
+     var isSheet=u.indexOf('/functions/v1/sheet-append')>=0;
+     var isUpdate=u.indexOf('/functions/v1/orientation-update')>=0;
+     if((isSheet||isUpdate)&&opts&&opts.method==='POST'&&typeof opts.body==='string'){
        var body=null;try{body=JSON.parse(opts.body);}catch(e){}
        if(body&&(body.action==='meeting-read'||body.action==='orientation-read')){
-         var auth=(opts.headers&&(opts.headers.Authorization||opts.headers.authorization))||'';
-         var key=body.action+'|'+String(auth).slice(-16);
+         var action=body.action;
+         var force=!!body.forceFresh;
+         if(force){
+           var clean={};for(var ck in body)if(ck!=='forceFresh')clean[ck]=body[ck];
+           var o3={};for(var ok2 in opts)o3[ok2]=opts[ok2];
+           o3.body=JSON.stringify(clean);opts=o3;
+         }
          var now=Date.now();
-         if(cache[key]&&now-cache[key].at<TTL)return Promise.resolve(resp(cache[key].text));
-         if(inflight[key])return inflight[key].then(resp);
-         var ctrl=window.AbortController?new AbortController():null;
-         var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
-         var o2={};for(var k in opts)o2[k]=opts[k];
-         if(ctrl)o2.signal=ctrl.signal;
-         inflight[key]=orig(url,o2).then(function(r){return r.text();}).then(function(text){
-           if(timer)clearTimeout(timer);
-           text=filterOwn(body.action,text);
-           var ok=false,count=0;
-           try{var d=JSON.parse(text);ok=!!(d&&d.ok===true&&Array.isArray(d.rows));count=ok?d.rows.length:0;}catch(e){}
-           if(ok&&(count>0||!lastGood[key]||lastGood[key].count===0)){
-             cache[key]={at:Date.now(),text:text};
-             lastGood[key]={text:text,count:count};
-             return text;
+         if(!force){
+           var sc=sharedCache()[action];
+           if(sc&&sc.text&&now-sc.at<TTL){
+             memGood[action]={text:sc.text,count:sc.count||0};
+             return Promise.resolve(resp(serve(action,sc.text)));
            }
-           /* rate-limited / transient empty: keep last good numbers */
-           if(lastGood[key])return lastGood[key].text;
-           return text;
-         }).catch(function(err){
-           if(timer)clearTimeout(timer);
-           if(lastGood[key])return lastGood[key].text;
-           throw err;
-         }).then(function(t){delete inflight[key];return t;},
-                 function(e){delete inflight[key];throw e;});
-         return inflight[key].then(resp);
+           if(writeBusy()){
+             var held=lastGoodText(action);
+             if(held)return Promise.resolve(resp(serve(action,held)));
+           }
+           if(!claim(action)){
+             return waitShared(action,2500).then(function(text){
+               var t=text||lastGoodText(action);
+               if(t)return resp(serve(action,t));
+               return backendRead(url,opts,action).then(function(x){return resp(serve(action,x));});
+             });
+           }
+         }
+         return backendRead(url,opts,action).then(function(x){return resp(serve(action,x));});
        }
-       if(body&&(body.type==='meeting'||body.type==='orientation')){
-         /* a save is coming: drop read cache so the next poll is fresh */
-         cache={};
+       if(body&&(body.type==='meeting'||body.type==='orientation'
+           ||body.action==='delete'||body.action==='orientation-delete'
+           ||(isUpdate&&body.fields))){
+         /* Write priority: pause competing reads in every tab
+            while it lands, then force one fresh read after. */
+         setWriteBusy(20000);
+         var startedAt=Date.now();
+         return orig(url,opts).then(function(r){
+           setWriteBusy(1500);
+           var sc2=sharedCache();
+           delete sc2['meeting-read'];delete sc2['orientation-read'];
+           lsSet('hubReadCacheV2',sc2);
+           memCache={};
+           postWrite['meeting-read']=true;postWrite['orientation-read']=true;
+           return r;
+         },function(err){
+           setWriteBusy(500);
+           throw err;
+         });
        }
      }
    }catch(e){}

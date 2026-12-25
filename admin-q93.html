@@ -2,80 +2,187 @@
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
-/* Reliability guard (2026-12-25): the sheet backend rate-limits
-   20 req/min and serializes reads+writes behind one lock, while the
-   page has many 5s pollers. Coalesce duplicate reads, cache briefly,
-   time out hung reads, and keep last-good rows on transient
-   rate-limit/empty responses so numbers never flash zero. Team
-   version: filter read rows to the signed-in sales agent's OWN
-   records here, so every Team panel is own-only even for Admin. */
+/* Reliability guard v2 (2026-12-25): backend allows 20 req/min
+   and serializes reads+writes behind one lock. Share ONE read
+   cache across every open Manager/Team tab (same origin) so all
+   tabs together stay under the limit; pause reads while a
+   save/delete lands; never let a failed/empty/partial read
+   replace good numbers. Team rows filtered to the signed-in
+   sales agent's OWN records at serve time. */
 (function(){
- if(window.__hubFetchGuard)return;window.__hubFetchGuard=1;
+ if(window.__hubFetchGuard)return;window.__hubFetchGuard=2;
  var orig=window.fetch.bind(window);
- var cache={},inflight={},lastGood={};
- var TTL=4000;
+ var TTL=7000, CLAIM_MS=12000;
  var isTeam=!location.pathname.includes('admin');
+ var tabId=Math.random().toString(36).slice(2);
+ var memCache={}, memGood={}, strikes={}, postWrite={};
+ function lsGet(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
+ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+ function sharedCache(){return lsGet('hubReadCacheV2')||{};}
+ function writeBusy(){
+   var b=lsGet('hubWriteBusy');
+   return !!(b&&b.until>Date.now());
+ }
+ function setWriteBusy(ms){
+   lsSet('hubWriteBusy',{until:Date.now()+ms,tab:tabId});
+ }
  function normName(v){return String(v||'').trim().toLowerCase().replace(/\s+/g,' ').replace('hussien','hussein');}
+ var lastOwnName='';
  function ownName(){
    var ids=['visitAgent','orientAgent','authProfileName','accountBtnLabel'];
    for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);
      if(el){var v=(el.value||el.textContent||'').trim();
-       if(v&&!/sign in/i.test(v))return normName(v);}}
-   return '';
+       if(v&&!/sign in/i.test(v)){lastOwnName=normName(v);return lastOwnName;}}}
+   return lastOwnName;
  }
- function filterOwn(action,text){
-   if(!isTeam)return text;
-   try{
-     var d=JSON.parse(text);
-     if(!d||d.ok!==true||!Array.isArray(d.rows))return text;
-     var me=ownName();
-     if(!me)return JSON.stringify({ok:true,rows:[],scope:'own'});
-     var key=(action==='meeting-read')?'salesAgent':'agent';
-     d.rows=d.rows.filter(function(r){return normName(r[key])===me;});
-     d.scope='own';
-     return JSON.stringify(d);
-   }catch(e){return text;}
+ function parseRows(text){
+   try{var d=JSON.parse(text);
+     if(d&&d.ok===true&&Array.isArray(d.rows))return d.rows;
+   }catch(e){}
+   return null;
+ }
+ function serve(action,rawText){
+   if(!isTeam)return rawText;
+   var rows=parseRows(rawText);
+   if(!rows)return rawText;
+   var me=ownName();
+   var key=(action==='meeting-read')?'salesAgent':'agent';
+   var out={ok:true,scope:'own',
+     rows:me?rows.filter(function(r){return normName(r[key])===me;}):[]};
+   return JSON.stringify(out);
  }
  function resp(text){return new Response(text,{status:200,headers:{'Content-Type':'application/json'}});}
+ function lastGoodText(action){
+   if(memGood[action])return memGood[action].text;
+   var sc=sharedCache()[action];
+   if(sc&&sc.text){memGood[action]={text:sc.text,count:sc.count||0};return sc.text;}
+   return null;
+ }
+ function accept(action,text){
+   /* Returns text to serve/store, or last-good when this read is
+      failed/empty/transiently smaller. */
+   var rows=parseRows(text);
+   var good=memGood[action]||null;
+   if(!rows){
+     return good?good.text:text;
+   }
+   var count=rows.length;
+   if(good&&count===0&&good.count>0)return good.text;
+   if(good&&count<good.count&&!postWrite[action]){
+     var s=strikes[action];
+     if(s&&s.count===count&&Date.now()-s.at<30000){
+       delete strikes[action];
+     }else{
+       strikes[action]={count:count,at:Date.now()};
+       return good.text;
+     }
+   }
+   delete strikes[action];
+   postWrite[action]=false;
+   memGood[action]={text:text,count:count};
+   memCache[action]={at:Date.now(),text:text,count:count};
+   var sc=sharedCache();
+   sc[action]={at:Date.now(),text:text,count:count};
+   lsSet('hubReadCacheV2',sc);
+   return text;
+ }
+ function claim(action){
+   var c=lsGet('hubReadClaim')||{};
+   var cur=c[action];
+   if(cur&&cur.tab!==tabId&&Date.now()-cur.at<CLAIM_MS)return false;
+   c[action]={tab:tabId,at:Date.now()};
+   lsSet('hubReadClaim',c);
+   return true;
+ }
+ function releaseClaim(action){
+   var c=lsGet('hubReadClaim')||{};
+   if(c[action]&&c[action].tab===tabId){delete c[action];lsSet('hubReadClaim',c);}
+ }
+ function waitShared(action,ms){
+   return new Promise(function(resolve){
+     var started=Date.now();
+     (function tick(){
+       var sc=sharedCache()[action];
+       if(sc&&sc.at>started-1000&&sc.text)return resolve(sc.text);
+       if(Date.now()-started>ms)return resolve(null);
+       setTimeout(tick,250);
+     })();
+   });
+ }
+ var inflight={};
+ function backendRead(url,opts,action){
+   if(inflight[action])return inflight[action];
+   var ctrl=window.AbortController?new AbortController():null;
+   var timer=ctrl?setTimeout(function(){ctrl.abort();},12000):null;
+   var o2={};for(var k in opts)o2[k]=opts[k];
+   if(ctrl)o2.signal=ctrl.signal;
+   inflight[action]=orig(url,o2).then(function(r){return r.text();})
+     .then(function(text){if(timer)clearTimeout(timer);return accept(action,text);})
+     .catch(function(err){
+       if(timer)clearTimeout(timer);
+       var good=lastGoodText(action);
+       if(good)return good;
+       throw err;
+     })
+     .then(function(t){delete inflight[action];releaseClaim(action);return t;},
+           function(e){delete inflight[action];releaseClaim(action);throw e;});
+   return inflight[action];
+ }
  window.fetch=function(url,opts){
    try{
      var u=String((url&&url.url)||url||'');
-     if(u.indexOf('/functions/v1/sheet-append')>=0&&opts&&opts.method==='POST'&&typeof opts.body==='string'){
+     var isSheet=u.indexOf('/functions/v1/sheet-append')>=0;
+     var isUpdate=u.indexOf('/functions/v1/orientation-update')>=0;
+     if((isSheet||isUpdate)&&opts&&opts.method==='POST'&&typeof opts.body==='string'){
        var body=null;try{body=JSON.parse(opts.body);}catch(e){}
        if(body&&(body.action==='meeting-read'||body.action==='orientation-read')){
-         var auth=(opts.headers&&(opts.headers.Authorization||opts.headers.authorization))||'';
-         var key=body.action+'|'+String(auth).slice(-16);
+         var action=body.action;
+         var force=!!body.forceFresh;
+         if(force){
+           var clean={};for(var ck in body)if(ck!=='forceFresh')clean[ck]=body[ck];
+           var o3={};for(var ok2 in opts)o3[ok2]=opts[ok2];
+           o3.body=JSON.stringify(clean);opts=o3;
+         }
          var now=Date.now();
-         if(cache[key]&&now-cache[key].at<TTL)return Promise.resolve(resp(cache[key].text));
-         if(inflight[key])return inflight[key].then(resp);
-         var ctrl=window.AbortController?new AbortController():null;
-         var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
-         var o2={};for(var k in opts)o2[k]=opts[k];
-         if(ctrl)o2.signal=ctrl.signal;
-         inflight[key]=orig(url,o2).then(function(r){return r.text();}).then(function(text){
-           if(timer)clearTimeout(timer);
-           text=filterOwn(body.action,text);
-           var ok=false,count=0;
-           try{var d=JSON.parse(text);ok=!!(d&&d.ok===true&&Array.isArray(d.rows));count=ok?d.rows.length:0;}catch(e){}
-           if(ok&&(count>0||!lastGood[key]||lastGood[key].count===0)){
-             cache[key]={at:Date.now(),text:text};
-             lastGood[key]={text:text,count:count};
-             return text;
+         if(!force){
+           var sc=sharedCache()[action];
+           if(sc&&sc.text&&now-sc.at<TTL){
+             memGood[action]={text:sc.text,count:sc.count||0};
+             return Promise.resolve(resp(serve(action,sc.text)));
            }
-           /* rate-limited / transient empty: keep last good numbers */
-           if(lastGood[key])return lastGood[key].text;
-           return text;
-         }).catch(function(err){
-           if(timer)clearTimeout(timer);
-           if(lastGood[key])return lastGood[key].text;
-           throw err;
-         }).then(function(t){delete inflight[key];return t;},
-                 function(e){delete inflight[key];throw e;});
-         return inflight[key].then(resp);
+           if(writeBusy()){
+             var held=lastGoodText(action);
+             if(held)return Promise.resolve(resp(serve(action,held)));
+           }
+           if(!claim(action)){
+             return waitShared(action,2500).then(function(text){
+               var t=text||lastGoodText(action);
+               if(t)return resp(serve(action,t));
+               return backendRead(url,opts,action).then(function(x){return resp(serve(action,x));});
+             });
+           }
+         }
+         return backendRead(url,opts,action).then(function(x){return resp(serve(action,x));});
        }
-       if(body&&(body.type==='meeting'||body.type==='orientation')){
-         /* a save is coming: drop read cache so the next poll is fresh */
-         cache={};
+       if(body&&(body.type==='meeting'||body.type==='orientation'
+           ||body.action==='delete'||body.action==='orientation-delete'
+           ||(isUpdate&&body.fields))){
+         /* Write priority: pause competing reads in every tab
+            while it lands, then force one fresh read after. */
+         setWriteBusy(20000);
+         var startedAt=Date.now();
+         return orig(url,opts).then(function(r){
+           setWriteBusy(1500);
+           var sc2=sharedCache();
+           delete sc2['meeting-read'];delete sc2['orientation-read'];
+           lsSet('hubReadCacheV2',sc2);
+           memCache={};
+           postWrite['meeting-read']=true;postWrite['orientation-read']=true;
+           return r;
+         },function(err){
+           setWriteBusy(500);
+           throw err;
+         });
        }
      }
    }catch(e){}
@@ -13553,9 +13660,9 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     return '';
   }
-  async function postSheetAppend(payload,accessToken,url){
+  async function postSheetAppend(payload,accessToken,url,timeoutMs){
     var controller=window.AbortController?new AbortController():null;
-    var timer=controller?setTimeout(function(){controller.abort();},45000):null;
+    var timer=controller?setTimeout(function(){controller.abort();},timeoutMs||45000):null;
     try{
       var response=await fetch(url||SHEET_APPEND_URL,{
         method:'POST',
@@ -13575,13 +13682,15 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       if(timer)clearTimeout(timer);
     }
   }
-  async function postSheetPayload(payload,url){
+  async function postSheetPayload(payload,url,fast){
     /* Auto-retry transient backend busy/rate-limit/timeout with the
        SAME clientId (server dedupes): no false 'Save failed' while
-       the record is landing, and never a duplicate. */
-    var delays=[3000,6000,12000],lastError=null;
+       the record is landing, and never a duplicate. Fast mode
+       (delete) uses shorter timeout/delays: competing reads are
+       paused by the fetch guard, so it should land first try. */
+    var delays=fast?[2000,5000]:[3000,6000,12000],lastError=null;
     for(var attempt=0;attempt<=delays.length;attempt++){
-      try{return await postSheetPayloadOnce(payload,url);}
+      try{return await postSheetPayloadOnce(payload,url,fast?20000:45000);}
       catch(error){
         lastError=error;
         var transient=error&&(error.serverError==='rate limited'
@@ -13593,7 +13702,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     }
     throw lastError;
   }
-  async function postSheetPayloadOnce(payload,url){
+  async function postSheetPayloadOnce(payload,url,timeoutMs){
     if(!supabaseClient)throw new Error('Secure saving is unavailable.');
     var sessionResult=await supabaseClient.auth.getSession();
     if(sessionResult.error)throw sessionResult.error;
@@ -13603,14 +13712,14 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       throw new Error('Sign in again to save this record.');
     }
     authState.session=session;authState.user=session.user;
-    var result=await postSheetAppend(payload,session.access_token,url);
+    var result=await postSheetAppend(payload,session.access_token,url,timeoutMs);
     if(result.response.status===401){
       var refreshed=await supabaseClient.auth.refreshSession();
       var refreshedSession=refreshed.data&&refreshed.data.session;
       if(!refreshed.error&&refreshedSession&&refreshedSession.access_token
           &&refreshedSession.access_token!==session.access_token){
         authState.session=refreshedSession;authState.user=refreshedSession.user;
-        result=await postSheetAppend(payload,refreshedSession.access_token,url);
+        result=await postSheetAppend(payload,refreshedSession.access_token,url,timeoutMs);
       }
     }
     if(result.response.status===403&&authState.user){
@@ -13672,7 +13781,35 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      duplicate retry (same clientId after a lost response) returns
      ok:true without a recordNumber and is accepted as already
      deleted. Anything else throws and the record stays. */
-  async function deleteOrientationRecord(recordNumber,clientId){
+  async function readOrientationFresh(){
+    var sessionResult=await supabaseClient.auth.getSession();
+    var session=sessionResult.data&&sessionResult.data.session;
+    if(!session||!session.access_token)throw new Error('Sign in again.');
+    var res=await fetch(SHEET_APPEND_URL,{method:'POST',
+      headers:{'Content-Type':'application/json',
+        'Authorization':'Bearer '+session.access_token,
+        'apikey':SUPABASE_PUBLISHABLE_KEY},
+      body:JSON.stringify({action:'orientation-read',forceFresh:true,
+        clientId:'del-verify-'+Date.now()})});
+    var d=await res.json();
+    if(!d||d.ok!==true||!Array.isArray(d.rows))throw new Error('read failed');
+    return d.rows;
+  }
+  function findOrientationRow(liveRows,num,expect){
+    var company=String((expect&&expect.company)||'').trim().toLowerCase();
+    var agent=String((expect&&expect.agent)||'').trim().toLowerCase()
+      .replace('hussien','hussein');
+    for(var i=0;i<liveRows.length;i++){
+      var r=liveRows[i];
+      if(Number(r.recordNumber)!==num)continue;
+      if(company&&String(r.companyName||'').trim().toLowerCase()!==company)continue;
+      if(agent&&String(r.agent||'').trim().toLowerCase()
+          .replace('hussien','hussein')!==agent)continue;
+      return r;
+    }
+    return null;
+  }
+  async function deleteOrientationRecord(recordNumber,clientId,expect){
     if(!authIsAdmin()){
       var denied=new Error('Orientation delete is Admin-only.');
       denied.status=403;denied.serverError='admin only';
@@ -13684,12 +13821,35 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       bad.status=400;bad.serverError='bad row';
       throw bad;
     }
+    /* Locate the record's ACTUAL sheet row first (recordNumber +
+       company + agent), never a num+1 guess, so a delete can
+       never clear the wrong row. Already absent = already
+       deleted (lost response earlier), verified by this read. */
+    var live=await readOrientationFresh();
+    var target=findOrientationRow(live,num,expect);
+    if(!target)return {ok:true,alreadyGone:true,recordNumber:num};
+    var sheetRow=Number(target.row)||(num+1);
     var data=await postSheetPayload(
-      {action:'delete',row:num+1,clientId:clientId},ORIENTATION_UPDATE_URL);
+      {action:'delete',row:sheetRow,clientId:clientId},
+      ORIENTATION_UPDATE_URL,true);
     if(data.recordNumber!=null&&Number(data.recordNumber)!==num){
       var mismatch=new Error('Delete failed');
       mismatch.serverError='record mismatch';
       throw mismatch;
+    }
+    /* Verify gone with a fresh read before showing success. */
+    var after=await readOrientationFresh();
+    if(findOrientationRow(after,num,expect)){
+      var retry=await postSheetPayload(
+        {action:'delete',row:sheetRow,clientId:newClientId()},
+        ORIENTATION_UPDATE_URL,true);
+      after=await readOrientationFresh();
+      if(findOrientationRow(after,num,expect)){
+        var still=new Error('Delete failed');
+        still.serverError='still present';
+        throw still;
+      }
+      return retry;
     }
     return data;
   }
@@ -15741,7 +15901,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         'Deleting record #'+record[0]+' from the sheet…');
       render(editingIndex);
       try{
-        await deleteOrientationRecord(record[0],deleteClientId);
+        await deleteOrientationRecord(record[0],deleteClientId,
+          {company:record[4],agent:record[3],date:record[2]});
       }catch(error){
         deleteBusy=false;
         setDeleteSheetBusy(false);
@@ -15758,6 +15919,8 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
           failure='Delete failed — record #'+record[0]+' was not found in the sheet. Nothing was deleted.';
         }else if(serverError==='record mismatch'){
           failure='Delete failed — the sheet confirmed a different record. Check the sheet, then try again. Nothing was deleted here.';
+        }else if(serverError==='still present'||serverError==='rate limited'){
+          failure='Delete did not land yet — the record is still in the sheet. Wait a few seconds and tap Delete record again.';
         }
         setSaveStatus($('orientDeleteStatus'),'error',failure);
         toast('Delete failed — try again.');
