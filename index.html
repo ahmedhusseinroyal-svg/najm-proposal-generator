@@ -13109,7 +13109,7 @@ var analysis=document.getElementById('orientAnalysisCard');
 var panel=document.createElement('div');panel.className='ord-panel';
 panel.innerHTML='<div class="ord-dash"><div class="ord-card ord-target"><h3>Monthly Target — 40 / Sales</h3><div id="ordTarget"></div></div><div class="ord-card ord-day"><h3>By Day</h3><div id="ordDay"></div></div><div class="ord-card ord-loc"><h3>By Location</h3><div id="ordLoc"></div></div><div class="ord-card ord-broker"><h3>Broker Companies — Visits & Contracts</h3><p class="visits-sub">Orientation linked to Meeting by company name.</p><div id="ordBroker"></div></div></div>';
 if(analysis){var og=document.getElementById('oaByAgent');if(og&&og.parentNode&&og.parentNode.parentNode)og.parentNode.parentNode.style.display='none';analysis.appendChild(panel);}
-var showAllBrokers=false;
+var showAllBrokers=false;var showAllDays=false;
 var TEAM=[];
 function render(){
  var now=new Date(),ym=now.getFullYear()+'-'+('0'+(now.getMonth()+1)).slice(-2);
@@ -13123,7 +13123,7 @@ function render(){
  function pctBars(map,total){var list=Object.values(map).sort(function(a,b){return b.n-a.n});if(!list.length)return '<div class="ord-row"><span>No data yet</span><b>0%</b></div>';return list.map(function(x){var pct=total?Math.round(x.n/total*1000)/10:0;return '<div class="ord-row"><span>'+esc(x.name)+'</span><b>'+x.n+' · '+pct+'%</b></div><div class="ord-bar"><i style="width:'+pct+'%"></i></div>'}).join('');}
  var days={},locs={};var DAYN={mon:'Monday',tue:'Tuesday',wed:'Wednesday',thu:'Thursday',fri:'Friday',sat:'Saturday',sun:'Sunday'};
  orientRows.forEach(function(r){var d=norm(r.day).slice(0,3);if(!DAYN[d]&&r.date){var dt=new Date(r.date);if(!isNaN(dt))d=['sun','mon','tue','wed','thu','fri','sat'][dt.getDay()];}var dn=DAYN[d]||'Not specified';if(!days[dn])days[dn]={name:dn,n:0};days[dn].n++;var lk=norm(r.location);if(lk){if(!locs[lk])locs[lk]={name:r.location,n:0};locs[lk].n++;}});
- document.getElementById('ordDay').innerHTML=pctBars(days,orientRows.length);
+ var dayList=Object.values(days).sort(function(a,b){return b.n-a.n});var dayMap={};(showAllDays?dayList:dayList.slice(0,3)).forEach(function(x){dayMap[x.name]=x});document.getElementById('ordDay').innerHTML=pctBars(dayMap,orientRows.length)+(dayList.length>3?'<button id="ordShowAllDays" style="margin-top:10px;padding:10px 18px;border-radius:999px;border:1px solid #b9975b;background:#102a43;color:#fff;font-weight:700;cursor:pointer">'+(showAllDays?'Show top 3':'Show all ('+dayList.length+')')+'</button>':'');var sd=document.getElementById('ordShowAllDays');if(sd)sd.onclick=function(){showAllDays=!showAllDays;render();};
  document.getElementById('ordLoc').innerHTML=pctBars(locs,orientRows.length);
  var brokers={};
  orientRows.forEach(function(r){var cn=r.companyName||r.company;var k=norm(cn);if(!k)return;if(!brokers[k])brokers[k]={name:cn,orient:0,visits:0,contracts:0};brokers[k].orient++});
