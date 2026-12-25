@@ -4085,7 +4085,7 @@ button.bo-add,button.bo-file{font:inherit}
 
       <span class="tab-r" aria-hidden="true"></span>
       <div class="view-head">
-        <h1>Daily Sales Report</h1>
+        <h1>Meeting</h1>
         <p>Record the visit when the client actually arrives. Sign in first — your agent name is stamped from your account.</p>
       </div>
 
@@ -4134,7 +4134,7 @@ button.bo-add,button.bo-file{font:inherit}
           <p class="form-foot" id="visitFoot">Your agent name is stamped from your signed-in profile. <button type="button" class="form-signin" data-auth-open>Sign in</button></p>
         </form>
       <section class="card" id="dsrAnalysis" hidden style="display:none" style="margin-top:16px;background:#f4f6f8;border:1px solid #c9d2dc">
-        <div class="form-head"><h2 style="color:#122f4d">My Day</h2><span class="tag">Daily Sales Report · Preview</span></div>
+        <div class="form-head"><h2 style="color:#122f4d">My Day</h2><span class="tag">Meeting</span></div>
         <p class="form-sub">Your own day only: visits, reservations and sales from your saved entries.</p>
         <div id="dsrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px"></div>
         <div id="dsrChart" style="margin-top:14px"></div>
@@ -4440,10 +4440,6 @@ button.bo-add,button.bo-file{font:inherit}
     </section>
   <section class="view" id="view-my-reports" aria-label="Performance" hidden inert aria-hidden="true">
 <div class="view-head"><h1>Performance</h1><p>Dashboard · Meeting · Orientation</p></div>
-<p id="mrSync" style="color:#5a6b7c">Sign in to load your live report data.</p>
-<div id="mrKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0"></div>
-<details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Analysis</b></summary><div id="mrAnalysis" style="margin-top:10px"></div></details>
-<details open style="background:#fff;border:1px solid #d5dde6;border-radius:12px;padding:14px;margin:12px 0"><summary><b style="color:#122f4d">My Report</b></summary><div id="mrTable" style="overflow:auto;margin-top:10px"></div></details>
 </section>
 
     <section class="view" id="view-broker-orientation" aria-label="Broker Orientation" hidden inert aria-hidden="true">
@@ -4923,8 +4919,8 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
   var VIEW_IDS=['overview','proposals','inventory','market','orientation','meeting','society-ads','social-media','my-reports','broker-orientation'];
   function syncViews(id){
     VIEW_IDS.forEach(function(v){
-      var el=$('view-'+v), on=v===id;
-      el.classList.toggle('active', on);
+      var el=$('view-'+v), on=v===id||(id==='my-reports'&&(v==='meeting'||v==='orientation'));
+      el.classList.toggle('active', v===id);
       el.hidden=!on;
       if(on){ el.removeAttribute('inert'); el.removeAttribute('aria-hidden'); }
       else{ el.setAttribute('inert',''); el.setAttribute('aria-hidden','true'); }
@@ -11995,46 +11991,7 @@ if (typeof window.__proposalCreate === "function"){
  window.__dsrPoll=poll;
 })();
 </script>
-<script>
-/* My Reports (Team): own-only, live from Meeting sheet via authenticated
-   meeting-read (backend returns own rows for non-admin; client also
-   filters to the signed-in name). Target 15,000,000 EGP per agent. */
-(function(){
- var TARGET=15000000;
- function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
- function token(){try{var o=JSON.parse(localStorage.getItem('hub-system-sales-auth')||'{}');return o.access_token||(o.currentSession&&o.currentSession.access_token)||'';}catch(e){return '';}}
- function myName(){var el=document.getElementById('profileName');return el?(el.value||'').trim():'';}
- function render(rows){
-  var name=myName(), first=name.split(/\s+/)[0]||'';
-  var own=rows.filter(function(x){var a=(x.salesAgent||'').trim();return a===name||(first&&a.split(/\s+/)[0]===first);});
-  if(!own.length&&rows.length&&name)own=[]; /* honest own-only */
-  var visits=own.length,
-   res=own.filter(function(x){return x.clientStatus==='Reserved'||x.situation==='Reservation';}).length,
-   sold=own.filter(function(x){return x.clientStatus==='Sold'||x.situation==='Contract';});
-  var achieved=sold.reduce(function(s,x){return s+(Number(String(x.price||'').replace(/[^0-9.]/g,''))||0);},0);
-  var remaining=Math.max(TARGET-achieved,0), prog=Math.min(100,Math.round(achieved/TARGET*100));
-  var k=document.getElementById('mrKpis'); if(!k)return;
-  k.innerHTML=[['My Target','EGP 15,000,000'],['Achieved','EGP '+achieved.toLocaleString('en-US')],['Remaining','EGP '+remaining.toLocaleString('en-US')],['Progress',prog+'%'],['Visits',visits],['Reservations',res],['Contracts',sold.length]]
-   .map(function(x){return '<div style="background:#fff;border:1px solid #d5dde6;border-radius:10px;padding:12px"><b style="color:#122f4d;font-size:20px">'+x[1]+'</b><br><span style="color:#5a6b7c">'+x[0]+'</span></div>';}).join('')
-   +'<div style="grid-column:1/-1;color:#33475e"><span style="color:#122f4d">●</span> Target &nbsp; <span style="color:#c49a3f">●</span> Achieved<div style="height:14px;background:#122f4d;border-radius:7px;margin-top:6px;position:relative"><div style="height:14px;background:#c49a3f;border-radius:7px;width:'+prog+'%"></div></div></div>';
-  function group(key){var m={};own.forEach(function(x){var v=x[key]||'—';m[v]=(m[v]||0)+1;});return Object.keys(m).sort(function(a,b){return m[b]-m[a];}).map(function(v){return '<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #eef2f6"><span>'+esc(v)+'</span><b>'+m[v]+'</b></div>';}).join('')||'<p>No records yet.</p>';}
-  document.getElementById('mrAnalysis').innerHTML='<h3>Visits by Project</h3>'+group('project')+'<h3>Client Status</h3>'+group('clientStatus')+'<h3>Visits by Source</h3>'+group('source')+'<h3>Visits by Location</h3>'+group('location');
-  document.getElementById('mrTable').innerHTML='<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'+['Date','Company','Project','Location','Client Status','Unit Code','Contracts','Price (EGP)'].map(function(h){return '<th style="text-align:left;padding:8px;border-bottom:2px solid #122f4d;color:#122f4d">'+h+'</th>';}).join('')+'</tr></thead><tbody>'
-   +own.slice().reverse().map(function(x){var c=(x.clientStatus==='Sold'||x.situation==='Contract')?'✓':'';return '<tr>'+[x.day||x.timestamp||'',x.companyName||'',x.project||'',x.location||'',x.clientStatus||x.situation||'',x.unitCode||'',c,x.price||''].map(function(v){return '<td style="padding:8px;border-bottom:1px solid #eef2f6">'+esc(v)+'</td>';}).join('')+'</tr>';}).join('')
-   +'</tbody></table>'+(own.length?'':'<p>No records yet — upload a Meeting entry and it will appear here automatically.</p>');
- }
- function poll(){
-  var t=token(),sync=document.getElementById('mrSync');
-  if(!t){if(sync)sync.textContent='Sign in to load your live report data.';return;}
-  fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:'meeting-read',clientId:'mr-'+Date.now()})})
-  .then(function(r){return r.json();}).then(function(d){
-    if(d&&d.ok&&Array.isArray(d.rows)){render(d.rows);if(sync)sync.textContent='Live from Meeting sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds · your records only';}
-    else if(sync)sync.textContent='Live read unavailable right now.';
-  }).catch(function(){if(sync)sync.textContent='Live read unavailable right now.';});
- }
- poll();setInterval(poll,5000);window.__mrPoll=poll;
-})();
-</script>
+<!-- Team Dashboard removed (Ahmed 2026-12-25): Dashboard is Manager-only. -->
 <!-- Lamp cord screen lock (Ahmed idea 2026-12-18): pull cord = light on + unlock (opens sign-in when signed out), pull again = light off + screen lock only, no sign-out. -->
 <style>
 #lampLockOverlay{position:fixed;inset:0;z-index:9990;background:rgba(4,13,26,.80);backdrop-filter:blur(2.5px) saturate(.55);-webkit-backdrop-filter:blur(2.5px) saturate(.55);transition:opacity .65s ease;display:flex;align-items:center;justify-content:center;pointer-events:auto}
@@ -13654,6 +13611,169 @@ select('dashboard');
 })();
 </script>
 
+
+
+<style id="performance-rebuild-css">
+/* Performance rebuild fix 2026-12-25: exact dark screens, no light shell/clipping.
+   Manager: Dashboard+Meeting+Orientation. Team: Meeting+Orientation own-only, NO Dashboard. */
+body.perf-active{background:#04141f!important}
+body.perf-active .identity-bg{opacity:0!important}
+body.perf-active main{background:transparent!important}
+body.perf-active .page-r{display:none!important}
+.perf-shell{overflow:hidden;max-width:100%}
+.perf-pane{overflow:hidden;max-width:100%}
+.perf-pane .tab-r{display:none!important}
+.perf-tabs.team-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* no clipped circles: grids may shrink */
+#analysisDash .an-topgrid{grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr)}
+#analysisDash .an-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr)}
+#analysisDash .an-teamgrid{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+#analysisDash .an-kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+#analysisDash .an-kpi{min-width:0}
+#analysisDash .an-kpi b{font-size:clamp(12px,1.5vw,20px);overflow-wrap:anywhere}
+#analysisDash .an-defs{min-width:0}
+#analysisDash .an-mygrid{grid-template-columns:minmax(0,132px) minmax(0,1fr)}
+#analysisDash .an-circles{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+#analysisDash .an-salesmain{grid-template-columns:minmax(0,124px) minmax(0,1fr)}
+#analysisDash .an-bars{overflow:hidden}
+/* dark banners/receipts/status, readable contrast */
+.perf-pane .save-status,.perf-pane .form-status{background:#0d2f45!important;border:1px solid #2b6f8e!important;color:#dff2ff!important;border-radius:14px;padding:12px 14px}
+.perf-pane .save-status.success,.perf-pane .form-status[data-state="saved"]{background:#07332a!important;border-color:#2dd4bf!important;color:#bbf7e8!important}
+.perf-pane .save-status.error,.perf-pane .form-status[data-state="failed"],.perf-pane .form-status[data-state="invalid"]{background:#3b1717!important;border-color:#f87171!important;color:#ffd7d7!important}
+.perf-pane .save-status.info{background:#3a2b08!important;border-color:#ffc400!important;color:#ffe9a8!important}
+.perf-pane .receipt{background:#07332a!important;border:1px solid #2dd4bf!important;color:#eafff8!important;border-radius:16px;padding:16px}
+.perf-pane .receipt h3{color:#2dd4bf!important}.perf-pane .receipt p,.perf-pane .receipt li{color:#d7fff3!important}
+.perf-pane .receipt-check{background:#2dd4bf!important;color:#071923!important}
+/* dark Orientation sheet/edit table */
+#ordSheetView{background:#082636!important;border:1px solid #f472b6;border-radius:16px;padding:14px;margin:0 0 14px;color:#eaf6ff;overflow:auto}
+#orientTableWrap{background:transparent!important;color:#eaf6ff;overflow:auto}
+#orientTableWrap table,#ordSheetView table{background:#0a2a3d!important;color:#eaf6ff!important;border-collapse:collapse;width:100%}
+#orientTableWrap th,#ordSheetView th{background:#061923!important;color:#f472b6!important;border:1px solid #24566e!important;padding:9px;text-align:left}
+#orientTableWrap td,#ordSheetView td{background:#0a2a3d!important;color:#eaf6ff!important;border:1px solid #1d465e!important;padding:9px}
+#orientTableWrap tr:nth-child(even) td{background:#0d3249!important}
+.orient-edit-btn,.orient-delete-btn{min-height:40px;border-radius:10px;font:inherit;font-weight:800;cursor:pointer;padding:7px 12px;margin:2px}
+.orient-edit-btn{background:#082636!important;color:#fff!important;border:1.5px solid #f472b6!important}
+.orient-delete-btn{background:#3b1717!important;color:#ffd7d7!important;border:1.5px solid #f87171!important}
+.orient-edit-btn:disabled,.orient-delete-btn:disabled{opacity:.45;cursor:not-allowed}
+.orient-actions{display:flex;gap:6px;flex-wrap:wrap}
+#orientEditNote{background:#0d2f45!important;border:1px solid #f472b6!important;color:#ffe4f1!important;border-radius:14px;padding:12px}
+/* no white inline cards inside Performance */
+.perf-pane details{background:#082636!important;border:1px solid #24566e!important;color:#eaf6ff!important}
+.perf-pane details summary,.perf-pane details summary b{color:#ffc400!important}
+.perf-pane [style*="background:#fff"],.perf-pane [style*="background: #fff"],.perf-pane [style*="background:#f4f6f8"],.perf-pane [style*="background:#f8fafc"]{background:#0a2a3d!important;color:#eaf6ff!important}
+
+body.perf-active .sidebar,body.perf-active .topbar{background:#061923!important;color:#eaf6ff!important;border-color:#24566e!important}
+body.perf-active .sidebar *,body.perf-active .topbar *{color:#cfe6f5!important}
+body.perf-active .sidebar [data-nav].active{background:#ffc400!important;color:#071923!important}
+body.perf-active .sidebar [data-nav].active *{color:#071923!important}
+#analysisDash .an-kpi{width:100%;max-width:108px;margin:0 auto;aspect-ratio:1/1;position:relative}
+#analysisDash .an-kpi>div{position:absolute;inset:7px;width:auto;height:auto}
+#analysisDash .an-kpi span,#analysisDash .an-kpi small{font-size:8px;overflow-wrap:anywhere}
+#analysisDash .an-barline div{font-size:14px}
+#analysisDash .an-barline b{white-space:nowrap;color:#ffc400}
+#analysisDash .an-barline span{min-width:0}
+#analysisDash .an-fun{font-size:14px;padding:11px 26px}
+#analysisDash .an-bar-group{min-width:0}
+#analysisDash .an-colname{overflow-wrap:anywhere;font-size:12px}
+
+body.perf-active .shell,body.perf-active aside.sidebar{background:#061923!important;background-image:none!important}
+body.perf-active .bottom-nav{background:#061923!important;border-color:#24566e!important}
+body.perf-active .bottom-nav *{color:#cfe6f5!important}
+#analysisDash .an-barline>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline}
+#analysisDash .an-barline>.an-track{display:block!important}
+#analysisDash .an-kpi b{white-space:nowrap;font-size:clamp(11px,1.3vw,18px)}
+#analysisDash .an-kpi span,#analysisDash .an-kpi small{white-space:nowrap;font-size:7px}
+#analysisDash .an-cols{grid-auto-columns:minmax(0,1fr);overflow:visible}
+#analysisDash .an-col{min-width:0}
+#analysisDash .an-bar{width:14px}
+#analysisDash .an-barwrap b{font-size:11px}
+
+html body.perf-active .bottom-nav{background:#061923!important;background-image:none!important}
+#analysisDash .an-mygrid{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:10px}
+#analysisDash .an-mytarget .an-donut{width:112px;height:112px}
+#analysisDash .an-mytarget .an-donut i{width:90px;height:90px}
+#analysisDash .an-barline div{font-size:12px}
+#analysisDash .an-barline b{font-size:13px}
+@media(max-width:760px){.perf-tab b{font-size:11px;letter-spacing:0}.perf-tab small{font-size:8px}}
+@media(max-width:1100px){#analysisDash .an-topgrid,#analysisDash .an-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ #analysisDash .an-teamgrid{grid-template-columns:minmax(0,1fr)}
+ #analysisDash .an-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #analysisDash .an-mygrid{grid-template-columns:minmax(0,112px) minmax(0,1fr)}
+ #analysisDash .an-salesmain{grid-template-columns:minmax(0,104px) minmax(0,1fr)}
+ #analysisDash .an-donut{width:104px;height:104px}#analysisDash .an-donut i{width:84px;height:84px}
+ .perf-tab b{white-space:normal}.perf-tab small{white-space:normal}
+}
+</style>
+
+
+<script id="performance-rebuild-js">
+(function(){
+var MANAGER=false;
+var host=document.getElementById(MANAGER?'view-reports':'view-my-reports');if(!host)return;
+/* Team: NO Dashboard at all (Ahmed 2026-12-25). Remove button, pane and old
+   My Report/My Analysis content; Meeting opens first. */
+if(!MANAGER){
+ var tabs=host.querySelector('.perf-tabs');
+ if(tabs){tabs.classList.add('team-tabs');
+  var db=tabs.querySelector('[data-perf="dashboard"]');if(db)db.remove();}
+ var dp=document.getElementById('perf-dashboard');if(dp)dp.remove();
+ var sub=host.querySelector('.perf-head-sub');if(sub)sub.textContent='My numbers only · Live · Realtime 5s';
+ var right=host.querySelector('.perf-head-right');if(right)right.innerHTML='<b>MY NUMBERS ONLY</b><span>Meeting · Orientation</span>';
+ if(window.__perfSelect)window.__perfSelect('meeting');
+}
+/* Unhide moved panes on every select + while Performance is open (belt and
+   braces with the Team syncViews fix; Manager router is class-based). */
+function unhide(){
+ ['view-meeting','view-orientation'].forEach(function(id){
+  var v=document.getElementById(id);if(!v)return;
+  if(v.closest('.perf-pane')){v.removeAttribute('hidden');v.removeAttribute('inert');v.removeAttribute('aria-hidden');v.style.display='block';}
+ });
+}
+document.addEventListener('click',function(e){
+ if(e.target.closest&&e.target.closest('.perf-tab'))setTimeout(unhide,0);
+},true);
+setInterval(function(){
+ var open=host.classList.contains('active')&&!host.hasAttribute('hidden');
+ document.body.classList.toggle('perf-active',!!open);
+ if(open)unhide();
+},400);
+unhide();
+/* Old labels out of Performance */
+host.querySelectorAll('h1,h2,h3,summary,b,span,div,p').forEach(function(el){
+ if(el.children.length)return;
+ var t=(el.textContent||'').trim();
+ if(t==='Daily Sales Report')el.textContent='Meeting';
+ else if(t==='Daily Sales Report · Preview')el.textContent='Meeting';
+ else if(t==='My Report')el.textContent='My Records';
+ else if(t==='My Analysis')el.textContent='My Dashboard';
+});
+/* Manager Orientation: Sheet/Edit really open the dark sheet view;
+   Delete/Edit buttons enabled for Admin (backend still re-checks). */
+if(MANAGER){
+ function toggleSheet(){
+  var el=document.getElementById('ordSheetView');if(!el)return;
+  var wrap=document.getElementById('orientTableWrap');
+  if(wrap){wrap.style.display='block';if(wrap.parentNode!==el)el.appendChild(wrap);}
+  el.hidden=!el.hidden;
+  if(!el.hidden){el.scrollIntoView({behavior:'smooth',block:'start'});enableButtons();}
+ }
+ ['ordSheet','ordEdit'].forEach(function(id){
+  var b=document.getElementById(id);if(!b)return;
+  b.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();toggleSheet();},true);
+ });
+ function enableButtons(){
+  var sheet=document.getElementById('orientDeleteSheet');
+  var deleting=sheet&&!sheet.hasAttribute('hidden');
+  if(deleting)return;
+  document.querySelectorAll('[data-orient-delete],[data-orient-edit]').forEach(function(b){
+   b.disabled=false;b.removeAttribute('disabled');b.setAttribute('aria-disabled','false');
+  });
+ }
+ setInterval(enableButtons,800);enableButtons();
+}
+})();
+</script>
 
 </body>
 </html>
