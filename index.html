@@ -12735,7 +12735,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
         render(cleanRows(d.rows));
         var scope=$('oaScope');
         if(scope)scope.textContent=(d.scope==='all')?'All agents':'My orientations only';
-        setSync('Live from Orientation sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every minute');
+        setSync('Live from Orientation sheet · updated '+new Date().toLocaleTimeString('en-GB')+' · refreshes every 5 seconds');
       }else{
         render(isTeam?[]:snapshotRows());
         setSync('Live Orientation read is not available yet.');
@@ -12746,7 +12746,7 @@ body.lamp-rising #lampCone{width:360px;margin-left:-180px;height:560px}
     });
   }
   poll();
-  setInterval(poll,60000);
+  setInterval(poll,5000);
   window.__orientationAnalysisPoll=poll;
 })();
 </script>
@@ -13124,8 +13124,8 @@ function render(){
 function fetchAction(action){var t=token();if(!t)return Promise.resolve([]);
  return fetch('https://fiqgnoqmddmloecmakzx.supabase.co/functions/v1/sheet-append',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({action:action,clientId:'ord-'+Date.now()})})
  .then(function(r){return r.json()}).then(function(d){return d&&d.ok&&Array.isArray(d.rows)?d.rows:[]}).catch(function(){return[]});}
-function poll(){Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();});}
-render();poll();setInterval(poll,60000);
+var polling=false;function poll(){if(polling)return;polling=true;Promise.all([fetchAction('orientation-read'),fetchAction('meeting-read')]).then(function(x){orientRows=x[0];meetingRows=x[1];render();}).finally(function(){polling=false;});}
+render();poll();setInterval(poll,5000);
 })();
 </script>
 
