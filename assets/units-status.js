@@ -29,14 +29,23 @@ window.UNITS_STATUS = {
    "status": "reserved"
   }
  ],
- "updated": "2026-12-20T13:45:04.137166+02:00",
+ "updated": "2026-12-27T19:10:08.576389+02:00",
  "counts": {
   "najm": 194,
-  "monark": 91,
-  "total": 285,
+  "monark": 92,
+  "total": 286,
   "reserved": 3
  },
  "events": [
+  {
+   "id": "2026-12-27-units-added-MK-E18-A11",
+   "kind": "added",
+   "code": "MK-E18-A11",
+   "project": "Monark",
+   "price": 10657000,
+   "area": 195,
+   "date": "2026-12-27"
+  },
   {
    "id": "2026-12-20-unit-reserved-MK-D02-A15",
    "kind": "removed",
@@ -45,6 +54,15 @@ window.UNITS_STATUS = {
    "price": 4120000,
    "area": 63,
    "date": "2026-12-20"
+  },
+  {
+   "id": "2026-12-14-units-added-NJ-C08-B42",
+   "kind": "added",
+   "code": "NJ-C08-B42",
+   "project": "NAJM",
+   "price": 8623000,
+   "area": 145,
+   "date": "2026-12-14"
   },
   {
    "id": "2026-12-14-unit-reserved-MK-D04-B62",
@@ -62,15 +80,6 @@ window.UNITS_STATUS = {
    "project": "Monark",
    "price": 9891000,
    "area": 175,
-   "date": "2026-12-14"
-  },
-  {
-   "id": "2026-12-14-units-added-NJ-C08-B42",
-   "kind": "added",
-   "code": "NJ-C08-B42",
-   "project": "NAJM",
-   "price": 8623000,
-   "area": 145,
    "date": "2026-12-14"
   }
  ]

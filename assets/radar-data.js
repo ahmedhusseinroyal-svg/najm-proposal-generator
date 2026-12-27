@@ -345,6 +345,16 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-27-units-added-monark-1910",
+   "title": "New units in Monark — 1",
+   "body": "Added to the official availability sheet: MK-E18-A11. Proposal generation is ready.",
+   "date": "Sunday 27 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "status"
+   }
+  },
+  {
    "id": "2026-12-27-daily-brief",
    "title": "Morning Real Estate Brief — Sunday 27 December 2026",
    "body": "9 items from 5 sources checked across 48 written sources: Al Arabiya Business on mortgage-finance companies entering 2027 under funding-cost and affordability pressure (EGP 41.9bn financing in 9M 2026, contracts +1% only), Enterprise on the 2027–2030 programme housing targets (1.1m units; first carried 24/26 December, not in a prior brief), three Property Plus launches (Qandil Green Line, New Capital financial district, EGP 85k/m; Casanova Villa Nova Goal, New Zayed, from EGP 16m; Athar west-Cairo pipeline), an explainer on true mortgage cost, plus steel/cement prices from Al-Masry Al-Youm and Youm7 — figures unchanged for a fifth day with the Ezz Steel conflict flagged (EGP 41,412 vs 40,850). Open the Real Estate Radar tab for the full Arabic brief.",
