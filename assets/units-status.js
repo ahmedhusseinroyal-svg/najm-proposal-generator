@@ -29,7 +29,7 @@ window.UNITS_STATUS = {
    "status": "reserved"
   }
  ],
- "updated": "2026-12-27T19:10:08.576389+02:00",
+ "updated": "2026-12-28T12:35:20.472469+02:00",
  "counts": {
   "najm": 194,
   "monark": 92,

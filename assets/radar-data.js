@@ -321,6 +321,16 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-28-sheet-edit-monark-1235",
+   "title": "Monark sheet updated",
+   "body": "Data changed in the official sheet: MK-D02-A51 (unit name).",
+   "date": "Monday 28 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "status"
+   }
+  },
+  {
    "id": "2026-12-28-daily-brief",
    "title": "Morning Real Estate Brief — Monday 28 December 2026",
    "body": "4 items from 2 sources checked across 48 written sources: Enterprise on Saudi BSC Group taking over the Nile Mall redevelopment in Maadi (closed since 2012, reopening planned July 2027, ~82 units, ~3,600 sqm) and Park St. Developments weighing Iraq expansion while keeping its Egypt focus on office/retail and serviced apartments, plus Youm7 steel and cement prices unchanged from yesterday (Ezz Steel EGP 40,850/t; cement EGP 3,820 ex-factory / 4,200 consumer) with the conflict against Al-Masry Al-Youm's figures flagged. Two items dated today on New Cairo Property were excluded as re-publications of 27 December stories. Open the Real Estate Radar tab for the full Arabic brief.",
