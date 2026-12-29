@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Manager v138 (deleted units never Reserved 2026-12-29) -->
+<!-- Manager v139 (payment tables natural, no stretch 2026-12-29) -->
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
@@ -9013,6 +9013,8 @@ function drawSheet(u, part, code){
   x.strokeStyle = DARK; x.lineWidth = 2; x.strokeRect(15, 15, 1923, 2370);
   const cell = (cx, cy, cw, ch, fill) => { x.fillStyle = fill; x.fillRect(cx, cy, cw, ch); x.strokeStyle = DARK; x.lineWidth = 1; x.strokeRect(cx, cy, cw, ch); };
   const txt = (t, cx, cy, opt = {}) => { x.fillStyle = opt.color || INK; x.font = (opt.bold ? "bold " : "") + (opt.size || 30) + "px Arial"; x.textAlign = opt.align || "center"; x.textBaseline = "middle"; x.fillText(t, cx, cy + 1); };
+  /* Ahmed 2026-12-29: numbers/text always INSIDE their column - shrink font to fit cell, never overflow */
+  const fitTxt = (t, cx, cy, maxW, opt = {}) => { let size = opt.size || 30; x.font = (opt.bold ? "bold " : "") + size + "px Arial"; while (size > 16 && x.measureText(t).width > maxW){ size -= 2; x.font = (opt.bold ? "bold " : "") + size + "px Arial"; } txt(t, cx, cy, { ...opt, size }); };
   const MX = 66, MW2 = 1953 - MX * 2;
 
   if (part === 1){
@@ -9030,7 +9032,7 @@ function drawSheet(u, part, code){
                   ["Maintenance", 250], ["Date", 191]];
     let ry = 385; const RH = 44;
     let cx = MX;
-    cols.forEach(([t, w]) => { cell(cx, ry, w, 58, DARK); txt(t, cx + w/2, ry + 29, { color: "#fff", bold: true, size: t.length > 14 ? 25 : 29 }); cx += w; });
+    cols.forEach(([t, w]) => { cell(cx, ry, w, 58, DARK); fitTxt(t, cx + w/2, ry + 29, w - 16, { color: "#fff", bold: true, size: t.length > 14 ? 25 : 29 }); cx += w; });
     ry += 58;
     const sched = backloadedSchedule2027(P.plans[0], P.parkingClub, P.maintenance);
     sched.forEach(r => {
@@ -9042,7 +9044,7 @@ function drawSheet(u, part, code){
       vals.forEach((v, i) => {
         cell(cx, ry, cols[i][1], RH, LIGHT);
         const right = i >= 3 && i <= 6;
-        txt(v, right ? cx + cols[i][1] - 14 : cx + cols[i][1]/2, ry + RH/2,
+        fitTxt(v, right ? cx + cols[i][1] - 14 : cx + cols[i][1]/2, ry + RH/2, cols[i][1] - 24,
             { size: 29, bold: i === 3, align: right ? "right" : "center" });
         cx += cols[i][1];
       });
@@ -9053,7 +9055,7 @@ function drawSheet(u, part, code){
     tot.forEach((v, i) => {
       cell(cx, ry, cols[i][1], RH + 6, DARK);
       const right = i >= 3 && i <= 6;
-      txt(v, right ? cx + cols[i][1] - 14 : cx + cols[i][1]/2, ry + (RH + 6)/2,
+      fitTxt(v, right ? cx + cols[i][1] - 14 : cx + cols[i][1]/2, ry + (RH + 6)/2, cols[i][1] - 24,
           { color: "#fff", bold: true, size: 29, align: right ? "right" : "center" });
       cx += cols[i][1];
     });
@@ -9076,14 +9078,14 @@ function drawSheet(u, part, code){
   function block(by, plan){
     let ry = by; const BRH = 92;
     cell(MX, ry, MW2, BRH, DARK);
-    txt((plan.band ? plan.band + " — " : "") + plan.title, MX + MW2/2, ry + BRH/2, { color: "#fff", bold: true, size: 40 });
+    fitTxt((plan.band ? plan.band + " — " : "") + plan.title, MX + MW2/2, ry + BRH/2, MW2 - 60, { color: "#fff", bold: true, size: 40 });
     ry += BRH;
     const rows = [["", "Area", P.area + " SQM"], ["", plan.priceLabel, fmtNum(plan.price)]]
       .concat(plan.rows.map(r => [r.pct, r.label, fmtNum(r.value)]));
     rows.forEach(r => {
-      cell(MX, ry, 240, BRH, LIGHT); txt(r[0], MX + 120, ry + BRH/2, { size: 36 });
-      cell(MX + 240, ry, MW2 - 240 - 460, BRH, LIGHT); txt(r[1], MX + 275, ry + BRH/2, { align: "left", size: 38 });
-      cell(MX + MW2 - 460, ry, 460, BRH, LIGHT); txt(r[2], MX + MW2 - 30, ry + BRH/2, { bold: true, align: "right", size: 40 });
+      cell(MX, ry, 240, BRH, LIGHT); fitTxt(r[0], MX + 120, ry + BRH/2, 216, { size: 36 });
+      cell(MX + 240, ry, MW2 - 240 - 460, BRH, LIGHT); fitTxt(r[1], MX + 275, ry + BRH/2, MW2 - 240 - 460 - 60, { align: "left", size: 38 });
+      cell(MX + MW2 - 460, ry, 460, BRH, LIGHT); fitTxt(r[2], MX + MW2 - 30, ry + BRH/2, 400, { bold: true, align: "right", size: 40 });
       ry += BRH;
     });
     return ry;
@@ -9346,6 +9348,8 @@ async function drawMkPayment(code, u, part){
   const parkingClub = garage + club;
   const cell = (cx, cy, cw, ch, fill) => { x.fillStyle = fill; x.fillRect(cx, cy, cw, ch); x.strokeStyle = DARK; x.lineWidth = 1; x.strokeRect(cx, cy, cw, ch); };
   const txt = (t, cx, cy, opt = {}) => { x.fillStyle = opt.color || INK; x.font = (opt.bold ? "bold " : "") + (opt.size || 36) + "px Arial"; x.textAlign = opt.align || "center"; x.textBaseline = "middle"; x.fillText(t, cx, cy + 1); };
+  /* Ahmed 2026-12-29: natural table, NO stretch - fixed row height, text shrinks to stay inside its column */
+  const fitTxt = (t, cx, cy, maxW, opt = {}) => { let size = opt.size || 36; x.font = (opt.bold ? "bold " : "") + size + "px Arial"; while (size > 16 && x.measureText(t).width > maxW){ size -= 2; x.font = (opt.bold ? "bold " : "") + size + "px Arial"; } txt(t, cx, cy, { ...opt, size }); };
   const plans = R.plans;
 
   if (twoPage && part === 1){
@@ -9364,7 +9368,7 @@ async function drawMkPayment(code, u, part){
                   ["Maintenance", 290], ["Date", 256]];
     let ry = panelY + 120 + 5 * 62 + 26;
     let cx = PX;
-    cols.forEach(([t, w]) => { cell(cx, ry, w, 70, DARK); txt(t, cx + w/2, ry + 35, { color: "#fff", bold: true, size: t.length > 14 ? 30 : 36 }); cx += w; });
+    cols.forEach(([t, w]) => { cell(cx, ry, w, 70, DARK); fitTxt(t, cx + w/2, ry + 35, w - 18, { color: "#fff", bold: true, size: t.length > 14 ? 30 : 36 }); cx += w; });
     ry += 70;
     const sched = backloadedSchedule2027(plans[0], parkingClub, R.maintenance);
     const RH = Math.floor((panelY + panelH - 26 - ry) / (sched.length + 1));
@@ -9377,7 +9381,7 @@ async function drawMkPayment(code, u, part){
       vals.forEach((v, i) => {
         cell(cx, ry, cols[i][1], RH, LIGHT);
         const right = i >= 3 && i <= 6;
-        txt(v, right ? cx + cols[i][1] - 16 : cx + cols[i][1]/2, ry + RH/2,
+        fitTxt(v, right ? cx + cols[i][1] - 16 : cx + cols[i][1]/2, ry + RH/2, cols[i][1] - 28,
             { size: 35, bold: i === 3, align: right ? "right" : "center" });
         cx += cols[i][1];
       });
@@ -9388,7 +9392,7 @@ async function drawMkPayment(code, u, part){
     tot.forEach((v, i) => {
       cell(cx, ry, cols[i][1], RH + 6, DARK);
       const right = i >= 3 && i <= 6;
-      txt(v, right ? cx + cols[i][1] - 16 : cx + cols[i][1]/2, ry + (RH + 6)/2,
+      fitTxt(v, right ? cx + cols[i][1] - 16 : cx + cols[i][1]/2, ry + (RH + 6)/2, cols[i][1] - 28,
           { color: "#fff", bold: true, size: 35, align: right ? "right" : "center" });
       cx += cols[i][1];
     });
@@ -9411,42 +9415,36 @@ async function drawMkPayment(code, u, part){
   const blocksY = top + 3 * SRH + 52;
   const availH = panelY + panelH - 120 - blocksY;
 
-  function block(bx, by, bw, bh, plan){
+  /* Stacked full-width blocks like NAJM (Ahmed 2026-12-29: natural, no stretch) */
+  const ROWH = (plans.length === 4 && !twoPage) ? 112 : 128;
+  function blockH(bw, plan){
+    return (ROWH + 8) + (plan.rows.length + 2) * ROWH;
+  }
+  function block(bx, by, bw, plan){
     const rows = [["", "Area", u.total + " SQM"], ["", plan.priceLabel, fmtNum(plan.price)]]
       .concat(plan.rows.map(r => [r.pct, r.label, fmtNum(r.value)]));
-    const BRH = Math.min(200, Math.floor(bh / (rows.length + 1)));
+    const wide = bw > 1500, titleH = ROWH + 8, rowH = ROWH;
     let ry = by;
-    cell(bx, ry, bw, BRH, DARK);
+    cell(bx, ry, bw, titleH, DARK);
     const title = (plan.band ? plan.band + " — " : "") + plan.title;
-    txt(title, bx + bw/2, ry + BRH/2, { color: "#fff", bold: true, size: bw > 1500 ? 48 : 36 });
-    ry += BRH;
-    const pctW = Math.round(bw * 0.13), valW = Math.round(bw * 0.25);
-    const fSize = bw > 1500 ? 46 : 36, lSize = bw > 1500 ? 46 : 34;
+    fitTxt(title, bx + bw/2, ry + titleH/2, bw - 48, { color: "#fff", bold: true, size: wide ? 48 : 38 });
+    ry += titleH;
+    const pctW = wide ? 240 : Math.round(bw * 0.12);
+    const valW = wide ? 460 : Math.max(248, Math.round(bw * 0.34));
+    const fSize = wide ? 46 : 38, lSize = wide ? 46 : 36;
     rows.forEach(r => {
-      cell(bx, ry, pctW, BRH, LIGHT); txt(r[0], bx + pctW/2, ry + BRH/2, { size: lSize });
-      cell(bx + pctW, ry, bw - pctW - valW, BRH, LIGHT); txt(r[1], bx + pctW + 36, ry + BRH/2, { align: "left", size: lSize });
-      cell(bx + bw - valW, ry, valW, BRH, LIGHT); txt(r[2], bx + bw - 32, ry + BRH/2, { bold: true, align: "right", size: fSize });
-      ry += BRH;
+      cell(bx, ry, pctW, rowH, LIGHT); fitTxt(r[0], bx + pctW/2, ry + rowH/2, pctW - 16, { size: lSize });
+      cell(bx + pctW, ry, bw - pctW - valW, rowH, LIGHT); fitTxt(r[1], bx + pctW + 28, ry + rowH/2, bw - pctW - valW - 48, { align: "left", size: lSize });
+      cell(bx + bw - valW, ry, valW, rowH, LIGHT); fitTxt(r[2], bx + bw - 24, ry + rowH/2, valW - 44, { bold: true, align: "right", size: fSize });
+      ry += rowH;
     });
     return ry;
   }
 
-  if (twoPage && part === 2){
-    const bh = Math.floor((availH - 2 * 54) / 3);
-    let y = blocksY;
-    y = block(PX, y, PW2, bh, plans[1]) + 54;
-    y = block(PX, y, PW2, bh, plans[2]) + 54;
-    block(PX, y, PW2, bh, plans[3]);
-  } else if (plans.length === 4){
-    const bw = 1056, bh = Math.floor((availH - 44) / 2);
-    block(PX, blocksY, bw, bh, plans[0]);
-    block(PX + bw + 44, blocksY, bw, bh, plans[1]);
-    block(PX, blocksY + bh + 44, bw, bh, plans[2]);
-    block(PX + bw + 44, blocksY + bh + 44, bw, bh, plans[3]);
-  } else {
-    const bw = 688, gap = 46;
-    plans.forEach((p, i) => block(PX + i * (bw + gap), blocksY, bw, availH, p));
-  }
+  const showPlans = (twoPage && part === 2) ? plans.slice(1) : plans;
+  const totalH = showPlans.reduce((t, p) => t + blockH(PW2, p), 0) + (showPlans.length - 1) * 54;
+  let by = blocksY + Math.max(0, Math.floor((availH - totalH) / 2));
+  showPlans.forEach(p => { by = block(PX, by, PW2, p) + 54; });
   x.fillStyle = "rgb(232,119,34)"; x.font = "italic bold 68px Arial"; x.textAlign = "right"; x.textBaseline = "alphabetic";
   x.fillText("R", 2270, panelY + panelH - 26);
   return c;
