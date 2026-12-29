@@ -6421,7 +6421,7 @@ button.bo-add,button.bo-file{font:inherit}
    assets/mk/lay/ (Monark); the preview per-unit layout folders
    are not uploaded. No high-res set exists live, so the magnifier
    uses the same live file. */
-function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay/':'assets/layouts/')+code+'.jpg';}
+function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay/':'assets/layouts/')+code+'.jpg?v=202612291545';}
 (function(){
   "use strict";
   var ICONS = {
@@ -9500,7 +9500,7 @@ async function composeMkPages(code, u, step){
   /* start every download at once instead of page by page */
   for (const n of [2, 3, 4, 5, 9, 10]) loadImg(`${tpl}/s${n}.jpg`);
   loadImg(`${tpl}/bc.jpg`); loadImg(`${tpl}/pay.jpg`);
-  loadImg(`assets/mk/loc/${code}.jpg`); loadImg(`assets/mk/lay/${code}.jpg`);
+  loadImg(`assets/mk/loc/${code}.jpg`); loadImg(`assets/mk/lay/${code}.jpg?v=202612291545`);
   loadImg(u.deck === "q" ? "assets/mk/rlogo-q.jpg" : "assets/mk/rlogo.jpg");
   const pages = [];
   const total = mkDeliveryYears(u) === 4 ? 12 : 11;
@@ -9520,7 +9520,7 @@ async function composeMkPages(code, u, step){
       x.fillText("Villa", 605, 566);
     }
     return c; })(), "Location page");
-  await add(loadImg(`assets/mk/lay/${code}.jpg`), "Layout page");
+  await add(loadImg(`assets/mk/lay/${code}.jpg?v=202612291545`), "Layout page");
   step("Payment page", pages.length / total);
   if (mkDeliveryYears(u) === 4){
     pages.push(await drawMkPayment(code, u, 1));
