@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Manager v137 (sheet-only rebuild 2026-12-29) -->
+<!-- Manager v138 (deleted units never Reserved 2026-12-29) -->
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
@@ -9793,6 +9793,12 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   var US_RESERVED={};
   (US_CHAIN.reserved||[]).forEach(function(e){
     if(e&&e.code&&e.status==='reserved')US_RESERVED[e.code]=e;});
+  /* Ahmed 2026-12-29: units deleted completely (old tab) are NOT
+     Reserved — a stale local snapshot diff must not resurrect them
+     in Unit Status. Reserved list = units-status.js reserved only. */
+  var US_DELETED={};
+  (US_CHAIN.events||[]).forEach(function(ev){
+    if(ev&&ev.kind==='deleted'&&ev.code)US_DELETED[ev.code]=true;});
   (US_CHAIN.events||[]).forEach(function(ev){
     if(!ev||!ev.code||!ev.kind)return;
     var id='inventory-'+ev.kind+'-'+ev.code+'-'+(ev.price||0);
@@ -9903,7 +9909,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         }
       });
       Object.keys(stored.snapshot).forEach(function(code){
-        if(!current[code]){
+        if(!current[code]&&!US_DELETED[code]){
           var before=stored.snapshot[code];
           fresh.push({id:'inventory-removed-'+code+'-'+before.price,
             kind:'removed',code:code,project:before.project,
@@ -9955,8 +9961,11 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
         savedAt:new Date().toISOString()}));
     }catch(e){/* storage unavailable: seeded events still show */}
     /* removed units block proposal generation while Reserved */
+    events=events.filter(function(ev){
+      return !(ev.kind==='removed'&&US_DELETED[ev.code]);});
     var reservedEvents=events
-      .filter(function(ev){return ev.kind==='removed';});
+      .filter(function(ev){return ev.kind==='removed'
+        &&(!US_CHAIN.events||US_RESERVED[ev.code]);});
     Object.keys(US_RESERVED).forEach(function(code){
       var e=US_RESERVED[code];
       var age=e.reservedDate
