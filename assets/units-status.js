@@ -29,14 +29,38 @@ window.UNITS_STATUS = {
    "status": "reserved"
   }
  ],
- "updated": "2026-12-29T14:33:08.361577+02:00",
+ "updated": "2026-12-29T14:52:53.032516+02:00",
  "counts": {
   "najm": 194,
-  "monark": 132,
-  "total": 326,
+  "monark": 129,
+  "total": 323,
   "reserved": 3
  },
  "events": [
+  {
+   "id": "2026-12-29-units-deleted-MK-C11-B12",
+   "kind": "deleted",
+   "code": "MK-C11-B12",
+   "project": "Monark",
+   "price": 7981000,
+   "date": "2026-12-29"
+  },
+  {
+   "id": "2026-12-29-units-deleted-MK-B10-B03",
+   "kind": "deleted",
+   "code": "MK-B10-B03",
+   "project": "Monark",
+   "price": 11602000,
+   "date": "2026-12-29"
+  },
+  {
+   "id": "2026-12-29-units-deleted-MK-A07-B11",
+   "kind": "deleted",
+   "code": "MK-A07-B11",
+   "project": "Monark",
+   "price": 9911000,
+   "date": "2026-12-29"
+  },
   {
    "id": "2026-12-29-units-added-MK-T27-L03",
    "kind": "added",
@@ -2059,7 +2083,7 @@ window.UNITS_STATUS = {
    "code": "MK-Q22-C21",
    "project": "Monark",
    "price": 19157000,
-   "oldPrice": 18599000,
+   "oldPrice": 19157000,
    "date": "2026-12-29",
    "deliveryYears": 1,
    "oldDeliveryYears": 2
@@ -2457,7 +2481,7 @@ window.UNITS_STATUS = {
    "code": "MK-B10-A13",
    "project": "Monark",
    "price": 11397000,
-   "oldPrice": 10742000,
+   "oldPrice": 11397000,
    "date": "2026-12-29",
    "deliveryYears": 1,
    "oldDeliveryYears": 2
