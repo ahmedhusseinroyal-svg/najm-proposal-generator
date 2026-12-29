@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Manager v140 (layout floor title removed, code+area top-left 2026-12-29) -->
+<!-- Manager v141 (finishing installment 12 years NAJM+Monark 2026-12-29) -->
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
@@ -9113,7 +9113,7 @@ function drawDataPage(code, u){
   const floorTxt = u.floor === "L" ? "Lower Ground" : String(u.floor);
   x.fillStyle = "rgb(60,60,60)"; x.font = `bold ${30 * S}px Arial`;
   x.fillText(`Building ${u.building}  •  Entrance ${u.entrance}  •  Floor ${floorTxt}  •  Unit ${u.unit}`, 60 * S, 300 * S);
-  const finTxt = u.finishing == null ? "-" : `${fmtMoney(u.finishing)}  •  Installment up to 10 years`;
+  const finTxt = u.finishing == null ? "-" : `${fmtMoney(u.finishing)}  •  Installment up to 12 years`;
   const rows = [
     ["Type", u.type], ["Bedrooms", u.beds],
     ["Sellable Area", fmtArea(u.sellable)], ["Garden Area", fmtArea(u.garden)],
@@ -9476,7 +9476,7 @@ function drawMkDataPage(code, u){
     ["Original Price", fmtMoney(u.price)]
   ];
   if (u.finishing != null && u.letter !== "T" && u.letter !== "Q")
-    rows.push(["Finishing (Optional)", `${fmtMoney(u.finishing)}  •  Installment up to 10 years`]);
+    rows.push(["Finishing (Optional)", `${fmtMoney(u.finishing)}  •  Installment up to 12 years`]);
   if (u.letter !== "T" && u.letter !== "Q")
     rows.push(["Garage", fmtMoney(u.garage)]);
   rows.push(["Clubhouse", fmtMoney(u.clubhouse)]);
