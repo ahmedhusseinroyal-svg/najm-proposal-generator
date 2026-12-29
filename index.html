@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Team v133 (finishing installment 12 years NAJM+Monark 2026-12-29) -->
+<!-- Team v134 (finishing installment 12 years NAJM+Monark 2026-12-29) -->
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
@@ -8729,7 +8729,8 @@ function drawSheet(u, part, code){
     txt("10Y Payment Plan - Back Loaded", 1953/2, 70, { color: "#fff", bold: true, size: 52 });
     const head = [["Unit No :", code || ""], ["Original Price :", fmtNum(P.original)],
                   ["Garage  :", fmtNum(P.garage)], ["Club House   :", fmtNum(P.clubhouse)],
-                  ["Maintenance Method 8% :", fmtNum(P.maintenance)]];
+                  ["Maintenance Method 8% :", fmtNum(P.maintenance)],
+                  ["Delivery Date :", ((u && Number(u.deliveryYears)) || 4) + " Years"]];
     head.forEach((r, i) => {
       const ry = 115 + i * 50;
       cell(MX, ry, 560, 50, DARK); txt(r[0], MX + 30, ry + 25, { color: "#fff", bold: true, align: "left", size: 32 });
@@ -8738,7 +8739,7 @@ function drawSheet(u, part, code){
     const cols = [["", 120], ["10 Years", 260], ["%", 130], ["Original Price", 290],
                   ["Installment per month", 300], ["Club house & Parking", 280],
                   ["Maintenance", 250], ["Date", 191]];
-    let ry = 385; const RH = 44;
+    let ry = 435; const RH = 44;
     let cx = MX;
     cols.forEach(([t, w]) => { cell(cx, ry, w, 58, DARK); fitTxt(t, cx + w/2, ry + 29, w - 16, { color: "#fff", bold: true, size: t.length > 14 ? 25 : 29 }); cx += w; });
     ry += 58;
@@ -8772,7 +8773,7 @@ function drawSheet(u, part, code){
 
   /* page 2: remaining systems, exactly as the sheet's Delivery 4 tab */
   const RH = 56;
-  [["Area", P.area + " SQM"], ["Original Price", fmtNum(P.original)], ["Delivery", "4 Years"]].forEach((r, i) => {
+  [["Area", P.area + " SQM"], ["Original Price", fmtNum(P.original)], ["Delivery Date", ((u && Number(u.deliveryYears)) || 4) + " Years"]].forEach((r, i) => {
     const ry = 50 + i * RH;
     cell(MX, ry, 560, RH, DARK); txt(r[0], MX + 280, ry + RH/2, { color: "#fff", bold: true, size: 32 });
     cell(MX + 560, ry, 420, RH, LIGHT); txt(r[1], MX + 560 + 395, ry + RH/2, { bold: true, align: "right", size: 32 });
@@ -8826,7 +8827,7 @@ function drawDataPage(code, u){
     ["Type", u.type || "-"], ["Bedrooms", u.beds || "-"],
     ["Sellable Area (m²)", fmtArea(u.sellable)], ["Garden Area (m²)", fmtArea(u.garden)],
     ["Terrace Area (m²)", fmtArea(u.terrace)], ["Total Area (m²)", fmtArea(u.total)],
-    ["Original Price", fmtMoney(u.price)], ["Delivery", "4 Years"],
+    ["Original Price", fmtMoney(u.price)], ["Delivery Date", ((u && Number(u.deliveryYears)) || 4) + " Years"],
     ["Finishing (Optional)", finTxt], ["Garage", fmtMoney(u.garage)], ["Clubhouse", fmtMoney(u.clubhouse)]
   ];
   let ry = 400 * S; const rh = 62 * S;
@@ -9044,7 +9045,8 @@ async function drawMkPayment(code, u, part){
     txt("10Y Payment Plan - Back Loaded", MW / 2, panelY + 62, { color: "#fff", bold: true, size: 64 });
     const head = [["Unit No :", code], ["Original Price :", fmtNum(R.original)],
                   ["Garage  :", fmtNum(garage)], ["Club House   :", fmtNum(club)],
-                  ["Maintenance Method 8% :", fmtNum(R.maintenance)]];
+                  ["Maintenance Method 8% :", fmtNum(R.maintenance)],
+                  ["Delivery Date :", mkDeliveryYears(u) + " Years"]];
     head.forEach((r, i) => {
       const ry = panelY + 120 + i * 62;
       cell(PX, ry, 690, 62, DARK); txt(r[0], PX + 36, ry + 31, { color: "#fff", bold: true, align: "left", size: 39 });
@@ -9053,7 +9055,7 @@ async function drawMkPayment(code, u, part){
     const cols = [["", 140], ["10 Years", 300], ["%", 150], ["Original Price", 340],
                   ["Installment per month", 350], [garage ? "Club house & Parking" : "Club house", 330],
                   ["Maintenance", 290], ["Date", 256]];
-    let ry = panelY + 120 + 5 * 62 + 26;
+    let ry = panelY + 120 + 6 * 62 + 26;
     let cx = PX;
     cols.forEach(([t, w]) => { cell(cx, ry, w, 70, DARK); fitTxt(t, cx + w/2, ry + 35, w - 18, { color: "#fff", bold: true, size: t.length > 14 ? 30 : 36 }); cx += w; });
     ry += 70;
@@ -9089,7 +9091,7 @@ async function drawMkPayment(code, u, part){
   /* NAJM page-2 design: summary boxes, then plan blocks */
   const top = panelY + 44, SRH = 68;
   const delTxt = mkDeliveryYears(u) + (mkDeliveryYears(u) === 1 ? " Year" : " Years");
-  [["Area", u.total + " SQM"], ["Original Price", fmtNum(R.original)], ["Delivery", delTxt]].forEach((r, i) => {
+  [["Area", u.total + " SQM"], ["Original Price", fmtNum(R.original)], ["Delivery Date", delTxt]].forEach((r, i) => {
     const ry = top + i * SRH;
     cell(PX, ry, 690, SRH, DARK); txt(r[0], PX + 345, ry + SRH/2, { color: "#fff", bold: true, size: 39 });
     cell(PX + 690, ry, 520, SRH, LIGHT); txt(r[1], PX + 690 + 490, ry + SRH/2, { bold: true, align: "right", size: 39 });
@@ -9159,7 +9161,8 @@ function drawMkDataPage(code, u){
     ["Type", u.type || "-"], ["Bedrooms", bedsTxt],
     ["Sellable Area (m²)", fmtArea(u.sellable)], ["Garden Area (m²)", fmtArea(u.garden)],
     ["Terrace Area (m²)", u.letter === "T" ? "-" : fmtArea(u.terrace)], ["Total Area (m²)", fmtArea(u.total)],
-    ["Original Price", fmtMoney(u.price)]
+    ["Original Price", fmtMoney(u.price)],
+    ["Delivery Date", mkDeliveryYears(u) + (mkDeliveryYears(u) === 1 ? " Year" : " Years")]
   ];
   if (u.finishing != null && u.letter !== "T" && u.letter !== "Q")
     rows.push(["Finishing (Optional)", `${fmtMoney(u.finishing)}  •  Installment up to 12 years`]);
