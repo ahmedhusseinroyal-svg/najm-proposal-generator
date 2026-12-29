@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Team v131 (payment tables natural, no stretch 2026-12-29) -->
+<!-- Team v132 (layout floor title removed, code+area top-left 2026-12-29) -->
 <html lang="en">
 <head>
 <script id="hub-fetch-guard">
@@ -8895,8 +8895,9 @@ async function composePages(code, u, step){
     } else if (n === 6){
       if (!hasLayout) continue;
       x.fillStyle = "#fff"; x.fillRect(0, 355, PW, 200);
-      x.fillStyle = NAVY_T; x.font = "bold 105px Arial"; x.textAlign = "center"; x.textBaseline = "middle";
-      x.fillText(FLOOR_TITLES[u.floor], PW / 2, 462);
+      /* Ahmed 2026-12-29: no floor sentence on layout page — unit code + area, top-left above layout, small */
+      x.fillStyle = "rgb(0,102,98)"; x.font = "bold 64px Georgia, \"Times New Roman\", serif"; x.textAlign = "left"; x.textBaseline = "middle";
+      x.fillText(code + "  \u2022  " + u.total + " m\u00b2", 120, 462);
       const [bx, by, bw, bh] = G.p6box;
       x.fillStyle = "#fff"; x.fillRect(bx, by, bw, bh);
       const lay = await loadImg("assets/layouts/" + code + ".jpg");
@@ -9202,7 +9203,16 @@ async function composeMkPages(code, u, step){
       x.fillText("Villa", 605, 566);
     }
     return c; })(), "Location page");
-  await add(loadImg(`assets/mk/lay/${code}.jpg?v=202612291545`), "Layout page");
+  await add((async () => { const img = await loadImg(`assets/mk/lay/${code}.jpg?v=202612291545`);
+    const c = mkCanvas(), x = c.getContext("2d");
+    x.drawImage(img, 0, 0, MW, MH);
+    /* Ahmed 2026-12-29: no floor sentence on layout page — white out the baked
+       big floor title, unit code + area top-left above the layout, small */
+    x.fillStyle = "#fff"; x.fillRect(0, 400, MW, 400);
+    x.fillStyle = TEAL_C; x.font = "bold 92px Georgia, \"Times New Roman\", serif";
+    x.textAlign = "left"; x.textBaseline = "middle";
+    x.fillText(code + "  \u2022  " + u.total + " m\u00b2", 140, 1540);
+    return c; })(), "Layout page");
   step("Payment page", 0.65 + 0.25 * pages.length / total);
   if (mkDeliveryYears(u) === 4){
     pages.push(await drawMkPayment(code, u, 1));
