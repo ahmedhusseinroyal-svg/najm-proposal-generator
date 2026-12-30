@@ -2,6 +2,59 @@
 window.RADAR_DATA = {
  "digest": [
   {
+   "date": "الأربعاء 30 ديسمبر 2026",
+   "items": [
+    {
+     "source": "العربية Business",
+     "title": "خصومات 30% .. ضغوط السيولة تدفع شركات مصرية لبيع العقارات بالجملة",
+     "body": "مؤرخ اليوم (ساعة النشر غير ظاهرة): تنامي صفقات البيع بالجملة Bulk Deals في السوق العقارية المصرية، بشراء مؤسسات ومستثمرين خليجيين مجموعات كبيرة من الوحدات وعمارات كاملة في صفقة واحدة والتعامل مع العقار كأصل تشغيلي مدر لعائد دوري. متعاملون كشفوا للعربية Business عن صفقات بقيم 3 إلى 4 مليارات جنيه وبخصومات 20% إلى 30% بحسب الحجم وشروط السداد. أبرز مثال: شراء وحدات في مشروع رأس الحكمة (مدن القابضة الإماراتية) لصالح مستثمرين سعوديين في نوفمبر الماضي بنحو 74.36 مليون دولار (4 مليارات جنيه)؛ مخطط المشروع نحو 170 مليون متر مربع واستثمارات مستهدفة نحو 110 مليارات دولار بحلول 2045. أيمن سامي مدير مكتب JLL بالقاهرة: صفقات الجملة تصاعدت بوضوح هذا العام مع التحول من إعادة البيع إلى الاستثمار التأجيري. وعلاء الشيخ رئيس القطاع التجاري بـK Developments: الشركة باعت بالجملة أكثر من 200 وحدة في PAUSE North Coast بقيمة تجاوزت 1.5 مليار جنيه في نوفمبر، والمشتري جهة حكومية وجمعية تابعة لها، بالتقسيط وبمقدم نحو 10%. الدافع لدى المطورين سيولة سريعة لتمويل الإنشاءات وسداد أقساط الأراضي، وتتركز الصفقات في المشروعات تحت الإنشاء.",
+     "url": "https://www.alarabiya.net/aswaq/special-stories/2026/12/30/-%D8%AE%D8%B5%D9%88%D9%85%D8%A7%D8%AA-30-%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%B3%D9%88%D9%84%D8%A9-%D8%AA%D8%AF%D9%81%D8%B9-%D8%B4%D8%B1%D9%83%D8%A7%D8%AA-%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D9%84%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A8%D8%A7%D9%84%D8%AC%D9%85%D9%84%D8%A9"
+    },
+    {
+     "source": "Enterprise",
+     "title": "Egypt’s developers end 2026 with homes sold and still to build as buyers pay more slowly",
+     "body": "نشرة الأربعاء 30 ديسمبر 2026 (Hardhats): المطورون ينهون 2026 بقائمة طويلة من وحدات مباعة لم تبن بعد وبتمويل أصعب؛ نمو المبيعات أقل من التضخم والمشترون يطيلون السداد، ومشروعا قانونين سيحجزان أموال المشترين في حسابات ضمان escrow. الجنيه انزلق من 46.83 إلى 56.12 مقابل الدولار أواخر أكتوبر ثم تعافى إلى 53.85 أمس، والإيداع لليلة واحدة أنهى العام عند 20%. وحدات أكبر 10 مطورين (The Board Consulting) تراجعت 3% سنويًا في النصف الأول بينما ارتفعت المبيعات 2.9% إلى 670 مليار جنيه، مقابل تضخم 13.4% في فبراير و14.3% في نوفمبر؛ وقائمة Keller Williams Egypt وGateway Financials سجلت 1.07 تريليون جنيه حتى نهاية سبتمبر ⚠️ رقمان مختلفان في النطاق والفترة والمصدر، الاختلاف معلم دون حسم. التمويل العقاري أقل من 1% من الناتج المحلي (AmCham Egypt) فالمطورون يقومون بدور بنك المشتري: كانوا يحصلون حتى 70% من قيمة العقد قبل التسليم والآن التحصيل غالبًا لا يصل 50% بحلول السنة الرابعة، وطلعت مصطفى وحدها احتفظت بـ180.4 مليار جنيه شيكات مؤجلة لوحدات غير مسلمة في الربع الأول. منصة إعادة البيع Aqar Exit سجلت أكثر من 9.8 ألف طلب نقل عقد حتى سبتمبر بقيمة 72.2 مليار جنيه. الأسمنت ارتفع 26.2% سنويًا في مايو (الجهاز المركزي للإحصاء) والشهادة الخضراء الإلزامية في خمس مدن جديدة تضيف 5–20% للتكلفة الأولية. ستة مطورين مدرجين حصلوا على تسهيلات 52.2 مليار جنيه بين مارس 2025 وأغسطس 2026 (Savills Egypt)، وستة صناديق عقارية صافي أصولها 12.6 مليار جنيه بنهاية الربع الثاني (الرقابة المالية). تقويم التسليم: Keller Williams تحصي 70 مشروعًا مدرجًا لعام 2027 و207 لعام 2030.",
+     "url": "https://enterpriseam.com/egypt/hardhats/egypts-developers-end-2026-with-homes-sold-and-still-to-build-as-buyers-pay-more-slowly/"
+    },
+    {
+     "source": "مصراوي",
+     "title": "\"التمويل العقاري\" يحذر من صعوبة الاقتراض خارج المبادرات",
+     "body": "نشر اليوم 07:15 صباحًا: أيمن عبد الحميد عضو الاتحاد المصري للتمويل العقاري قال إن تمويلًا عقاريًا بمليون جنيه خارج المبادرات المدعومة يتطلب دخلًا شهريًا نحو 50 ألف جنيه وقسطًا يقترب من 25 ألف جنيه (50% من الدخل). فائدة البنك المركزي المعلنة 21% وشركات التمويل تقترض من البنوك فوقها بـ1.5 أو 2% ثم تبيع للعميل بزيادة 2% أخرى فتصل التكلفة إلى 25%؛ وعندما كانت الفائدة 14% كان دخل طالب المليون 30 ألف جنيه. الوحدة التي كانت بمليون جنيه أوائل 2022 أصبحت اليوم بـ3 ملايين جنيه. في المقابل التمويل المدعوم للإسكان الاجتماعي والمتوسط يعمل بـ8% ولمدد حتى 30 سنة لمحدودي الدخل، ووحدات الإسكان الاجتماعي كاملة التشطيب حتى لا يجمع المستفيد بين قسط التمويل وتكاليف التشطيب وإيجار المسكن الحالي.",
+     "url": "https://www.masrawy.com/news/realestate-news/details/2026/12/30/3101299/-%D8%A7%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A-%D9%8A%D9%83%D8%B4%D9%81-%D8%AA%D9%83%D9%84%D9%81%D8%A9-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B1%D8%A7%D8%B6-%D8%A8%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-25-"
+    },
+    {
+     "source": "البوابة العقارية",
+     "title": "شركة «Winvestor Developments» تحصل على القرار الوزاري لمشروع «WV Community» بالتجمع السادس",
+     "body": "نشر اليوم 03:00 صباحًا: حصلت وينفستور للاستثمار والتطوير العقاري على القرار الوزاري رقم 2031 الصادر 27 ديسمبر 2026 باعتماد تخطيط وتقسيم قطعة الأرض AP-9/1 المقام عليها مشروع WV Community بالتجمع السادس في القاهرة الجديدة على 19.197 فدان. المشروع 15 عمارة سكنية أرضي و8 أدوار متكررة، وحدات غرفة وغرفتين وثلاث غرف ودوبليكس وبنتهاوس، ومنتجات سكنية وفندقية وخدمية وتجارية تشمل مسجدًا وClubhouse و6 حمامات سباحة ومنطقة تجارية وإدارية Strip Mall أرضي و3 أدوار. الشركاء: Gravity لإدارة الفندق، وHany Saad Innovations للتصميمات، وCriteria Design Group للمخطط العام، وفودافون مصر وGIG Egypt. ⚠️ الخبر نفسه ظهر عند بروبرتي بلس مساء 29 ديسمبر ولم يدخل موجز أمس، فينشر هنا بلينك البوابة العقارية المؤرخ اليوم.",
+     "url": "https://www.aqar-gate.com/%d8%b4%d8%b1%d9%83%d8%a7%d8%aa/%d8%b4%d8%b1%d9%83%d8%a9-winvestor-developments-%d8%aa%d8%ad%d8%b5%d9%84-%d8%b9%d9%84%d9%89-%d8%a7%d9%84%d9%82%d8%b1%d8%a7%d8%b1-%d8%a7%d9%84%d9%88%d8%b2%d8%a7%d8%b1%d9%8a-%d9%84%d9%85/"
+    },
+    {
+     "source": "اليوم السابع",
+     "title": "سعر الحديد اليوم الأربعاء 30 ديسمبر 2026 بكم قيمة الطن؟",
+     "body": "نشر اليوم 02:00 صباحًا: ثبات الحديد بمتوسط 40 ألف جنيه للطن ويصل إلى 42 ألفًا وفق أسعار مبيعات نوفمبر. تسليم أرض المصنع: عز (الدخيلة) أطوال 40,850 واللفائف 38,000، بشاي 40,200، السويس للصلب 39,950، المراكبي 39,800 واللفائف 38,500، الجارحي 39,200، المصريين 38,500، الجيوشي 36,500 جنيهًا. ⚠️ عز 40,850 مطابق لرقم اليوم السابع أمس (قائمة نوفمبر معاد نشرها) ويختلف عن المصري اليوم اليوم 41,412 — تضارب معلم دون حسم.",
+     "url": "https://www.youm7.com/story/2026/12/30/سعر-الحديد-اليوم-الأربعاء-30-ديسمبر-2026-بكم-قيمة-الطن/7673407"
+    },
+    {
+     "source": "اليوم السابع",
+     "title": "هل تغيرت الأسعار ؟ سعر الأسمنت اليوم الأربعاء 30 ديسمبر 2026",
+     "body": "نشر اليوم 08:00 صباحًا: استقرار الأسمنت عند نحو 4,000 جنيه للطن في المصانع والسوق، متوسط تسليم أرض المصنع نحو 3,820 جنيهًا والسعر النهائي للمستهلك نحو 4,200 جنيه بحسب التوزيع والنقل. صادرات الأسمنت المصري تصل إلى 95 دولة ومصر ثالث أكبر مصدر عالميًا والأولى عربيًا بصادرات تجاوزت 800 مليون دولار أول 11 شهرًا من 2025 كما ورد حرفيًا. ⚠️ متن الخبر نفسه يقول «اليوم الثلاثاء 29 ديسمبر 2026» رغم نشر اليوم، والأرقام مطابقة لأمس، وتختلف متوسطاته (4,200/3,820) عن المصري اليوم اليوم (4,100/3,900) — لا حسم.",
+     "url": "https://www.youm7.com/story/2026/12/30/هل-تغيرت-الأسعار-سعر-الأسمنت-اليوم-الأربعاء-30-ديسمبر-2026/7673409"
+    },
+    {
+     "source": "المصري اليوم",
+     "title": "سعر طن الحديد والأسمنت ومواد البناء اليوم الأربعاء 30 ديسمبر 2026",
+     "body": "مؤرخ اليوم (ساعة النشر غير ظاهرة)، نقلًا عن بوابة الأسعار المحلية بمجلس الوزراء تسليم أرض المصنع: عز (الدخيلة) أطوال 41,412 جنيهًا، الاستثماري 39,114، المراكبي 39,800، السويس للصلب 39,950، الجارحي 39,200، المصريين 38,500، المدينة 38,000، النوبارية 37,000، الجيوشي 36,500. الأسمنت متوسط المستهلك نحو 4,100 وأرض المصنع نحو 3,900؛ الرمادي 4,103، السويس 3,880، مصر بني سويف 3,720، السويدي 3,650 جنيهًا. ⚠️ عز 41,412 مطابق لرقم المصري اليوم أمس ويختلف عن اليوم السابع اليوم 40,850، ومتوسطا الأسمنت يختلفان عن متوسطيه (4,200/3,820) — تضارب معلم دون حسم.",
+     "url": "https://www.almasryalyoum.com/news/details/4452330"
+    }
+   ],
+   "coverage": [
+    "التغطية: اتفحص 48 مصدرًا مكتوبًا صباح الأربعاء 30 ديسمبر 2026 (الـ47 الأصليين + Sky Capital) في 4 مجموعات متوازية، وكل خبر مرشح اتفتح وتأكد تاريخه: 7 بنود من 6 مصادر — صفقات البيع بالجملة بخصومات 20–30% (العربية Business)، حصاد Enterprise لعام المطورين 2026 وحسابات الضمان المرتقبة، تكلفة التمويل العقاري 25% خارج المبادرات (مصراوي)، القرار الوزاري لمشروع WV Community بالتجمع السادس (البوابة العقارية، وظهر عند بروبرتي بلس مساء أمس كما هو معلم في بنده)، و3 بنود مواد بناء (اليوم السابع والمصري اليوم) مع تعليم تضارب حديد عز (40,850 مقابل 41,412) ومتوسطي الأسمنت دون حسم. استبعد: بند Marvion اليوم عند بروبرتي بلس كمكرر لتوسع الشركة في موجز أمس؛ حصاد الإسكان 2026 (404,630 وحدة) لأنه منشور 29 ديسمبر في مصادر عدة؛ تحديث أسعار Sky Capital بتاريخ 29 ديسمبر (107 مشروعات، +3 عن 28 ديسمبر) لأنه ليس اليوم؛ وبند الشرق عن توقع ارتفاع الأسعار 15% في 2027 لأنه منشور 28 ديسمبر ومحدث 29 ديسمبر. الفحص صباحي مبكر (~08:52) وفهرسة بعض المصادر متأخرة وجلسة البورصة لم تكن بدأت وقت الفحص فلا إفصاحات اليوم بعد — مصادر قد تنشر لاحقًا اليوم.",
+    "فاضية عقاريًا اليوم — لا بند مصري مؤرخ 30 ديسمبر حتى وقت الفحص (31): الجريدة العقارية (بندا اليوم عالمي/عملات، أحدث مصري 29 ديسمبر مساءً)، Invest-Gate (أحدثها 28–29 ديسمبر)، أصول مصر (أحدث عقاري 29 ديسمبر مساءً)، عقار مصر (أحدثها يوليو 2026)، The Property Stats (أحدثها 24 ديسمبر)، عقارات القاهرة الجديدة (أحدثها 29 ديسمبر)، كايرو عقار (أحدثها 14–15 ديسمبر)، Realty Catalogue (أحدثها 27 ديسمبر)، بروبرتي بلس (بند اليوم الوحيد Marvion مستبعد كمكرر أمس)، بيزنس 25 (أحدثها 29 ديسمبر)، جريدة المال (بندا اليوم خارج النطاق ثم 29 ديسمبر)، أموال الغد (أحدث عقاري 29 ديسمبر)، بوابة الأهرام (أحدث عقاري 26 ديسمبر)، سوق المال (أحدث قسم العقارات أقدم من اليوم)، جريدة البورصة (لا بند اليوم مؤكد)، الشروق (أقرب مرشح إسكان 29 ديسمبر)، Daily News Egypt (أحدث عقاري 27 ديسمبر)، Ahram Online (أحدث إسكاني منذ نحو 5 أيام)، وزارة الإسكان (لا بيان مؤرخ اليوم)، هيئة المجتمعات العمرانية (أحدث أخبارها 28 ديسمبر)، الجهاز المركزي للإحصاء (لا إصدار عقاري اليوم)، الرقابة المالية (أحدث عقاري 8 ديسمبر)، البورصة المصرية (لا إفصاح شركة عقارية اليوم حتى قبل الجلسة)، AGBI وZawya (لا بند مصري مؤرخ اليوم، المرشحات أقدم)، الشرق بلومبرغ (بندا اليوم ذهب/أسهم، العقاري 28 ديسمبر)، Nawy (أحدثها 15 ديسمبر)، Bayut مصر (أحدث مقال حتى 15 ديسمبر)، منصة مصر العقارية (لا بند مؤرخ اليوم)، SIVA (محتوى تسويقي بلا تاريخ)، Sky Capital (آخر تحديث أسعار 29 ديسمبر، 107 مشروعات).",
+    "لا إصدار جديد (7): نشرة بلوم الأسبوعية (العدد 236 صدر 29 ديسمبر، لا أحدث)، المجلة العقارية ربع السنوية، JLL (Cairo Q3 في نوفمبر)، Knight Frank (مراجعة مكاتب القاهرة ببيانات الربع الثاني)، Savills (Spotlight أكتوبر وتقرير القاهرة 2025)، Global Property Guide (صفحة مصر آخر تحديث ديسمبر 2026 وليس هذا الأسبوع، مدفوع جزئيًا)، عقارماب (أحدث مؤشر طلب مايو 2026 منشور 11 يونيو).",
+    "محجوب/تعذر التحقق (4): البنك المركزي (Request Rejected، متحقق بفتح فعلي اليوم)، الجريدة المصرية العقارية (تعذر فتح الموقع ولا نتائج مفهرسة)، حابي (العدد 1262 صدر اليوم 08:32 للمشتركين فقط فمحتواه العقاري غير قابل للتحقق)، Statista (مدفوع، قيم مؤشر الطلب محجوبة ولا بيانات جديدة)."
+   ]
+  },
+  {
    "date": "الثلاثاء 29 ديسمبر 2026",
    "items": [
     {
@@ -264,309 +317,555 @@ window.RADAR_DATA = {
     "لا إصدار جديد (7): نشرة بلوم الأسبوعية (العدد 235 في 22 ديسمبر، لا عدد 236)، المجلة العقارية ربع السنوية، JLL (تقارير Q3 في نوفمبر)، Knight Frank، Savills، Global Property Guide (مدفوع جزئيًا)، Statista (آخر تحديث أبريل 2026، مدفوع).",
     "محجوب/تعذّر التحقق (5): البنك المركزي (Request Rejected)، وزارة الإسكان (محتوى الموقع JS لا يُستخرج ولا بند اليوم مفهرس)، الجريدة المصرية العقارية (لا نتائج مفهرسة)، The Property Stats (لا محتوى مفهرس قابل للتحقق)، SIVA Properties (جدار حماية الموقع يحجب الوصول ولا محتوى مؤرخ قابل للتحقق)."
    ]
-  },
-  {
-   "date": "الأربعاء 23 ديسمبر 2026",
-   "items": [
-    {
-     "source": "نشرة بلوم العقارية",
-     "title": "تطورات سوق العقارات في مصر.. موجز نشرة بلوم العدد 235",
-     "body": "عدد أسبوعي جديد صدر منذ آخر تشغيل: موجز العدد 235 نُشر على موقع بلوم بتاريخ 22 ديسمبر 2026 (العدد الكامل PDF لم يظهر في الأرشيف بعد وقت الفحص). أبرز عناوينه: مصر تفرض قيودًا على تغيير ملكية المشروعات السياحية بالبحر الأحمر؛ أوازيس جروب تستحوذ على جيزة نايل تاورز بقيمة 7 مليارات جنيه؛ الإسكان تحدّث حوافز العمران الأخضر بالمدن الجديدة؛ أبوظبي للاستثمارات السياحية تضخ أكثر من 50 مليون دولار لتطوير منتجع بالغردقة؛ Urbnlanes الكويتية تستهدف مبيعات 40 مليار جنيه خلال 2027؛ وان أوف وان تتعاقد مع أورنچ مصر لتطوير البنية الرقمية بمشروع Bridges. عنوانا الديار القطرية/اتحاد المقاولين (629 فيلا في CityGate بنحو 10 مليارات جنيه) ومكادي هايتس (قرض 500 مليون جنيه من QNB) سبق نشرهما في موجز 21 ديسمبر فلا يُحتسبان جديدين. أرقام منقولة داخل الموجز عن تقرير ذا بورد كونسالتنج: أكبر 3 مطورين استحوذوا على 57% من مبيعات العشرة الأوائل؛ التضخم 13.9%؛ الفائدة 20% للإيداع و21% للإقراض؛ سعر الصرف نحو 56 جنيهًا للدولار في سياق التحوط لعقود التوريد — أرقام التقرير المنقول كما وردت، وليست أرقامًا جديدة من بلوم نفسها.",
-     "url": "https://bloom-gate.com/%d8%a7%d9%84%d9%86%d8%b4%d8%b1%d8%a9-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d9%8a%d8%a9/%d8%aa%d8%b7%d9%88%d8%b1%d8%a7%d8%aa-%d8%b3%d9%88%d9%82-%d8%a7%d9%84%d8%b9%d9%82%d8%a7%d8%b1%d8%a7%d8%aa-%d9%81%d9%8a-%d9%85%d8%b5%d8%b1-%d9%85%d9%88%d8%ac%d8%b2-%d9%86%d8%b4%d8%b1%d8%a9-%d8%a8-95/"
-    },
-    {
-     "source": "المصري اليوم",
-     "title": "سعر طن الحديد والأسمنت ومواد البناء اليوم الأربعاء 23 ديسمبر 2026",
-     "body": "وفق بوابة الأسعار المحلية (تسليم أرض المصنع؛ ساعة النشر غير ظاهرة): حديد عز أطوال 41,412 جنيه/طن متراجعًا 86 جنيهًا عن أمس (لا سعر لفائف مذكور)، الاستثماري 39,114 متراجعًا 276 جنيهًا، المراكبي 39,800، السويس 39,950، الجارحي نحو 39,200، المصريين نحو 38,500، الجيوشي 36,500. الأسمنت: متوسط المستهلك نحو 4,100 جنيه/طن وأرض المصنع نحو 3,900، الرمادي 4,103 متراجعًا 75 جنيهًا، السويس 3,880، مصر بني سويف 3,720، السويدي 3,650. ⚠️ تضارب غير محسوم مع اليوم السابع اليوم في متوسطات الأسمنت (مستهلك 4,200 وأرض مصنع 3,820 عنده مقابل 4,100 و3,900 هنا)؛ وحديد عز هنا متوسط بوابة أسعار، بينما آخر قائمة مصانع عند اليوم السابع (22 ديسمبر) عز أطوال 40,850 ولفائف 38,000 — أساسان مختلفان لا حركة يوم واحد. ملحوظة داخلية: الرمادي 4,103 أعلى من متوسط المستهلك 4,100 كما ورد.",
-     "url": "https://www.almasryalyoum.com/news/details/4445799"
-    },
-    {
-     "source": "اليوم السابع",
-     "title": "سعر الأسمنت اليوم الأربعاء 23 ديسمبر 2026.. بكم الطن؟",
-     "body": "نُشر 08:00: أسمنت أرض المصنع نحو 3,820 جنيه/طن والمستهلك نحو 4,200 جنيه، و«متوسط الأسعار في مختلف المصانع نحو 4,000 جنيه» كما ورد في الخبر نفسه. صادرات الأسمنت: 95 دولة مستوردة ومصر ثالث أكبر مصدر عالميًا والأولى عربيًا، والصادرات تجاوزت 800 مليون دولار «خلال أول 11 شهرًا من عام 2025» كما هو مكتوب حرفيًا — يبدو نصًا مُعادًا أو خطأ سنة، مُعلَّم ولا يُصحَّح بصمت. ⚠️ تضارب غير محسوم مع المصري اليوم اليوم: مستهلك 4,200 مقابل 4,100 وأرض مصنع 3,820 مقابل 3,900. لا بند حديد لليوم السابع بتاريخ اليوم حتى وقت الفحص (أحدثه 22 ديسمبر: عز أطوال 40,850 ولفائف 38,000).",
-     "url": "https://www.youm7.com/story/2026/12/23/سعر-الأسمنت-اليوم-الأربعاء-23-ديسمبر-2026-بكم-الطن/7665102"
-    }
-   ],
-   "coverage": [
-    "التغطية: اتفحص 48 مصدرًا مكتوبًا صباح الأربعاء 23 ديسمبر 2026 (الـ47 الأصليين + Sky Capital) في 4 مجموعات متوازية، وكل خبر مرشح اتفتح وتأكد تاريخه: 3 بنود من 3 مصادر — عدد بلوم الأسبوعي 235 (موجزه منشور 22 ديسمبر، جديد منذ آخر تشغيل في 21 ديسمبر؛ عنوانا CityGate ومكادي هايتس فيه مكرران من موجز 21 ديسمبر)، وحديد/أسمنت المصري اليوم وأسمنت اليوم السابع بتاريخ اليوم مع تعليم تضارب متوسطات الأسمنت (مستهلك 4,100 مقابل 4,200؛ أرض مصنع 3,900 مقابل 3,820) دون حسم. لا خبر سوق/تطوير مصري آخر مؤرخ اليوم حتى الفحص. استُبعدت مواد أقدم: صندوق عقاري حكومي 50 مليار جنيه (الشرق بلومبرغ 22 ديسمبر)، تحديث قائمة أسعار Sky Capital (22 ديسمبر، 88 مشروعًا)، طروحات الإسكان 2026 (بوابة الأهرام 22 ديسمبر)، الضريبة العقارية (الجريدة العقارية 22 ديسمبر)، إفصاح بالم هيلز (البورصة 22 ديسمبر)، وبندا الجريدة العقارية العالميان اليوم (الهند/طوكيو) خارج النطاق. الفحص صباحي مبكر (~08:52) وفهرسة بعض المصادر (المال، بيزنس 25، العربية، Enterprise، مصراوي الذي يصدر عادة ~10:30) متأخرة — مصادر قد تنشر لاحقًا اليوم.",
-    "فاضية عقاريًا اليوم — لا بند مصري مؤرخ 23 ديسمبر حتى وقت الفحص (34): الجريدة العقارية، بروبرتي بلس، أموال الغد، جريدة المال، بيزنس 25، جريدة البورصة، العربية Business، أصول مصر، Invest-Gate، الشروق، Enterprise، مصراوي، بوابة الأهرام، سوق المال، Daily News Egypt، Ahram Online، البوابة العقارية، عقارات القاهرة الجديدة، كايرو عقار، Realty Catalogue، هيئة المجتمعات العمرانية، الجهاز المركزي للتعبئة العامة والإحصاء، الهيئة العامة للرقابة المالية، البورصة المصرية (لا إفصاح عقاري اليوم قبل الجلسة)، The Property Stats، SIVA Properties، Sky Capital (آخر تحديث أسعار 22 ديسمبر)، عقارماب، Nawy، AGBI، Zawya، الشرق بلومبرغ، Bayut مصر، منصة مصر العقارية.",
-    "لا إصدار جديد (6): المجلة العقارية ربع السنوية، JLL (تقارير Q3 في نوفمبر)، Knight Frank، Savills، Global Property Guide (آخر تحديث مطلع ديسمبر، مدفوع جزئيًا)، Statista (آخر تحديث أبريل 2026، مدفوع).",
-    "محجوب/تعذّر التحقق (5): البنك المركزي (Request Rejected)، وزارة الإسكان (نسخة الزاحف بتاريخ 17 ديسمبر)، الجريدة المصرية العقارية (تعذّر جلب الموقع ولا نتائج مفهرسة)، عقار مصر (فهرسة قديمة جدًا، لا مادة ديسمبر مفهرسة)، حابي (مدفوع جزئيًا — لا بند ظاهر اليوم فتعذّر الجزم بعدم وجود بند مدفوع)."
-   ]
   }
  ],
  "notifications": [
   {
-   "id": "2026-12-29-daily-brief",
-   "title": "Morning Real Estate Brief — Tuesday 29 December 2026",
-   "body": "9 items from 7 sources checked across 48 written sources: new Bloom weekly issue 236 (most headlines repeat earlier days, flagged), Enterprise on Tamweel's EGP 8.1bn mortgage sukuk (+47%) and Grova SPAC's EGP 90m placement, Osoul Misr on west Ras El Hekma development talks, Property Plus on Marvion's expansion, Al-Shorouk on a proposed real-estate market regulator, plus steel/cement prices from Al-Masry Al-Youm and Youm7 with the Ezz Steel conflict flagged (EGP 41,412 vs 40,850). Open the Real Estate Radar tab for the full Arabic brief.",
+   "id": "2026-12-30-daily-brief",
+   "title": "Daily Real Estate Brief — Wednesday 30 December 2026",
+   "body": "7 items from 6 sources: bulk-deal discounts of 20–30% under liquidity pressure (Al Arabiya Business), Enterprise year-end developers review and escrow bills, mortgage cost at 25% outside subsidised initiatives (Masrawy), ministerial decree for WV Community in Sixth Settlement, and steel/cement prices with flagged conflicts. Coverage: 48 sources checked, 31 empty, 7 no new issue, 4 blocked/unverifiable.",
+   "date": "Wednesday 30 December 2026",
+   "tab": "radar",
+   "target": {
+    "tab": "radar"
+   }
+  },
+  {
+   "id": "2026-12-29-units-added-monark-1235",
+   "title": "New units in Monark — 5",
+   "body": "Added to the official availability sheet: MK-D04-A55, MK-E17-B04, MK-E17-B41, MK-E18-B54, MK-E19-A03. Proposal generation is ready.",
    "date": "Tuesday 29 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-28-sheet-edit-monark-1235",
-   "title": "Monark sheet updated",
-   "body": "Data changed in the official sheet: MK-D02-A51 (unit name).",
-   "date": "Monday 28 December 2026",
    "tab": "status",
    "target": {
     "tab": "status"
    }
   },
   {
-   "id": "2026-12-28-daily-brief",
-   "title": "Morning Real Estate Brief — Monday 28 December 2026",
-   "body": "4 items from 2 sources checked across 48 written sources: Enterprise on Saudi BSC Group taking over the Nile Mall redevelopment in Maadi (closed since 2012, reopening planned July 2027, ~82 units, ~3,600 sqm) and Park St. Developments weighing Iraq expansion while keeping its Egypt focus on office/retail and serviced apartments, plus Youm7 steel and cement prices unchanged from yesterday (Ezz Steel EGP 40,850/t; cement EGP 3,820 ex-factory / 4,200 consumer) with the conflict against Al-Masry Al-Youm's figures flagged. Two items dated today on New Cairo Property were excluded as re-publications of 27 December stories. Open the Real Estate Radar tab for the full Arabic brief.",
-   "date": "Monday 28 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-27-units-added-monark-1910",
-   "title": "New units in Monark — 1",
-   "body": "Added to the official availability sheet: MK-E18-A11. Proposal generation is ready.",
-   "date": "Sunday 27 December 2026",
-   "tab": "status",
-   "target": {
-    "tab": "status"
-   }
-  },
-  {
-   "id": "2026-12-27-daily-brief",
-   "title": "Morning Real Estate Brief — Sunday 27 December 2026",
-   "body": "9 items from 5 sources checked across 48 written sources: Al Arabiya Business on mortgage-finance companies entering 2027 under funding-cost and affordability pressure (EGP 41.9bn financing in 9M 2026, contracts +1% only), Enterprise on the 2027–2030 programme housing targets (1.1m units; first carried 24/26 December, not in a prior brief), three Property Plus launches (Qandil Green Line, New Capital financial district, EGP 85k/m; Casanova Villa Nova Goal, New Zayed, from EGP 16m; Athar west-Cairo pipeline), an explainer on true mortgage cost, plus steel/cement prices from Al-Masry Al-Youm and Youm7 — figures unchanged for a fifth day with the Ezz Steel conflict flagged (EGP 41,412 vs 40,850). Open the Real Estate Radar tab for the full Arabic brief.",
-   "date": "Sunday 27 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-26-daily-brief",
-   "title": "Morning Real Estate Brief — Saturday 26 December 2026",
-   "body": "3 items from 3 sources checked across 48 written sources: Housing extends dollar transfers for the third \"Beitak fi Misr\" offering to 31 January 2027 (~4,000 units; ministry statement issued 25 December, first carried in today's brief), plus steel/cement prices from Aleqaria and Youm7 with a flagged Ezz Steel conflict (EGP 41,412 vs 40,850 per ton) and figures unchanged for a fourth day. Saturday lull — no other Egyptian market news dated today at check time. Open the Real Estate Radar tab for the full Arabic brief.",
-   "date": "Saturday 26 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-25-daily-brief",
-   "title": "Morning Real Estate Brief — Friday 25 December 2026",
-   "body": "3 items from 3 sources checked across 48 written sources: steel/cement prices (flagged as the third day of identical figures, with a conflicting Ezz Steel price between sources) and 6 finance-minister decisions removing encroachments on properties and land effective today. Friday lull — no other Egyptian market news dated today at check time. Open the Real Estate Radar tab for the full Arabic brief.",
-   "date": "Friday 25 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-24-daily-brief",
-   "title": "Morning Real Estate Brief — Thursday 24 December 2026",
-   "body": "5 items from 3 sources checked across 48 written sources: Property Plus on slowing sales and 50–60% cash discounts, mortgage finance growing 40–50% yearly and Basel 3 from January 2027, plus steel/cement prices with flagged conflicts. Open the Real Estate Radar tab for the full Arabic brief.",
-   "date": "Thursday 24 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-23-daily-brief",
-   "title": "Daily brief: Bloom issue 235, steel and cement prices",
-   "body": "Wednesday 23 December 2026 morning brief is on the Real Estate Radar tab: 3 items from 48 written sources checked — Bloom weekly issue 235 summary (published 22 December, new since the last run: Red Sea tourism ownership restrictions, Oasis acquires Giza Nile Towers for EGP 7bn, green-urban incentives update, Urbnlanes EGP 40bn 2027 sales target), plus steel and cement prices (Al-Masry Al-Youm / Youm7) with a flagged cement-average conflict (consumer EGP 4,100 vs 4,200 per ton).",
-   "date": "Wednesday 23 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-22-daily-brief",
-   "title": "Daily brief: EGP 50bn government real-estate fund, partnerships, steel and cement",
-   "body": "Tuesday 22 December 2026 brief (published late on 23 December after the original run failed) is on the Real Estate Radar tab: 13 items from 48 written sources checked — government real-estate fund assets of EGP 50bn, 115 PPP projects with expected returns above EGP 1tn, proposed market-development authority, property-tax incentives, Madinet Masr Ras El Hekma partnership, Sky Capital price update, Palm Hills disclosure, and steel/cement prices with flagged conflicts.",
-   "date": "Tuesday 22 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-21-daily-brief",
-   "title": "Daily brief: 100k social-housing units end-January, CityGate contracts EGP 26.26bn, steel/cement prices",
-   "body": "Monday 21 December 2026 morning brief is on the Real Estate Radar tab: 8 items from 48 written sources checked — Social Housing Fund plans ~100,000 units by end-January (Al-Shorouk), Qatari Diar CityGate contracts totalling EGP 26.26bn and Makadi Heights EGP 500m facility (Enterprise), real-estate sector top EGX liquidity at EGP 853.9m (Al-Mal), Cairo hotel and hotel-apartment occupancy/prices (Al Arabiya Business), Sky Capital updated project price list (82 projects), plus steel and cement prices (Youm7 / Al-Masry Al-Youm) with a flagged Ezz steel conflict (EGP 40,850 vs 41,729 per ton).",
-   "date": "Monday 21 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-20-unit-reserved-MK-D02-A15",
-   "title": "Unit reserved — MK-D02-A15",
-   "body": "Unit MK-D02-A15 (Monark) was removed from the official availability sheet and is now Reserved at last price EGP 4,120,000. Proposal generation is blocked.",
-   "date": "Sunday 20 December 2026",
+   "id": "2026-12-29-price-change-MK-D02-A01",
+   "title": "Price increased — MK-D02-A01",
+   "body": "Unit MK-D02-A01 (Monark) price increased from EGP 10,864,000 to EGP 11,190,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
    "tab": "status",
    "target": {
     "tab": "gen",
-    "code": "MK-D02-A15"
+    "code": "MK-D02-A01"
    }
   },
   {
-   "id": "2026-12-20-daily-brief",
-   "title": "Daily brief: Egypt property 2027 outlook survey, steel and cement prices",
-   "body": "Sunday 20 December 2026 morning brief is on the Real Estate Radar tab: 2 items from 48 written sources checked — Al Arabiya Business survey of 16 developers and experts on Egypt property in 2027 (calmer price rises, demand for ready/near-delivery units), plus steel and cement prices from Al-Masry Al-Youm with a flagged, unverified conflict on Ezz steel (EGP 41,803 vs 40,850 per ton via aggregators).",
-   "date": "Sunday 20 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-19-daily-brief",
-   "title": "Daily brief: distressed-property platform, unified property ID law, EGX weekly",
-   "body": "Saturday 19 December 2026 morning brief is on the Real Estate Radar tab: 5 items from 48 written sources checked — 12.5k units worth over EGP 180bn on the distressed-property platform (Property Plus), the unified national property ID law and weekly EGX real-estate trading at EGP 5.043bn (Youm7), plus steel/cement prices from Al-Jarida Al-Aqaria and Al-Masry Al-Youm with a flagged conflict on Ezz steel (EGP 43,000 vs 41,511 per ton).",
-   "date": "Saturday 19 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-18-daily-brief",
-   "title": "Daily brief: 4 state-land plots allocated free; steel and cement stable",
-   "body": "Friday 18 December 2026 morning brief is on the Real Estate Radar tab: 4 items from 48 written sources checked — four prime-ministerial decisions allocating state land free of charge, including two plots for the Social Housing Fund in Beni Suef and Menoufia (Masrawy), plus steel/cement prices from Youm7, Al-Masry Al-Youm and Al-Jarida Al-Aqaria with a flagged conflict on Ezz steel (EGP 40,850 vs 41,511 vs ~43,000 incl. VAT per ton).",
-   "date": "Friday 18 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-17-daily-brief",
-   "title": "Daily brief: steel and cement prices, no other Egyptian real-estate news this morning",
-   "body": "Thursday 17 December 2026 morning brief is on the Real Estate Radar tab: 2 items from 48 written sources checked — steel prices (Youm7) and steel/cement prices (Al-Masry Al-Youm), with a flagged conflict on Ezz steel (40,850 vs 41,511 EGP/ton). No other Egyptian real-estate market news dated today was found this morning.",
-   "date": "Thursday 17 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-16-daily-brief",
-   "title": "Daily brief: developers pivot to warehouses, Remco exits Stella Di Mare 2 deal",
-   "body": "Wednesday 16 December 2026 brief is on the Real Estate Radar tab: Egyptian developers expanding into warehouses/logistics as residential sales slow (Al Arabiya Business), Remco seeking to exit its Stella Di Mare 2 contract with Crest Mark (Enterprise), and today's steel and cement prices (Al-Masry Al-Youm). Checked 48 written sources this morning.",
-   "date": "Wednesday 16 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-15-daily-brief",
-   "title": "Daily brief: Beit Watan allocation 82.9%, property tax deadline extended",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Tuesday 15 December 2026",
-   "tab": "radar",
-   "target": {
-    "tab": "radar"
-   }
-  },
-  {
-   "id": "2026-12-14-unit-reserved-MK-D03-B62",
-   "title": "Unit reserved — MK-D03-B62",
-   "body": "Unit MK-D03-B62 (Monark) was removed from the official availability sheet and is now Reserved at last price EGP 9,891,000. Proposal generation is blocked.",
-   "date": "Monday 14 December 2026",
+   "id": "2026-12-29-price-change-MK-D02-A04",
+   "title": "Price increased — MK-D02-A04",
+   "body": "Unit MK-D02-A04 (Monark) price increased from EGP 7,976,000 to EGP 8,216,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
    "tab": "status",
    "target": {
     "tab": "gen",
-    "code": "MK-D03-B62"
+    "code": "MK-D02-A04"
    }
   },
   {
-   "id": "2026-12-14-unit-reserved-MK-D04-B62",
-   "title": "Unit reserved — MK-D04-B62",
-   "body": "Unit MK-D04-B62 (Monark) was removed from the official availability sheet and is now Reserved at last price EGP 9,602,000. Proposal generation is blocked.",
-   "date": "Monday 14 December 2026",
+   "id": "2026-12-29-price-change-MK-D02-A11",
+   "title": "Price increased — MK-D02-A11",
+   "body": "Unit MK-D02-A11 (Monark) price increased from EGP 7,340,000 to EGP 7,561,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
    "tab": "status",
    "target": {
     "tab": "gen",
-    "code": "MK-D04-B62"
+    "code": "MK-D02-A11"
    }
   },
   {
-   "id": "2026-12-14-units-added-najm-1525",
-   "title": "New units in NAJM — 1",
-   "body": "Added to the official availability sheet: NJ-C08-B42. Proposal generation is ready.",
-   "date": "Monday 14 December 2026",
+   "id": "2026-12-29-price-change-MK-D02-A12",
+   "title": "Price increased — MK-D02-A12",
+   "body": "Unit MK-D02-A12 (Monark) price increased from EGP 10,031,000 to EGP 10,332,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
    "tab": "status",
    "target": {
-    "tab": "status"
+    "tab": "gen",
+    "code": "MK-D02-A12"
    }
   },
   {
-   "id": "2026-12-14-daily-brief",
-   "title": "Daily brief: no property bubble, long-term mortgage call, steel steady",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Monday 14 December 2026",
-   "tab": "radar",
+   "id": "2026-12-29-price-change-MK-D02-A13",
+   "title": "Price increased — MK-D02-A13",
+   "body": "Unit MK-D02-A13 (Monark) price increased from EGP 9,586,000 to EGP 9,874,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "radar"
+    "tab": "gen",
+    "code": "MK-D02-A13"
    }
   },
   {
-   "id": "2026-12-13-daily-brief",
-   "title": "Daily brief: steel steady, cement and social-housing transfer rules",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Sunday 13 December 2026",
-   "tab": "radar",
+   "id": "2026-12-29-price-change-MK-D02-A14",
+   "title": "Price increased — MK-D02-A14",
+   "body": "Unit MK-D02-A14 (Monark) price increased from EGP 7,287,000 to EGP 7,506,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "radar"
+    "tab": "gen",
+    "code": "MK-D02-A14"
    }
   },
   {
-   "id": "2026-12-12-daily-brief",
-   "title": "Daily brief: real estate stocks lead EGX trading",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Saturday 12 December 2026",
-   "tab": "radar",
+   "id": "2026-12-29-price-change-MK-D02-A21",
+   "title": "Price increased — MK-D02-A21",
+   "body": "Unit MK-D02-A21 (Monark) price increased from EGP 7,576,000 to EGP 7,804,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "radar"
+    "tab": "gen",
+    "code": "MK-D02-A21"
    }
   },
   {
-   "id": "2026-12-11-daily-brief",
-   "title": "Daily brief: property tax registrations update",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Friday 11 December 2026",
-   "tab": "radar",
+   "id": "2026-12-29-price-change-MK-D02-A23",
+   "title": "Price increased — MK-D02-A23",
+   "body": "Unit MK-D02-A23 (Monark) price increased from EGP 9,736,000 to EGP 10,029,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "radar"
+    "tab": "gen",
+    "code": "MK-D02-A23"
    }
   },
   {
-   "id": "2026-12-10-daily-brief",
-   "title": "Daily brief: developer acquisitions",
-   "body": "Today's brief is ready in Real Estate Radar.",
-   "date": "Thursday 10 December 2026",
-   "tab": "radar",
+   "id": "2026-12-29-price-change-MK-D02-A24",
+   "title": "Price increased — MK-D02-A24",
+   "body": "Unit MK-D02-A24 (Monark) price increased from EGP 7,530,000 to EGP 7,756,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "radar"
+    "tab": "gen",
+    "code": "MK-D02-A24"
    }
   },
   {
-   "id": "2026-12-10-comparison-sheet",
-   "title": "Full comparison sheet",
-   "body": "58-project comparison sheet added in Real Estate Comparison (29 Mostakbal City + 29 Sixth Settlement), with Compare and Location for every project.",
-   "date": "Thursday 10 December 2026",
-   "tab": "comp",
+   "id": "2026-12-29-price-change-MK-D02-A41",
+   "title": "Price increased — MK-D02-A41",
+   "body": "Unit MK-D02-A41 (Monark) price increased from EGP 7,641,000 to EGP 7,871,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
    "target": {
-    "tab": "comp"
+    "tab": "gen",
+    "code": "MK-D02-A41"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A42",
+   "title": "Price increased — MK-D02-A42",
+   "body": "Unit MK-D02-A42 (Monark) price increased from EGP 10,266,000 to EGP 10,574,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A42"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A43",
+   "title": "Price increased — MK-D02-A43",
+   "body": "Unit MK-D02-A43 (Monark) price increased from EGP 9,826,000 to EGP 10,121,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A43"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A44",
+   "title": "Price increased — MK-D02-A44",
+   "body": "Unit MK-D02-A44 (Monark) price increased from EGP 7,599,000 to EGP 7,827,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A44"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A51",
+   "title": "Price increased — MK-D02-A51",
+   "body": "Unit MK-D02-A51 (Monark) price increased from EGP 7,901,000 to EGP 8,139,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A51"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A52",
+   "title": "Price increased — MK-D02-A52",
+   "body": "Unit MK-D02-A52 (Monark) price increased from EGP 10,673,000 to EGP 10,994,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A52"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A53",
+   "title": "Price increased — MK-D02-A53",
+   "body": "Unit MK-D02-A53 (Monark) price increased from EGP 9,764,000 to EGP 10,057,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A53"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A54",
+   "title": "Price increased — MK-D02-A54",
+   "body": "Unit MK-D02-A54 (Monark) price increased from EGP 7,552,000 to EGP 7,779,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A54"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A61",
+   "title": "Price increased — MK-D02-A61",
+   "body": "Unit MK-D02-A61 (Monark) price increased from EGP 7,472,000 to EGP 7,697,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A61"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A62",
+   "title": "Price increased — MK-D02-A62",
+   "body": "Unit MK-D02-A62 (Monark) price increased from EGP 10,115,000 to EGP 10,419,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A62"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A63",
+   "title": "Price increased — MK-D02-A63",
+   "body": "Unit MK-D02-A63 (Monark) price increased from EGP 9,668,000 to EGP 9,959,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A63"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D02-A64",
+   "title": "Price increased — MK-D02-A64",
+   "body": "Unit MK-D02-A64 (Monark) price increased from EGP 7,413,000 to EGP 7,636,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D02-A64"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A01",
+   "title": "Price increased — MK-D03-A01",
+   "body": "Unit MK-D03-A01 (Monark) price increased from EGP 10,346,000 to EGP 10,657,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A01"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A04",
+   "title": "Price increased — MK-D03-A04",
+   "body": "Unit MK-D03-A04 (Monark) price increased from EGP 7,374,000 to EGP 7,596,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A04"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A34",
+   "title": "Price increased — MK-D03-A34",
+   "body": "Unit MK-D03-A34 (Monark) price increased from EGP 7,026,000 to EGP 7,237,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A34"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A44",
+   "title": "Price increased — MK-D03-A44",
+   "body": "Unit MK-D03-A44 (Monark) price increased from EGP 7,026,000 to EGP 7,237,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A44"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A51",
+   "title": "Price increased — MK-D03-A51",
+   "body": "Unit MK-D03-A51 (Monark) price increased from EGP 7,304,000 to EGP 7,524,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A51"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A52",
+   "title": "Price increased — MK-D03-A52",
+   "body": "Unit MK-D03-A52 (Monark) price increased from EGP 9,867,000 to EGP 10,164,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A52"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A61",
+   "title": "Price increased — MK-D03-A61",
+   "body": "Unit MK-D03-A61 (Monark) price increased from EGP 6,908,000 to EGP 7,116,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A61"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-A62",
+   "title": "Price increased — MK-D03-A62",
+   "body": "Unit MK-D03-A62 (Monark) price increased from EGP 9,352,000 to EGP 9,633,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-A62"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B01",
+   "title": "Price increased — MK-D03-B01",
+   "body": "Unit MK-D03-B01 (Monark) price increased from EGP 10,346,000 to EGP 10,657,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B01"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B04",
+   "title": "Price increased — MK-D03-B04",
+   "body": "Unit MK-D03-B04 (Monark) price increased from EGP 7,596,000 to EGP 7,824,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B04"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B11",
+   "title": "Price increased — MK-D03-B11",
+   "body": "Unit MK-D03-B11 (Monark) price increased from EGP 6,990,000 to EGP 7,200,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B11"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B14",
+   "title": "Price increased — MK-D03-B14",
+   "body": "Unit MK-D03-B14 (Monark) price increased from EGP 6,940,000 to EGP 7,149,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B14"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B21",
+   "title": "Price increased — MK-D03-B21",
+   "body": "Unit MK-D03-B21 (Monark) price increased from EGP 7,215,000 to EGP 7,432,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B21"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B24",
+   "title": "Price increased — MK-D03-B24",
+   "body": "Unit MK-D03-B24 (Monark) price increased from EGP 7,171,000 to EGP 7,387,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B24"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B31",
+   "title": "Price increased — MK-D03-B31",
+   "body": "Unit MK-D03-B31 (Monark) price increased from EGP 7,277,000 to EGP 7,496,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B31"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B34",
+   "title": "Price increased — MK-D03-B34",
+   "body": "Unit MK-D03-B34 (Monark) price increased from EGP 7,237,000 to EGP 7,455,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B34"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B54",
+   "title": "Price increased — MK-D03-B54",
+   "body": "Unit MK-D03-B54 (Monark) price increased from EGP 7,192,000 to EGP 7,408,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B54"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B61",
+   "title": "Price increased — MK-D03-B61",
+   "body": "Unit MK-D03-B61 (Monark) price increased from EGP 7,116,000 to EGP 7,330,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B61"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D03-B64",
+   "title": "Price increased — MK-D03-B64",
+   "body": "Unit MK-D03-B64 (Monark) price increased from EGP 7,060,000 to EGP 7,272,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B64"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-A61",
+   "title": "Price increased — MK-D04-A61",
+   "body": "Unit MK-D04-A61 (Monark) price increased from EGP 7,116,000 to EGP 7,330,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-A61"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B01",
+   "title": "Price increased — MK-D04-B01",
+   "body": "Unit MK-D04-B01 (Monark) price increased from EGP 10,346,000 to EGP 10,657,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B01"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B04",
+   "title": "Price increased — MK-D04-B04",
+   "body": "Unit MK-D04-B04 (Monark) price increased from EGP 7,374,000 to EGP 7,596,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B04"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B21",
+   "title": "Price increased — MK-D04-B21",
+   "body": "Unit MK-D04-B21 (Monark) price increased from EGP 7,004,000 to EGP 7,215,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B21"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B31",
+   "title": "Price increased — MK-D04-B31",
+   "body": "Unit MK-D04-B31 (Monark) price increased from EGP 7,065,000 to EGP 7,277,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B31"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B61",
+   "title": "Price increased — MK-D04-B61",
+   "body": "Unit MK-D04-B61 (Monark) price increased from EGP 6,908,000 to EGP 7,116,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B61"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-D04-B64",
+   "title": "Price increased — MK-D04-B64",
+   "body": "Unit MK-D04-B64 (Monark) price increased from EGP 6,854,000 to EGP 7,060,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B64"
+   }
+  },
+  {
+   "id": "2026-12-29-price-change-MK-E17-B03",
+   "title": "Price increased — MK-E17-B03",
+   "body": "Unit MK-E17-B03 (Monark) price increased from EGP 8,952,000 to EGP 9,221,000 in the official sheet.",
+   "date": "Tuesday 29 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-E17-B03"
    }
   }
  ],
