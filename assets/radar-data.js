@@ -327,6 +327,28 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-31-unit-reserved-NJ-B10-B13",
+   "title": "Unit reserved — NJ-B10-B13",
+   "body": "Unit NJ-B10-B13 (NAJM) was removed from the official availability sheet and is now Reserved at last price EGP 5,628,000. Proposal generation is blocked.",
+   "date": "Thursday 31 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "NJ-B10-B13"
+   }
+  },
+  {
+   "id": "2026-12-31-unit-reserved-NJ-C08-BL2",
+   "title": "Unit reserved — NJ-C08-BL2",
+   "body": "Unit NJ-C08-BL2 (NAJM) was removed from the official availability sheet and is now Reserved at last price EGP 16,418,000. Proposal generation is blocked.",
+   "date": "Thursday 31 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "NJ-C08-BL2"
+   }
+  },
+  {
    "id": "2026-12-31-unit-returned-MK-D03-B62",
    "title": "Unit back available — MK-D03-B62",
    "body": "Unit MK-D03-B62 (Monark) returned to the official availability sheet. The Reserved block is removed and proposal generation is open again.",

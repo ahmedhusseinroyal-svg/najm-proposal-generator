@@ -13,14 +13,30 @@ window.UNITS_STATUS = {
    "price": 4120000,
    "reservedDate": "2026-12-20",
    "status": "reserved"
+  },
+  {
+   "code": "NJ-B10-B13",
+   "project": "NAJM",
+   "price": 5628000,
+   "area": 115,
+   "reservedDate": "2026-12-31",
+   "status": "reserved"
+  },
+  {
+   "code": "NJ-C08-BL2",
+   "project": "NAJM",
+   "price": 16418000,
+   "area": 285,
+   "reservedDate": "2026-12-31",
+   "status": "reserved"
   }
  ],
- "updated": "2026-12-31T16:25:02.140078+02:00",
+ "updated": "2026-12-31T22:01:35.493748+02:00",
  "counts": {
-  "najm": 194,
+  "najm": 192,
   "monark": 131,
-  "total": 325,
-  "reserved": 1
+  "total": 323,
+  "reserved": 3
  },
  "events": [
   {
@@ -39,6 +55,24 @@ window.UNITS_STATUS = {
    "project": "Monark",
    "price": 10188000,
    "area": 175,
+   "date": "2026-12-31"
+  },
+  {
+   "id": "2026-12-31-unit-reserved-NJ-C08-BL2",
+   "kind": "removed",
+   "code": "NJ-C08-BL2",
+   "project": "NAJM",
+   "price": 16418000,
+   "area": 285,
+   "date": "2026-12-31"
+  },
+  {
+   "id": "2026-12-31-unit-reserved-NJ-B10-B13",
+   "kind": "removed",
+   "code": "NJ-B10-B13",
+   "project": "NAJM",
+   "price": 5628000,
+   "area": 115,
    "date": "2026-12-31"
   },
   {
