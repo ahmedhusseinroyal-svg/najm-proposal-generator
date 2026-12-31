@@ -327,6 +327,28 @@ window.RADAR_DATA = {
  ],
  "notifications": [
   {
+   "id": "2026-12-31-unit-returned-MK-D03-B62",
+   "title": "Unit back available — MK-D03-B62",
+   "body": "Unit MK-D03-B62 (Monark) returned to the official availability sheet. The Reserved block is removed and proposal generation is open again.",
+   "date": "Thursday 31 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D03-B62"
+   }
+  },
+  {
+   "id": "2026-12-31-unit-returned-MK-D04-B62",
+   "title": "Unit back available — MK-D04-B62",
+   "body": "Unit MK-D04-B62 (Monark) returned to the official availability sheet. The Reserved block is removed and proposal generation is open again.",
+   "date": "Thursday 31 December 2026",
+   "tab": "status",
+   "target": {
+    "tab": "gen",
+    "code": "MK-D04-B62"
+   }
+  },
+  {
    "id": "2026-12-31-daily-brief",
    "title": "Daily Real Estate Brief — Thursday 31 December 2026",
    "body": "6 items from 4 of 48 sources checked this morning: housing installment interest cut to 10% clarified for 2027 offerings including Your Home in Egypt (Al-Shorouk, with the 30 vs 31 January deadline conflict flagged), Al-Oula mortgage finance negotiating EGP 4.5bn in credit facilities (Al-Mal), broker commissions at 5-8% pressuring developers and judging developers by delivered units not sales (Property Plus), and steel and cement prices (Youm7, Ezz steel conflict flagged). Full brief in Arabic on the Radar tab.",
