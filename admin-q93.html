@@ -6427,7 +6427,7 @@ button.bo-add,button.bo-file{font:inherit}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="assets/radar-data.js?v=20261229"></script>
-<script src="assets/units-status.js?v=20270101rt"></script>
+<script src="assets/units-status.js?v=20270102best"></script>
 <script>
 /* live-v60-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
@@ -10707,14 +10707,31 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
       'Star House|':5,'Loft Garden|':6,'Quattro|':7,'Townhouse|':8,'Spin Villa|':9};
     return order[key]||99;
   }
+  /* Reserved set read fresh from window.UNITS_STATUS on every
+     render, exactly like the Team version (parity fix
+     2027-01-02: Manager filtered only via the US_RESERVED
+     closure + render cache, so a stale closure kept reserved
+     picks showing live while Team was clean). */
+  function bestReservedCodes(){
+    var set={};
+    ((window.UNITS_STATUS&&window.UNITS_STATUS.reserved)||[])
+      .forEach(function(e){
+        if(e&&e.code&&e.status==='reserved')
+          set[String(e.code).toUpperCase()]=true;});
+    if(typeof US_RESERVED!=='undefined')
+      Object.keys(US_RESERVED).forEach(function(c){
+        set[String(c).toUpperCase()]=true;});
+    return set;
+  }
   function bestUnitCategories(){
     var cats={};
+    var reservedCodes=bestReservedCodes();
     ALL_UNITS.forEach(function(hit){
       if(hit.project!==selectedProject||!hit.unit.area||!hit.unit.price)return;
       /* Best Unit picks are available units only (Ahmed,
          2027-01-02): exclude every unit in the units-status
          reserved state, same source as Overview/Unit Status. */
-      if(typeof US_RESERVED!=='undefined'&&US_RESERVED[hit.unit.code])return;
+      if(reservedCodes[String(hit.unit.code).toUpperCase()])return;
       if(hit.unit.status==='reserved')return;
       var key=bestCategoryKey(hit.unit);
       (cats[key]=cats[key]||[]).push(hit);
@@ -10750,8 +10767,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
   function refreshBestUnit(){
     var now=new Date();
     var renderKey=selectedProject+'|'+now.toDateString()+'|'
-      +(typeof US_RESERVED!=='undefined'
-        ?Object.keys(US_RESERVED).sort().join(','):'');
+      +Object.keys(bestReservedCodes()).sort().join(',');
     if(renderKey===bestRenderedKey&&$('bestUnitBody').firstChild)return;
     bestRenderedKey=renderKey;
     $('bestDate').textContent='Best value units for '
