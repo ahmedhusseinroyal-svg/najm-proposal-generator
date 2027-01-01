@@ -1876,6 +1876,24 @@ body:is(.identity-najm,.identity-monark,.identity-capital) #view-inventory .map-
   transform:translate(-50%,-100%) scale(calc(1/var(--map-scale,1)));transform-origin:50% 100%}
 .unit-pin[hidden]{display:none}
 .unit-pin svg{display:block;width:26px;height:35px}
+/* Monark delivery pin colors (Ahmed, 2027-01-01): color only, no
+   legend — 1 Year green, 2 Years orange, 4 Years blue. Overview
+   pins sit tip-on the unit's exact number; the selected pin keeps
+   its 26x35 size/tip and takes its unit's delivery color. */
+.delivery-pin{position:absolute;z-index:5;width:15px;height:20px;min-height:0;padding:0;margin:0;
+  transform:translate(-50%,-100%);background:none;border:0;cursor:pointer;line-height:0;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.delivery-pin svg{display:block;width:15px;height:20px}
+.delivery-pin.del-1 svg path{fill:#16a34a}
+.delivery-pin.del-2 svg path{fill:#f97316}
+.delivery-pin.del-4 svg path{fill:#2563eb}
+.map-stage.zoomed .delivery-pin{opacity:0;pointer-events:none}
+.unit-pin[data-delivery="1 Year"] svg path:first-child{fill:#16a34a}
+.unit-pin[data-delivery="2 Years"] svg path:first-child{fill:#f97316}
+.unit-pin[data-delivery="4 Years"] svg path:first-child{fill:#2563eb}
+.unit-pin[data-delivery="1 Year"] .pin-ring{border-color:#16a34a}
+.unit-pin[data-delivery="2 Years"] .pin-ring{border-color:#f97316}
+.unit-pin[data-delivery="4 Years"] .pin-ring{border-color:#2563eb}
 .pin-label{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);
   background:var(--navy-2);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.02em;
   padding:5px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 5px 14px rgba(16,42,67,.35);
@@ -4350,7 +4368,7 @@ button.bo-add,button.bo-file{font:inherit}
           </button>
           <button type="button" class="win" data-goto="inventory">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
-            <span><span class="win-title"><span data-inv-count="total">325</span> units available</span><p>NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">131</span> — shared-source inventory</p></span>
+            <span><span class="win-title"><span data-inv-count="total">323</span> units available</span><p>NAJM <span data-inv-count="najm">192</span> &middot; Monark <span data-inv-count="monark">131</span> — shared-source inventory</p></span>
           </button>
           <button type="button" class="win" data-goto="market">
             <span class="win-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
@@ -4362,22 +4380,24 @@ button.bo-add,button.bo-file{font:inherit}
       <section class="kpis" aria-label="Key numbers">
         <div class="kpi">
           <button type="button" class="kpi-main" data-goto="inventory" aria-label="Available units — open Inventory">
-            <span class="kpi-num navy" id="kpiAvailableUnits" data-count="325">325</span>
+            <span class="kpi-num navy" id="kpiAvailableUnits" data-count="323">323</span>
             <span class="kpi-label">Available Units</span>
-            <span class="kpi-sub">NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">131</span></span>
+            <span class="kpi-sub">NAJM <span data-inv-count="najm">192</span> &middot; Monark <span data-inv-count="monark">131</span></span>
           </button>
           <div class="kpi-sync">
             <span class="sync-pill" id="dataSyncStatus" data-state="checking"><i aria-hidden="true"></i><span id="dataSyncStatusText">Checking…</span></span>
-            <span class="kpi-sync-meta">Last updated <span id="dataLastUpdated">14 Dec 2026</span></span>
+            <span class="kpi-sync-meta">Last updated <span id="dataLastUpdated">1 Jan 2027</span></span>
             <button class="kpi-refresh" id="dataRefreshBtn" type="button">Refresh</button>
             <span class="sr-only" id="dataStatusNote" role="status" aria-live="polite">Sign in to verify the shared inventory and pricing source.</span>
           </div>
         </div>
         <div class="kpi">
-          <div class="kpi-num amber" id="kpiReservedUnits" data-count="1">1</div>
+          <div class="kpi-num amber" id="kpiReservedUnits" data-count="3">3</div>
           <div class="kpi-label">Reserved</div>
           <ul class="reserved-list" id="kpiReservedList">
             <li><i aria-hidden="true"></i>MK-D02-A15 <span>Monark &middot; 63 m²</span></li>
+            <li><i aria-hidden="true"></i>NJ-B10-B13 <span>NAJM &middot; 115 m²</span></li>
+            <li><i aria-hidden="true"></i>NJ-C08-BL2 <span>NAJM &middot; 285 m²</span></li>
           </ul>
         </div>
         <button type="button" class="kpi" data-goto="proposals"><span class="kpi-num" data-count="3">3</span><span class="kpi-label">Projects</span><span class="kpi-sub">Capital Prime coming soon</span></button>
@@ -4432,7 +4452,7 @@ button.bo-add,button.bo-file{font:inherit}
           <img class="logo-monark" src="assets/monark-logo.png" alt="" aria-hidden="true">
           <img class="logo-capital" src="assets/capital-prime-mark.png" alt="" aria-hidden="true">
         </span>
-        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong data-inv-count="total">325</strong> available units &middot; NAJM <span data-inv-count="najm">194</span> &middot; Monark <span data-inv-count="monark">131</span></p></div>
+        <div class="proposal-generic-head"><h1>Creation Proposal</h1><p><strong data-inv-count="total">323</strong> available units &middot; NAJM <span data-inv-count="najm">192</span> &middot; Monark <span data-inv-count="monark">131</span></p></div>
         <div class="najm-brand" aria-hidden="true">
           <div class="najm-logo"><svg viewBox="0 0 64 64" fill="currentColor" aria-hidden="true"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/></svg>NAJM</div>
           <div class="najm-by">BY <b>ROYAL DEVELOPMENTS</b></div>
@@ -4460,7 +4480,7 @@ button.bo-add,button.bo-file{font:inherit}
           <div class="card-head"><h2>Creation Proposal</h2></div>
           <div class="field proposal-project-field"><label>Project</label>
             <div class="seg" id="pageProjectSeg" role="group" aria-label="Project">
-              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">194</span> Units</span></span></button>
+              <button type="button" data-project="NAJM" class="sel" aria-pressed="true"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">192</span> Units</span></span></button>
               <button type="button" data-project="Monark" aria-pressed="false"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; <span data-inv-count="monark">131</span> Units</span></span></button>
               <button type="button" data-project="Capital Prime" aria-pressed="false"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
             </div>
@@ -6253,7 +6273,7 @@ button.bo-add,button.bo-file{font:inherit}
   <p class="sheet-sub">Type a unit code &mdash; the full official proposal PDF is generated in seconds.</p>
   <div class="field proposal-project-field"><label>Project</label>
     <div class="seg" id="projectSeg" role="group" aria-label="Project">
-      <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">194</span> Units</span></span></button>
+      <button type="button" data-project="NAJM" class="sel"><span class="p-badge">Available Now</span><span class="p-logo najm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><path d="M32 3c2.8 16.5 12.5 26.2 29 29-16.5 2.8-26.2 12.5-29 29C29.2 44.5 19.5 34.8 3 32c16.5-2.8 26.2-12.5 29-29z"/><circle cx="51" cy="12" r="2.6"/><circle cx="13" cy="52" r="2"/></svg></span><span class="p-name">NAJM<span class="p-meta">Sixth Settlement &mdash; <span data-inv-count="najm">192</span> Units</span></span></button>
       <button type="button" data-project="Monark"><span class="p-badge">Available Now</span><span class="p-logo monark" aria-hidden="true"><img src="assets/monark-logo.png" alt="" aria-hidden="true"></span><span class="p-name">Monark<span class="p-meta">Mostakbal City &mdash; <span data-inv-count="monark">131</span> Units</span></span></button>
       <button type="button" disabled aria-disabled="true"><span class="p-badge soon">Coming Soon</span><span class="p-logo capital" aria-hidden="true"><img src="assets/capital-prime-mark.png" alt="" aria-hidden="true"></span><span class="p-name">Capital Prime<span class="p-meta">New Administrative Capital</span></span></button>
     </div>
@@ -6407,7 +6427,7 @@ button.bo-add,button.bo-file{font:inherit}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script src="assets/radar-data.js?v=20261229"></script>
-<script src="assets/units-status.js?v=20261229"></script>
+<script src="assets/units-status.js?v=20270101rt"></script>
 <script>
 /* live-v60-overview-compact: unit layouts live in assets/layouts/ (NAJM) and
    assets/mk/lay/ (Monark); the preview per-unit layout folders
@@ -7723,6 +7743,40 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       chip.addEventListener('click',function(){selectBuilding(b.id);});
       chipsEl.appendChild(chip);
     });
+    /* Monark delivery pins (Ahmed, 2027-01-01): one small pin per
+       available unit matching the current filters, colored by
+       delivery only — 1 Year green, 2 Years orange, 4 Years blue,
+       no legend. All dates = all colors together; a chosen year
+       shows only its color. Tip on the exact unit number; a unit
+       with no mapped coordinate gets no pin. Tap selects the unit. */
+    if(state.project==='monark'){
+      currentBuildings().forEach(function(b){
+        b.units.forEach(function(u){
+          if(!matches(u))return;
+          var pos=MONARK_PINS[u.code]; if(!pos)return;
+          var yrs=u.delivery==='1 Year'?'1':u.delivery==='2 Years'?'2':'4';
+          var dp=document.createElement('button');
+          dp.type='button';
+          dp.className='delivery-pin del-'+yrs;
+          dp.style.left=pos[0]+'%'; dp.style.top=pos[1]+'%';
+          dp.title=u.code+' · Delivery '+u.delivery;
+          dp.setAttribute('aria-label',u.code+', delivery '+u.delivery
+            +'. Show this unit.');
+          dp.setAttribute('data-unit-code',u.code);
+          dp.setAttribute('data-delivery',u.delivery);
+          dp.innerHTML='<svg viewBox="0 0 36 48" aria-hidden="true">'
+            +'<path d="M18 47C18 47 3.5 29.5 3.5 16.8A14.5 14.5 0 1 1 32.5 16.8C32.5 29.5 18 47 18 47Z" stroke="#fff" stroke-width="3"/>'
+            +'<circle cx="18" cy="16.5" r="6.2" fill="#fff"/></svg>';
+          dp.addEventListener('click',function(){
+            state.buildingId=b.id;state.unitCode=u.code;
+            state.mapFocus='unit';
+            bubbleCollapsed=false;bubbleZoom=BUBBLE_BASE_ZOOM;
+            renderInventory();scrollMapPlanIntoView();
+          });
+          pointsEl.appendChild(dp);
+        });
+      });
+    }
     var result=$('filterResult');
     if(state.project==='capital'){
       result.innerHTML='Capital Prime — <b>Coming Soon</b>';
@@ -8069,6 +8123,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       pin.hidden=false;
       pin.style.left=pos[0]+'%';pin.style.top=pos[1]+'%';
       pin.className='unit-pin';
+      pin.dataset.delivery=state.project==='monark'?sel.delivery:'';
       $('pinLabel').textContent=sel.code;
       /* the unit's real layout image by the pin; the three NAJM
          Lower Ground units with no layout in the system show their
@@ -14436,7 +14491,7 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
      row decides Synced / Sync needs attention / Could not verify;
      this date is only the pre-fetch placeholder and is replaced
      by the server last_synced_at — see refreshDataStatus */
-  var DATA_LAST_UPDATED='14 Dec 2026';
+  var DATA_LAST_UPDATED='1 Jan 2027';
 
   function fmtDateTime(value){
     if(!value)return '—';
@@ -15949,6 +16004,141 @@ async function buildPDF(pages, PWpx, PHpx, Wpt, Hpt, step){
     if(!document.hidden&&authIsReady())refreshDataStatus(false);
   });
   renderDataStatus();
+
+  /* Overview realtime (Ahmed, 2027-01-01): every 5 seconds re-read
+     assets/units-status.js cache-busted (the sheet-sync engine
+     rewrites it on every change) and, signed in, the Supabase
+     data_sync_status row. A unit removed/returned on the sheet
+     updates Overview counts, Reserved list, Last updated, Unit
+     Status and notifications WITHOUT a page refresh. Fetch failure
+     keeps last-known values (never zero/stale flip); polls never
+     overlap. Static file + one Supabase row only. */
+  var usPollBusy=false;
+  var usPollSig=JSON.stringify(window.UNITS_STATUS||{});
+  function usApplyRealtime(data){
+    Object.keys(US_CHAIN).forEach(function(k){delete US_CHAIN[k];});
+    Object.keys(data).forEach(function(k){US_CHAIN[k]=data[k];});
+    window.UNITS_STATUS=data;
+    Object.keys(US_RESERVED).forEach(function(k){delete US_RESERVED[k];});
+    (data.reserved||[]).forEach(function(e){
+      if(e&&e.code&&e.status==='reserved')US_RESERVED[e.code]=e;});
+    Object.keys(US_DELETED).forEach(function(k){delete US_DELETED[k];});
+    (data.events||[]).forEach(function(ev){
+      if(ev&&ev.kind==='deleted'&&ev.code)US_DELETED[ev.code]=true;});
+    var counts=(data.counts&&data.counts.total!=null)
+      ?{najm:Number(data.counts.najm),monark:Number(data.counts.monark),
+        total:Number(data.counts.total)}
+      :invCounts(invCurrentMap());
+    PROJECTS.najm.available=String(counts.najm);
+    PROJECTS.monark.available=String(counts.monark);
+    document.querySelectorAll('[data-inv-count]').forEach(function(el){
+      var key=el.getAttribute('data-inv-count');
+      if(counts[key]!=null)el.textContent=counts[key];});
+    var kpi=$('kpiAvailableUnits');
+    if(kpi){kpi.setAttribute('data-count',counts.total);
+      kpi.textContent=counts.total;}
+    var reservedEvents=Object.keys(US_RESERVED).map(function(code){
+      return US_RESERVED[code];}).filter(function(e){
+      var age=e.reservedDate
+        ?(Date.now()-new Date(e.reservedDate).getTime())/86400000:0;
+      return age<20;}).map(function(e){
+      return {code:e.code,project:e.project,price:e.price,
+        area:e.area||({'MK-D02-A15':63}[e.code]||null)};})
+      .sort(function(a,b){return a.code<b.code?-1:(a.code>b.code?1:0);});
+    PROJECTS.najm.reserved=String(reservedEvents.filter(function(ev){
+      return ev.project==='NAJM';}).length);
+    PROJECTS.monark.reserved=String(reservedEvents.filter(function(ev){
+      return ev.project==='Monark';}).length);
+    if(window.__setReservedUnitCodes)
+      window.__setReservedUnitCodes(reservedEvents.map(function(ev){
+        return ev.code;}));
+    var rkpi=$('kpiReservedUnits');
+    if(rkpi){rkpi.setAttribute('data-count',reservedEvents.length);
+      rkpi.textContent=reservedEvents.length;}
+    var rlist=$('kpiReservedList');
+    if(rlist)rlist.innerHTML=reservedEvents.length
+      ?reservedEvents.map(function(ev){
+        return '<li><i aria-hidden="true"></i>'+ev.code
+          +' <span>'+ev.project
+          +(ev.area?' &middot; '+ev.area+' m\u00b2':'')+'</span></li>';
+        }).join('')
+      :'<li class="none">No reserved units</li>';
+    document.querySelectorAll('[data-unit-status-list]')
+      .forEach(function(box){
+        box.innerHTML=reservedEvents.length
+          ?reservedEvents.map(function(ev){
+            return '<div class="reserved-row"><b>'+ev.code+'</b>'
+              +'<span>'+ev.project+'</span>'
+              +'<span class="reserved-price">'+fmtEGP(ev.price)
+              +'</span></div>';}).join('')
+          :'<div class="empty"><span class="dot-ok" aria-hidden="true">'
+            +'</span>No reserved units.</div>';});
+    if(typeof state!=='undefined'&&state&&PROJECTS[state.project]){
+      var statR=$('statReserved');
+      if(statR)statR.textContent=PROJECTS[state.project].reserved;
+      var totalEl=$('mapUnitTotal'),statA=$('statAvailable');
+      if(totalEl)totalEl.textContent=PROJECTS[state.project].available+' units';
+      if(statA)statA.textContent=PROJECTS[state.project].available;
+    }
+    var rendered=(data.events||[]).map(function(ev){
+      var full={id:'inventory-'+ev.kind+'-'+ev.code+'-'+(ev.price||0),
+        kind:ev.kind,code:ev.code,project:ev.project,price:ev.price,
+        oldPrice:ev.oldPrice,area:ev.area,date:ev.date};
+      return {id:full.id,date:ev.date||'',
+        detail:sheetEventText(full,counts),
+        text:sheetEventText(full,counts)};});
+    if(window.__registerInventoryEvents&&rendered.length)
+      window.__registerInventoryEvents(rendered);
+    var feed=$('feedInventoryText');
+    if(feed)feed.textContent=rendered.length?rendered[0].text
+      :counts.total+' units available \u2014 NAJM '+counts.najm
+        +' \u00b7 Monark '+counts.monark;
+  }
+  function usPollRealtime(){
+    if(usPollBusy||document.hidden)return Promise.resolve(false);
+    usPollBusy=true;
+    var changed=false;
+    return fetch('assets/units-status.js?rt='+Date.now(),
+        {cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error('units-status');
+        return r.text();})
+      .then(function(text){
+        var start=text.indexOf('{'),end=text.lastIndexOf('}');
+        if(start<0||end<=start)throw new Error('units-status parse');
+        var data=JSON.parse(text.slice(start,end+1));
+        var sig=JSON.stringify(data);
+        if(sig!==usPollSig){usPollSig=sig;changed=true;
+          usApplyRealtime(data);}
+      })
+      .catch(function(){/* keep last-known values */})
+      .then(function(){
+        if(!authIsReady()||!supabaseClient)return null;
+        return supabaseClient.from('data_sync_status')
+          .select('id,sync_status,najm_count,monark_count,total_count,reserved_count,change_summary,updated_by,last_synced_at,last_checked_at,updated_at')
+          .eq('id',1).maybeSingle()
+          .then(function(res){
+            if(!res||res.error||!res.data)return;
+            var counts=(US_CHAIN.counts&&US_CHAIN.counts.total!=null)
+              ?{najm:Number(US_CHAIN.counts.najm),
+                monark:Number(US_CHAIN.counts.monark),
+                total:Number(US_CHAIN.counts.total)}
+              :invCounts(invCurrentMap());
+            var verdict=syncVerdict(res.data,counts,Date.now());
+            if(verdict.lastUpdated){
+              dataStatus.lastUpdated=verdict.lastUpdated;
+              DATA_LAST_UPDATED=formatDataDate(verdict.lastUpdated);}
+            if(dataStatus.state!==verdict.state
+                ||dataStatus.text!==verdict.text||changed)
+              setDataStatus(verdict.state,verdict.text,verdict.note);
+            else renderDataStatus();
+          }).catch(function(){/* keep last-known pill */});
+      })
+      .then(function(){usPollBusy=false;return changed;},
+            function(){usPollBusy=false;return changed;});
+  }
+  window.__overviewRealtimePoll=usPollRealtime;
+  setInterval(usPollRealtime,5000);
+  setTimeout(usPollRealtime,1200);
   setBackupStatus('',lastBackupLabel());
 
   initAuth();
