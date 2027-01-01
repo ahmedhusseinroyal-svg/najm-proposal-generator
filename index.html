@@ -7189,6 +7189,9 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       NOTIF_EVENT_IDS=centralEvents.map(function(ev){return ev.id;});
     }
     syncInventoryCounts();
+    /* a unit reserved/returned on the sheet leaves/rejoins
+       Best Unit of the Day live, without a page refresh */
+    if(window.__bestUnitRefresh)window.__bestUnitRefresh();
     if(typeof state!=='undefined'&&state&&PROJECTS[state.project]){
       var statR=$('statReserved');
       if(statR)statR.textContent=String(RESERVED_UNITS.filter(function(u){
@@ -10280,8 +10283,18 @@ window.OfficialProposalPdf = OfficialPdf;
       return;
     }
     var cats={};
+    /* Best Unit picks are available units only (Ahmed,
+       2027-01-02): exclude every unit in the units-status
+       reserved state, same source as Overview/Unit Status
+       (all reserved entries, not only the <20-day list). */
+    var reservedCodes={};
+    ((window.UNITS_STATUS&&window.UNITS_STATUS.reserved)||[])
+      .forEach(function(e){
+        if(e&&e.code&&e.status==='reserved')
+          reservedCodes[String(e.code).toUpperCase()]=true;});
     allUnits(proposalProject).forEach(function(u){
       if(!u.area||!u.price)return;
+      if(reservedCodes[String(u.code).toUpperCase()])return;
       var key=bestCategoryKey(u);
       (cats[key]=cats[key]||[]).push(u);
     });
@@ -10414,6 +10427,7 @@ window.OfficialProposalPdf = OfficialPdf;
      this same inventory (notification totals included), then
      fill Best Unit of the Day on first load. */
   syncInventoryCounts();
+  window.__bestUnitRefresh=renderBestUnits;
   renderBestUnits();
   /* Bedroom category from the real system data only: NAJM from its
      sheet's No. of bds (1BR/2BR/3BR/3BR+) with Star House as its own
