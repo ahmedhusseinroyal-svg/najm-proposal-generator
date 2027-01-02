@@ -1322,14 +1322,6 @@ body.day-evening .mobile-brand .brand-sub{color:#f4f8fb}
    legend — 1 Year green, 2 Years orange, 4 Years blue. Overview
    pins sit tip-on the unit's exact number; the selected pin keeps
    its 26x35 size/tip and takes its unit's delivery color. */
-.delivery-pin{position:absolute;z-index:5;width:15px;height:20px;min-height:0;padding:0;margin:0;
-  transform:translate(-50%,-100%);background:none;border:0;cursor:pointer;line-height:0;
-  filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.delivery-pin svg{display:block;width:15px;height:20px}
-.delivery-pin.del-1 svg path{fill:#16a34a}
-.delivery-pin.del-2 svg path{fill:#f97316}
-.delivery-pin.del-4 svg path{fill:#2563eb}
-.map-stage.zoomed .delivery-pin{opacity:0;pointer-events:none}
 .unit-pin[data-delivery="1 Year"] svg path:first-child{fill:#16a34a}
 .unit-pin[data-delivery="2 Years"] svg path:first-child{fill:#f97316}
 .unit-pin[data-delivery="4 Years"] svg path:first-child{fill:#2563eb}
@@ -3568,7 +3560,6 @@ body.access-locked [data-goto]:not([data-goto="overview"]){opacity:.68}
 .building-point.del-2{background:#f97316!important}
 .building-point.del-4{background:#2563eb!important}
 .building-point.del-1.dim,.building-point.del-2.dim,.building-point.del-4.dim{width:17px!important;height:17px!important;min-height:17px!important;font-size:8.5px!important}
-.delivery-pin{display:none!important}
 </style>
 
 <style>
@@ -10903,40 +10894,6 @@ window.OfficialProposalPdf = OfficialPdf;
       chip.addEventListener('click',function(){selectBuilding(b.id);});
       chipsEl.appendChild(chip);
     });
-    /* Monark delivery pins (Ahmed, 2027-01-01): one small pin per
-       available unit matching the current filters, colored by
-       delivery only — 1 Year green, 2 Years orange, 4 Years blue,
-       no legend. All dates = all colors together; a chosen year
-       shows only its color. Tip on the exact unit number; a unit
-       with no mapped coordinate gets no pin. Tap selects the unit. */
-    if(false && state.project==='monark'){
-      currentBuildings().forEach(function(b){
-        b.units.forEach(function(u){
-          if(!matches(u))return;
-          var pos=MONARK_PINS[u.code]; if(!pos)return;
-          var yrs=u.delivery==='1 Year'?'1':u.delivery==='2 Years'?'2':'4';
-          var dp=document.createElement('button');
-          dp.type='button';
-          dp.className='delivery-pin del-'+yrs;
-          dp.style.left=pos[0]+'%'; dp.style.top=pos[1]+'%';
-          dp.title=u.code+' · Delivery '+u.delivery;
-          dp.setAttribute('aria-label',u.code+', delivery '+u.delivery
-            +'. Show this unit.');
-          dp.setAttribute('data-unit-code',u.code);
-          dp.setAttribute('data-delivery',u.delivery);
-          dp.innerHTML='<svg viewBox="0 0 36 48" aria-hidden="true">'
-            +'<path d="M18 47C18 47 3.5 29.5 3.5 16.8A14.5 14.5 0 1 1 32.5 16.8C32.5 29.5 18 47 18 47Z" stroke="#fff" stroke-width="3"/>'
-            +'<circle cx="18" cy="16.5" r="6.2" fill="#fff"/></svg>';
-          dp.addEventListener('click',function(){
-            state.buildingId=b.id;state.unitCode=u.code;
-            state.mapFocus='unit';
-            bubbleDismissedCode=null;bubbleZoom=BUBBLE_BASE_ZOOM;
-            renderInventory();scrollPlanStageIntoView();
-          });
-          pointsEl.appendChild(dp);
-        });
-      });
-    }
     var result=$('filterResult');
     if(state.project==='capital'){
       result.innerHTML='Capital Prime — <b>Coming Soon</b>';
