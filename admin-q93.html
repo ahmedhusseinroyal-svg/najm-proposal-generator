@@ -4029,6 +4029,15 @@ body:is(.identity-najm,.identity-monark,.identity-capital)
 .sm-open-society-top{margin-left:auto;padding:7px 12px;font-size:12.5px;border-radius:999px;white-space:nowrap}
 @media(max-width:560px){.sm-card .card-head{gap:8px}.sm-card .card-head h2{font-size:20px}.sm-card .card-head .tag{font-size:10px;padding:4px 8px}.sm-open-society-top{padding:7px 11px;font-size:12px}}
 .sm-card .card-head h2{order:1}.sm-card .card-head .sm-open-society-top{order:2}.sm-card .card-head .tag{order:3}.sm-card .card-head .spacer{order:2;flex:1}
+
+/* Smaller count circles colored by delivery, no small pins (Ahmed 2027-01-02) */
+.building-point{z-index:6!important}
+.building-point.del-1,.building-point.del-2,.building-point.del-4{width:17px!important;height:17px!important;min-height:17px!important;font-size:8.5px!important;border:1.5px solid #fff!important;color:#fff!important;box-shadow:0 1px 4px rgba(16,42,67,.45)}
+.building-point.del-1{background:#16a34a!important}
+.building-point.del-2{background:#f97316!important}
+.building-point.del-4{background:#2563eb!important}
+.building-point.del-1.dim,.building-point.del-2.dim,.building-point.del-4.dim{width:17px!important;height:17px!important;min-height:17px!important;font-size:8.5px!important}
+.delivery-pin{display:none!important}
 </style>
 
 <style>
@@ -7713,6 +7722,31 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       var lit=state.project==='najm'||active;
       /* small count-only badge on the building — no label pill
          covering the building or its numbers */
+      if(state.project==='monark'){
+        var byDel={};
+        b.units.filter(matches).forEach(function(u){byDel[u.delivery]=(byDel[u.delivery]||0)+1;});
+        var terms=['1 Year','2 Years','4 Years'].filter(function(t){return byDel[t];});
+        if(!terms.length)terms=[null];
+        terms.forEach(function(term,ti){
+          var btn=document.createElement('button');
+          btn.type='button';
+          var yrs=term==='1 Year'?'1':term==='2 Years'?'2':term==='4 Years'?'4':'';
+          btn.className='building-point '+b.state+(yrs?' del-'+yrs:'')
+            +(b.id===state.buildingId?' selected':'')
+            +(active?(hits>0?' match':' dim'):(hits===0?' dim':''));
+          var off=(ti-(terms.length-1)/2)*20;
+          btn.style.left='calc('+b.x+'% + '+off+'px)'; btn.style.top=b.y+'%';
+          var cnt=term?byDel[term]:0;
+          btn.title=b.label+' '+b.id+(term?' — '+cnt+' available · Delivery '+term:' — 0 available');
+          btn.setAttribute('data-building-id',b.id);
+          if(term)btn.setAttribute('data-delivery',term);
+          btn.setAttribute('aria-label',b.label+' '+b.id+', '+cnt+' available units'
+            +(term?', delivery '+term:'')+'. Tap to zoom in and list its available units to choose from.');
+          btn.innerHTML='<span class="b-num">'+cnt+'</span>';
+          btn.addEventListener('click',function(){selectBuilding(b.id);});
+          pointsEl.appendChild(btn);
+        });
+      }else{
       var btn=document.createElement('button');
       btn.type='button';
       btn.className='building-point '+b.state
@@ -7721,16 +7755,13 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
       btn.style.left=b.x+'%'; btn.style.top=b.y+'%';
       btn.title=b.label+' '+b.id+' — '+shown+' available';
       btn.setAttribute('data-building-id',b.id);
-      /* plain number badge (Ahmed correction, 2026-12-12): no
-         plus on the badge, no red minus collapse — tapping the
-         badge zooms to the building (red rectangle, first unit
-         pinned, full unit list), exactly like its building chip */
       btn.setAttribute('aria-label',b.label+' '+b.id+', '+shown+' available units'
         +(state.project==='najm'?' on the '+currentFloor().label:'')
         +(active?', matching the filter':'')+'. Tap to zoom in and list its available units to choose from.');
       btn.innerHTML='<span class="b-num">'+shown+'</span>';
       btn.addEventListener('click',function(){selectBuilding(b.id);});
       pointsEl.appendChild(btn);
+      }
       var chip=document.createElement('button');
       chip.type='button';
       chip.className='building-chip'
@@ -7749,7 +7780,7 @@ function layoutPath(code){return (String(code).indexOf('MK-')===0?'assets/mk/lay
        no legend. All dates = all colors together; a chosen year
        shows only its color. Tip on the exact unit number; a unit
        with no mapped coordinate gets no pin. Tap selects the unit. */
-    if(state.project==='monark'){
+    if(false && state.project==='monark'){
       currentBuildings().forEach(function(b){
         b.units.forEach(function(u){
           if(!matches(u))return;
